@@ -1,5 +1,4 @@
-solace_exporter
-solace_prometheus_exporter
+/solace-semp-exporter
 *.exe
 .vscode
 .idea
@@ -10,4 +9,3 @@ solace_prometheus_exporter
 vendor
 reports
 bin/
-solace-prometheus-exporter

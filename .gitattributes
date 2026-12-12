@@ -1,0 +1,8 @@
+# Every text file is LF in the repository and in every work tree. Golden files
+# are compared byte for byte, gofmt -l reports CRLF .go files as unformatted on
+# the windows runner (core.autocrlf=true there), and dev.sh runs under bash.
+# text=auto still lets git detect binary content and leave it untouched.
+* text=auto eol=lf
+
+# Payloads captured from real brokers keep their bytes, CRLF included.
+test/data/** -text

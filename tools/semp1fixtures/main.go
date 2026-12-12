@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"solace_exporter/internal/semp/semp1fixture"
+	"solace_semp_exporter/internal/semp/semp1fixture"
 )
 
 func main() {

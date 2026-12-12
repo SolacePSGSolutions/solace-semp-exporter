@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"solace_exporter/internal/semp"
+	"solace_semp_exporter/internal/semp"
 	"strings"
 	"sync/atomic"
 	"testing"

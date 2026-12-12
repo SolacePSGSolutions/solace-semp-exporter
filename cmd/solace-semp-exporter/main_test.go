@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"solace_exporter/internal/exporter"
+	"solace_semp_exporter/internal/exporter"
 	"testing"
 	"time"
 )

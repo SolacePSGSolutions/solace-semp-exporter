@@ -1,5 +1,5 @@
 # Configuration Guide
-The Solace Prometheus Exporter can be configured using four methods (in order of precedence):
+The Solace SEMP Exporter can be configured using four methods (in order of precedence):
 
 * URL Parameters (overwrites everything for dynamic scrapes)
 * HTTP Headers (e.g. `x-solace-broker-username`)

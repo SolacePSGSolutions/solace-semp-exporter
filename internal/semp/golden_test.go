@@ -35,7 +35,7 @@ import (
 	"sync"
 	"testing"
 
-	"solace_exporter/internal/semp/semp1fixture"
+	"solace_semp_exporter/internal/semp/semp1fixture"
 
 	"github.com/prometheus/client_golang/prometheus"
 )

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"solace_exporter/internal/semp/types"
+	"solace_semp_exporter/internal/semp/types"
 
 	"github.com/prometheus/client_golang/prometheus"
 )

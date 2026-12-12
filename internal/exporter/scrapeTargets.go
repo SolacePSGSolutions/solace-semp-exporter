@@ -1,7 +1,7 @@
 package exporter
 
 import (
-	"solace_exporter/internal/semp"
+	"solace_semp_exporter/internal/semp"
 )
 
 // brokerKind restricts a scrape target to the broker type that supports it.

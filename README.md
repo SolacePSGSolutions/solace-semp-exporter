@@ -1,15 +1,16 @@
-# Solace Prometheus Exporter
+# Solace SEMP Exporter
 
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg)](CODE_OF_CONDUCT.md)
-[![Go Report Card](https://goreportcard.com/badge/github.com/solacecommunity/solace-prometheus-exporter)](https://goreportcard.com/report/github.com/solacecommunity/solace-prometheus-exporter)
+[![Go Report Card](https://goreportcard.com/badge/github.com/SolacePSGSolutions/solace-semp-exporter)](https://goreportcard.com/report/github.com/SolacePSGSolutions/solace-semp-exporter)
 
-The community-led standard for real-time observability and monitoring of Solace PubSub+ Event Brokers.
+Real-time observability for Solace PubSub+ event brokers. Derived from the community project
+[solace-prometheus-exporter](https://github.com/solacecommunity/solace-prometheus-exporter).
 
-![Architecture overview](https://raw.githubusercontent.com/solacecommunity/solace-prometheus-exporter/master/docs/architecture_001.png)
+![Architecture overview](docs/architecture_001.png)
 
 ## Overview
 
-`solace-prometheus-exporter` is a standalone [Prometheus](https://prometheus.io/) exporter, written in Go, that
+`solace-semp-exporter` is a standalone [Prometheus](https://prometheus.io/) exporter, written in Go, that
 scrapes the [SEMP](https://docs.solace.com/Admin/SEMP/Using-SEMP.htm) (Solace Element Management Protocol) API of a
 Solace PubSub+ broker and exposes the results as Prometheus metrics over HTTP.
 
@@ -33,7 +34,7 @@ docker run -d \
   -e SOLACE_SCRAPE_URI=http://<your-broker-ip>:8080 \
   -e SOLACE_USERNAME=admin \
   -e SOLACE_PASSWORD=admin \
-  solacecommunity/solace-prometheus-exporter
+  ghcr.io/solacepsgsolutions/solace-semp-exporter
 ```
 
 Then scrape a bundled endpoint, for example the system + VPN standard set:
@@ -76,7 +77,7 @@ Once running, the exporter serves the following HTTP endpoints:
 | `/solace`               | The modular endpoint. Scrape targets are supplied as `m.<Target>` GET parameters (see below).     |
 | `/<alias>`              | One handler per `[endpoint.<alias>]` section defined in the config file.                           |
 
-The bundled sample config (`configs/solace_prometheus_exporter.ini`) predefines these aliases:
+The bundled sample config (`configs/solace-semp-exporter.ini`) predefines these aliases:
 `solace-std`, `solace-std-appliance`, `solace-det`, `solace-broker-std`, `solace-broker-std-appliance`,
 `solace-vpn-std`, `solace-vpn-stats`, `solace-vpn-det` and `solace-vpn-rdp`.
 
@@ -134,19 +135,19 @@ fields) **URL parameters / HTTP headers**. Environment variables take precedence
 connection fields above can additionally be overridden per request. Point the exporter at a config file with:
 
 ```
-solace_prometheus_exporter --config-file=configs/solace_prometheus_exporter.ini
+solace-semp-exporter --config-file=configs/solace-semp-exporter.ini
 ```
 
 ### Command-line flags
 
 ```
-usage: solace_prometheus_exporter [<flags>]
+usage: solace-semp-exporter [<flags>]
 
 Flags:
   -h, --help                     Show context-sensitive help.
       --log.level=info           Log level: one of [debug, info, warn, error].
       --log.format=logfmt        Log output format: one of [logfmt, json].
-      --config-file=CONFIG-FILE  Path to the INI config file (see configs/solace_prometheus_exporter.ini).
+      --config-file=CONFIG-FILE  Path to the INI config file (see configs/solace-semp-exporter.ini).
 ```
 
 ### The `[solace]` section
@@ -288,7 +289,7 @@ Without overrides `make build` derives them from the current git checkout (`git 
 
 ```bash
 make build
-./bin/solace_prometheus_exporter --config-file=configs/solace_prometheus_exporter.ini
+./bin/solace-semp-exporter --config-file=configs/solace-semp-exporter.ini
 ```
 
 ### Docker
@@ -299,16 +300,16 @@ docker run -d \
   -e SOLACE_SCRAPE_URI=http://<your-broker-ip>:8080 \
   -e SOLACE_USERNAME=admin \
   -e SOLACE_PASSWORD=admin \
-  solacecommunity/solace-prometheus-exporter
+  ghcr.io/solacepsgsolutions/solace-semp-exporter
 ```
 
-The image ships with the sample config at `/etc/solace/solace_prometheus_exporter.ini`. To supply your own, mount
+The image ships with the sample config at `/etc/solace/solace-semp-exporter.ini`. To supply your own, mount
 it over that path:
 
 ```bash
 docker run -d -p 9628:9628 \
-  -v $(pwd)/my-config.ini:/etc/solace/solace_prometheus_exporter.ini \
-  solacecommunity/solace-prometheus-exporter
+  -v $(pwd)/my-config.ini:/etc/solace/solace-semp-exporter.ini \
+  ghcr.io/solacepsgsolutions/solace-semp-exporter
 ```
 
 ### Kubernetes
@@ -330,7 +331,7 @@ spec:
     spec:
       containers:
         - name: exporter
-          image: solacecommunity/solace-prometheus-exporter
+          image: ghcr.io/solacepsgsolutions/solace-semp-exporter
           ports:
             - containerPort: 9628
           env:
@@ -392,7 +393,7 @@ identify each broker via the `instance` label described above.
 The project uses a standard Go toolchain and a `Makefile`:
 
 ```bash
-make build          # build ./bin/solace_prometheus_exporter
+make build          # build ./bin/solace-semp-exporter
 make test           # go test -short ./...
 make test-coverage  # write an HTML coverage report to reports/
 make vet            # go vet

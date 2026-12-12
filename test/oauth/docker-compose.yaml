@@ -125,10 +125,10 @@ services:
       - solace_msg_net
     hostname: prometheus_exporter
     volumes:
-      - ./prometheus_exporter/solace_prometheus_exporter.ini:/etc/solace_prometheus_exporter/solace_prometheus_exporter.ini:ro
+      - ./prometheus_exporter/solace-semp-exporter.ini:/etc/solace-semp-exporter/solace-semp-exporter.ini:ro
     entrypoint:
-      - "/solace_prometheus_exporter"
-      - "--config-file=/etc/solace_prometheus_exporter/solace_prometheus_exporter.ini"
+      - "/solace-semp-exporter"
+      - "--config-file=/etc/solace-semp-exporter/solace-semp-exporter.ini"
       - "--log.format=json"
     ports:
       - 9628:9628

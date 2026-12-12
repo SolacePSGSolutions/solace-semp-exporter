@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
-	"solace_exporter/internal/exporter"
+	"solace_semp_exporter/internal/exporter"
 	"strings"
 	"sync"
 	"testing"

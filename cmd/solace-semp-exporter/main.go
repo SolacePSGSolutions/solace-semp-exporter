@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"solace_exporter/internal/exporter"
-	"solace_exporter/internal/secret"
-	"solace_exporter/internal/version"
-	"solace_exporter/internal/web"
+	"solace_semp_exporter/internal/exporter"
+	"solace_semp_exporter/internal/secret"
+	"solace_semp_exporter/internal/version"
+	"solace_semp_exporter/internal/web"
 	"strconv"
 	"strings"
 	"time"
@@ -49,7 +49,7 @@ func main() {
 
 	configFile := kingpin.Flag(
 		"config-file",
-		"Path and name of ini file with configuration settings. See sample file solace_prometheus_exporter.ini.",
+		"Path and name of ini file with configuration settings. See sample file solace-semp-exporter.ini.",
 	).String()
 	kingpin.Parse()
 
@@ -78,7 +78,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	logger.Info("Starting solace_prometheus_exporter")
+	logger.Info("Starting solace-semp-exporter")
 	logger.Info("Build context", "context", promVersion.BuildContext())
 	logger.Info("Build info", "version", version.Version, "commit", version.Commit, "buildDate", version.BuildDate)
 

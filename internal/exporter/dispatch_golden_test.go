@@ -23,7 +23,7 @@ import (
 	"testing"
 	"time"
 
-	"solace_exporter/internal/semp"
+	"solace_semp_exporter/internal/semp"
 
 	"github.com/prometheus/client_golang/prometheus/testutil"
 )

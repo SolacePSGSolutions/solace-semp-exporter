@@ -2,7 +2,7 @@ package main
 
 import (
 	"log/slog"
-	"solace_exporter/internal/secret"
+	"solace_semp_exporter/internal/secret"
 	"testing"
 )
 

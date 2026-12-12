@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"solace_exporter/internal/semp/types"
+	"solace_semp_exporter/internal/semp/types"
 )
 
 type testReply struct {

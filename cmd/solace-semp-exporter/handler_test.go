@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
-	"solace_exporter/internal/exporter"
+	"solace_semp_exporter/internal/exporter"
 	"strings"
 	"testing"
 	"time"

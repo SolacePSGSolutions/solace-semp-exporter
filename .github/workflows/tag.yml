@@ -1,0 +1,333 @@
+name: Tag
+
+# The only automatic pipeline. Push a tag, the full stack runs, and a release
+# is created ONLY if everything passed:
+#
+#   git tag v1.2.3 && git push origin v1.2.3
+#     -> plan     check the tag is vX.Y.Z, resolve the project shape once
+#     -> gates    build vet test cov scan (`all cov scan`), ubuntu + windows
+#     -> image    multi-arch build, push to GHCR, trivy gate   (if shipping)
+#     -> binaries cross-compile per BUILD_TARGETS              (if shipping)
+#     -> release  created last, with artifacts, checksums, digest
+#
+# A failure anywhere leaves no release. Nothing is public, so there is nothing
+# to clean up: read the logs artifact, push a fix, tag again. A library is the
+# exception: its tag is fetchable the moment it is pushed, and a module proxy
+# caches it for good, so a library fix goes out under a NEW tag, never the same.
+#
+# FOUR SHAPES, ALL VERBATIM. Copy this file unchanged into any repo:
+#
+#   image-only     Dockerfile present, BUILD_TARGETS unset. Binaries skip.
+#   binaries-only  no Dockerfile, BUILD_TARGETS set. Image and trivy skip.
+#   both           Dockerfile present and BUILD_TARGETS set.
+#   library        no Dockerfile (or SHIP_IMAGE=false), BUILD_TARGETS unset,
+#                  SHIP_LIBRARY=true. Gates run, nothing is built, and the
+#                  release carries notes only; consumers fetch the tag itself.
+#
+# Repo variables (Settings > Secrets and variables > Actions > Variables):
+#   BUILD_TARGETS  JSON array, e.g. [{"os":"linux","arch":"amd64"}]
+#   SHIP_IMAGE     optional override, "true" or "false". Unset means "is
+#                  there a Dockerfile" -- set "false" where a Dockerfile
+#                  exists for local dev but is not published.
+#   SHIP_LIBRARY   "true" for a library that ships no image and no binaries.
+#                  Unset or "false" otherwise. Never inferred.
+#
+# Do NOT also add `on: release`. The release this workflow creates would
+# re-trigger the whole pipeline.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tag-${{ github.ref_name }}
+  cancel-in-progress: false # never abort a half-published pipeline
+
+jobs:
+  # Resolve the shape once, loudly, before anything expensive runs. Every
+  # toggle is validated here so a typo fails with a readable message
+  # instead of an opaque matrix-expansion error later.
+  plan:
+    runs-on: ubuntu-24.04 # pinned; see ci.yml
+    outputs:
+      ship_image: ${{ steps.shape.outputs.ship_image }}
+      ship_binaries: ${{ steps.shape.outputs.ship_binaries }}
+      ship_library: ${{ steps.shape.outputs.ship_library }}
+      latest: ${{ steps.tag.outputs.latest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # every tag, to tell whether this one is the highest
+
+      # A release tag is vX.Y.Z and nothing else. metadata-action skips a
+      # non-semver tag, and a pre-release would still be published as the
+      # current release. `latest` -- the image tag and the Latest Release --
+      # moves only for the highest release, so a hotfix on an older line
+      # leaves it where it is.
+      - id: tag
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$GITHUB_REF_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::the tag must be vX.Y.Z, got '$GITHUB_REF_NAME'"
+            exit 1
+          fi
+          # awk, not head: it reads all of git's output, so pipefail never
+          # sees a SIGPIPE. Only vX.Y.Z tags compete; v:refname sorts 3.10 > 3.9.
+          highest="$(git tag --list 'v*' --sort=-v:refname \
+            | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !seen { print; seen = 1 }')"
+          if [ "$highest" = "$GITHUB_REF_NAME" ]; then latest=true; else latest=false; fi
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "::notice::tag $GITHUB_REF_NAME -- highest release $highest, latest=$latest"
+
+      - id: shape
+        env:
+          SHIP_IMAGE: ${{ vars.SHIP_IMAGE }}
+          BUILD_TARGETS: ${{ vars.BUILD_TARGETS }}
+          SHIP_LIBRARY: ${{ vars.SHIP_LIBRARY }}
+          DOCKERFILE: Dockerfile
+        run: |
+          set -euo pipefail
+
+          case "$(printf '%s' "${SHIP_IMAGE:-}" | tr '[:upper:]' '[:lower:]')" in
+            true|yes|1) img=true ;;
+            false|no|0) img=false ;;
+            "") if [ -f "$DOCKERFILE" ]; then img=true; else img=false; fi ;;
+            *) echo "::error::SHIP_IMAGE must be true or false, got '$SHIP_IMAGE'"
+               exit 1 ;;
+          esac
+
+          if [ -n "${BUILD_TARGETS:-}" ]; then
+            printf '%s' "$BUILD_TARGETS" \
+              | jq -e 'type == "array" and length > 0' >/dev/null 2>&1 \
+              || { echo "::error::BUILD_TARGETS must be a non-empty JSON array of {os,arch}"; exit 1; }
+            bins=true
+          else
+            bins=false
+          fi
+
+          case "$(printf '%s' "${SHIP_LIBRARY:-}" | tr '[:upper:]' '[:lower:]')" in
+            true|yes|1) lib=true ;;
+            false|no|0|"") lib=false ;;
+            *) echo "::error::SHIP_LIBRARY must be true or false, got '$SHIP_LIBRARY'"
+               exit 1 ;;
+          esac
+
+          if [ "$lib" = true ] && { [ "$img" = true ] || [ "$bins" = true ]; }; then
+            echo "::error::SHIP_LIBRARY=true ships nothing, but image=$img binaries=$bins: unset SHIP_LIBRARY, or remove the Dockerfile (or set SHIP_IMAGE=false) and unset BUILD_TARGETS"
+            exit 1
+          fi
+
+          if [ "$img" = false ] && [ "$bins" = false ] && [ "$lib" = false ]; then
+            echo "::error::nothing to ship: no Dockerfile (or SHIP_IMAGE=false), BUILD_TARGETS unset, and SHIP_LIBRARY not true (set it for a library such as a Go module)"
+            exit 1
+          fi
+
+          echo "ship_image=$img" >> "$GITHUB_OUTPUT"
+          echo "ship_binaries=$bins" >> "$GITHUB_OUTPUT"
+          echo "ship_library=$lib" >> "$GITHUB_OUTPUT"
+          echo "::notice::shape -- image=$img binaries=$bins library=$lib"
+
+  gates:
+    needs: plan
+    # `scan` reduces to the applicable subset inside the dev scripts, so this
+    # is valid for every shape: with no image it is the dependency scan
+    # alone. It is fatal on fixable CVEs, so a red gate stops the release.
+    uses: ./.github/workflows/ci.yml
+
+  image:
+    needs: [plan, gates]
+    if: needs.plan.outputs.ship_image == 'true'
+    runs-on: ubuntu-24.04 # pinned; see ci.yml
+    permissions:
+      contents: read
+      packages: write # push to GHCR
+    outputs:
+      ref: ${{ steps.name.outputs.image }}@${{ steps.build.outputs.digest }}
+    env:
+      DOCKERFILE: Dockerfile
+      PLATFORMS: linux/amd64,linux/arm64
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # GHCR rejects uppercase; github.repository preserves owner casing.
+      - id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }} # no PAT for same-repo pushes
+
+      # `latest` only for the highest release (plan). latest=false stops the
+      # action adding its own `latest` to every non-pre-release semver tag.
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ steps.name.outputs.image }}
+          flavor: |
+            latest=false
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=raw,value=latest,enable=${{ needs.plan.outputs.latest == 'true' }}
+
+      # The one deliberate divergence from dev.sh: multi-arch buildx and a
+      # registry push cannot run identically on a laptop. `dev.sh image` is
+      # the local single-arch equivalent; note `all cov scan` above did not run
+      # it, though `scan` builds an image when the project ships one.
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ env.DOCKERFILE }}
+          platforms: ${{ env.PLATFORMS }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # The build context carries no git history, so the tag and commit
+          # are handed in for the Dockerfile to stamp into the binary. A
+          # Dockerfile that declares neither ARG ignores them.
+          build-args: |
+            VERSION=${{ github.ref_name }}
+            COMMIT=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+      # A second pass: `scan` in the gates job already failed the run on any
+      # fixable CVE, but only this one sees the pushed multi-arch digest.
+      # The image is live at this point, though no release will reference it,
+      # so a failure here leaves it unreferenced rather than published.
+      # The action, not `docker run aquasec/trivy:latest` -- a floating image
+      # tag is an unpinned dependency pulled at runtime. Pinned by SHA here,
+      # so Dependabot tracks it like every other action.
+      - name: Trivy gate on the pushed image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        env:
+          NO_COLOR: "1"
+        with:
+          version: latest # match the dev scripts; the action itself stays SHA-pinned
+          scan-type: image
+          image-ref: ${{ steps.name.outputs.image }}@${{ steps.build.outputs.digest }}
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+
+  binaries:
+    needs: [plan, gates]
+    if: needs.plan.outputs.ship_binaries == 'true'
+    runs-on: ubuntu-24.04 # pinned; see ci.yml
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(vars.BUILD_TARGETS) }}
+    env:
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # The workflow names the target; the script decides how to honour it
+      # (GOOS/GOARCH, --target, -r RID, ...). Unset means host build, so the
+      # same `build` task serves local use and cross-compilation.
+      - name: Cross-compile
+        env:
+          TARGET_OS: ${{ matrix.target.os }}
+          TARGET_ARCH: ${{ matrix.target.arch }}
+        run: ./scripts/dev.sh build
+
+      # Handed to the release job, since the release does not exist yet.
+      # The release job merges these with merge-multiple, so `build` MUST name
+      # outputs <name>-<os>-<arch> -- identical names overwrite silently.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bin-${{ matrix.target.os }}-${{ matrix.target.arch }}
+          path: dist/
+          if-no-files-found: error # BUILD_TARGETS asked for this; empty is a bug
+          retention-days: 7
+
+  release:
+    needs: [plan, gates, image, binaries]
+    # Either producer may be skipped; neither may fail; and at least one must
+    # have actually succeeded, so a run that shipped nothing never publishes.
+    # A library is the one shape with no producer: the plan job declared it,
+    # and its release is the notes alone.
+    if: >-
+      always()
+      && needs.plan.result == 'success'
+      && needs.gates.result == 'success'
+      && needs.image.result != 'failure' && needs.image.result != 'cancelled'
+      && needs.binaries.result != 'failure' && needs.binaries.result != 'cancelled'
+      && (needs.image.result == 'success' || needs.binaries.result == 'success'
+      || needs.plan.outputs.ship_library == 'true')
+    runs-on: ubuntu-24.04 # pinned; see ci.yml
+    permissions:
+      contents: write # the only job that can write to the repo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.binaries.result == 'success'
+        with:
+          pattern: bin-*
+          merge-multiple: true
+          path: dist/
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REF: ${{ needs.image.outputs.ref }}
+          LATEST: ${{ needs.plan.outputs.latest }} # true or false, from plan
+        run: |
+          set -euo pipefail
+
+          # Idempotent: re-running the workflow must not hard-fail.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::release $TAG already exists, leaving it alone"
+            exit 0
+          fi
+
+          # Checksums over whatever the matrix produced, before it is listed
+          # as an asset so SHA256SUMS.txt never hashes itself.
+          if [ -d dist ] && [ -n "$(ls -A dist 2>/dev/null)" ]; then
+            ( cd dist && sha256sum -- * > ../SHA256SUMS.txt )
+            mv SHA256SUMS.txt dist/
+          fi
+
+          # Compose notes up front so the release is correct at creation.
+          gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+            -f tag_name="$TAG" -q .body > notes.md
+          if [ -n "${REF:-}" ]; then
+            printf '\n\n---\n\nImage: `%s`\n' "$REF" >> notes.md
+            printf '\nPinned by digest -- dependents must redeploy to pick this up.\n' >> notes.md
+          fi
+
+          # Word-splitting is intentional: no binaries means no file args.
+          # Add --draft here if you would rather review before it goes public.
+          # --latest from plan: an older-line hotfix is not the Latest Release,
+          # which GitHub would otherwise make it.
+          # shellcheck disable=SC2046
+          gh release create "$TAG" \
+            --verify-tag \
+            --title "$TAG" \
+            --latest="$LATEST" \
+            --notes-file notes.md \
+            $(ls -1 dist/* 2>/dev/null || true)

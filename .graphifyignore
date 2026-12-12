@@ -1,0 +1,10 @@
+# Inputs and generated data, not code: the SEMP XSDs, captured and synthetic
+# broker replies, golden files, dashboards, build and gate output.
+sempv1/
+internal/semp/testdata/
+test/data/
+examples/grafana/
+dist/
+scripts/logs/
+coverage.out
+coverage.html

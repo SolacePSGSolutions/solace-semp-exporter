@@ -6,7 +6,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"solace_exporter/internal/semp/types"
+	"solace_semp_exporter/internal/semp/types"
 )
 
 // GetClientMessageSpoolEgressSemp1 emits one client_endpoint_egress_bind_time_seconds

@@ -1,7 +1,7 @@
 #make
 PKG_LIST := $(shell go list ./... | grep -v /vendor/)
-BINARY_NAME=solace_prometheus_exporter
-CMD_PATH=./cmd/solace-prometheus-exporter
+BINARY_NAME=solace-semp-exporter
+CMD_PATH=./cmd/solace-semp-exporter
 
 # Build metadata for solace_exporter_build_info. Derived from git for local builds and overridable
 # (e.g. `make build VERSION=1.4.2`); falls back to the same defaults as internal/version outside a git checkout.
@@ -11,7 +11,7 @@ CMD_PATH=./cmd/solace-prometheus-exporter
 VERSION ?= $(or $(shell git describe --tags --always --dirty 2>/dev/null | sed 's/^v//'),dev)
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 BUILD_DATE ?= $(shell date -u +%Y-%m-%d)
-VERSION_PKG := solace_exporter/internal/version
+VERSION_PKG := solace_semp_exporter/internal/version
 # github.com/prometheus/common/version backs the "Build context" startup log line only; we never register its
 # collector, which would clash with solace_exporter_build_info under the same name.
 PROM_VERSION_PKG := github.com/prometheus/common/version
@@ -45,7 +45,7 @@ build: ## Build binary
 	@go build -a -ldflags '$(LDFLAGS)' -o bin/$(BINARY_NAME) $(CMD_PATH)
 
 clean: ## Remove previous build
-	@rm -f reports/cover.html reports/cover.out solace_prometheus_exporter
+	@rm -f reports/cover.html reports/cover.out solace-semp-exporter
 
 help: ## Display this help screen
 	@grep -h -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'

@@ -3,9 +3,9 @@
 // The three variables below are deliberately plain package-level strings so the release pipeline can inject them
 // at link time:
 //
-//	go build -ldflags "-X solace_exporter/internal/version.Version=1.4.2 \
-//	                   -X solace_exporter/internal/version.Commit=abc1234 \
-//	                   -X solace_exporter/internal/version.BuildDate=2026-08-01" ./cmd/solace-prometheus-exporter
+//	go build -ldflags "-X solace_semp_exporter/internal/version.Version=1.4.2 \
+//	                   -X solace_semp_exporter/internal/version.Commit=abc1234 \
+//	                   -X solace_semp_exporter/internal/version.BuildDate=2026-08-01" ./cmd/solace-semp-exporter
 //
 // A plain `go build` leaves them at their fallback values, which is what keeps a locally built binary
 // distinguishable from a released image instead of silently claiming a version it does not have.

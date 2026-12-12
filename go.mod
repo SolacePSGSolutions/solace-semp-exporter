@@ -1,4 +1,4 @@
-module solace_exporter
+module solace_semp_exporter
 
 go 1.26.0
 

@@ -3,7 +3,7 @@ package exporter
 import (
 	"context"
 	"log/slog"
-	"solace_exporter/internal/semp"
+	"solace_semp_exporter/internal/semp"
 )
 
 // Exporter collects Solace stats from the given URI and exports them using

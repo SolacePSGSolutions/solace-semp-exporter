@@ -4,7 +4,7 @@ import (
 	"crypto/sha256"
 	"crypto/subtle"
 	"net/http"
-	"solace_exporter/internal/exporter"
+	"solace_semp_exporter/internal/exporter"
 )
 
 func WrapWithAuth(handler http.Handler, authConf exporter.ExporterAuthConfig) http.Handler {

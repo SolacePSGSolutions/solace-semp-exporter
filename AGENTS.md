@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Contributor and AI-agent guide for the **solace-prometheus-exporter** codebase. It captures the conventions,
+Contributor and AI-agent guide for the **solace-semp-exporter** codebase. It captures the conventions,
 structure and invariants a change should respect. Read it alongside [`CONTRIBUTING.MD`](CONTRIBUTING.MD) and
 [`docs/CONFIG.md`](docs/CONFIG.md).
 
 ## 1. Technology Stack
 
-* **Language:** Go (see `go` directive in [`go.mod`](go.mod); module name `solace_exporter`).
+* **Language:** Go (see `go` directive in [`go.mod`](go.mod); module name `solace_semp_exporter`).
 * **Metrics:** `github.com/prometheus/client_golang` (the exporter implements `prometheus.Collector`).
 * **CLI / logging:** `github.com/alecthomas/kingpin/v2` for flags; `github.com/prometheus/common/promslog` +
   `log/slog` for structured logging; `github.com/prometheus/common/version` for build info.
@@ -22,7 +22,7 @@ structure and invariants a change should respect. Read it alongside [`CONTRIBUTI
 ## 2. Project Structure
 
 ```
-cmd/solace-prometheus-exporter/   Entry point: flag parsing, HTTP handler wiring, /solace param parsing
+cmd/solace-semp-exporter/        Entry point: flag parsing, HTTP handler wiring, /solace param parsing
 internal/exporter/                Config, the Exporter collector, per-request config, HTTP client, auth, TLS, async prefetch
   config.struct.go                Config struct + ParseConfig (INI + env), endpoint alias parsing
   exporter.struct.go              Exporter type; wires a *semp.Semp per request

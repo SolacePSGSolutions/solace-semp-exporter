@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"solace_exporter/internal/secret"
+	"solace_semp_exporter/internal/secret"
 
 	"gopkg.in/ini.v1"
 )

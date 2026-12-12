@@ -1,12 +1,12 @@
 # OAuth Testing
 
-This directory contains a full software stack to test `solace-prometheus-exporter` OAuth authentication capabilities, including:
+This directory contains a full software stack to test `solace-semp-exporter` OAuth authentication capabilities, including:
 
 - Prepared self-signed TLS certificates
 - A prepared Keycloak instance (with exported realm)
 - A Solace instance with a defined SEMP OAuth Profile
 - A `bruno` collection to configure the Solace broker
-- A `solace-prometheus-exporter` configuration to validate the working OAuth configuration
+- A `solace-semp-exporter` configuration to validate the working OAuth configuration
 
 - [OAuth Testing](#oauth-testing)
   - [TLS certificates](#tls-certificates)
@@ -37,7 +37,7 @@ and after everything has started
 curl -vks http://localhost:9628/solace-custom
 ```
 
-to see metrics being scraped from the SEMP endpoint while `solace-prometheus-exporter` is using OAuth to talk to Solace, and regularly refreshing the token retrieved from Keycloak.
+to see metrics being scraped from the SEMP endpoint while `solace-semp-exporter` is using OAuth to talk to Solace, and regularly refreshing the token retrieved from Keycloak.
 
 ## Keycloak
 

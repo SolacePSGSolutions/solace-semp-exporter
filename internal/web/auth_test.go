@@ -3,7 +3,7 @@ package web
 import (
 	"net/http"
 	"net/http/httptest"
-	"solace_exporter/internal/exporter"
+	"solace_semp_exporter/internal/exporter"
 	"strings"
 	"testing"
 )
