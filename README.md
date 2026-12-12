@@ -145,6 +145,7 @@ usage: solace-semp-exporter [<flags>]
 
 Flags:
   -h, --help                     Show context-sensitive help.
+      --version                  Show application version.
       --log.level=info           Log level: one of [debug, info, warn, error].
       --log.format=logfmt        Log output format: one of [logfmt, json].
       --config-file=CONFIG-FILE  Path to the INI config file (see configs/solace-semp-exporter.ini).
@@ -255,7 +256,7 @@ otherwise) so you can alert on broker or target-level failures.
 `/metrics` exposes the version of the exporter itself as a constant-`1` info metric:
 
 ```
-solace_exporter_build_info{version="1.4.2", commit="abc1234", build_date="2026-08-01"} 1
+solace_exporter_build_info{version="v1.4.2", commit="abc1234", build_date="2026-08-01"} 1
 ```
 
 The labels are baked into the binary at link time by the release pipeline, so the metric identifies the exact
@@ -270,14 +271,15 @@ Prometheus. Join it onto broker series with:
 solace_up * on (instance) group_left(version, commit) solace_exporter_build_info
 ```
 
-To set the values for a local build, pass them to `make`:
+To set the values for a local build, export them for the build task:
 
 ```bash
-make build VERSION=1.4.2 COMMIT=abc1234 BUILD_DATE=2026-08-01
+VERSION=v1.4.2 COMMIT=abc1234 BUILD_DATE=2026-08-01 ./scripts/dev.sh build
 ```
 
-Without overrides `make build` derives them from the current git checkout (`git describe --tags --always --dirty`).
+Without overrides the task derives them from the current git checkout (`git describe --tags --always --dirty`).
 `docker build` accepts the same values as `--build-arg VERSION=... --build-arg COMMIT=... --build-arg BUILD_DATE=...`.
+`solace-semp-exporter --version` prints all three.
 
 > **Metric collisions:** some metrics (for example `solace_client_slow_subscriber`) are produced by more than one
 > target with different label sets. Avoid enabling colliding targets in the same scrape, or Prometheus will reject
@@ -288,8 +290,8 @@ Without overrides `make build` derives them from the current git checkout (`git 
 ### Binary
 
 ```bash
-make build
-./bin/solace-semp-exporter --config-file=configs/solace-semp-exporter.ini
+./scripts/dev.sh build
+./dist/solace-semp-exporter-linux-amd64 --config-file=configs/solace-semp-exporter.ini
 ```
 
 ### Docker
@@ -311,6 +313,9 @@ docker run -d -p 9628:9628 \
   -v $(pwd)/my-config.ini:/etc/solace/solace-semp-exporter.ini \
   ghcr.io/solacepsgsolutions/solace-semp-exporter
 ```
+
+The container runs as the unprivileged uid `65534`, so mounted config, certificate and key files must be readable
+by that uid.
 
 ### Kubernetes
 
@@ -390,15 +395,21 @@ identify each broker via the `instance` label described above.
 
 ## Building & Testing
 
-The project uses a standard Go toolchain and a `Makefile`:
+The task scripts `scripts/dev.sh` (and its mirror `scripts/dev.ps1`) own every build, lint, test and scan command;
+CI calls the same task names:
 
 ```bash
-make build          # build ./bin/solace-semp-exporter
-make test           # go test -short ./...
-make test-coverage  # write an HTML coverage report to reports/
-make vet            # go vet
-make lint           # golangci-lint run
+./scripts/dev.sh build   # dist/solace-semp-exporter-<os>-<arch>, version stamped from git
+./scripts/dev.sh vet     # go vet, gofmt -l, go mod tidy -diff, staticcheck, errcheck
+./scripts/dev.sh test    # go test -race -count=1 ./...
+./scripts/dev.sh cov     # the suite with coverage -> coverage.html; fails below the last recorded total
+./scripts/dev.sh scan    # govulncheck + trivy over a freshly built image
+./scripts/dev.sh image   # docker build -> solace-semp-exporter:<version>
+./scripts/dev.sh up      # OAuth end-to-end stack (test/oauth); `down` stops it
+./scripts/dev.sh all     # build vet test; CI runs `all cov scan`
 ```
+
+Each task writes `scripts/logs/<task>.log`. The Go toolchain is pinned by the `toolchain` line in `go.mod`.
 
 Unit tests are table-driven against captured SEMP payloads under [`test/data`](test/data). An OAuth end-to-end
 suite (Keycloak + a Solace broker + a scrape check) is defined in

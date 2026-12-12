@@ -20,3 +20,20 @@ _test
 .DS_Store
 
 Dockerfile
+
+# Not needed to build the binary: history, CI, tooling state, gate output,
+# schemas, test data, docs and examples. VERSION and COMMIT are build args.
+.git
+.github
+.claude
+dist
+scripts
+coverage.out
+coverage.html
+graphify-out
+sempv1
+test
+docs
+examples
+*.md
+*.MD

@@ -38,6 +38,10 @@ func logDataSource(dataSources []exporter.DataSource) string {
 
 func main() {
 	kingpin.HelpFlag.Short('h')
+	// --version prints the link-time build identity and exits. kingpin writes it (and --help) to its usage writer,
+	// which defaults to stderr; stdout is what scripts and the release check read.
+	kingpin.Version(version.String())
+	kingpin.CommandLine.UsageWriter(os.Stdout)
 
 	promlogConfig := promslog.Config{
 		Level:  promslog.NewLevel(),

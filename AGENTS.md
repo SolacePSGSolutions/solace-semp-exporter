@@ -15,9 +15,11 @@ structure and invariants a change should respect. Read it alongside [`CONTRIBUTI
   `software.sslmate.com/src/go-pkcs12` for PKCS#12 keystores; standard `crypto/tls`.
 * **Concurrency:** `golang.org/x/sync/semaphore` bounds concurrent SEMP connections.
 * **SEMP transport:** standard `net/http`, `encoding/xml` (SEMP v1), `encoding/json` (SEMP v2).
-* **Build & CI:** [`Makefile`](Makefile), multi-stage [`Dockerfile`](Dockerfile) producing a `scratch` image,
-  GitHub Actions running `golangci-lint`, `go mod tidy` checks and `go test`. Dependabot minor/patch PRs are
-  auto-merged after a green pipeline (`.github/workflows/dependabot-auto-merge.yml`, called from `test.yml`).
+* **Build & CI:** the mirrored task scripts [`scripts/dev.sh`](scripts/dev.sh) / [`scripts/dev.ps1`](scripts/dev.ps1)
+  own every build, lint, test and scan command; a multi-stage [`Dockerfile`](Dockerfile) produces a `scratch` image.
+  GitHub Actions call task names only: `ci.yml` runs `all cov scan` on Linux and Windows (on a tag, and on pull
+  requests that touch dependencies, the Dockerfile, the workflows or the dev scripts); `tag.yml` pushes the image
+  to GHCR and creates the release when a `vX.Y.Z` tag is pushed. Dependabot PRs run the gate; nothing auto-merges.
 
 ## 2. Project Structure
 
@@ -46,15 +48,16 @@ internal/web/                     Index page handler/template + exporter Basic A
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
 examples/                         Grafana dashboards and an NGINX reverse-proxy Helm chart
+scripts/                          dev.sh / dev.ps1 task scripts: the only build, lint, test and scan entry point
 test/                             Captured SEMP fixtures (test/data) and an OAuth e2e stack (test/oauth)
 tools/semp1fixtures/              CLI behind `go generate ./internal/semp` (regenerates the synthetic replies)
 ```
 
 ## 3. Coding Standards & Conventions
 
-* **Formatting/linting:** code must be `gofmt`-clean and pass `golangci-lint run` (`make lint`); the
-  [`.golangci.yml`](.golangci.yml) enables the `gofmt` and `goimports` formatters, so unformatted code fails CI. Fix it
-  locally with `golangci-lint fmt`. Keep imports
+* **Formatting/linting:** code must pass `./scripts/dev.sh vet`: `go vet`, `gofmt -l` (unformatted code fails the
+  gate; fix it with `gofmt -w`), `go mod tidy -diff`, `staticcheck` and `errcheck`. The linters are pinned as `tool`
+  directives in `go.mod` and run through `go tool`. Keep imports
   grouped (stdlib, then third-party) and use tabs for indentation.
 * **Logging:** use the injected `*slog.Logger` with key/value pairs (`logger.Error("msg", "err", err, "broker",
   uri)`), not `fmt`/`log`. Do not `panic` in a scrape path (see §7).
@@ -63,8 +66,9 @@ tools/semp1fixtures/              CLI behind `go generate ./internal/semp` (rege
 * **Metrics namespace:** every metric name is prefixed with `solace_` — this is applied once in
   `NewSemDesc` (do not repeat the prefix in call sites). The one exception is `internal/version`, which describes
   the exporter process rather than a broker and therefore spells out `solace_exporter_build_info` directly.
-* **Build metadata:** `internal/version.{Version,Commit,BuildDate}` are set via `-ldflags -X` by the `Makefile`
-  and by `Dockerfile` build args that `.github/workflows/publish.yml` fills in. Never hardcode a version in
+* **Build metadata:** `internal/version.{Version,Commit,BuildDate}` are set via `-ldflags -X` by the dev scripts'
+  `build` task and by `Dockerfile` build args that `.github/workflows/tag.yml` fills in from the tag. The git tag is
+  the version (`v1.4.2`; the image tag drops the `v`) and `--version` prints it. Never hardcode a version in
   source; change the injection point instead.
 * **Value types:** pick `prometheus.CounterValue` for monotonic counters and `prometheus.GaugeValue` for gauges
   when emitting via `semp.NewMetric`.
@@ -124,8 +128,10 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
 
 ## 6. Testing
 
-* **Run:** `make test` (`go test -short ./...`). Use `-short` to skip long/integration paths; `make test-coverage`
-  writes an HTML report to `reports/`.
+* **Run:** `./scripts/dev.sh test` (`go test -race -count=1 ./...`). `./scripts/dev.sh cov` runs the suite with
+  coverage, writes `coverage.html` and fails when the total drops below the last recorded one (an intended drop is
+  stated in the change and `scripts/logs/cov.log` deleted). Every task logs to `scripts/logs/<task>.log`;
+  `./scripts/dev.sh all cov scan` is what CI runs.
 * **Style:** table-driven tests; shared helpers live in `helper_test.go`.
 * **Golden (characterization) tests:** `internal/semp/golden_test.go` runs every SEMP getter against a fake broker
   (happy path, paged reply, HTTP error, malformed body, failed execute-result) and compares the SEMP requests sent,
@@ -139,10 +145,11 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and
   golden files.
-* **Static checks:** `make vet` and `make lint` (golangci-lint) must pass. CI also runs `go mod tidy` and fails if
-  `go.mod`/`go.sum` change, so run `go mod tidy` after touching dependencies.
+* **Static checks:** `./scripts/dev.sh vet` must pass; it also fails when `go.mod`/`go.sum` are not tidy, so run
+  `go mod tidy` after touching dependencies. `./scripts/dev.sh scan` runs `govulncheck` and a trivy scan of a
+  freshly built image.
 * **End-to-end:** `test/oauth/docker-compose.yaml` spins up Keycloak + a Solace broker + a scrape check to exercise
-  the OAuth path; it runs in CI and can be run locally with Docker Compose.
+  the OAuth path; run it locally with `./scripts/dev.sh up` (and `down`). It is not part of CI.
 
 ## 7. Project-Specific Patterns & Invariants
 
@@ -224,3 +231,17 @@ Public ecosystem projects this exporter integrates with:
 * [Grafana](https://grafana.com/) — dashboards for the metrics (see [`examples/grafana`](examples/grafana)).
 * [Solace PubSub+ & the SEMP API](https://docs.solace.com/Admin/SEMP/Using-SEMP.htm) — the monitored broker and its
   management protocol.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.

@@ -9,3 +9,14 @@
 vendor
 reports
 bin/
+
+# dev script output (scripts/dev.sh, scripts/dev.ps1)
+dist/
+scripts/logs/
+coverage.out
+coverage.html
+
+# graphify dated snapshots and per-machine state (the live graph stays tracked)
+/graphify-out/20*/
+graphify-out/cache
+graphify-out/.graphify_python

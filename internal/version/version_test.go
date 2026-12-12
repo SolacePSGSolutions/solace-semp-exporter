@@ -59,6 +59,26 @@ solace_exporter_build_info{build_date="unknown",commit="unknown",version="dev"} 
 	}
 }
 
+// TestStringCarriesAllThreeStamps pins the --version line: the release check compares it with the pushed tag, so
+// the version has to appear verbatim, next to the commit and the build date.
+func TestStringCarriesAllThreeStamps(t *testing.T) {
+	withBuildInfo(t, "v1.4.2", "abc1234", "2026-08-01")
+
+	if got, want := String(), "solace-semp-exporter v1.4.2 (commit abc1234, built 2026-08-01)"; got != want {
+		t.Errorf("String() = %q, want %q", got, want)
+	}
+}
+
+// TestStringFallbacksWhenNotInjected documents what a build without -ldflags prints: values that cannot be
+// mistaken for a release.
+func TestStringFallbacksWhenNotInjected(t *testing.T) {
+	withBuildInfo(t, unknownVersion, unknownCommit, unknownBuildDate)
+
+	if got, want := String(), "solace-semp-exporter dev (commit unknown, built unknown)"; got != want {
+		t.Errorf("String() = %q, want %q", got, want)
+	}
+}
+
 // TestCollectorIsRegisterable ensures the collector can join the default-style registry that /metrics serves,
 // i.e. that its Describe output is consistent enough for prometheus.Register to accept it.
 func TestCollectorIsRegisterable(t *testing.T) {

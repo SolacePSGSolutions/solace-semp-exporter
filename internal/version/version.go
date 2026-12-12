@@ -3,7 +3,7 @@
 // The three variables below are deliberately plain package-level strings so the release pipeline can inject them
 // at link time:
 //
-//	go build -ldflags "-X solace_semp_exporter/internal/version.Version=1.4.2 \
+//	go build -ldflags "-X solace_semp_exporter/internal/version.Version=v1.4.2 \
 //	                   -X solace_semp_exporter/internal/version.Commit=abc1234 \
 //	                   -X solace_semp_exporter/internal/version.BuildDate=2026-08-01" ./cmd/solace-semp-exporter
 //
@@ -11,7 +11,11 @@
 // distinguishable from a released image instead of silently claiming a version it does not have.
 package version
 
-import "github.com/prometheus/client_golang/prometheus"
+import (
+	"fmt"
+
+	"github.com/prometheus/client_golang/prometheus"
+)
 
 // Fallbacks used when the linker did not inject a value (local build, `go run`, `go test`).
 const (
@@ -21,13 +25,22 @@ const (
 )
 
 var (
-	// Version is the released version of the build, derived from the git tag (e.g. "1.4.2").
+	// Version is the released version of the build: the git tag as-is (e.g. "v1.4.2").
 	Version = unknownVersion
-	// Commit is the short git commit SHA the build was cut from (e.g. "abc1234").
+	// Commit is the git commit SHA the build was cut from (e.g. "abc1234").
 	Commit = unknownCommit
 	// BuildDate is the UTC build date in RFC 3339 date form (e.g. "2026-08-01").
 	BuildDate = unknownBuildDate
 )
+
+// programName is the name of the released binary, as printed by --version.
+const programName = "solace-semp-exporter"
+
+// String is the one-line build identity printed by --version, e.g.
+// "solace-semp-exporter v1.4.2 (commit abc1234, built 2026-08-01)".
+func String() string {
+	return fmt.Sprintf("%s %s (commit %s, built %s)", programName, Version, Commit, BuildDate)
+}
 
 // buildInfoName is the fully qualified name of the build info metric. It is deliberately not built through
 // semp.NewSemDesc: that registry describes broker metrics, whereas this one describes the exporter process.

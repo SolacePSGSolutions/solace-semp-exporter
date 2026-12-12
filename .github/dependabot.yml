@@ -1,15 +1,56 @@
 ---
 version: 2
+
+# Every entry below opens PRs that run the full gate: ci.yml's pull_request
+# trigger covers .github/workflows/**, the Dockerfile, go.mod and go.sum.
+# Nothing is merged automatically.
+
 updates:
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: daily
+  # SHA-pinned actions never update on their own. Dependabot reads the
+  # `# <tag>` comment next to each pin and bumps the SHA and the comment
+  # together, so pins stay current without reintroducing a mutable tag.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      # One PR for routine bumps; majors arrive separately so a breaking
+      # change is never buried in a batch.
+      actions-minor:
+        update-types:
+          - minor
+          - patch
+
+  # Base images are pinned tag@sha256 in the Dockerfile, so the digest moves
+  # only through a PR. A toolchain image bump moves with go.mod's toolchain
+  # line (the Dockerfile sets GOTOOLCHAIN=local), hence no majors here.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+    groups:
+      docker-images:
+        patterns:
+          - "*"
+
+  # Go modules, including the go.mod tool directives (govulncheck,
+  # staticcheck, errcheck).
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+    commit-message:
+      prefix: build
+    groups:
+      go-minor:
+        update-types:
+          - minor
+          - patch
