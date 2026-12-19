@@ -47,6 +47,8 @@ config-sync
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
+| `solace_config_sync_status_admin_status` | `solace.config_sync.status.admin_status` | `-` | gauge | - | `config-sync/status/admin-status` |
+| `solace_config_sync_status_oper_status` | `solace.config_sync.status.oper_status` | `-` | gauge | - | `config-sync/status/oper-status` |
 | `solace_config_sync_status_ssl` | `solace.config_sync.status.ssl` | `-` | gauge | - | `config-sync/status/ssl` |
 | `solace_config_sync_status_authentication_client_certificate_max_certificate_chain_depth` | `solace.config_sync.status.authentication.client_certificate.max_certificate_chain_depth` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/max-certificate-chain-depth` |
 | `solace_config_sync_status_authentication_client_certificate_validate_certificate_date` | `solace.config_sync.status.authentication.client_certificate.validate_certificate_date` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/validate-certificate-date` |
@@ -58,7 +60,10 @@ config-sync
 | `solace_config_sync_status_client_profile_tcp_keepalive_idle` | `solace.config_sync.status.client_profile.tcp.keepalive.idle` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/idle` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_interval` | `solace.config_sync.status.client_profile.tcp.keepalive.interval` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/interval` |
 | `solace_config_sync_status_synchronize_config_synchronize` | `solace.config_sync.status.synchronize_config.synchronize` | `-` | gauge | `synchronize_config_name` | `config-sync/status/synchronize-configs/synchronize-config/synchronize` |
-| `solace_config_sync_database_local_table_time_in_state_seconds` | `solace.config_sync.database.local.table.time_in_state` | `s` | gauge | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
+| `solace_config_sync_database_local_table_type` | `solace.config_sync.database.local.table.type` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/type` |
+| `solace_config_sync_database_local_table_ownership` | `solace.config_sync.database.local.table.ownership` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/ownership` |
+| `solace_config_sync_database_local_table_sync_state` | `solace.config_sync.database.local.table.sync_state` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/sync-state` |
+| `solace_config_sync_database_local_table_time_in_state_seconds_total` | `solace.config_sync.database.local.table.time_in_state` | `s` | counter | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_in_state_seconds` | `solace.config_sync.database.remote.table.source_router.time_in_state` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds` | `solace.config_sync.database.remote.table.source_router.time_last_msg_received` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-last-msg-received-seconds` |
 
@@ -66,6 +71,8 @@ config-sync
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
+| `solace_config_sync_status_admin_status` | `solace.config_sync.status.admin_status` | `-` | gauge | - | `config-sync/status/admin-status` |
+| `solace_config_sync_status_oper_status` | `solace.config_sync.status.oper_status` | `-` | gauge | - | `config-sync/status/oper-status` |
 | `solace_config_sync_status_ssl` | `solace.config_sync.status.ssl` | `-` | gauge | - | `config-sync/status/ssl` |
 | `solace_config_sync_status_authentication_client_certificate_max_certificate_chain_depth` | `solace.config_sync.status.authentication.client_certificate.max_certificate_chain_depth` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/max-certificate-chain-depth` |
 | `solace_config_sync_status_authentication_client_certificate_validate_certificate_date` | `solace.config_sync.status.authentication.client_certificate.validate_certificate_date` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/validate-certificate-date` |
@@ -78,6 +85,9 @@ config-sync
 | `solace_config_sync_status_client_profile_tcp_keepalive_interval` | `solace.config_sync.status.client_profile.tcp.keepalive.interval` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/interval` |
 | `solace_config_sync_status_client_profile_tcp_slow_start_after_idle` | `solace.config_sync.status.client_profile.tcp.slow_start_after_idle` | `-` | gauge | - | `config-sync/status/client-profile/tcp/slow-start-after-idle` |
 | `solace_config_sync_status_synchronize_config_synchronize` | `solace.config_sync.status.synchronize_config.synchronize` | `-` | gauge | `synchronize_config_name` | `config-sync/status/synchronize-configs/synchronize-config/synchronize` |
-| `solace_config_sync_database_local_table_time_in_state_seconds` | `solace.config_sync.database.local.table.time_in_state` | `s` | gauge | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
+| `solace_config_sync_database_local_table_type` | `solace.config_sync.database.local.table.type` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/type` |
+| `solace_config_sync_database_local_table_ownership` | `solace.config_sync.database.local.table.ownership` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/ownership` |
+| `solace_config_sync_database_local_table_sync_state` | `solace.config_sync.database.local.table.sync_state` | `-` | gauge | `table_name` | `config-sync/database/local/tables/table/sync-state` |
+| `solace_config_sync_database_local_table_time_in_state_seconds_total` | `solace.config_sync.database.local.table.time_in_state` | `s` | counter | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_in_state_seconds` | `solace.config_sync.database.remote.table.source_router.time_in_state` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds` | `solace.config_sync.database.remote.table.source_router.time_last_msg_received` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-last-msg-received-seconds` |

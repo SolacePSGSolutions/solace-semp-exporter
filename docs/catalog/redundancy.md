@@ -79,7 +79,11 @@ redundancy
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
+| `solace_redundancy_config_status` | `solace.redundancy.config_status` | `-` | gauge | - | `redundancy/config-status` |
+| `solace_redundancy_redundancy_status` | `solace.redundancy.redundancy_status` | `-` | gauge | - | `redundancy/redundancy-status` |
 | `solace_redundancy_auto_revert` | `solace.redundancy.auto_revert` | `-` | gauge | - | `redundancy/auto-revert` |
+| `solace_redundancy_redundancy_mode` | `solace.redundancy.redundancy_mode` | `-` | gauge | - | `redundancy/redundancy-mode` |
+| `solace_redundancy_active_standby_role` | `solace.redundancy.active_standby_role` | `-` | gauge | - | `redundancy/active-standby-role` |
 | `solace_redundancy_mate_smf_port` | `solace.redundancy.mate_smf_port` | `-` | gauge | - | `redundancy/mate-smf-port` |
 | `solace_redundancy_mate_smf_port_compressed` | `solace.redundancy.mate_smf_port_compressed` | `-` | gauge | - | `redundancy/mate-smf-port-compressed` |
 | `solace_redundancy_mate_smf_port_ssl` | `solace.redundancy.mate_smf_port_ssl` | `-` | gauge | - | `redundancy/mate-smf-port-ssl` |
@@ -127,7 +131,11 @@ redundancy
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
+| `solace_redundancy_config_status` | `solace.redundancy.config_status` | `-` | gauge | - | `redundancy/config-status` |
+| `solace_redundancy_redundancy_status` | `solace.redundancy.redundancy_status` | `-` | gauge | - | `redundancy/redundancy-status` |
 | `solace_redundancy_auto_revert` | `solace.redundancy.auto_revert` | `-` | gauge | - | `redundancy/auto-revert` |
+| `solace_redundancy_redundancy_mode` | `solace.redundancy.redundancy_mode` | `-` | gauge | - | `redundancy/redundancy-mode` |
+| `solace_redundancy_active_standby_role` | `solace.redundancy.active_standby_role` | `-` | gauge | - | `redundancy/active-standby-role` |
 | `solace_redundancy_mate_smf_port` | `solace.redundancy.mate_smf_port` | `-` | gauge | - | `redundancy/mate-smf-port` |
 | `solace_redundancy_mate_smf_port_compressed` | `solace.redundancy.mate_smf_port_compressed` | `-` | gauge | - | `redundancy/mate-smf-port-compressed` |
 | `solace_redundancy_mate_smf_port_ssl` | `solace.redundancy.mate_smf_port_ssl` | `-` | gauge | - | `redundancy/mate-smf-port-ssl` |

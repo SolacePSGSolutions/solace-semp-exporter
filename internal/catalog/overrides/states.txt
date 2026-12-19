@@ -9,3 +9,72 @@
 # *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
 # The leaf becomes a gauge whose value is the number of its text; a text not listed emits nothing. Numbers must be
 # finite. Every entry must match at least one text leaf on at least one platform.
+
+# Seeded from today's getters: text fields that encodeMetricMulti turns into 0,1,2,... (list position).
+# Texts and numbers are exactly today's. Today's lookup ignores case and emits -1 for an unknown text.
+# getBridgeDetailSemp1.go
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/admin-state Enabled=0 Disabled=1 -=2 N/A=3
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/connection-establisher NotApplicable=0 Local=1 Remote=2 Invalid=3
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/inbound-operational-state Init=0 Shutdown=1 NoShutdown=2 Prepare=3 Prepare-WaitToConnect=4 Prepare-FetchingDNS=5 NotReady=6 NotReady-Connecting=7 NotReady-Handshaking=8 NotReady-WaitNext=9 NotReady-WaitReuse=10 NotRead-WaitBridgeVersionMismatch=11 NotReady-WaitCleanup=12 Ready=13 Ready-Subscribing=14 Ready-InSync=15 NotApplicable=16 Invalid=17
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/inbound-operational-failure-reason "Bridge disabled=0" "No remote message-vpns configured=1" "SMF service is disabled=2" "Msg Backbone is disabled=3" "Local message-vpn is disabled=4" "Active-Standby Role Mismatch=5" "Invalid Active-Standby Role=6" "Redundancy Disabled=7" "Not active=8" "Replication standby=9" "Remote message-vpns disabled=10" "Enforce-trusted-common-name but empty trust-common-name list=11" "SSL transport used but cipher-suite list is empty=12" "Authentication Scheme is Client-Certificate but no certificate is configured=13" "Client-Certificate Authentication Scheme used but not all Remote Message VPNs use SSL=14" "Basic Authentication Scheme used but Basic Client Username not configured=15" "Cluster Down=16" "Cluster Link Down=17" =18
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/outbound-operational-state Init=0 Shutdown=1 NoShutdown=2 Prepare=3 Prepare-WaitToConnect=4 Prepare-FetchingDNS=5 NotReady=6 NotReady-Connecting=7 NotReady-Handshaking=8 NotReady-WaitNext=9 NotReady-WaitReuse=10 NotRead-WaitBridgeVersionMismatch=11 NotReady-WaitCleanup=12 Ready=13 Ready-Subscribing=14 Ready-InSync=15 NotApplicable=16 Invalid=17
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/queue-operational-state NotApplicable=0 Bound=1 Unbound=2
+# also read by getBridgeRemoteSemp1.go, getBridgeSemp1.go
+bridge/bridges/bridge/redundancy NotApplicable=0 auto=1 primary=2 backup=3 static=4 none=5
+bridge/bridges/bridge/authentication/auth-scheme NotApplicable=0 Basic=1 Client-Certificate=2 TLS-PSK=3
+bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state Enabled=0 Disabled=1 -=2 N/A=3
+bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state Down=0 Up=1
+bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason "Bridge disabled=0" "No remote message-vpns configured=1" "SMF service is disabled=2" "Msg Backbone is disabled=3" "Local message-vpn is disabled=4" "Active-Standby Role Mismatch=5" "Invalid Active-Standby Role=6" "Redundancy Disabled=7" "Not active=8" "Replication standby=9" "Remote message-vpns disabled=10" "Enforce-trusted-common-name but empty trust-common-name list=11" "SSL transport used but cipher-suite list is empty=12" "Authentication Scheme is Client-Certificate but no certificate is configured=13" "Client-Certificate Authentication Scheme used but not all Remote Message VPNs use SSL=14" "Basic Authentication Scheme used but Basic Client Username not configured=15" "Cluster Down=16" "Cluster Link Down=17" =18
+bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state Down=0 Up=1
+# getConfigSyncRouterSemp1.go
+# also read by getConfigSyncVpnSemp1.go
+config-sync/database/local/tables/table/type Router=0 Vpn=1 Unknown=2 None=3 All=4
+# also read by getConfigSyncVpnSemp1.go
+config-sync/database/local/tables/table/ownership Master=0 Slave=1 Unknown=2
+# also read by getConfigSyncVpnSemp1.go
+config-sync/database/local/tables/table/sync-state Down=0 Up=1 Unknown=2 In-Sync=3 Reconciling=4 Blocked=5 Out-Of-Sync=6
+# getConfigSyncSemp1.go
+config-sync/status/admin-status Shutdown=0 Enabled=1
+config-sync/status/oper-status Down=0 Up=1 "Shutting Down=2"
+# getEnvironmentSemp1.go
+environment/mainboard/sensors/sensor/status Fail=0 OK=1 Warning=2
+environment/slots/slot/sensors/sensor/status Fail=0 OK=1 Warning=2
+# getHardwareSemp1.go
+hardware/fabric/slot/fibre-channel/operational-state Linkdown=0 Online=1
+hardware/fabric/slot/fibre-channel/state "Link Down=0" "Link Up - F_Port (fabric via point-to-point)=1" "Link Up - Loop (private loop)=2" "Link Up - N_Port to N_Port (direct nport connection)=3"
+hardware/fabric/slot/flash-card-state "Link Down=0" Ready=1
+hardware/fabric/slot/power-module-state =0 Ok=1
+hardware/fabric/slot/mate-link-1-state LOS=0 Ok=1 "No SFP Module=2" "No Data=3"
+hardware/fabric/slot/mate-link-2-state LOS=0 Ok=1 "No SFP Module=2" "No Data=3"
+# getInterfaceHWSemp1.go
+# also read by getInterfaceSemp1.go
+interface/interfaces/interface/oper-status Down=0 Up=1
+interface/interfaces/interface/enabled No=0 Yes=1
+interface/interfaces/interface/eth/link-detected No=0 Yes=1
+# getRaidSemp1.go
+disk/disk-infos/internal-disks/disk-info/state Down=0 Up=1 -=2
+disk/disk-infos/internal-disks/raid-state Disabled=0 "in fully redundant state=1" -=2
+# getRedundancySemp1.go
+redundancy/config-status Disabled=0 Enabled=1 Shutdown=2
+redundancy/redundancy-status Down=0 Up=1
+redundancy/active-standby-role Backup=0 Primary=1 Monitor=2 Undefined=3
+redundancy/redundancy-mode Active/Active=0 Active/Standby=1
+# getReplicationStatsSemp1.go
+replication/config-sync/bridge/admin-state Disabled=0 Enabled=1 -=2
+replication/config-sync/bridge/state down=0 up=1 n/a=2
+# getSpoolSemp1.go
+message-spool/message-spool-info/config-status Disabled=0 "Enabled (Primary)=1" "Enabled (Backup)=2"
+message-spool/message-spool-info/operational-status AD-Unknown=0 AD-NotReady=1 AD-Disabled=2 AD-Activating=3 AD-Active=4 AD-Standby=5
+message-spool/message-spool-info/synchronization-status Synced=0
+# getVpnReplicationSemp1.go
+message-vpn/replication/message-vpns/message-vpn/admin-state shutdown=0 enabled=1 n/a=2
+message-vpn/replication/message-vpns/message-vpn/config-state standby=0 active=1 n/a=2
+message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode async=0 sync=1 n/a=2
+# getVpnSemp1.go
+message-vpn/vpn/local-status Down=0 Up=1

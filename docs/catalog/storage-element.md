@@ -24,11 +24,11 @@ storage-element
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_storage_element_total_blocks` | `solace.storage_element.total_blocks` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/total-blocks` |
-| `solace_storage_element_used_blocks` | `solace.storage_element.used_blocks` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/used-blocks` |
-| `solace_storage_element_available_blocks` | `solace.storage_element.available_blocks` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/available-blocks` |
-| `solace_storage_element_used_percent` | `solace.storage_element.used` | `%` | gauge | `storage_element_name` | `storage-element/storage-element/used-percentage` |
-| `solace_storage_element_event_threshold` | `solace.storage_element.event_threshold` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/event-threshold` |
-| `solace_storage_element_minimum_device_size` | `solace.storage_element.minimum_device_size` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/minimum-device-size` |
-| `solace_storage_element_storage_element_used` | `solace.storage_element.storage_element_used` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/storage-element-used` |
-| `solace_storage_element_storage_element_usage_threshold` | `solace.storage_element.storage_element_usage_threshold` | `-` | gauge | `storage_element_name` | `storage-element/storage-element/storage-element-usage-threshold` |
+| `solace_storage_element_total_blocks` | `solace.storage_element.total_blocks` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/total-blocks` |
+| `solace_storage_element_used_blocks` | `solace.storage_element.used_blocks` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/used-blocks` |
+| `solace_storage_element_available_blocks` | `solace.storage_element.available_blocks` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/available-blocks` |
+| `solace_storage_element_used_percent` | `solace.storage_element.used` | `%` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/used-percentage` |
+| `solace_storage_element_event_threshold` | `solace.storage_element.event_threshold` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/event-threshold` |
+| `solace_storage_element_minimum_device_size` | `solace.storage_element.minimum_device_size` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/minimum-device-size` |
+| `solace_storage_element_storage_element_used` | `solace.storage_element.storage_element_used` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/storage-element-used` |
+| `solace_storage_element_storage_element_usage_threshold` | `solace.storage_element.storage_element_usage_threshold` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/storage-element-usage-threshold` |

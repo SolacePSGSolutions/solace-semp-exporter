@@ -19,10 +19,12 @@ disk
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_disk_disk_info_blocks` | `solace.disk.disk_info.blocks` | `-` | gauge | `file_system` | `disk/disk-infos/disk-info/blocks` |
-| `solace_disk_disk_info_used` | `solace.disk.disk_info.used` | `-` | gauge | `file_system` | `disk/disk-infos/disk-info/used` |
-| `solace_disk_disk_info_available` | `solace.disk.disk_info.available` | `-` | gauge | `file_system` | `disk/disk-infos/disk-info/available` |
+| `solace_disk_disk_info_blocks` | `solace.disk.disk_info.blocks` | `-` | gauge | `file_system`, `path` | `disk/disk-infos/disk-info/blocks` |
+| `solace_disk_disk_info_used` | `solace.disk.disk_info.used` | `-` | gauge | `file_system`, `path` | `disk/disk-infos/disk-info/used` |
+| `solace_disk_disk_info_available` | `solace.disk.disk_info.available` | `-` | gauge | `file_system`, `path` | `disk/disk-infos/disk-info/available` |
 | `solace_disk_disk_infos_raid_raid_device_blocks` | `solace.disk.disk_infos.raid.raid_device.blocks` | `-` | gauge | `raid_device_name` | `disk/disk-infos/raid/raid-device/blocks` |
-| `solace_disk_disk_infos_internal_disks_disk_info_administrative_state_enabled` | `solace.disk.disk_infos.internal_disks.disk_info.administrative_state_enabled` | `-` | gauge | `disk_info_number` | `disk/disk-infos/internal-disks/disk-info/administrative-state-enabled` |
+| `solace_disk_disk_infos_internal_disks_disk_info_administrative_state_enabled` | `solace.disk.disk_infos.internal_disks.disk_info.administrative_state_enabled` | `-` | gauge | `disk_info_number`, `device_model` | `disk/disk-infos/internal-disks/disk-info/administrative-state-enabled` |
+| `solace_disk_disk_infos_internal_disks_disk_info_state` | `solace.disk.disk_infos.internal_disks.disk_info.state` | `-` | gauge | `disk_info_number`, `device_model` | `disk/disk-infos/internal-disks/disk-info/state` |
+| `solace_disk_disk_infos_internal_disks_raid_state` | `solace.disk.disk_infos.internal_disks.raid_state` | `-` | gauge | - | `disk/disk-infos/internal-disks/raid-state` |
 | `solace_disk_disk_infos_external_disk_configured` | `solace.disk.disk_infos.external_disk.configured` | `-` | gauge | - | `disk/disk-infos/external-disk/configured` |
 | `solace_disk_disk_infos_external_disk_partition_mounted` | `solace.disk.disk_infos.external_disk.partition.mounted` | `-` | gauge | `partition_number` | `disk/disk-infos/external-disk/partitions/partition/mounted` |

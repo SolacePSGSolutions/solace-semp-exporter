@@ -40,10 +40,12 @@ interface
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_interface_stats_rx_pkts` | `solace.interface.stats.rx_pkts` | `-` | gauge | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
-| `solace_interface_stats_rx_bytes` | `solace.interface.stats.rx` | `By` | gauge | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
-| `solace_interface_stats_tx_pkts` | `solace.interface.stats.tx_pkts` | `-` | gauge | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |
-| `solace_interface_stats_tx_bytes` | `solace.interface.stats.tx` | `By` | gauge | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
+| `solace_interface_enabled` | `solace.interface.enabled` | `-` | gauge | `interface_name` | `interface/interfaces/interface/enabled` |
+| `solace_interface_oper_status` | `solace.interface.oper_status` | `-` | gauge | `interface_name` | `interface/interfaces/interface/oper-status` |
+| `solace_interface_stats_rx_pkts_total` | `solace.interface.stats.rx_pkts` | `-` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
+| `solace_interface_stats_rx_bytes_total` | `solace.interface.stats.rx` | `By` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
+| `solace_interface_stats_tx_pkts_total` | `solace.interface.stats.tx_pkts` | `-` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |
+| `solace_interface_stats_tx_bytes_total` | `solace.interface.stats.tx` | `By` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
 | `solace_interface_lag_configured_members_member_fabric` | `solace.interface.lag.configured_members.member.fabric` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/fabric` |
 | `solace_interface_lag_configured_members_member_slot` | `solace.interface.lag.configured_members.member.slot` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/slot` |
 | `solace_interface_lag_configured_members_member_instance` | `solace.interface.lag.configured_members.member.instance` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/instance` |
@@ -57,6 +59,7 @@ interface
 | `solace_interface_lag_primary_member_member_slot` | `solace.interface.lag.primary_member.member.slot` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/primary-member/member/slot` |
 | `solace_interface_lag_primary_member_member_instance` | `solace.interface.lag.primary_member.member.instance` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/primary-member/member/instance` |
 | `solace_interface_lag_errors_fragmented_ip_packets_dropped` | `solace.interface.lag.errors.fragmented_ip_packets_dropped` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/errors/fragmented-ip-packets-dropped` |
+| `solace_interface_eth_link_detected` | `solace.interface.eth.link_detected` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/link-detected` |
 | `solace_interface_eth_traffic_shaping_egress_admin_rate_limit` | `solace.interface.eth.traffic_shaping.egress.admin_rate_limit` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/traffic-shaping/egress/admin-rate-limit` |
 | `solace_interface_eth_traffic_shaping_egress_oper_rate_limit` | `solace.interface.eth.traffic_shaping.egress.oper_rate_limit` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/traffic-shaping/egress/oper-rate-limit` |
 | `solace_interface_rx_mac_stats_rx_good_frms` | `solace.interface.rx_mac_stats.rx_good_frms` | `-` | gauge | `interface_name` | `interface/interfaces/interface/rx-mac-stats/rx-good-frms` |
@@ -140,10 +143,12 @@ interface
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_interface_stats_rx_pkts` | `solace.interface.stats.rx_pkts` | `-` | gauge | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
-| `solace_interface_stats_rx_bytes` | `solace.interface.stats.rx` | `By` | gauge | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
-| `solace_interface_stats_tx_pkts` | `solace.interface.stats.tx_pkts` | `-` | gauge | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |
-| `solace_interface_stats_tx_bytes` | `solace.interface.stats.tx` | `By` | gauge | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
+| `solace_interface_enabled` | `solace.interface.enabled` | `-` | gauge | `interface_name` | `interface/interfaces/interface/enabled` |
+| `solace_interface_oper_status` | `solace.interface.oper_status` | `-` | gauge | `interface_name` | `interface/interfaces/interface/oper-status` |
+| `solace_interface_stats_rx_pkts_total` | `solace.interface.stats.rx_pkts` | `-` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
+| `solace_interface_stats_rx_bytes_total` | `solace.interface.stats.rx` | `By` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
+| `solace_interface_stats_tx_pkts_total` | `solace.interface.stats.tx_pkts` | `-` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |
+| `solace_interface_stats_tx_bytes_total` | `solace.interface.stats.tx` | `By` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
 | `solace_interface_lag_configured_members_member_fabric` | `solace.interface.lag.configured_members.member.fabric` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/fabric` |
 | `solace_interface_lag_configured_members_member_slot` | `solace.interface.lag.configured_members.member.slot` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/slot` |
 | `solace_interface_lag_configured_members_member_instance` | `solace.interface.lag.configured_members.member.instance` | `-` | gauge | `interface_name`, `member_interface` | `interface/interfaces/interface/lag/configured-members/member/instance` |
@@ -157,6 +162,7 @@ interface
 | `solace_interface_lag_primary_member_member_slot` | `solace.interface.lag.primary_member.member.slot` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/primary-member/member/slot` |
 | `solace_interface_lag_primary_member_member_instance` | `solace.interface.lag.primary_member.member.instance` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/primary-member/member/instance` |
 | `solace_interface_lag_errors_fragmented_ip_packets_dropped` | `solace.interface.lag.errors.fragmented_ip_packets_dropped` | `-` | gauge | `interface_name` | `interface/interfaces/interface/lag/errors/fragmented-ip-packets-dropped` |
+| `solace_interface_eth_link_detected` | `solace.interface.eth.link_detected` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/link-detected` |
 | `solace_interface_eth_traffic_shaping_egress_admin_rate_limit` | `solace.interface.eth.traffic_shaping.egress.admin_rate_limit` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/traffic-shaping/egress/admin-rate-limit` |
 | `solace_interface_eth_traffic_shaping_egress_oper_rate_limit` | `solace.interface.eth.traffic_shaping.egress.oper_rate_limit` | `-` | gauge | `interface_name` | `interface/interfaces/interface/eth/traffic-shaping/egress/oper-rate-limit` |
 | `solace_interface_rx_mac_stats_rx_good_frms` | `solace.interface.rx_mac_stats.rx_good_frms` | `-` | gauge | `interface_name` | `interface/interfaces/interface/rx-mac-stats/rx-good-frms` |

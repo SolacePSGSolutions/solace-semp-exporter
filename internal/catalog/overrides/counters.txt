@@ -6,3 +6,269 @@
 # *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
 # Only numeric leaves can be counters; every other metric is a gauge. Every entry must match at least one schema
 # path on at least one platform.
+
+# Seeded from today's hand-written getters (internal/semp/get*Semp1.go): every metric emitted with prometheus.CounterValue.
+# Paths are the elements the getters' Data structs read, below show; client/**/client spans the virtual-router branches and client/client.
+# getBridgeSemp1.go reads the same four bridge/bridges/max-num-* paths as getBridgeRemoteSemp1.go.
+# getReplicationStatsSemp1.go: the getter's tags read transaction-request* and rest-consumers-outgoing-connections-*;
+# the schema names them transaction-requests* and rest-consumer-outgoing-connections-*, so those are listed.
+# getBridgeRemoteSemp1.go
+bridge/bridges/max-num-total-bridges
+bridge/bridges/max-num-local-bridges
+bridge/bridges/max-num-remote-bridges
+bridge/bridges/max-num-total-remote-bridge-subscriptions
+# getBridgeStatsSemp1.go
+bridge/bridges/bridge/client/stats/total-client-messages-received
+bridge/bridges/bridge/client/stats/total-client-messages-sent
+bridge/bridges/bridge/client/stats/total-client-bytes-received
+bridge/bridges/bridge/client/stats/total-client-bytes-sent
+bridge/bridges/bridge/client/stats/ingress-discards/total-ingress-discards
+bridge/bridges/bridge/client/stats/egress-discards/total-egress-discards
+# getClientMessageSpoolStatsSemp1.go
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/spooling-not-ready
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/out-of-order-messages-received
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/duplicate-messages-received
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-eligible-destinations
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/guaranteed-messages
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-local-delivery
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-rollover
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-messages-discarded
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/transacted-messages-not-sequenced
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/destination-group-error
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/smf-ttl-exceeded
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/publish-acl-denied
+client/**/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/window-size
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-size
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/used-window
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-closed
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-redelivered
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-transport-retransmit
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-confirmed-delivered
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-store-and-forward
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-cut-through
+client/**/client/message-spool-stats/egress-flow-stats/egress-flow-stat/unacked-messages
+# getClientStatsSemp1.go
+client/**/client/stats/client-data-messages-received
+client/**/client/stats/client-data-messages-sent
+client/**/client/stats/client-data-bytes-received
+client/**/client/stats/client-data-bytes-sent
+client/**/client/stats/ingress-discards/total-ingress-discards
+client/**/client/stats/egress-discards/total-egress-discards
+client/**/client/connection/bytes-sent-32bits
+client/**/client/connection/bytes-received-32bits
+client/**/client/connection/segments-received-out-of-order
+client/**/client/connection/fast-retransmits
+client/**/client/connection/timed-retransmits
+# getConfigSyncRouterSemp1.go
+config-sync/database/local/tables/table/time-in-state-seconds
+# getConfigSyncVpnSemp1.go
+# getGlobalStatsSemp1.go
+system/system-uptime-seconds
+system/max-connections
+stats/client/global/stats/client-data-messages-received
+stats/client/global/stats/client-data-messages-sent
+stats/client/global/stats/client-data-bytes-received
+stats/client/global/stats/client-data-bytes-sent
+stats/client/global/stats/ingress-discards/total-ingress-discards
+stats/client/global/stats/egress-discards/total-egress-discards
+# getInterfaceHWSemp1.go
+interface/interfaces/interface/stats/rx-bytes
+interface/interfaces/interface/stats/tx-bytes
+interface/interfaces/interface/stats/rx-pkts
+interface/interfaces/interface/stats/tx-pkts
+# getInterfaceSemp1.go
+# getQueueDetailsSemp1.go
+queue/queues/queue/info/current-spool-usage-in-mb
+# getQueueStatsSemp1.go
+queue/queues/queue/stats/message-spool-stats/total-bytes-spooled
+queue/queues/queue/stats/message-spool-stats/total-messages-spooled
+queue/queues/queue/stats/message-spool-stats/messages-redelivered
+queue/queues/queue/stats/message-spool-stats/messages-transport-retransmit
+queue/queues/queue/stats/message-spool-stats/spool-usage-exceeded
+queue/queues/queue/stats/message-spool-stats/max-message-size-exceeded
+queue/queues/queue/stats/message-spool-stats/total-deleted-messages
+queue/queues/queue/stats/message-spool-stats/spool-shutdown-discard
+queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages
+queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages
+queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures
+queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-discard-messages
+queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages
+queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures
+# getRdpInfoSemp1.go
+message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up
+message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured
+message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up
+message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured
+message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up
+message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured
+message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up
+message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured
+message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up
+message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections
+message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up
+message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings
+message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent
+# getRdpStatsSemp1.go
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-bytes-sent
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent-connection-closed
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent-timed-out
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-bytes-received
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received-error
+message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received-successful
+# getReplicationStatsSemp1.go
+replication/stats/active-stats/message-processing/sync-msgs-queued-to-standby
+replication/stats/active-stats/message-processing/sync-msgs-queued-to-standby-as-async
+replication/stats/active-stats/message-processing/async-msgs-queued-to-standby
+replication/stats/active-stats/message-processing/promoted-msgs-queued-to-standby
+replication/stats/active-stats/message-processing/pruned-locally-consumed-msgs
+replication/stats/active-stats/sync-replication/transitions-to-ineligible
+replication/stats/active-stats/ack-propagation/msgs-tx-to-standby
+replication/stats/active-stats/ack-propagation/rec-req-from-standby
+replication/stats/standby-stats/message-processing/msgs-rx-from-active
+replication/stats/standby-stats/ack-propagation/ack-prop-msgs-rx
+replication/stats/standby-stats/ack-propagation/recon-req-tx
+replication/stats/standby-stats/ack-propagation/out-of-seq-rx
+replication/stats/standby-stats/transaction-replication/transaction-requests
+replication/stats/standby-stats/transaction-replication/transaction-requests-success
+replication/stats/standby-stats/transaction-replication/transaction-requests-success-prepare
+replication/stats/standby-stats/transaction-replication/transaction-requests-success-commit
+replication/stats/standby-stats/transaction-replication/transaction-requests-success-rollback
+replication/stats/standby-stats/transaction-replication/transaction-requests-fail
+replication/stats/standby-stats/transaction-replication/transaction-requests-fail-prepare
+replication/stats/standby-stats/transaction-replication/transaction-requests-fail-commit
+replication/stats/standby-stats/transaction-replication/transaction-requests-fail-rollback
+# getRestConsumerStatsSemp1.go
+message-vpn/rest-consumer-info/stats-info/http-post-request-bytes-sent
+message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent
+message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent-connection-closed
+message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent-timed-out
+message-vpn/rest-consumer-info/stats-info/http-post-response-bytes-received
+message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received
+message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received-error
+message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received-successful
+# getSpoolStatsSemp1.go
+message-spool/message-spool-stats/discard-spooling-not-ready
+message-spool/message-spool-stats/discard-ooo
+message-spool/message-spool-stats/discard-duplicate
+message-spool/message-spool-stats/discard-nodest
+message-spool/message-spool-stats/discard-spool-over-quota
+message-spool/message-spool-stats/discard-qendpt-over-quota
+message-spool/message-spool-stats/discard-replay-log-over-quota
+message-spool/message-spool-stats/discard-max-msg-usage-exceeded
+message-spool/message-spool-stats/discard-max-msg-size-exceeded
+message-spool/message-spool-stats/discard-remote-router-spooling-not-supported
+message-spool/message-spool-stats/discard-spool-to-adb-fail
+message-spool/message-spool-stats/discard-spool-to-disk-fail
+message-spool/message-spool-stats/discard-spool-file-limit-exceeded
+message-spool/message-spool-stats/discard-errored-message
+message-spool/message-spool-stats/discard-queue-not-found
+message-spool/message-spool-stats/spool-shutdown-discard
+message-spool/message-spool-stats/user-profile-deny-guaranteed
+message-spool/message-spool-stats/discard-publisher-not-found
+message-spool/message-spool-stats/no-local-delivery-discard
+message-spool/message-spool-stats/smf-ttl-exceeded
+message-spool/message-spool-stats/publish-acl-denied
+message-spool/message-spool-stats/destination-group-error
+message-spool/message-spool-stats/not-compatible-with-forwarding-mode
+message-spool/message-spool-stats/low-priority-msg-congestion-discard
+message-spool/message-spool-stats/replication-is-standby-discard
+message-spool/message-spool-stats/sync-replication-ineligible-discard
+message-spool/message-spool-stats/xa-transaction-not-supported
+message-spool/message-spool-stats/discard-other
+message-spool/message-spool-stats/total-discarded-messages
+message-spool/message-spool-stats/total-deleted-messages
+message-spool/message-spool-stats/total-ttl-expired-discard-messages
+message-spool/message-spool-stats/total-ttl-expired-to-dmq-messages
+message-spool/message-spool-stats/total-ttl-expired-to-dmq-failures
+message-spool/message-spool-stats/max-redelivery-exceeded-discard-messages
+message-spool/message-spool-stats/max-redelivery-exceeded-to-dmq-messages
+message-spool/message-spool-stats/max-redelivery-exceeded-to-dmq-failures
+message-spool/message-spool-stats/total-ttl-exceeded-discard-messages
+message-spool/message-spool-stats/ingress-messages
+message-spool/message-spool-stats/ingress-messages-promoted
+message-spool/message-spool-stats/ingress-messages-demoted
+message-spool/message-spool-stats/promoted-messages-replicated
+message-spool/message-spool-stats/ingress-messages-async-replicated
+message-spool/message-spool-stats/ingress-messages-sync-replicated
+message-spool/message-spool-stats/ingress-messages-from-replication-mate
+message-spool/message-spool-stats/ingress-messages-copied-to-replay-log
+message-spool/message-spool-stats/sequenced-topic-matches
+message-spool/message-spool-stats/seq-num-already-assigned
+message-spool/message-spool-stats/seq-num-rollover
+message-spool/message-spool-stats/seq-num-messages-discarded
+message-spool/message-spool-stats/transacted-messages-not-sequenced
+message-spool/message-spool-stats/spooled-to-adb
+message-spool/message-spool-stats/spooled-to-disk
+message-spool/message-spool-stats/retrieve-from-adb
+message-spool/message-spool-stats/retrieve-from-disk
+message-spool/message-spool-stats/total-guaranteed-message-cache-misses
+message-spool/message-spool-stats/total-ingress-selector-match-messages
+message-spool/message-spool-stats/total-ingress-selector-mismatch-messages
+message-spool/message-spool-stats/total-egress-selector-match-messages
+message-spool/message-spool-stats/total-egress-selector-mismatch-messages
+message-spool/message-spool-stats/total-discarded-egress-messages
+message-spool/message-spool-stats/egress-messages
+message-spool/message-spool-stats/egress-messages-redelivered
+message-spool/message-spool-stats/egress-messages-transport-retransmit
+message-spool/message-spool-stats/confirmed-delivered
+message-spool/message-spool-stats/confirmed-delivered-store-and-forward
+message-spool/message-spool-stats/confirmed-delivered-cut-through
+message-spool/message-spool-stats/confirmed-delivered-from-replication-mate
+message-spool/message-spool-stats/request-for-redelivery
+message-spool/message-spool-stats/open-session
+message-spool/message-spool-stats/open-session-success
+message-spool/message-spool-stats/open-session-max-sessions-exceeded
+message-spool/message-spool-stats/open-session-other-failures
+message-spool/message-spool-stats/transactions
+message-spool/message-spool-stats/transactions-success
+message-spool/message-spool-stats/transactions-commit
+message-spool/message-spool-stats/transactions-rollback
+message-spool/message-spool-stats/transactions-fail
+message-spool/message-spool-stats/transactions-msgs-spooled-to-adb
+message-spool/message-spool-stats/transactions-msgs-retrieved-from-adb-or-disk
+message-spool/message-spool-stats/transactions-msgs-published
+message-spool/message-spool-stats/transactions-msgs-consumed
+message-spool/message-spool-stats/max-transactions-exceeded
+message-spool/message-spool-stats/max-transaction-resources-exceeded
+message-spool/message-spool-stats/xa-open-session
+message-spool/message-spool-stats/xa-open-session-success
+message-spool/message-spool-stats/xa-open-session-max-sessions-exceeded
+message-spool/message-spool-stats/xa-open-session-other-failures
+message-spool/message-spool-stats/xa-transactions
+message-spool/message-spool-stats/xa-transactions-success
+message-spool/message-spool-stats/xa-transactions-fail
+message-spool/message-spool-stats/xa-transactions-msgs-spooled-to-adb
+message-spool/message-spool-stats/xa-transactions-msgs-retrieved-from-adb-or-disk
+message-spool/message-spool-stats/xa-transactions-msgs-published
+message-spool/message-spool-stats/xa-transactions-msgs-consumed
+message-spool/message-spool-stats/xa-max-transactions-exceeded
+message-spool/message-spool-stats/xa-max-transaction-resources-exceeded
+message-spool/message-spool-stats/replays-initiated
+message-spool/message-spool-stats/replays-succeeded
+message-spool/message-spool-stats/replays-failed
+message-spool/message-spool-stats/replayed-messages-sent
+message-spool/message-spool-stats/replayed-messages-acked
+# getTopicEndpointStatsSemp1.go
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-bytes-spooled
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-messages-spooled
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/messages-redelivered
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/messages-transport-retransmit
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/spool-usage-exceeded
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/max-message-size-exceeded
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-deleted-messages
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/spool-shutdown-discard
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-ttl-expired-discard-messages
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-ttl-expired-to-dmq-messages
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/total-ttl-expired-to-dmq-failures
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/max-redelivery-exceeded-discard-messages
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages
+topic-endpoint/topic-endpoints/topic-endpoint/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures
+# getVpnStatsSemp1.go
+message-vpn/vpn/stats/client-data-messages-received
+message-vpn/vpn/stats/client-data-messages-sent
+message-vpn/vpn/stats/client-data-bytes-received
+message-vpn/vpn/stats/client-data-bytes-sent
+message-vpn/vpn/stats/ingress-discards/total-ingress-discards
+message-vpn/vpn/stats/egress-discards/total-egress-discards

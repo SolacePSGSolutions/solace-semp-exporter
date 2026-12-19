@@ -69,3 +69,41 @@ key       replication/mate/connect-via                             connect_via_a
 key       snmp/snmp-server/hosts/host                              host_address          ip-address
 key       ssl/certificate-files/certificate-file                   certificate_file_name filename
 key       clock/synchronization/ntp-source                         ntp_server_address    ntp-server-address
+
+# Seeded from today's getters: labels taken from a text leaf of the row that the catalog does not key or scope on.
+# getClientStatsSemp1.go, getClientMessageSpoolStatsSemp1.go (client_username, client_profile, acl_profile)
+attr      client/*/client                          client_username       client-username
+attr      client/*/client                          client_profile        profile
+attr      client/*/client                          acl_profile           acl-profile
+attr      client/client                            client_username       client-username
+attr      client/client                            client_profile        profile
+attr      client/client                            acl_profile           acl-profile
+# getBridgeDetailSemp1.go (bridge row; getBridgeRemoteSemp1.go and getBridgeStatsSemp1.go call the same leaves
+# remote_vpn_name, remote_router and remote_router_name, one name per leaf is kept)
+attr      bridge/bridges/bridge                    connected_remote_vpn_name  connected-remote-vpn-name
+attr      bridge/bridges/bridge                    connected_remote_router    connected-remote-router-name
+attr      bridge/bridges/bridge                    local_queue_name           local-queue-name
+attr      bridge/bridges/bridge                    client_username            authentication/basic/client-username
+attr      bridge/bridges/bridge                    certificate_file           authentication/client-certificate/certificate-file
+attr      bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn  remote_router      router-name
+attr      bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn  compressed         compressed
+attr      bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn  ssl                ssl
+attr      bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn  remote_queue_name  queue-name
+# getClusterLinksSemp1.go
+attr      cluster/clusters/cluster                 node_name             node-name
+attr      cluster/clusters/cluster/links/link      remote_cluster        remote-cluster-name
+# getMqttSessionSemp1.go (the row has no key of its own; client_id identifies the session)
+key       message-vpn/mqtt/mqtt-sessions/mqtt-session  client_id         client-id
+attr      message-vpn/mqtt/mqtt-sessions/mqtt-session  owner             owner
+# getRaidSemp1.go
+attr      disk/disk-infos/internal-disks/disk-info device_model          device-model
+# getDiskSemp1.go
+attr      disk/disk-infos/disk-info                path                  mounted-on
+# getStorageElementSemp1.go
+attr      storage-element/storage-element          path                  path
+attr      storage-element/storage-element          device_name           device-name
+# getRestConsumerStatsSemp1.go
+attr      message-vpn/rest-consumer-info/stats-info  rdp_name            rdp-name
+# Not expressible: labels read from a text leaf of a singleton element that is not a row (today's mate_name in
+# getRedundancySemp1.go and getReplicationStatsSemp1.go, clock_protocol and clock_ntp_addr in getClockDetailSemp1.go):
+# attr needs a row path, and these elements are not repeated.

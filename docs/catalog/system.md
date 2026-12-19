@@ -31,14 +31,14 @@ system
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_system_system_uptime_seconds` | `solace.system.system_uptime` | `s` | gauge | - | `system/system-uptime-seconds` |
+| `solace_system_system_uptime_seconds_total` | `solace.system.system_uptime` | `s` | counter | - | `system/system-uptime-seconds` |
 | `solace_system_host_virtual_memory` | `solace.system.host_virtual_memory` | `-` | gauge | - | `system/host-virtual-memory` |
 | `solace_system_host_virtual_memory_required` | `solace.system.host_virtual_memory_required` | `-` | gauge | - | `system/host-virtual-memory-required` |
 | `solace_system_memory_cgroup_limit` | `solace.system.memory_cgroup_limit` | `-` | gauge | - | `system/memory-cgroup-limit` |
 | `solace_system_memory_cgroup_limit_required` | `solace.system.memory_cgroup_limit_required` | `-` | gauge | - | `system/memory-cgroup-limit-required` |
 | `solace_system_shared_memory` | `solace.system.shared_memory` | `-` | gauge | - | `system/shared-memory` |
 | `solace_system_shared_memory_required` | `solace.system.shared_memory_required` | `-` | gauge | - | `system/shared-memory-required` |
-| `solace_system_max_connections` | `solace.system.max_connections` | `-` | gauge | - | `system/max-connections` |
+| `solace_system_max_connections_total` | `solace.system.max_connections` | `-` | counter | - | `system/max-connections` |
 | `solace_system_max_queue_messages` | `solace.system.max_queue_messages` | `{message}` | gauge | - | `system/max-queue-messages` |
 | `solace_system_max_kafka_bridges` | `solace.system.max_kafka_bridges` | `-` | gauge | - | `system/max-kafka-bridges` |
 | `solace_system_max_kafka_broker_connections` | `solace.system.max_kafka_broker_connections` | `-` | gauge | - | `system/max-kafka-broker-connections` |

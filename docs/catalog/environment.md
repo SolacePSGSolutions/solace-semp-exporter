@@ -16,6 +16,5 @@ environment
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_environment_mainboard_sensor_info` | `solace.environment.mainboard.sensor.info` | `-` | info | `sensor_name`, `type`, `value`, `unit`, `status` | `environment/mainboard/sensors/sensor` |
-| `solace_environment_slot_info` | `solace.environment.slot.info` | `-` | info | `slot_number`, `card_type` | `environment/slots/slot` |
-| `solace_environment_slot_sensor_info` | `solace.environment.slot.sensor.info` | `-` | info | `slot_number`, `sensor_name`, `type`, `value`, `unit`, `status` | `environment/slots/slot/sensors/sensor` |
+| `solace_environment_mainboard_sensor_status` | `solace.environment.mainboard.sensor.status` | `-` | gauge | `sensor_name` | `environment/mainboard/sensors/sensor/status` |
+| `solace_environment_slot_sensor_status` | `solace.environment.slot.sensor.status` | `-` | gauge | `slot_number`, `sensor_name` | `environment/slots/slot/sensors/sensor/status` |
