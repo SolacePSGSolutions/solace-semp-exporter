@@ -16,7 +16,10 @@ scripts/logs/
 coverage.out
 coverage.html
 
-# graphify dated snapshots and per-machine state (the live graph stays tracked)
+# graphify: only graph.json, GRAPH_REPORT.md and manifest.json are tracked; the
+# rest is rebuilt by `graphify update .` (dated snapshots, cache, per-machine
+# state, the HTML view)
 /graphify-out/20*/
 graphify-out/cache
-graphify-out/.graphify_python
+graphify-out/.graphify_*
+graphify-out/graph.html
