@@ -27,3 +27,8 @@ unit **/*-bind-rate-per-second               {bind}/s
 unit **/*-bind-rate-per-minute               {bind}/min
 unit **/*-req-received-rate-per-second       {request}/s
 unit **/*-req-received-rate-per-minute       {request}/min
+unit **/*-rsp-sent-rate-per-second           {response}/s
+unit **/*-rsp-sent-rate-per-minute           {response}/min
+
+# Health latencies are microseconds: today's getHealthSemp1 divides them by 1e6 to get seconds.
+unit system/health/*-latency-*-value         us

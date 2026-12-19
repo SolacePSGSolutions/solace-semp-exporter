@@ -52,6 +52,7 @@ gated product-key                     "shows licence keys; open it with the allo
 gated semp-session                    "shows management sessions and user names; open it with the allow list"
 gated session                         "shows CLI sessions and user names; open it with the allow list"
 gated snmp                            "shows SNMP communities; open it with the allow list"
+gated syslog                          "returns log text, unbounded series; open it with the allow list"
 gated username                        "shows management user accounts; open it with the allow list"
 
 # --- gated keywords ----------------------------------------------------------------------------------------------
@@ -60,3 +61,5 @@ gated *:subscriptions                 "lists subscriptions one series each; open
 gated *:raw-content                   "returns raw certificate content; open it with the allow list"
 gated *:users                         "lists user names; open it with the allow list"
 gated *:keytab                        "shows Kerberos keytab entries; open it with the allow list"
+gated smrp:subscription-block         "one series per subscription, broker-wide; open it with the allow list"
+gated cache-instance:topics           "one row per cached topic; open it with the allow list"

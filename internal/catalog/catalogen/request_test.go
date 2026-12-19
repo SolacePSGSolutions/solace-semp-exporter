@@ -26,7 +26,6 @@ func TestBuildRequest(t *testing.T) {
       <xs:element name="enum" type="enum_param" maxOccurs="unbounded"/>
       <xs:element name="any" type="xs:int"/>
     </xs:choice>
-    <xs:attribute name="ignored"/>
   </xs:complexType>
 </xs:element>`))
 	if err != nil {
@@ -85,6 +84,8 @@ func TestBuildRequestErrors(t *testing.T) {
 			`element "b" has unknown type "nope"`},
 		{"unsupported construct", "", `<xs:element name="a"><xs:complexType><xs:all/></xs:complexType></xs:element>`,
 			"a: unsupported request schema construct <xs:all>"},
+		{"attribute", "", `<xs:element name="a"><xs:complexType><xs:sequence/><xs:attribute name="t"/></xs:complexType></xs:element>`,
+			`a: attribute "t" on a show request element`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

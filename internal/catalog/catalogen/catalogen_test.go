@@ -1,6 +1,7 @@
 package catalogen
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -201,7 +202,7 @@ func TestBuildMetrics(t *testing.T) {
 		q + "/subscriptions/subscription/hits": {"solace_queue_subscription_hits", "solace.queue.subscription.hits", "", catalog.Gauge, false, qs + ",topic"},
 		q + "/rates/ingress-rate-per-minute":   {"solace_queue_rates_ingress_rate_per_min", "solace.queue.rates.ingress_rate", "{message}/min", catalog.Gauge, false, qs},
 		q + "/spooled":                         {"solace_queue_spooled", "solace.queue.spooled", "", catalog.Gauge, false, qs},
-		q + "/flow/window":                     {"solace_queue_flow_window", "solace.queue.flow.window", "", catalog.Gauge, false, qs + ",flow_id"},
+		q + "/flow/window":                     {"solace_queue_flow_window", "solace.queue.flow.window", "", catalog.Gauge, false, qs + ",flow_id,note"}, // note: the sibling before the flow,
 		"version/description":                  {"solace_version_description_info", "solace.version.description.info", "", catalog.Gauge, true, "text,build"},
 		"version/description/modules/module":   {"solace_version_description_module_info", "solace.version.description.module.info", "", catalog.Gauge, true, "module_name,rev"},
 		"version/description/notes/note":       {"solace_version_description_note_info", "solace.version.description.note.info", "", catalog.Gauge, true, "msg"},
@@ -418,6 +419,19 @@ func TestBuildFailures(t *testing.T) {
 			map[string]string{"overrides/labels.txt": fixtureFile(t, "overrides/labels.txt", "key       queue/queues/queue/subscriptions/subscription  topic  topic\n", "")},
 			[]string{`reply row queue/queues/queue/subscriptions/subscription (software) has no key label: add "key queue/queues/queue/subscriptions/subscription <label> <leaf>"`,
 				"its leaves: topic, hits"}},
+		{"repeated text leaf beside rows without a sibling entry",
+			map[string]string{"overrides/labels.txt": fixtureFile(t, "overrides/labels.txt", "sibling   queue/queues/queue/flow        note           note\n", "")},
+			[]string{`reply element queue/queues/queue (software) repeats the text leaf note beside the rows rates, flow`,
+				`add "sibling queue/queues/queue/<row> <label> note"`}},
+		{"sibling leaf declared after the row",
+			map[string]string{"overrides/labels.txt": labels("sibling queue/queues/queue/rates later note\n")},
+			[]string{"labels.txt:8: sibling later: note is not a leaf declared before rates in queue/queues/queue (software)"}},
+		{"sibling leaf missing",
+			map[string]string{"overrides/labels.txt": labels("sibling queue/queues/queue/flow gone nosuch\n")},
+			[]string{"sibling gone: nosuch is not a leaf declared before flow"}},
+		{"sibling names a row",
+			map[string]string{"overrides/labels.txt": labels("sibling queue/queues/queue/flow sub subscriptions\n")},
+			[]string{"sibling sub: subscriptions is not a leaf declared before flow"}},
 		{"repeated numeric leaf without singleton",
 			map[string]string{"overrides/labels.txt": fixtureFile(t, "overrides/labels.txt", "singleton version/counts/sample\n", "")},
 			[]string{`reply leaf version/counts/sample (software) repeats`, `add "singleton version/counts/sample"`}},
@@ -462,6 +476,17 @@ func TestBuildFailures(t *testing.T) {
 			wantError(t, err, tt.want...)
 		})
 	}
+}
+
+func TestBuildJoinsErrors(t *testing.T) {
+	_, err := Generate(fixture(t, map[string]string{
+		"overrides/labels.txt": fixtureFile(t, "overrides/labels.txt", "singleton version/counts/sample\n", ""),
+	}))
+	var joined interface{ Unwrap() []error }
+	if !errors.As(err, &joined) || len(joined.Unwrap()) != 2 {
+		t.Fatalf("error %v: want one wrapped error per platform", err)
+	}
+	wantError(t, joined.Unwrap()[0], "reply leaf version/counts/sample (software) repeats")
 }
 
 func TestBuildReportsUnusedOnlyWithoutOtherErrors(t *testing.T) {

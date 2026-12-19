@@ -32,7 +32,7 @@ transaction
           seq-no-index-param <UINT64_PARAM>  [blocked]
           last-seq-no-index-param <UINT64_PARAM>  [blocked]
           vpn-id-index-param <UINT32_PARAM>  [blocked]
-          message-counter-param <UINT32_PARAM>
+          message-counter-param <UINT32_PARAM>  [blocked]
         count  [blocked]
         num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
 ```
@@ -47,7 +47,7 @@ transaction
 | `seq-no-index-param` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
 | `last-seq-no-index-param` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
 | `vpn-id-index-param` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
-| `message-counter-param` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | open |
+| `message-counter-param` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:count`: paging token: the engine sets count and num-elements) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
 
 | Keyword | Policy |

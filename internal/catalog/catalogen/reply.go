@@ -13,6 +13,12 @@ const (
 	schemaVerAt  = "version"
 )
 
+const uptimeTotal = "total-secs" // the optional fifth child of uptime-type
+
+// uptimeParts are the children of uptime-type; an anonymous complex type with exactly these children (total-secs is
+// optional) is an uptime as well.
+func uptimeParts() []string { return []string{"days", "hours", "mins", "secs"} }
+
 // replySchema is the show part of one reply schema.
 type replySchema struct {
 	doc      *schemaDoc
@@ -103,13 +109,21 @@ func (rs *replySchema) element(x *xnode, rep bool, path, types []string) (*catal
 		return nil, fmt.Errorf("%s: element without a name (refs are not supported)", rs.doc.where(x))
 	}
 	path = append(path, name)
-	n := &catalog.ReplyNode{Name: name, Row: rep || repeats(x)}
+	many, err := repeats(x)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %s: %w", rs.doc.where(x), strings.Join(path, "/"), err)
+	}
+	n := &catalog.ReplyNode{Name: name, Row: rep || many}
 	typ := x.attr("type")
 	switch {
 	case typ == uptimeType:
 		n.Leaf, n.XSDType = catalog.Uptime, typ
 	case typ != "":
-		if kind, ok := rs.simpleKind(typ); ok {
+		kind, ok, err := rs.simpleKind(typ)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %s: %w", rs.doc.where(x), strings.Join(path, "/"), err)
+		}
+		if ok {
 			n.Leaf, n.XSDType = kind, typ
 			break
 		}
@@ -126,12 +140,16 @@ func (rs *replySchema) element(x *xnode, rep bool, path, types []string) (*catal
 		if err := rs.content(ct, n, false, path, append(types, typ)); err != nil {
 			return nil, err
 		}
+	case x.child("complexType") != nil && isUptimeShape(x.child("complexType")):
+		n.Leaf, n.XSDType = catalog.Uptime, uptimeType
 	case x.child("complexType") != nil:
 		if err := rs.content(x.child("complexType"), n, false, path, types); err != nil {
 			return nil, err
 		}
 	case x.child("simpleType") != nil:
-		n.Leaf, n.XSDType = rs.anonymousKind(x.child("simpleType"))
+		if n.Leaf, n.XSDType, err = rs.anonymousKind(x.child("simpleType")); err != nil {
+			return nil, fmt.Errorf("%s: %s: %w", rs.doc.where(x), strings.Join(path, "/"), err)
+		}
 	default:
 		n.Leaf, n.XSDType = catalog.Text, "xs:anyType"
 	}
@@ -143,7 +161,10 @@ func (rs *replySchema) content(x *xnode, n *catalog.ReplyNode, rep bool, path, t
 	for _, k := range x.kids {
 		switch k.tag {
 		case "sequence", "all", "choice":
-			many := repeats(k)
+			many, err := repeats(k)
+			if err != nil {
+				return fmt.Errorf("%s: %s: %w", rs.doc.where(k), strings.Join(path, "/"), err)
+			}
 			if many && k.tag == "choice" && len(childTags(k, "element")) > 1 {
 				// An unbounded choice of several elements is the "any order" idiom: its leaves occur once each,
 				// its complex alternatives are repeated rows.
@@ -164,13 +185,18 @@ func (rs *replySchema) content(x *xnode, n *catalog.ReplyNode, rep bool, path, t
 				return err
 			}
 		case "simpleContent":
+			// Only the element's text is a value; attributes of simple content are not read (today only the type
+			// of an acl-profile exception, a repeated text leaf that gives no metric).
 			base := ""
 			if d := k.child("extension"); d != nil {
 				base = d.attr("base")
 			} else if d := k.child("restriction"); d != nil {
 				base = d.attr("base")
 			}
-			kind, ok := rs.simpleKind(base)
+			kind, ok, err := rs.simpleKind(base)
+			if err != nil {
+				return fmt.Errorf("%s: %s: %w", rs.doc.where(k), strings.Join(path, "/"), err)
+			}
 			if !ok {
 				return fmt.Errorf("%s: %s: simple content of unknown type %q", rs.doc.where(k), strings.Join(path, "/"), base)
 			}
@@ -191,7 +217,10 @@ func (rs *replySchema) content(x *xnode, n *catalog.ReplyNode, rep bool, path, t
 			if err := rs.content(ext, n, rep, path, types); err != nil {
 				return err
 			}
-		case "attribute", "anyAttribute", "annotation", "any":
+		case "annotation", "any":
+		case "attribute", "anyAttribute":
+			return fmt.Errorf("%s: %s: attribute %q on a show reply element: attributes are not read, so its value would be lost; extend tools/catalogen",
+				rs.doc.where(k), strings.Join(path, "/"), k.attr("name"))
 		default:
 			return fmt.Errorf("%s: %s: unsupported reply schema construct <xs:%s>; extend tools/catalogen",
 				rs.doc.where(k), strings.Join(path, "/"), k.tag)
@@ -243,37 +272,63 @@ func childTags(x *xnode, tag string) []*xnode {
 }
 
 // simpleKind classifies a simple type; ok is false for complex types.
-func (rs *replySchema) simpleKind(typ string) (catalog.LeafKind, bool) {
+func (rs *replySchema) simpleKind(typ string) (catalog.LeafKind, bool, error) {
 	if strings.HasPrefix(typ, builtinTypePrefix) {
-		return builtinKind(typ), true
+		return builtinKind(typ), true, nil
 	}
 	st, ok := rs.doc.simple[typ]
 	if !ok {
-		return "", false
+		return "", false, nil
 	}
-	kind, _ := rs.anonymousKind(st)
-	return kind, true
+	kind, _, err := rs.anonymousKind(st)
+	return kind, true, err
 }
 
 // anonymousKind classifies a simpleType node: a restriction takes its base's kind, except that a string enumeration
-// of exactly yes and no is a boolean; unions and lists are text.
-func (rs *replySchema) anonymousKind(st *xnode) (catalog.LeafKind, string) {
+// of exactly yes and no is a boolean; unions and lists are text. A restriction of an unknown base is an error.
+func (rs *replySchema) anonymousKind(st *xnode) (catalog.LeafKind, string, error) {
 	res := st.child("restriction")
 	if res == nil {
-		return catalog.Text, "union"
+		return catalog.Text, "union", nil
 	}
 	base := res.attr("base")
-	kind, ok := rs.simpleKind(base)
+	kind, ok, err := rs.simpleKind(base)
+	if err != nil {
+		return "", "", err
+	}
 	if !ok {
-		kind = catalog.Text
+		return "", "", fmt.Errorf("%s: simple type restricts unknown base %q; declare it or extend tools/catalogen",
+			rs.doc.where(res), base)
 	}
 	if kind == catalog.Text && isYesNo(childTags(res, "enumeration")) {
 		kind = catalog.Boolean
 	}
 	if name := st.attr("name"); name != "" {
-		return kind, name
+		return kind, name, nil
 	}
-	return kind, base
+	return kind, base, nil
+}
+
+// isUptimeShape reports whether a complex type has exactly the children of uptime-type, none of them repeated.
+func isUptimeShape(ct *xnode) bool {
+	names := map[string]bool{}
+	for _, e := range contentElements(ct) {
+		if many, err := repeats(e); err != nil || many || e.child("complexType") != nil {
+			return false
+		}
+		names[e.attr("name")] = true
+	}
+	delete(names, uptimeTotal)
+	parts := uptimeParts()
+	if len(names) != len(parts) {
+		return false
+	}
+	for _, p := range parts {
+		if !names[p] {
+			return false
+		}
+	}
+	return true
 }
 
 func isYesNo(enum []*xnode) bool {

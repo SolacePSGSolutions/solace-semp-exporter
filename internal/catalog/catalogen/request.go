@@ -118,7 +118,10 @@ func (rs *requestSchema) particles(x *xnode, path []string) ([]*catalog.GrammarN
 				return nil, err
 			}
 			out = append(out, n)
-		case "attribute", "annotation":
+		case "annotation":
+		case "attribute", "anyAttribute":
+			return nil, fmt.Errorf("%s: %s: attribute %q on a show request element: attributes are not supported; extend tools/catalogen",
+				rs.doc.where(k), strings.Join(path, "/"), k.attr("name"))
 		default:
 			return nil, fmt.Errorf("%s: %s: unsupported request schema construct <xs:%s>; extend tools/catalogen",
 				rs.doc.where(k), strings.Join(path, "/"), k.tag)

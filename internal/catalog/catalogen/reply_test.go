@@ -56,12 +56,15 @@ func TestBuildReplyKinds(t *testing.T) {
       <xs:element name="untyped"/>
       <xs:element name="anon"><xs:simpleType><xs:restriction base="xs:float"/></xs:simpleType></xs:element>
       <xs:element name="anon-list"><xs:simpleType><xs:list itemType="xs:int"/></xs:simpleType></xs:element>
-      <xs:element name="anon-unknown"><xs:simpleType><xs:restriction base="nope"/></xs:simpleType></xs:element>
+      <xs:element name="anon-up"><xs:complexType><xs:sequence><xs:element name="days" type="xs:int"/><xs:element name="hours" type="xs:int"/><xs:element name="mins" type="xs:int"/><xs:element name="secs" type="xs:int"/></xs:sequence></xs:complexType></xs:element>
+      <xs:element name="almost-up"><xs:complexType><xs:sequence><xs:element name="days" type="xs:int"/><xs:element name="hours" type="xs:int"/><xs:element name="mins" type="xs:int"/><xs:element name="extra" type="xs:int"/></xs:sequence></xs:complexType></xs:element>
+      <xs:element name="few-up"><xs:complexType><xs:sequence><xs:element name="days" type="xs:int"/><xs:element name="secs" type="xs:int"/></xs:sequence></xs:complexType></xs:element>
+      <xs:element name="rep-up"><xs:complexType><xs:sequence><xs:element name="days" type="xs:int" maxOccurs="2"/><xs:element name="hours" type="xs:int"/><xs:element name="mins" type="xs:int"/><xs:element name="secs" type="xs:int"/></xs:sequence></xs:complexType></xs:element>
+      <xs:element name="exception"><xs:complexType><xs:simpleContent><xs:extension base="xs:string"><xs:attribute name="type" type="xs:string"/></xs:extension></xs:simpleContent></xs:complexType></xs:element>
       <xs:element name="restricted"><xs:complexType><xs:simpleContent><xs:restriction base="num"/></xs:simpleContent></xs:complexType></xs:element>
       <xs:element name="ext">
         <xs:complexType>
           <xs:complexContent><xs:extension base="base"><xs:sequence><xs:element name="e" type="xs:int"/></xs:sequence></xs:extension></xs:complexContent>
-          <xs:anyAttribute/>
         </xs:complexType>
       </xs:element>
       <xs:element name="rows" maxOccurs="2"><xs:complexType><xs:sequence maxOccurs="unbounded"><xs:element name="in" type="xs:int"/></xs:sequence></xs:complexType></xs:element>
@@ -86,7 +89,11 @@ func TestBuildReplyKinds(t *testing.T) {
 		{"untyped", "xs:anyType", catalog.Text, false},
 		{"anon", "xs:float", catalog.Number, false},
 		{"anon-list", "union", catalog.Text, false},
-		{"anon-unknown", "nope", catalog.Text, false},
+		{"anon-up", "uptime-type", catalog.Uptime, false},
+		{"almost-up/extra", "xs:int", catalog.Number, false},
+		{"few-up/days", "xs:int", catalog.Number, false},
+		{"rep-up/days", "xs:int", catalog.Number, true},
+		{"exception", "xs:string", catalog.Text, false}, // the attribute of simple content is ignored
 		{"restricted", "num", catalog.Number, false},
 		{"ext/b", "xs:double", catalog.Number, false},
 		{"ext/e", "xs:int", catalog.Number, false},
@@ -148,6 +155,25 @@ func TestBuildReplyErrors(t *testing.T) {
 			"element without a name"},
 		{"unsupported construct", "", `<xs:element name="a"><xs:complexType><xs:group ref="g"/></xs:complexType></xs:element>`,
 			"a: unsupported reply schema construct <xs:group>"},
+		{"attribute", "", `<xs:element name="a"><xs:complexType><xs:sequence><xs:element name="b" type="xs:int"/></xs:sequence><xs:attribute name="t"/></xs:complexType></xs:element>`,
+			`a: attribute "t" on a show reply element`},
+		{"any attribute", "", `<xs:element name="a"><xs:complexType><xs:anyAttribute/></xs:complexType></xs:element>`,
+			`a: attribute "" on a show reply element`},
+		{"unknown restriction base", "", `<xs:element name="a"><xs:simpleType><xs:restriction base="nope"/></xs:simpleType></xs:element>`,
+			`a: test.xsd:`},
+		{"unknown base of a named type", `<xs:simpleType name="s"><xs:restriction base="nope"/></xs:simpleType>`,
+			`<xs:element name="a"><xs:complexType><xs:sequence><xs:element name="b" type="s"/></xs:sequence></xs:complexType></xs:element>`,
+			`simple type restricts unknown base "nope"`},
+		{"unknown base below a named type", `<xs:simpleType name="s"><xs:restriction base="nope"/></xs:simpleType><xs:simpleType name="t"><xs:restriction base="s"/></xs:simpleType>`,
+			`<xs:element name="a"><xs:complexType><xs:sequence><xs:element name="b" type="t"/></xs:sequence></xs:complexType></xs:element>`,
+			`simple type restricts unknown base "nope"`},
+		{"unknown base in simple content", `<xs:simpleType name="s"><xs:restriction base="nope"/></xs:simpleType>`,
+			`<xs:element name="a"><xs:complexType><xs:simpleContent><xs:extension base="s"/></xs:simpleContent></xs:complexType></xs:element>`,
+			`simple type restricts unknown base "nope"`},
+		{"malformed maxOccurs", "", `<xs:element name="a"><xs:complexType><xs:sequence><xs:element name="b" type="xs:int" maxOccurs="many"/></xs:sequence></xs:complexType></xs:element>`,
+			`a/b: maxOccurs "many"`},
+		{"malformed group maxOccurs", "", `<xs:element name="a"><xs:complexType><xs:sequence maxOccurs="many"><xs:element name="b" type="xs:int"/></xs:sequence></xs:complexType></xs:element>`,
+			`a: maxOccurs "many"`},
 		{"error in a group", "", `<xs:element name="a"><xs:complexType><xs:sequence><xs:element/></xs:sequence></xs:complexType></xs:element>`,
 			"element without a name"},
 		{"error in an any-order element", "", `<xs:element name="a"><xs:complexType><xs:choice maxOccurs="unbounded"><xs:element name="x"/><xs:element/></xs:choice></xs:complexType></xs:element>`,

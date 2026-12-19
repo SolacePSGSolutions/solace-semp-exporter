@@ -57,25 +57,25 @@ smrp
         sequence
           sequence?
             router-name <ROUTER_NAME_WILDCARD_PARAM>?
-      subscription-block
+      subscription-block  [gated]
         sequence
           sequence
             sequence?
-              router-name <ROUTER_NAME_WILDCARD_PARAM>
+              router-name <ROUTER_NAME_WILDCARD_PARAM>  [gated]
             sequence?
-              block-id <UINT32_RANGES_PARAM>
+              block-id <UINT32_RANGES_PARAM>  [gated]
             sequence?
-              vpn-name <msgSvc_Name_param>
+              vpn-name <msgSvc_Name_param>  [gated]
             choice?
-              persistent
-              non-persistent
-            detail?
+              persistent  [gated]
+              non-persistent  [gated]
+            detail?  [gated]
             sequence?
               following-block  [blocked]
               following-router-name <RouterName_param>  [blocked]
               following-block-id <UINT32_PARAM>  [blocked]
               sequence?
-                starting-topic-index <UINT16_PARAM>
+                starting-topic-index <UINT16_PARAM>  [blocked]
             sequence?
               count  [blocked]
               num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -83,30 +83,30 @@ smrp
         sequence
           sequence
             sequence?
-              vpn-name <msgSvc_Name_param>
+              vpn-name <msgSvc_Name_param>  [gated]
             sequence?
               count  [blocked]
               num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
             sequence?
-              destination-name <WILDCARD_DESTINATION_NAME_PARAM>
-            client?
-            queue?
-            topic-endpoint?
-            remote-router?
-            primary?
-            backup?
-            static?
+              destination-name <WILDCARD_DESTINATION_NAME_PARAM>  [gated]
+            client?  [gated]
+            queue?  [gated]
+            topic-endpoint?  [gated]
+            remote-router?  [gated]
+            primary?  [gated]
+            backup?  [gated]
+            static?  [gated]
             choice?
               sequence
                 sequence?
-                  dto-priority
-                  priority <DTO_PRIORITY_PARAM>
+                  dto-priority  [gated]
+                  priority <DTO_PRIORITY_PARAM>  [gated]
                 sequence?
-                  topic
-                  topic-str <TOPIC_SMF_PARAM>
+                  topic  [gated]
+                  topic-str <TOPIC_SMF_PARAM>  [gated]
                 choice?
-                  persistent
-                  non-persistent
+                  persistent  [gated]
+                  non-persistent  [gated]
                 sequence?
                   following-subscription  [blocked]
                   following-subscription-vpn-name <msgSvc_NameAdmin_param>  [blocked]
@@ -121,7 +121,7 @@ smrp
                     following-subscription-non-persistent  [blocked]
                   following-subscription-sequence-id <UINT64_PARAM>  [blocked]
               sequence
-                summary
+                summary  [gated]
                 sequence?
                   following-destination  [blocked]
                   following-destination-vpn-name <msgSvc_NameAdmin_param>  [blocked]
@@ -143,11 +143,11 @@ smrp
 | `following-destination-name` | `WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM` | `xs:string` | length 0..160 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-block-id` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
-| `block-id` | `UINT32_RANGES_PARAM` | `xs:string` | length 1..127 | open |
+| `block-id` | `UINT32_RANGES_PARAM` | `xs:string` | length 1..127 | gated (`smrp:subscription-block`: one series per subscription, broker-wide; open it with the allow list) |
 | `following-router-name` | `RouterName_param` | `xs:string` | length 1..66 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
-| `starting-topic-index` | `UINT16_PARAM` | `xs:unsignedInt` | range 0..65535 | open |
-| `priority` | `DTO_PRIORITY_PARAM` | `xs:string` | one of `P1`, `P2`, `P3`, `P4`, `DA` | open |
-| `topic-str` | `TOPIC_SMF_PARAM` | `xs:string` | length 1..250 | open |
+| `starting-topic-index` | `UINT16_PARAM` | `xs:unsignedInt` | range 0..65535 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `priority` | `DTO_PRIORITY_PARAM` | `xs:string` | one of `P1`, `P2`, `P3`, `P4`, `DA` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `topic-str` | `TOPIC_SMF_PARAM` | `xs:string` | length 1..250 | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `following-subscription-vpn-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-subscription-destination-name` | `WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM` | `xs:string` | length 0..160 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-subscription-sequence-id` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -156,7 +156,11 @@ smrp
 
 | Keyword | Policy |
 |---|---|
+| `backup` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `client` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
+| `detail` | gated (`smrp:subscription-block`: one series per subscription, broker-wide; open it with the allow list) |
+| `dto-priority` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `following-block` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-destination-client` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-destination-queue` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -173,43 +177,55 @@ smrp
 | `following-subscription-remote-router` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-subscription-topic-endpoint` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-subscription` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `non-persistent` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `non-persistent` | gated (`smrp:subscription-block`: one series per subscription, broker-wide; open it with the allow list) |
+| `persistent` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `persistent` | gated (`smrp:subscription-block`: one series per subscription, broker-wide; open it with the allow list) |
+| `primary` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `queue` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `remote-router` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `static` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `subscription-block` | gated (`smrp:subscription-block`: one series per subscription, broker-wide; open it with the allow list) |
 | `subscriptions` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `summary` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `topic-endpoint` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `topic` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 
 ## Metrics (software and appliance)
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_smrp_stats_message_stats_db_summary_packets_rx` | `solace.smrp.stats.message_stats.db_summary.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/db-summary/packets-rx` |
-| `solace_smrp_stats_message_stats_db_summary_bytes_rx` | `solace.smrp.stats.message_stats.db_summary.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/db-summary/bytes-rx` |
-| `solace_smrp_stats_message_stats_db_summary_packets_tx` | `solace.smrp.stats.message_stats.db_summary.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/db-summary/packets-tx` |
-| `solace_smrp_stats_message_stats_db_summary_bytes_tx` | `solace.smrp.stats.message_stats.db_summary.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/db-summary/bytes-tx` |
-| `solace_smrp_stats_message_stats_block_summary_packets_rx` | `solace.smrp.stats.message_stats.block_summary.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary/packets-rx` |
-| `solace_smrp_stats_message_stats_block_summary_bytes_rx` | `solace.smrp.stats.message_stats.block_summary.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary/bytes-rx` |
-| `solace_smrp_stats_message_stats_block_summary_packets_tx` | `solace.smrp.stats.message_stats.block_summary.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary/packets-tx` |
-| `solace_smrp_stats_message_stats_block_summary_bytes_tx` | `solace.smrp.stats.message_stats.block_summary.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary/bytes-tx` |
-| `solace_smrp_stats_message_stats_block_summary_req_packets_rx` | `solace.smrp.stats.message_stats.block_summary_req.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary-req/packets-rx` |
-| `solace_smrp_stats_message_stats_block_summary_req_bytes_rx` | `solace.smrp.stats.message_stats.block_summary_req.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary-req/bytes-rx` |
-| `solace_smrp_stats_message_stats_block_summary_req_packets_tx` | `solace.smrp.stats.message_stats.block_summary_req.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary-req/packets-tx` |
-| `solace_smrp_stats_message_stats_block_summary_req_bytes_tx` | `solace.smrp.stats.message_stats.block_summary_req.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-summary-req/bytes-tx` |
-| `solace_smrp_stats_message_stats_block_contents_packets_rx` | `solace.smrp.stats.message_stats.block_contents.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents/packets-rx` |
-| `solace_smrp_stats_message_stats_block_contents_bytes_rx` | `solace.smrp.stats.message_stats.block_contents.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents/bytes-rx` |
-| `solace_smrp_stats_message_stats_block_contents_packets_tx` | `solace.smrp.stats.message_stats.block_contents.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents/packets-tx` |
-| `solace_smrp_stats_message_stats_block_contents_bytes_tx` | `solace.smrp.stats.message_stats.block_contents.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents/bytes-tx` |
-| `solace_smrp_stats_message_stats_block_contents_req_packets_rx` | `solace.smrp.stats.message_stats.block_contents_req.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents-req/packets-rx` |
-| `solace_smrp_stats_message_stats_block_contents_req_bytes_rx` | `solace.smrp.stats.message_stats.block_contents_req.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents-req/bytes-rx` |
-| `solace_smrp_stats_message_stats_block_contents_req_packets_tx` | `solace.smrp.stats.message_stats.block_contents_req.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents-req/packets-tx` |
-| `solace_smrp_stats_message_stats_block_contents_req_bytes_tx` | `solace.smrp.stats.message_stats.block_contents_req.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-contents-req/bytes-tx` |
-| `solace_smrp_stats_message_stats_block_delta_update_packets_rx` | `solace.smrp.stats.message_stats.block_delta_update.packets_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-delta-update/packets-rx` |
-| `solace_smrp_stats_message_stats_block_delta_update_bytes_rx` | `solace.smrp.stats.message_stats.block_delta_update.bytes_rx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-delta-update/bytes-rx` |
-| `solace_smrp_stats_message_stats_block_delta_update_packets_tx` | `solace.smrp.stats.message_stats.block_delta_update.packets_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-delta-update/packets-tx` |
-| `solace_smrp_stats_message_stats_block_delta_update_bytes_tx` | `solace.smrp.stats.message_stats.block_delta_update.bytes_tx` | `-` | gauge | `stats_name` | `smrp/stats/stats/message-stats/block-delta-update/bytes-tx` |
-| `solace_smrp_stats_error_stats_unexpected_protocol_version_received` | `solace.smrp.stats.error_stats.unexpected_protocol_version_received` | `-` | gauge | `stats_name` | `smrp/stats/stats/error-stats/unexpected-protocol-version-received` |
-| `solace_smrp_stats_error_stats_unexpected_packet_type_received` | `solace.smrp.stats.error_stats.unexpected_packet_type_received` | `-` | gauge | `stats_name` | `smrp/stats/stats/error-stats/unexpected-packet-type-received` |
-| `solace_smrp_stats_error_stats_packet_parse_error` | `solace.smrp.stats.error_stats.packet_parse_error` | `-` | gauge | `stats_name` | `smrp/stats/stats/error-stats/packet-parse-error` |
-| `solace_smrp_stats_information_stats_block_key_mismatch_detected` | `solace.smrp.stats.information_stats.block_key_mismatch_detected` | `-` | gauge | `stats_name` | `smrp/stats/stats/information-stats/block-key-mismatch-detected` |
-| `solace_smrp_stats_information_stats_block_summary_checksum_failure_in_db_summary` | `solace.smrp.stats.information_stats.block_summary_checksum_failure_in_db_summary` | `-` | gauge | `stats_name` | `smrp/stats/stats/information-stats/block-summary-checksum-failure-in-db-summary` |
-| `solace_smrp_stats_information_stats_block_summary_locally_ignored_requests_pending` | `solace.smrp.stats.information_stats.block_summary_locally_ignored_requests_pending` | `-` | gauge | `stats_name` | `smrp/stats/stats/information-stats/block-summary-locally-ignored-requests-pending` |
-| `solace_smrp_stats_information_stats_block_delta_update_sequence_number_too_large` | `solace.smrp.stats.information_stats.block_delta_update_sequence_number_too_large` | `-` | gauge | `stats_name` | `smrp/stats/stats/information-stats/block-delta-update-sequence-number-too-large` |
+| `solace_smrp_stats_message_stats_db_summary_packets_rx` | `solace.smrp.stats.message_stats.db_summary.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/db-summary/packets-rx` |
+| `solace_smrp_stats_message_stats_db_summary_bytes_rx` | `solace.smrp.stats.message_stats.db_summary.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/db-summary/bytes-rx` |
+| `solace_smrp_stats_message_stats_db_summary_packets_tx` | `solace.smrp.stats.message_stats.db_summary.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/db-summary/packets-tx` |
+| `solace_smrp_stats_message_stats_db_summary_bytes_tx` | `solace.smrp.stats.message_stats.db_summary.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/db-summary/bytes-tx` |
+| `solace_smrp_stats_message_stats_block_summary_packets_rx` | `solace.smrp.stats.message_stats.block_summary.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary/packets-rx` |
+| `solace_smrp_stats_message_stats_block_summary_bytes_rx` | `solace.smrp.stats.message_stats.block_summary.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary/bytes-rx` |
+| `solace_smrp_stats_message_stats_block_summary_packets_tx` | `solace.smrp.stats.message_stats.block_summary.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary/packets-tx` |
+| `solace_smrp_stats_message_stats_block_summary_bytes_tx` | `solace.smrp.stats.message_stats.block_summary.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary/bytes-tx` |
+| `solace_smrp_stats_message_stats_block_summary_req_packets_rx` | `solace.smrp.stats.message_stats.block_summary_req.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary-req/packets-rx` |
+| `solace_smrp_stats_message_stats_block_summary_req_bytes_rx` | `solace.smrp.stats.message_stats.block_summary_req.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary-req/bytes-rx` |
+| `solace_smrp_stats_message_stats_block_summary_req_packets_tx` | `solace.smrp.stats.message_stats.block_summary_req.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary-req/packets-tx` |
+| `solace_smrp_stats_message_stats_block_summary_req_bytes_tx` | `solace.smrp.stats.message_stats.block_summary_req.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-summary-req/bytes-tx` |
+| `solace_smrp_stats_message_stats_block_contents_packets_rx` | `solace.smrp.stats.message_stats.block_contents.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents/packets-rx` |
+| `solace_smrp_stats_message_stats_block_contents_bytes_rx` | `solace.smrp.stats.message_stats.block_contents.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents/bytes-rx` |
+| `solace_smrp_stats_message_stats_block_contents_packets_tx` | `solace.smrp.stats.message_stats.block_contents.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents/packets-tx` |
+| `solace_smrp_stats_message_stats_block_contents_bytes_tx` | `solace.smrp.stats.message_stats.block_contents.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents/bytes-tx` |
+| `solace_smrp_stats_message_stats_block_contents_req_packets_rx` | `solace.smrp.stats.message_stats.block_contents_req.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents-req/packets-rx` |
+| `solace_smrp_stats_message_stats_block_contents_req_bytes_rx` | `solace.smrp.stats.message_stats.block_contents_req.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents-req/bytes-rx` |
+| `solace_smrp_stats_message_stats_block_contents_req_packets_tx` | `solace.smrp.stats.message_stats.block_contents_req.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents-req/packets-tx` |
+| `solace_smrp_stats_message_stats_block_contents_req_bytes_tx` | `solace.smrp.stats.message_stats.block_contents_req.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-contents-req/bytes-tx` |
+| `solace_smrp_stats_message_stats_block_delta_update_packets_rx` | `solace.smrp.stats.message_stats.block_delta_update.packets_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-delta-update/packets-rx` |
+| `solace_smrp_stats_message_stats_block_delta_update_bytes_rx` | `solace.smrp.stats.message_stats.block_delta_update.bytes_rx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-delta-update/bytes-rx` |
+| `solace_smrp_stats_message_stats_block_delta_update_packets_tx` | `solace.smrp.stats.message_stats.block_delta_update.packets_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-delta-update/packets-tx` |
+| `solace_smrp_stats_message_stats_block_delta_update_bytes_tx` | `solace.smrp.stats.message_stats.block_delta_update.bytes_tx` | `-` | gauge | `router_name` | `smrp/stats/stats/message-stats/block-delta-update/bytes-tx` |
+| `solace_smrp_stats_error_stats_unexpected_protocol_version_received` | `solace.smrp.stats.error_stats.unexpected_protocol_version_received` | `-` | gauge | `router_name` | `smrp/stats/stats/error-stats/unexpected-protocol-version-received` |
+| `solace_smrp_stats_error_stats_unexpected_packet_type_received` | `solace.smrp.stats.error_stats.unexpected_packet_type_received` | `-` | gauge | `router_name` | `smrp/stats/stats/error-stats/unexpected-packet-type-received` |
+| `solace_smrp_stats_error_stats_packet_parse_error` | `solace.smrp.stats.error_stats.packet_parse_error` | `-` | gauge | `router_name` | `smrp/stats/stats/error-stats/packet-parse-error` |
+| `solace_smrp_stats_information_stats_block_key_mismatch_detected` | `solace.smrp.stats.information_stats.block_key_mismatch_detected` | `-` | gauge | `router_name` | `smrp/stats/stats/information-stats/block-key-mismatch-detected` |
+| `solace_smrp_stats_information_stats_block_summary_checksum_failure_in_db_summary` | `solace.smrp.stats.information_stats.block_summary_checksum_failure_in_db_summary` | `-` | gauge | `router_name` | `smrp/stats/stats/information-stats/block-summary-checksum-failure-in-db-summary` |
+| `solace_smrp_stats_information_stats_block_summary_locally_ignored_requests_pending` | `solace.smrp.stats.information_stats.block_summary_locally_ignored_requests_pending` | `-` | gauge | `router_name` | `smrp/stats/stats/information-stats/block-summary-locally-ignored-requests-pending` |
+| `solace_smrp_stats_information_stats_block_delta_update_sequence_number_too_large` | `solace.smrp.stats.information_stats.block_delta_update_sequence_number_too_large` | `-` | gauge | `router_name` | `smrp/stats/stats/information-stats/block-delta-update-sequence-number-too-large` |
 | `solace_smrp_subscription_block_id` | `solace.smrp.subscription.block_id` | `-` | gauge | `topic`, `vpn_name` | `smrp/subscriptions/subscription/block-id` |
 | `solace_smrp_subscriptions_total_subscriptions` | `solace.smrp.subscriptions.total_subscriptions` | `-` | gauge | - | `smrp/subscriptions/total-subscriptions` |
 | `solace_smrp_subscriptions_total_unique_subscriptions` | `solace.smrp.subscriptions.total_unique_subscriptions` | `-` | gauge | - | `smrp/subscriptions/total-unique-subscriptions` |
@@ -217,9 +233,9 @@ smrp
 | `solace_smrp_subscriptions_total_shared_subscriptions` | `solace.smrp.subscriptions.total_shared_subscriptions` | `-` | gauge | - | `smrp/subscriptions/total-shared-subscriptions` |
 | `solace_smrp_subscriptions_max_shared_subscriptions` | `solace.smrp.subscriptions.max_shared_subscriptions` | `-` | gauge | - | `smrp/subscriptions/max-shared-subscriptions` |
 | `solace_smrp_subscriptions_total_client_subscriptions` | `solace.smrp.subscriptions.total_client_subscriptions` | `-` | gauge | - | `smrp/subscriptions/total-client-subscriptions` |
-| `solace_smrp_subscriptions_subscription_summary_num_persistent_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_persistent_subscriptions` | `-` | gauge | `subscription_summary_name`, `vpn_name` | `smrp/subscriptions/subscription-summary/num-persistent-subscriptions` |
-| `solace_smrp_subscriptions_subscription_summary_num_non_persistent_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_non_persistent_subscriptions` | `-` | gauge | `subscription_summary_name`, `vpn_name` | `smrp/subscriptions/subscription-summary/num-non-persistent-subscriptions` |
-| `solace_smrp_subscriptions_subscription_summary_num_total_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_total_subscriptions` | `-` | gauge | `subscription_summary_name`, `vpn_name` | `smrp/subscriptions/subscription-summary/num-total-subscriptions` |
+| `solace_smrp_subscriptions_subscription_summary_num_persistent_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_persistent_subscriptions` | `-` | gauge | `destination_name`, `vpn_name`, `destination_type` | `smrp/subscriptions/subscription-summary/num-persistent-subscriptions` |
+| `solace_smrp_subscriptions_subscription_summary_num_non_persistent_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_non_persistent_subscriptions` | `-` | gauge | `destination_name`, `vpn_name`, `destination_type` | `smrp/subscriptions/subscription-summary/num-non-persistent-subscriptions` |
+| `solace_smrp_subscriptions_subscription_summary_num_total_subscriptions` | `solace.smrp.subscriptions.subscription_summary.num_total_subscriptions` | `-` | gauge | `destination_name`, `vpn_name`, `destination_type` | `smrp/subscriptions/subscription-summary/num-total-subscriptions` |
 | `solace_smrp_database_total_subscriptions` | `solace.smrp.database.total_subscriptions` | `-` | gauge | - | `smrp/database/total-subscriptions` |
 | `solace_smrp_database_total_exported_subscriptions` | `solace.smrp.database.total_exported_subscriptions` | `-` | gauge | - | `smrp/database/total-exported-subscriptions` |
 | `solace_smrp_database_total_block_utilization_efficiency` | `solace.smrp.database.total_block_utilization_efficiency` | `-` | gauge | - | `smrp/database/total-block-utilization-efficiency` |
@@ -254,7 +270,7 @@ smrp
 | `solace_smrp_database_router_block_utilization_efficiency_detailed_total` | `solace.smrp.database.router.block_utilization_efficiency_detailed.total` | `-` | gauge | `router_name` | `smrp/database/routers/router/block-utilization-efficiency-detailed/total` |
 | `solace_smrp_database_router_block_utilization_efficiency_detailed_persistent` | `solace.smrp.database.router.block_utilization_efficiency_detailed.persistent` | `-` | gauge | `router_name` | `smrp/database/routers/router/block-utilization-efficiency-detailed/persistent` |
 | `solace_smrp_database_router_block_utilization_efficiency_detailed_non_persistent` | `solace.smrp.database.router.block_utilization_efficiency_detailed.non_persistent` | `-` | gauge | `router_name` | `smrp/database/routers/router/block-utilization-efficiency-detailed/non-persistent` |
-| `solace_smrp_route_block_id` | `solace.smrp.route.block_id` | `-` | gauge | `route_name`, `vpn_name` | `smrp/route/routes/route/block-id` |
+| `solace_smrp_route_block_id` | `solace.smrp.route.block_id` | `-` | gauge | `destination_name`, `vpn_name`, `destination_type` | `smrp/route/routes/route/block-id` |
 | `solace_smrp_subscription_block_block_key` | `solace.smrp.subscription_block.block_key` | `-` | gauge | `subscription_block_id`, `vpn_name` | `smrp/subscription-block/subscription-block/block-key` |
 | `solace_smrp_subscription_block_sequence` | `solace.smrp.subscription_block.sequence` | `-` | gauge | `subscription_block_id`, `vpn_name` | `smrp/subscription-block/subscription-block/sequence` |
 | `solace_smrp_subscription_block_num_subscriptions` | `solace.smrp.subscription_block.num_subscriptions` | `-` | gauge | `subscription_block_id`, `vpn_name` | `smrp/subscription-block/subscription-block/num-subscriptions` |

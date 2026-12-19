@@ -20,6 +20,7 @@ package catalog
 import (
 	_ "embed"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -44,7 +45,8 @@ func (p Platform) Includes(q Platform) bool {
 // PolicyClass says whether the exporter may send a command or keyword.
 type PolicyClass string
 
-// Policy classes, from overrides/policy.txt.
+// Policy classes, from overrides/policy.txt. A consumer must treat every class other than Open as denied unless its
+// own allow list opens a Gated command or element; Parse rejects any other class string.
 const (
 	Open    PolicyClass = "open"    // always allowed
 	Gated   PolicyClass = "gated"   // allowed only through the exporter-wide allow list
@@ -52,6 +54,8 @@ const (
 )
 
 // Policy is the policy class of a command or grammar element, with the reason and the policy.txt target that set it.
+// A keyword or parameter inside a sequence that requires a Blocked or Gated keyword carries at least that keyword's
+// policy: it can only be sent together with it.
 type Policy struct {
 	Class  PolicyClass
 	Reason string
@@ -124,11 +128,15 @@ const (
 	AttrLabel  LabelRole = "attr"  // a text leaf of the row, from labels.txt
 	ConstLabel LabelRole = "const" // a fixed value for everything below the node, from labels.txt
 	TextLabel  LabelRole = "text"  // a text leaf of an info metric's row
+	// SiblingLabel takes its value from the nearest element named From[0] that precedes the row within the same
+	// parent: in a repeated group such as vpn-name, rows, vpn-name, rows, ... the rows belong to the vpn-name before
+	// them. From labels.txt.
+	SiblingLabel LabelRole = "sibling"
 )
 
 // Label is a label declared on a reply node; every metric at or below the node carries it. From lists candidate leaf
 // paths relative to that node, the first one present in a reply wins ("." is the node's own text); a missing value
-// is the empty string. Const labels carry Value instead.
+// is the empty string. Const labels carry Value instead; sibling labels name a preceding sibling element.
 type Label struct {
 	Name  string
 	Role  LabelRole
@@ -292,28 +300,31 @@ func (c *Catalog) Metrics(p Platform) []*Metric {
 	return out
 }
 
-// PromName derives the Prometheus name of a metric from its OTLP definition by the OpenTelemetry Prometheus
-// compatibility rules: every character outside [a-zA-Z0-9_:] becomes '_'; the unit word is appended (By -> bytes,
-// MBy -> megabytes, s -> seconds, % -> percent, ...); a brace annotation such as {message} adds nothing; X/Y appends
-// X's word and then per_<Y's word>; unit 1 on a gauge appends ratio; counters get _total. A suffix the name already
-// ends with is not appended again.
+// PromName derives the Prometheus name of a metric from its OTLP definition exactly as the OpenTelemetry Prometheus
+// translator does (prometheus/otlptranslator normalizeName with unit suffixes): the name is split into tokens at
+// every character outside [a-zA-Z0-9:]; the unit word (By -> bytes, MBy -> megabytes, s -> seconds, % -> percent,
+// ...) is appended unless it already is one of the tokens; X/Y appends X's word and per_<Y's word>; a brace
+// annotation such as {message} adds nothing; counters drop every "total" token and end in one; a gauge with unit 1
+// drops every "ratio" token and ends in one. The tokens are joined with '_', so runs of separators collapse.
 func PromName(otlpName, unit string, kind MetricKind) string {
-	name := sanitizeName(otlpName)
-	main, per, hasPer := strings.Cut(unit, "/")
-	if w := mainUnitWord(main, kind, hasPer); w != "" {
-		name = appendSuffix(name, w)
-	}
-	if hasPer && per != "" && !strings.ContainsAny(per, "{}") {
-		name = appendSuffix(name, "per_"+perUnitWord(per))
-	}
+	tokens := strings.FieldsFunc(otlpName, func(r rune) bool { return !isMetricChar(r) })
+	mainSuffix, perSuffix := unitSuffixes(unit)
+	tokens = addUnitTokens(tokens, cleanUnit(mainSuffix), cleanUnit(perSuffix))
 	if kind == Counter {
-		name = appendSuffix(name, "total")
+		tokens = append(removeToken(tokens, "total"), "total")
+	}
+	if unit == "1" && kind == Gauge {
+		tokens = append(removeToken(tokens, "ratio"), "ratio")
+	}
+	name := strings.Join(tokens, "_")
+	if name != "" && name[0] >= '0' && name[0] <= '9' {
+		name = "_" + name
 	}
 	return name
 }
 
-// ValidUnit reports whether PromName knows how to render unit: empty, a brace annotation, 1, a known UCUM unit, or
-// one of those over a known unit (By/s, {message}/min).
+// ValidUnit reports whether unit is one PromName renders with known words: empty, a brace annotation, 1, a known UCUM
+// unit, or one of those over a known unit (By/s, {message}/min).
 func ValidUnit(unit string) bool {
 	if unit == "" {
 		return true
@@ -325,32 +336,95 @@ func ValidUnit(unit string) bool {
 	if !hasPer {
 		return true
 	}
+	_, perKnown := perUnitWord(per)
 	_, known := unitWord(per)
-	return known || perUnitWord(per) != per
+	return perKnown || known || isAnnotation(per)
+}
+
+func isAnnotation(u string) bool {
+	return len(u) > 2 && strings.HasPrefix(u, "{") && strings.HasSuffix(u, "}") &&
+		strings.Trim(u[1:len(u)-1], "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.") == ""
 }
 
 func validMainUnit(u string) bool {
-	if strings.HasPrefix(u, "{") && strings.HasSuffix(u, "}") && len(u) > 2 {
-		return strings.Trim(u[1:len(u)-1], "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.") == ""
-	}
 	_, ok := unitWord(u)
-	return ok || u == "1"
+	return ok || isAnnotation(u)
 }
 
-func mainUnitWord(u string, kind MetricKind, hasPer bool) string {
-	switch {
-	case u == "" || strings.ContainsAny(u, "{}"):
-		return ""
-	case u == "1":
-		if kind == Gauge && !hasPer {
-			return "ratio"
+func isMetricChar(r rune) bool {
+	return (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == ':'
+}
+
+// unitSuffixes returns the translator's main and per unit suffixes of unit, before clean-up.
+func unitSuffixes(unit string) (mainSuffix, perSuffix string) {
+	parts := strings.SplitN(unit, "/", 2)
+	if main := strings.TrimSpace(parts[0]); main != "" && !strings.ContainsAny(main, "{}") {
+		mainSuffix = main
+		if w, ok := unitWord(main); ok {
+			mainSuffix = w
 		}
-		return ""
 	}
-	if w, ok := unitWord(u); ok {
-		return w
+	if len(parts) > 1 && parts[1] != "" {
+		if per := strings.TrimSpace(parts[1]); per != "" && !strings.ContainsAny(per, "{}") {
+			perSuffix = per
+			if w, ok := perUnitWord(per); ok {
+				perSuffix = w
+			}
+		}
+		if perSuffix != "" {
+			perSuffix = "per_" + perSuffix
+		}
 	}
-	return sanitizeName(u)
+	return mainSuffix, perSuffix
+}
+
+// cleanUnit replaces characters outside [a-zA-Z0-9:] with '_', collapses runs of '_' and drops a leading one.
+func cleanUnit(u string) string {
+	u = strings.Map(func(r rune) rune {
+		if isMetricChar(r) {
+			return r
+		}
+		return '_'
+	}, u)
+	for strings.Contains(u, "__") {
+		u = strings.ReplaceAll(u, "__", "_")
+	}
+	return strings.TrimPrefix(u, "_")
+}
+
+// addUnitTokens appends the unit suffixes unless the name already has them as tokens (translator addUnitTokens).
+func addUnitTokens(tokens []string, mainSuffix, perSuffix string) []string {
+	if slices.Contains(tokens, mainSuffix) {
+		mainSuffix = ""
+	}
+	if perSuffix == "per_" {
+		perSuffix = ""
+	} else {
+		perSuffix = strings.TrimSuffix(perSuffix, "_")
+		if slices.Contains(tokens, perSuffix) {
+			perSuffix = ""
+		}
+	}
+	if perSuffix != "" {
+		mainSuffix = strings.TrimSuffix(mainSuffix, "_")
+	}
+	if mainSuffix != "" {
+		tokens = append(tokens, mainSuffix)
+	}
+	if perSuffix != "" {
+		tokens = append(tokens, perSuffix)
+	}
+	return tokens
+}
+
+func removeToken(tokens []string, token string) []string {
+	out := make([]string, 0, len(tokens))
+	for _, t := range tokens {
+		if t != token {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 // unitWord is the OpenTelemetry Prometheus translator's unit map.
@@ -380,7 +454,7 @@ func unitWord(u string) (string, bool) {
 		return "gibibytes", true
 	case "TiBy":
 		return "tebibytes", true
-	case "KBy":
+	case "kBy", "KBy":
 		return "kilobytes", true
 	case "MBy":
 		return "megabytes", true
@@ -390,6 +464,14 @@ func unitWord(u string) (string, bool) {
 		return "terabytes", true
 	case "%":
 		return "percent", true
+	case "1":
+		return "", true
+	case "m":
+		return "meters", true
+	case "J":
+		return "joules", true
+	case "g":
+		return "grams", true
 	case "Hz":
 		return "hertz", true
 	case "Cel":
@@ -404,40 +486,24 @@ func unitWord(u string) (string, bool) {
 	return "", false
 }
 
-// perUnitWord is the OpenTelemetry Prometheus translator's per-unit map; other units are kept as written (min ->
-// per_min, as the translator does).
-func perUnitWord(u string) string {
+// perUnitWord is the OpenTelemetry Prometheus translator's per-unit map; the translator keeps other units as
+// written (min -> per_min).
+func perUnitWord(u string) (string, bool) {
 	switch u {
 	case "s":
-		return "second"
+		return "second", true
 	case "m":
-		return "minute"
+		return "minute", true
 	case "h":
-		return "hour"
+		return "hour", true
 	case "d":
-		return "day"
+		return "day", true
 	case "w":
-		return "week"
+		return "week", true
 	case "mo":
-		return "month"
+		return "month", true
 	case "y":
-		return "year"
+		return "year", true
 	}
-	return sanitizeName(u)
-}
-
-func appendSuffix(name, suffix string) string {
-	if name == suffix || strings.HasSuffix(name, "_"+suffix) {
-		return name
-	}
-	return name + "_" + suffix
-}
-
-func sanitizeName(s string) string {
-	return strings.Map(func(r rune) rune {
-		if r == '_' || r == ':' || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
-			return r
-		}
-		return '_'
-	}, s)
+	return "", false
 }

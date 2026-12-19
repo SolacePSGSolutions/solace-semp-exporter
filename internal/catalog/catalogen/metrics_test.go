@@ -20,8 +20,8 @@ func TestInferUnit(t *testing.T) {
 		{"spooled-msgs", "{message}", "spooled-msgs"},
 		{"total-messages", "{message}", "total-messages"},
 		{"current-spool-usage-in-mb", "MBy", "current-spool-usage"},
-		{"max-message-size-in-kb", "KBy", "max-message-size"},
-		{"quota-in-KB", "KBy", "quota"},
+		{"max-message-size-in-kb", "KiBy", "max-message-size"},
+		{"quota-in-KB", "KiBy", "quota"},
 		{"spool-usage-mb", "MBy", "spool-usage"},
 		{"rx-bytes", "By", "rx"},
 		{"usage-percentage", "%", "usage"},
@@ -105,7 +105,10 @@ func TestHeuristicKey(t *testing.T) {
 		{row("ldap-server", "#index", "#id"), "index", "ldap_server_index"},
 		{row("flow", "#number"), "number", "flow_number"},
 		{row("egress-flow-stat", "#stat-id", "#flow-index"), "stat-id", "egress_flow_stat_id"},
-		{row("entry", "owner-name", "vpn-name", "#n"), "owner-name", "entry_name"},
+		{row("entry", "owner-name", "vpn-name", "#n"), "", ""}, // a lone other -name leaf is left to labels.txt
+		{row("topic-info", "topic", "topic-type"), "topic", "topic"},
+		{row("power-module", "power-module-number", "status"), "power-module-number", "power_module_number"},
+		{row("link", "link-id", "index"), "index", "link_index"},
 		{row("entry", "a-name", "b-name"), "", ""},
 		{row("entry", "vpn-name"), "", ""},
 		{row("entry", "+name"), "", ""},
@@ -217,5 +220,15 @@ func TestRowNamedByItsVPN(t *testing.T) {
 	}
 	if m := row.Child("up").Metric; m.OTLPName != "solace.vpns.message_vpn.up" || !slices.Equal(m.Labels, []string{vpnLabel}) {
 		t.Errorf("metric = %+v", m)
+	}
+}
+
+func TestEndsInInfo(t *testing.T) {
+	tests := map[string]bool{"solace.kerberos.info": true, "solace.x.topic_info": true, "solace.x.information": false,
+		"solace.x": false, "": false}
+	for name, want := range tests {
+		if got := endsInInfo(name); got != want {
+			t.Errorf("endsInInfo(%q) = %v, want %v", name, got, want)
+		}
 	}
 }

@@ -179,15 +179,9 @@ log
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_log_acl_client_connect_entry_info` | `solace.log.acl.client_connect.entry.info` | `-` | info | `entry_name`, `vpn_name`, `timestamp`, `address`, `client_username`, `acl_profile` | `log/acl/client-connect/entry` |
-| `solace_log_acl_publish_topic_entry_info` | `solace.log.acl.publish_topic.entry.info` | `-` | info | `entry_name`, `vpn_name`, `timestamp`, `client_username`, `topic`, `acl_profile` | `log/acl/publish-topic/entry` |
-| `solace_log_acl_subscribe_topic_entry_info` | `solace.log.acl.subscribe_topic.entry.info` | `-` | info | `entry_name`, `vpn_name`, `timestamp`, `client_username`, `topic`, `acl_profile` | `log/acl/subscribe-topic/entry` |
-| `solace_log_command_log_entry_info` | `solace.log.command.log_entry.info` | `-` | info | `log_entry` | `log/command/log-entry` |
-| `solace_log_login_entry_info` | `solace.log.login.entry.info` | `-` | info | `entry_name`, `vpn_name`, `timestamp`, `local_address`, `remote_address`, `protocol`, `client_username`, `reason`, `detail` | `log/login/entry` |
+| `solace_log_acl_client_connect_entry_info` | `solace.log.acl.client_connect.entry.info` | `-` | info | `vpn_name`, `timestamp`, `address`, `client_name`, `client_username`, `acl_profile` | `log/acl/client-connect/entry` |
+| `solace_log_acl_publish_topic_entry_info` | `solace.log.acl.publish_topic.entry.info` | `-` | info | `vpn_name`, `timestamp`, `client_name`, `client_username`, `topic`, `acl_profile` | `log/acl/publish-topic/entry` |
+| `solace_log_acl_subscribe_topic_entry_info` | `solace.log.acl.subscribe_topic.entry.info` | `-` | info | `vpn_name`, `timestamp`, `client_name`, `client_username`, `topic`, `acl_profile` | `log/acl/subscribe-topic/entry` |
+| `solace_log_login_entry_info` | `solace.log.login.entry.info` | `-` | info | `vpn_name`, `timestamp`, `local_address`, `remote_address`, `protocol`, `client_username`, `client_name` | `log/login/entry` |
 | `solace_log_rest_entry_info` | `solace.log.rest.entry.info` | `-` | info | `vpn_name`, `timestamp`, `rdp_name`, `rest_consumer_name`, `local_address`, `remote_address`, `rest_error_responses` | `log/rest/entry` |
-| `solace_log_debug_log_entry_info` | `solace.log.debug.log_entry.info` | `-` | info | `log_entry` | `log/debug/log-entry` |
-| `solace_log_system_log_entry_info` | `solace.log.system.log_entry.info` | `-` | info | `log_entry` | `log/system/log-entry` |
-| `solace_log_event_log_entry_info` | `solace.log.event.log_entry.info` | `-` | info | `log_entry` | `log/event/log-entry` |
-| `solace_log_syslog_log_entry_info` | `solace.log.syslog.log_entry.info` | `-` | info | `log_entry` | `log/syslog/log-entry` |
-| `solace_log_subscription_log_entry_info` | `solace.log.subscription.log_entry.info` | `-` | info | `log_entry` | `log/subscription/log-entry` |
-| `solace_log_no_subscription_match_entry_info` | `solace.log.no_subscription_match.entry.info` | `-` | info | `entry_name`, `vpn_name`, `timestamp`, `client_username`, `topic` | `log/no-subscription-match/entry` |
+| `solace_log_no_subscription_match_entry_info` | `solace.log.no_subscription_match.entry.info` | `-` | info | `vpn_name`, `timestamp`, `client_name`, `client_username`, `topic` | `log/no-subscription-match/entry` |

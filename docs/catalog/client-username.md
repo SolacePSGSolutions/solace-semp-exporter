@@ -37,8 +37,8 @@ client-username
               username-index-param <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked]
             sequence
               following-attribute  [blocked]
-              attribute-name-param <auth_ClientUsernameAttributeName_param>
-              attribute-value-param <auth_ClientUsernameAttributeValue_param>
+              attribute-name-param <auth_ClientUsernameAttributeName_param>  [blocked]
+              attribute-value-param <auth_ClientUsernameAttributeValue_param>  [blocked]
           sequence?
             count  [blocked]
             num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -46,10 +46,10 @@ client-username
           choice?
             sequence
               following-queue  [blocked]
-              queue-name-param <qendpt_NameQueue_param>
+              queue-name-param <qendpt_NameQueue_param>  [blocked]
             sequence
               following-topic-endpoint  [blocked]
-              topic-endpoint-name-param <QENDPT_TE_NAME_PARAM>
+              topic-endpoint-name-param <QENDPT_TE_NAME_PARAM>  [blocked]
           sequence?
             count-qe  [blocked]
             num-qe-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -64,11 +64,11 @@ client-username
 | `attribute-value` | `auth_ClientUsernameAttributeValue_param` | `xs:string` | length 1..256 | open |
 | `vpn-id-index-param` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
 | `username-index-param` | `FOLLOWING_CLIENT_USERNAME_PARAM` | `xs:string` | length 0..189 | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
-| `attribute-name-param` | `auth_ClientUsernameAttributeName_param` | `xs:string` | length 1..64; pattern `` ^(?:[A-Za-z][A-Za-z0-9\-]*)$ `` | open |
-| `attribute-value-param` | `auth_ClientUsernameAttributeValue_param` | `xs:string` | length 1..256 | open |
+| `attribute-name-param` | `auth_ClientUsernameAttributeName_param` | `xs:string` | length 1..64; pattern `` ^(?:[A-Za-z][A-Za-z0-9\-]*)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `attribute-value-param` | `auth_ClientUsernameAttributeValue_param` | `xs:string` | length 1..256 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
-| `queue-name-param` | `qendpt_NameQueue_param` | `xs:string` | length 1..200; pattern `` ^(?:[^*?'<>&;]+)$ `` | open |
-| `topic-endpoint-name-param` | `QENDPT_TE_NAME_PARAM` | `xs:string` | length 1..250 | open |
+| `queue-name-param` | `qendpt_NameQueue_param` | `xs:string` | length 1..200; pattern `` ^(?:[^*?'<>&;]+)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `topic-endpoint-name-param` | `QENDPT_TE_NAME_PARAM` | `xs:string` | length 1..250 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-qe-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-qe-elements`: paging token: the engine sets count and num-elements) |
 
 | Keyword | Policy |

@@ -73,10 +73,13 @@ func TestOccurs(t *testing.T) {
 		lo, hi, err := occurs(x)
 		if tt.err != "" {
 			wantError(t, err, tt.err)
+			_, rerr := repeats(x)
+			wantError(t, rerr, tt.err)
 			continue
 		}
-		if err != nil || lo != tt.lo || hi != tt.hi || repeats(x) != tt.repeats {
-			t.Errorf("occurs(%q, %q) = %d, %d, %v, repeats %v", tt.min, tt.max, lo, hi, err, repeats(x))
+		many, rerr := repeats(x)
+		if err != nil || rerr != nil || lo != tt.lo || hi != tt.hi || many != tt.repeats {
+			t.Errorf("occurs(%q, %q) = %d, %d, %v, repeats %v, %v", tt.min, tt.max, lo, hi, err, many, rerr)
 		}
 	}
 }

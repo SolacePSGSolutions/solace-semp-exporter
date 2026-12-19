@@ -125,7 +125,7 @@ redundancy
 | `solace_redundancy_ipat_operational` | `solace.redundancy.ipat.operational` | `-` | gauge | - | `redundancy/ipat/operational` |
 | `solace_redundancy_ipat_virtual_ip_address_admin_status` | `solace.redundancy.ipat.virtual_ip_address.admin_status` | `-` | gauge | `virtual_ip_address` | `redundancy/ipat/virtual-ip-addresses/virtual-ip-address/admin-status` |
 | `solace_redundancy_ipat_virtual_ip_address_oper_status` | `solace.redundancy.ipat.virtual_ip_address.oper_status` | `-` | gauge | `virtual_ip_address` | `redundancy/ipat/virtual-ip-addresses/virtual-ip-address/oper-status` |
-| `solace_redundancy_group_node_first_port` | `solace.redundancy.group_node.first_port` | `-` | gauge | `group_node_name` | `redundancy/group-node/first-port` |
+| `solace_redundancy_group_node_first_port` | `solace.redundancy.group_node.first_port` | `-` | gauge | `router_name` | `redundancy/group-node/first-port` |
 
 ## Metrics (appliance)
 

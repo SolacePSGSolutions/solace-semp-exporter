@@ -26,8 +26,8 @@ client-profile
           sequence
             fp-unidirectional-bridge <FOLLOWING_CLIENT_PROFILE_BRIDGE_USER_TYPE_PARAM>  [blocked]
             choice?
-              primary
-              backup
+              primary  [blocked]
+              backup  [blocked]
           fp-replication-bridge  [blocked]
           fp-authorization-group <FOLLOWING_AUTHORIZATION_GROUP_VALUE_PARAM>  [blocked]
       sequence?
@@ -48,9 +48,11 @@ client-profile
 
 | Keyword | Policy |
 |---|---|
+| `backup` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
 | `following` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `fp-replication-bridge` | blocked (`*:fp-*`: paging cursor: the engine follows more-cookies) |
+| `primary` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 
 ## Metrics (software)
 
@@ -98,7 +100,7 @@ client-profile
 | `solace_client_profile_profile_min_keepalive_timeout` | `solace.client_profile.profile.min_keepalive_timeout` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/min-keepalive-timeout` |
 | `solace_client_profile_profile_tcp_mss` | `solace.client_profile.profile.tcp.mss` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/mss` |
 | `solace_client_profile_profile_tcp_initial_congestion_window` | `solace.client_profile.profile.tcp.initial_congestion_window` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/initial-congestion-window` |
-| `solace_client_profile_profile_tcp_maximum_tcp_window_size_kilobytes` | `solace.client_profile.profile.tcp.maximum_tcp_window_size` | `KBy` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_client_profile_profile_tcp_maximum_tcp_window_size_kibibytes` | `solace.client_profile.profile.tcp.maximum_tcp_window_size` | `KiBy` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_client_profile_profile_tcp_keepalive_count` | `solace.client_profile.profile.tcp.keepalive.count` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/count` |
 | `solace_client_profile_profile_tcp_keepalive_idle` | `solace.client_profile.profile.tcp.keepalive.idle` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/idle` |
 | `solace_client_profile_profile_tcp_keepalive_interval` | `solace.client_profile.profile.tcp.keepalive.interval` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/interval` |
@@ -163,7 +165,7 @@ client-profile
 | `solace_client_profile_profile_min_keepalive_timeout` | `solace.client_profile.profile.min_keepalive_timeout` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/min-keepalive-timeout` |
 | `solace_client_profile_profile_tcp_mss` | `solace.client_profile.profile.tcp.mss` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/mss` |
 | `solace_client_profile_profile_tcp_initial_congestion_window` | `solace.client_profile.profile.tcp.initial_congestion_window` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/initial-congestion-window` |
-| `solace_client_profile_profile_tcp_maximum_tcp_window_size_kilobytes` | `solace.client_profile.profile.tcp.maximum_tcp_window_size` | `KBy` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_client_profile_profile_tcp_maximum_tcp_window_size_kibibytes` | `solace.client_profile.profile.tcp.maximum_tcp_window_size` | `KiBy` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_client_profile_profile_tcp_keepalive_count` | `solace.client_profile.profile.tcp.keepalive.count` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/count` |
 | `solace_client_profile_profile_tcp_keepalive_idle` | `solace.client_profile.profile.tcp.keepalive.idle` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/idle` |
 | `solace_client_profile_profile_tcp_keepalive_interval` | `solace.client_profile.profile.tcp.keepalive.interval` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/tcp/keepalive/interval` |

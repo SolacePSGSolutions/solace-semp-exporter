@@ -33,7 +33,7 @@ kerberos
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
 | `solace_kerberos_keytab_entry_info` | `solace.kerberos.keytab.entry.info` | `-` | info | `entry_index`, `kvno`, `principal`, `timestamp`, `encryption` | `kerberos/keytab/entry` |
-| `solace_kerberos_keytab_file_file_info_info` | `solace.kerberos.keytab_file.file_info.info` | `-` | info | `file_info_name` | `kerberos/keytab-file/file-info` |
+| `solace_kerberos_keytab_file_file_info` | `solace.kerberos.keytab_file.file_info` | `-` | info | `file_info_name` | `kerberos/keytab-file/file-info` |
 | `solace_kerberos_keytab_file_file_info_entry_info` | `solace.kerberos.keytab_file.file_info.entry.info` | `-` | info | `file_info_name`, `entry_index`, `kvno`, `principal`, `timestamp`, `encryption` | `kerberos/keytab-file/file-info/entry` |
-| `solace_kerberos_info_info` | `solace.kerberos.info.info` | `-` | info | `num_keytab_entries` | `kerberos/info` |
+| `solace_kerberos_info` | `solace.kerberos.info` | `-` | info | `num_keytab_entries` | `kerberos/info` |
 | `solace_kerberos_info_interface_entry_info` | `solace.kerberos.info.interface_entry.info` | `-` | info | `interface`, `ip_addr`, `principal` | `kerberos/info/interface-entry` |

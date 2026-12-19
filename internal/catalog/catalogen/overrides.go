@@ -79,6 +79,7 @@ type overrides struct {
 	policy     []policyEntry
 	keys       []labelEntry
 	attrs      []labelEntry
+	siblings   []labelEntry
 	singletons []pathEntry
 	consts     []constEntry
 	names      []valueEntry
@@ -99,7 +100,7 @@ func (o *overrides) unused() []string {
 	for _, e := range o.policy {
 		all = append(all, e.entry)
 	}
-	for _, list := range [][]labelEntry{o.keys, o.attrs} {
+	for _, list := range [][]labelEntry{o.keys, o.attrs, o.siblings} {
 		for _, e := range list {
 			all = append(all, e.entry)
 		}
@@ -317,6 +318,21 @@ func (o *overrides) parseLabel(e entry) error {
 		} else {
 			o.attrs = append(o.attrs, l)
 		}
+	case "sibling":
+		if err := wantFields(e, 4, "sibling <rowpath> <label> <leaf>"); err != nil {
+			return err
+		}
+		l := labelEntry{entry: e, path: e.fields[1], label: e.fields[2], leaves: []string{e.fields[3]}}
+		if err := checkPath(l.path); err != nil {
+			return err
+		}
+		if err := checkLabelName(l.label); err != nil {
+			return err
+		}
+		if !validElementName(l.leaves[0]) {
+			return fmt.Errorf("sibling leaf %q must be one element name of the row's parent, without / or wildcards", l.leaves[0])
+		}
+		o.siblings = append(o.siblings, l)
 	case "singleton":
 		return o.parsePathAt(e, 1, "singleton <rowpath>", &o.singletons)
 	case "const":
@@ -335,7 +351,7 @@ func (o *overrides) parseLabel(e entry) error {
 		}
 		o.consts = append(o.consts, constEntry{entry: e, path: e.fields[1], label: label, value: value})
 	default:
-		return fmt.Errorf("unknown directive %q; want key, attr, singleton or const", e.fields[0])
+		return fmt.Errorf("unknown directive %q; want key, attr, sibling, singleton or const", e.fields[0])
 	}
 	return nil
 }
@@ -353,7 +369,7 @@ func (o *overrides) parseName(e entry) error {
 	}
 	if e.fields[0] == "name" {
 		if !validOTLPName(v.value) {
-			return fmt.Errorf("OTLP name %q must be solace.<segment>[.<segment>...] with segments of [a-zA-Z0-9_]", v.value)
+			return fmt.Errorf("OTLP name %q must be solace.<segment>[.<segment>...] with segments of [a-zA-Z0-9_] that neither start nor end with _ nor contain __ (the Prometheus name collapses them)", v.value)
 		}
 		o.names = append(o.names, v)
 		return nil
@@ -417,18 +433,26 @@ func isNameChar(r rune) bool {
 	return r == '_' || (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')
 }
 
-// validOTLPName reports whether s is solace.<segment>[.<segment>...] with segments of [a-zA-Z0-9_].
+// validOTLPName reports whether s is solace.<segment>[.<segment>...] with segments of [a-zA-Z0-9_] that neither
+// start nor end with _ nor contain __: the Prometheus name joins the words with single underscores, so such a name
+// would not survive the round trip.
 func validOTLPName(s string) bool {
 	segs := strings.Split(s, ".")
 	if len(segs) < 2 || segs[0] != "solace" {
 		return false
 	}
 	for _, seg := range segs[1:] {
-		if seg == "" || strings.IndexFunc(seg, func(r rune) bool { return !isNameChar(r) }) >= 0 {
+		if seg == "" || strings.IndexFunc(seg, func(r rune) bool { return !isNameChar(r) }) >= 0 ||
+			strings.HasPrefix(seg, "_") || strings.HasSuffix(seg, "_") || strings.Contains(seg, "__") {
 			return false
 		}
 	}
 	return true
+}
+
+// validElementName reports whether s is a plain XML element name: no path separator, no glob characters.
+func validElementName(s string) bool {
+	return s != "" && s != selfPath && !strings.ContainsAny(s, "/*?[]\\")
 }
 
 func checkLabelName(l string) error {

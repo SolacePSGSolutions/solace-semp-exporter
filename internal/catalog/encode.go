@@ -216,11 +216,31 @@ func toWirePolicy(p Policy) *wirePolicy {
 	return &wirePolicy{Class: p.Class, Reason: p.Reason, Target: p.Target}
 }
 
-func fromWirePolicy(p *wirePolicy) Policy {
+// fromWirePolicy reads a policy; an absent one is Open, an unknown or missing class is an error, so a consumer never
+// mistakes a policy it does not understand for Open.
+func fromWirePolicy(p *wirePolicy) (Policy, error) {
 	if p == nil {
-		return Policy{Class: Open}
+		return Policy{Class: Open}, nil
 	}
-	return Policy{Class: p.Class, Reason: p.Reason, Target: p.Target}
+	switch p.Class {
+	case Open, Gated, Blocked:
+		return Policy{Class: p.Class, Reason: p.Reason, Target: p.Target}, nil
+	case "":
+		return Policy{}, fmt.Errorf("policy without a class (target %q)", p.Target)
+	}
+	return Policy{}, fmt.Errorf("unknown policy class %q", p.Class)
+}
+
+func validNodeKind(k NodeKind) bool {
+	return k == Keyword || k == Param || k == Sequence || k == Choice
+}
+
+func validLeafKind(k LeafKind) bool {
+	return k == "" || k == Number || k == Boolean || k == Text || k == Uptime
+}
+
+func validLabelRole(r LabelRole) bool {
+	return r == KeyLabel || r == ScopeLabel || r == AttrLabel || r == ConstLabel || r == TextLabel || r == SiblingLabel
 }
 
 func toWireType(t *ValueType) wireType {
@@ -330,8 +350,11 @@ func Parse(data []byte) (*Catalog, error) {
 		c.Types = append(c.Types, vt)
 	}
 	for _, e := range w.Excluded {
-		c.Excluded = append(c.Excluded, Excluded{Name: e.Name, Platform: e.Platform, Reason: e.Reason,
-			Policy: fromWirePolicy(e.Policy)})
+		policy, err := fromWirePolicy(e.Policy)
+		if err != nil {
+			return nil, fmt.Errorf("parse catalog: excluded command %s: %w", e.Name, err)
+		}
+		c.Excluded = append(c.Excluded, Excluded{Name: e.Name, Platform: e.Platform, Reason: e.Reason, Policy: policy})
 	}
 	for _, wc := range w.Commands {
 		cmd, err := parseCommand(wc, types)
@@ -352,15 +375,26 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 	if !validPlatform(wc.Platform) {
 		return nil, fmt.Errorf("unknown platform %q", wc.Platform)
 	}
-	cmd := &Command{Name: wc.Name, Platform: wc.Platform, Policy: fromWirePolicy(wc.Policy)}
+	policy, err := fromWirePolicy(wc.Policy)
+	if err != nil {
+		return nil, err
+	}
+	cmd := &Command{Name: wc.Name, Platform: wc.Platform, Policy: policy}
 	for _, wg := range wc.Grammars {
 		if !validPlatform(wg.Platform) {
 			return nil, fmt.Errorf("grammar: unknown platform %q", wg.Platform)
 		}
 		root, err := buildTree(wg.Nodes, func(w wireGrammarNode) int { return w.D },
 			func(w wireGrammarNode) (*GrammarNode, error) {
+				if !validNodeKind(w.Kind) {
+					return nil, fmt.Errorf("element %s has unknown kind %q", w.Name, w.Kind)
+				}
+				policy, err := fromWirePolicy(w.Policy)
+				if err != nil {
+					return nil, fmt.Errorf("element %s: %w", w.Name, err)
+				}
 				n := &GrammarNode{Kind: w.Kind, Name: w.Name, Min: occursValue(w.Min), Max: occursValue(w.Max),
-					Policy: fromWirePolicy(w.Policy)}
+					Policy: policy}
 				if w.Type != "" {
 					n.Type = types[w.Type]
 					if n.Type == nil {
@@ -381,8 +415,23 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 		}
 		root, err := buildTree(wr.Nodes, func(w wireReplyNode) int { return w.D },
 			func(w wireReplyNode) (*ReplyNode, error) {
-				return &ReplyNode{Name: w.Name, Leaf: w.Leaf, XSDType: w.XSD, Row: w.Row,
-					Labels: fromWireLabels(w.Labels), Metric: fromWireMetric(w.Metric), Info: fromWireMetric(w.Info)}, nil
+				if !validLeafKind(w.Leaf) {
+					return nil, fmt.Errorf("element %s has unknown leaf kind %q", w.Name, w.Leaf)
+				}
+				labels, err := fromWireLabels(w.Labels)
+				if err != nil {
+					return nil, fmt.Errorf("element %s: %w", w.Name, err)
+				}
+				metric, err := fromWireMetric(w.Metric)
+				if err != nil {
+					return nil, fmt.Errorf("element %s: %w", w.Name, err)
+				}
+				info, err := fromWireMetric(w.Info)
+				if err != nil {
+					return nil, fmt.Errorf("element %s: info: %w", w.Name, err)
+				}
+				return &ReplyNode{Name: w.Name, Leaf: w.Leaf, XSDType: w.XSD, Row: w.Row, Labels: labels, Metric: metric,
+					Info: info}, nil
 			},
 			func(parent, child *ReplyNode) {
 				child.Parent = parent
@@ -398,28 +447,37 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 	return cmd, nil
 }
 
-func fromWireLabels(ws []wireLabel) []Label {
+func fromWireLabels(ws []wireLabel) ([]Label, error) {
 	var out []Label
 	for _, w := range ws {
+		if !validLabelRole(w.Role) {
+			return nil, fmt.Errorf("label %s has unknown role %q", w.Name, w.Role)
+		}
 		l := Label{Name: w.Name, Role: w.Role, From: w.From}
 		if w.Value != nil {
 			l.Value = *w.Value
 		}
 		out = append(out, l)
 	}
-	return out
+	return out, nil
 }
 
-func fromWireMetric(w *wireMetric) *Metric {
+func fromWireMetric(w *wireMetric) (*Metric, error) {
 	if w == nil {
-		return nil
+		return nil, nil
 	}
-	m := &Metric{OTLPName: w.OTLP, PromName: w.Prom, Unit: w.Unit, Kind: w.Kind, Labels: w.Labels,
-		Text: fromWireLabels(w.Text)}
+	if w.Kind != Gauge && w.Kind != Counter {
+		return nil, fmt.Errorf("metric %s has unknown kind %q", w.OTLP, w.Kind)
+	}
+	text, err := fromWireLabels(w.Text)
+	if err != nil {
+		return nil, fmt.Errorf("metric %s: %w", w.OTLP, err)
+	}
+	m := &Metric{OTLPName: w.OTLP, PromName: w.Prom, Unit: w.Unit, Kind: w.Kind, Labels: w.Labels, Text: text}
 	for _, s := range w.States {
 		m.States = append(m.States, State(s))
 	}
-	return m
+	return m, nil
 }
 
 // collectMetrics fills in Metric.Path and Metric.Info and gathers the metrics of the tree in pre-order.

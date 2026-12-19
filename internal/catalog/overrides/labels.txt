@@ -4,6 +4,8 @@
 #
 #   key       <rowpath> <label> <leaf>[,<leaf>...]   the row's key label; the first leaf present gives the value
 #   attr      <rowpath> <label> <leaf>[,<leaf>...]   an extra label taken from a text leaf of the row
+#   sibling   <rowpath> <label> <leaf>               a label from the nearest <leaf> declared before the row in the
+#                                                    same parent (vpn-name, rows, vpn-name, rows, ...)
 #   singleton <rowpath>                              the row repeats in the schema but needs no key (first one wins)
 #   const     <path> <label>=<value>                 a fixed label for every metric at or below <path>; the last
 #                                                    element of <path> is dropped from those metric names
@@ -16,8 +18,9 @@
 # of every row it matches.
 #
 # Without an entry, a row's key comes from these leaves, first match wins: name, <row>-name, <row>, <word>-name
-# (label <row>_name); index, number, id, <word>-id, <word>-number, <word>-index (label <row>_<id word>); the only
-# other text leaf ending in -name. The scope label vpn_name comes from vpn-name, message-vpn, msg-vpn-name or
+# (label <row>_name); index, number, id, <row>-id, <row>-number, <row>-index, <word>-id, <word>-number,
+# <word>-index (label <row>_<id word>); a bare word of the row name (label <word>). Any other row with metrics needs
+# an entry here. A repeated text leaf beside rows with metrics needs a sibling entry. The scope label vpn_name comes from vpn-name, message-vpn, msg-vpn-name or
 # message-vpn-name, directly in the row or one container deep. Nested rows inherit the labels above them.
 
 # The client command reports clients per virtual router; the branches share one set of metric names.
@@ -39,7 +42,6 @@ key       **/priorities/priority                   priority_level        level
 singleton */*/*/rates
 singleton */*/total-rates
 singleton message-spool/message-spool-rates/total-message-vpn-spool-rates
-singleton message-spool/message-vpn/total-message-spool-rates
 singleton message-spool/message-spool-info/spool-files
 singleton message-spool/message-spool-info/spool-sync
 singleton ip/vrf/route
@@ -107,3 +109,24 @@ attr      message-vpn/rest-consumer-info/stats-info  rdp_name            rdp-nam
 # Not expressible: labels read from a text leaf of a singleton element that is not a row (today's mate_name in
 # getRedundancySemp1.go and getReplicationStatsSemp1.go, clock_protocol and clock_ntp_addr in getClockDetailSemp1.go):
 # attr needs a row path, and these elements are not repeated.
+
+# message-spool message-vpn rates: the group repeats vpn-name, then the rate rows of that VPN.
+sibling message-spool/message-vpn/message-spool-rates        vpn_name    vpn-name
+sibling message-spool/message-vpn/total-message-spool-rates  vpn_name    vpn-name
+key     message-spool/message-vpn/message-spool-rates        qendpt_name qendpt-name
+attr    message-spool/message-vpn/message-spool-rates        qendpt_type qendpt-type
+
+# Rows whose key the heuristic does not find.
+key  cache-instance/cache-instances/cache-instance/remote/topics/topic-info  topic                   topic
+attr cache-instance/cache-instances/cache-instance/remote/topics/topic-info  topic_type              topic-type
+attr cache-instance/cache-instances/cache-instance/remote/topics/topic-info  home_cache_cluster_name home-cache-cluster-name
+key  client-certificate-authority/client-certificate-authority                ca_name                 ca-name
+key  domain-certificate-authority/domain-certificate-authority                ca_name                 ca-name
+key  standard-domain-certificate-authority/standard-domain-certificate-authority ca_name              ca-name
+key  cspf/neighbor/neighbors/neighbor/xml-connections/connection              connection_name         conn-name
+key  redundancy/group-node                                                    router_name             router-name
+key  smrp/stats/stats                                                         router_name             router-name
+key  smrp/route/routes/route                                                  destination_name        destination-name
+attr smrp/route/routes/route                                                  destination_type        destination-type
+key  smrp/subscriptions/subscription-summary                                  destination_name        destination-name
+attr smrp/subscriptions/subscription-summary                                  destination_type        destination-type

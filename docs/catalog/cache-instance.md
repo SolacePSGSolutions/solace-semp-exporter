@@ -32,21 +32,21 @@ cache-instance
               sequence?
                 following-home-cache-cluster-name <SOL_CACHE_CLUSTER_NAME_PARAM>  [blocked]
             sequence
-              topics
-              detail?
+              topics  [gated]
+              detail?  [gated]
               sequence?
-                topic-pattern <TOPIC_WIRELINE_PARAM>
+                topic-pattern <TOPIC_WIRELINE_PARAM>  [gated]
                 choice?
                   no-wildcard  [blocked]
                   no-question-mark-wildcard  [blocked]
               sequence?
-                type
+                type  [gated]
                 choice
-                  local
-                  global
+                  local  [gated]
+                  global  [gated]
               choice?
                 sequence
-                  topic-string <TOPIC_WIRELINE_PARAM>
+                  topic-string <TOPIC_WIRELINE_PARAM>  [gated]
                 sequence
                   following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
                   following-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked]
@@ -78,8 +78,8 @@ cache-instance
 | `vpn-name` | `msgSvc_Name_param` | `xs:string` | length 1..32 | open |
 | `home-cluster-name` | `SOL_CACHE_HOME_CACHE_CLUSTER_NAME_WILDCARD_PARAM` | `xs:string` | length 1..200 | open |
 | `following-home-cache-cluster-name` | `SOL_CACHE_CLUSTER_NAME_PARAM` | `xs:string` | length 1..200; pattern `` ^(?:[^?* /]*)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
-| `topic-pattern` | `TOPIC_WIRELINE_PARAM` | `xs:string` | length 0..255 | open |
-| `topic-string` | `TOPIC_WIRELINE_PARAM` | `xs:string` | length 0..255 | open |
+| `topic-pattern` | `TOPIC_WIRELINE_PARAM` | `xs:string` | length 0..255 | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
+| `topic-string` | `TOPIC_WIRELINE_PARAM` | `xs:string` | length 0..255 | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
 | `following-vpn-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-cache-name` | `SOL_CACHE_DISTRIB_NAME_PARAM` | `xs:string` | length 1..200; pattern `` ^(?:[^?* /]*)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-cache-cluster-name` | `SOL_CACHE_CLUSTER_NAME_PARAM` | `xs:string` | length 1..200; pattern `` ^(?:[^?* /]*)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -93,8 +93,13 @@ cache-instance
 | Keyword | Policy |
 |---|---|
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
+| `detail` | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
+| `global` | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
+| `local` | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
 | `no-question-mark-wildcard` | blocked (`*:no-question-mark-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-wildcard` | blocked (`*:no-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
+| `topics` | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
+| `type` | gated (`cache-instance:topics`: one row per cached topic; open it with the allow list) |
 
 ## Metrics (software and appliance)
 
@@ -159,7 +164,7 @@ cache-instance
 | `solace_cache_instance_remote_home_cache_cluster_cache_requests_forwarded_fail` | `solace.cache_instance.remote.home_cache_cluster.cache_requests_forwarded_fail` | `-` | gauge | `cache_instance_name`, `vpn_name`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/home-cache-clusters/home-cache-cluster/cache-requests-forwarded-fail` |
 | `solace_cache_instance_remote_home_cache_cluster_cache_requests_forwarded_no_match` | `solace.cache_instance.remote.home_cache_cluster.cache_requests_forwarded_no_match` | `-` | gauge | `cache_instance_name`, `vpn_name`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/home-cache-clusters/home-cache-cluster/cache-requests-forwarded-no-match` |
 | `solace_cache_instance_remote_home_cache_cluster_cache_requests_forwarded_timeout` | `solace.cache_instance.remote.home_cache_cluster.cache_requests_forwarded_timeout` | `-` | gauge | `cache_instance_name`, `vpn_name`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/home-cache-clusters/home-cache-cluster/cache-requests-forwarded-timeout` |
-| `solace_cache_instance_remote_topics_topic_info_current_message_count` | `solace.cache_instance.remote.topics.topic_info.current_message_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic_info_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/current-message-count` |
-| `solace_cache_instance_remote_topics_topic_info_cumulative_message_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_message_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic_info_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-message-count` |
-| `solace_cache_instance_remote_topics_topic_info_current_byte_count` | `solace.cache_instance.remote.topics.topic_info.current_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic_info_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/current-byte-count` |
-| `solace_cache_instance_remote_topics_topic_info_cumulative_byte_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic_info_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-byte-count` |
+| `solace_cache_instance_remote_topics_topic_info_current_message_count` | `solace.cache_instance.remote.topics.topic_info.current_message_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/current-message-count` |
+| `solace_cache_instance_remote_topics_topic_info_cumulative_message_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_message_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-message-count` |
+| `solace_cache_instance_remote_topics_topic_info_current_byte_count` | `solace.cache_instance.remote.topics.topic_info.current_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/current-byte-count` |
+| `solace_cache_instance_remote_topics_topic_info_cumulative_byte_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-byte-count` |

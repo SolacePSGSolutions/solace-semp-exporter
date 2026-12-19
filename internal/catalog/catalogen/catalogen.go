@@ -121,7 +121,7 @@ func assemble(opts Options) (*catalog.Catalog, error) {
 	for _, in := range inputs {
 		builders[in.platform] = newMetricBuilder(ov, in.platform)
 	}
-	var errs []string
+	var errs []error
 	for _, name := range commandNames(inputs) {
 		var requested, available []*platformInput
 		for _, in := range inputs {
@@ -147,7 +147,7 @@ func assemble(opts Options) (*catalog.Catalog, error) {
 		for _, in := range available {
 			root := in.reply.commands[name]
 			if err := builders[in.platform].command(root, in.reply.branch, in.reply.choice[root]); err != nil {
-				errs = append(errs, err.Error())
+				errs = append(errs, err)
 				failed = true
 			}
 		}
@@ -163,13 +163,17 @@ func assemble(opts Options) (*catalog.Catalog, error) {
 	}
 	for _, in := range inputs {
 		builders[in.platform].keepUnitWords(clashes)
-		errs = append(errs, builders[in.platform].collisions()...)
+		for _, msg := range builders[in.platform].collisions() {
+			errs = append(errs, errors.New(msg))
+		}
 	}
 	if len(errs) == 0 {
-		errs = ov.unused()
+		for _, msg := range ov.unused() {
+			errs = append(errs, errors.New(msg))
+		}
 	}
 	if len(errs) > 0 {
-		return nil, fmt.Errorf("catalog generation failed:\n  %s", strings.Join(errs, "\n  "))
+		return nil, fmt.Errorf("catalog generation failed:\n%w", errors.Join(errs...))
 	}
 	cat.Types = referencedTypes(cat.Commands)
 	return cat, nil

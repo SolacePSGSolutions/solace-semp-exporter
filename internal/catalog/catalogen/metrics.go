@@ -39,10 +39,10 @@ func unitSuffixes() []unitSuffix {
 		{suffix: "-rate-per-minute", unit: "{message}/min", strip: "-per-minute"},
 		{suffix: "-in-bytes", unit: "By"},
 		{suffix: "-bytes", unit: "By"},
-		{suffix: "-in-kb", unit: "KBy"},
-		{suffix: "-in-KB", unit: "KBy"},
+		{suffix: "-in-kb", unit: "KiBy"}, // kibibytes: today's getDiskAlarm multiplies by 1024
+		{suffix: "-in-KB", unit: "KiBy"},
 		{suffix: "-in-mb", unit: "MBy"},
-		{suffix: "-mb", unit: "MBy"},
+		{suffix: "-mb", unit: "MBy"}, // megabytes: today's getGlobalStats multiplies the spool quota by 1,000,000
 		{suffix: "-percentage", unit: "%"},
 		{suffix: "-percent", unit: "%"},
 		{suffix: "-in-seconds", unit: "s"},
@@ -145,6 +145,9 @@ func newMetricBuilder(ov *overrides, p catalog.Platform) *metricBuilder {
 // alternative; choice says the root's content is a choice, so a container branch owns its own info metric.
 func (b *metricBuilder) command(root *catalog.ReplyNode, branch map[*catalog.ReplyNode]int, choice bool) error {
 	b.applyConsts(root)
+	if err := b.siblingLeaves(root); err != nil {
+		return err
+	}
 	textOnly := map[int]bool{}
 	for _, c := range root.Children {
 		if _, seen := textOnly[branch[c]]; !seen {
@@ -157,6 +160,9 @@ func (b *metricBuilder) command(root *catalog.ReplyNode, branch map[*catalog.Rep
 	ctx := b.enter(root, walkCtx{})
 	rootOwner := &owner{node: root, labels: ctx.labels, consts: ctx.consts, own: len(root.Labels) > 0}
 	for _, c := range root.Children {
+		if b.labelLeaf[c] {
+			continue
+		}
 		cctx := ctx
 		if textOnly[branch[c]] {
 			cctx.info, cctx.owner = true, rootOwner
@@ -206,6 +212,9 @@ func (b *metricBuilder) visit(n *catalog.ReplyNode, ctx walkCtx) error {
 	if n.Leaf != "" {
 		return b.leaf(n, ctx)
 	}
+	if err := b.siblingLeaves(n); err != nil {
+		return err
+	}
 	var own *owner
 	if ctx.info && (n.Row || ctx.branchOwner) {
 		own = &owner{node: n, labels: ctx.labels, consts: ctx.consts, own: len(n.Labels) > 0}
@@ -242,8 +251,16 @@ func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 			key, heuristic = &catalog.Label{Name: name, Role: catalog.KeyLabel, From: []string{src}}, true
 		}
 	}
+	var siblings []catalog.Label
+	for _, e := range b.ov.siblings {
+		if matchPath(e.path, p) {
+			b.ov.use(e.entry)
+			siblings = append(siblings, catalog.Label{Name: e.label, Role: catalog.SiblingLabel, From: e.leaves})
+		}
+	}
+	hasVPN := slices.ContainsFunc(siblings, func(l catalog.Label) bool { return l.Name == vpnLabel })
 	var scope []string
-	if !slices.Contains(ctx.labels, vpnLabel) && (key == nil || key.Name != vpnLabel) {
+	if !slices.Contains(ctx.labels, vpnLabel) && (key == nil || key.Name != vpnLabel) && !hasVPN {
 		scope = scopeSources(n)
 	}
 	if heuristic && len(scope) > 0 && key.From[0] == scope[0] {
@@ -253,6 +270,7 @@ func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 	if key != nil {
 		labels = append(labels, *key)
 	}
+	labels = append(labels, siblings...)
 	if len(scope) > 0 {
 		labels = append(labels, catalog.Label{Name: vpnLabel, Role: catalog.ScopeLabel, From: scope})
 	}
@@ -266,7 +284,7 @@ func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 		}
 		labels = append(labels, catalog.Label{Name: e.label, Role: catalog.AttrLabel, From: e.leaves})
 	}
-	if key == nil && len(scope) == 0 && !singleton && !ctx.info && b.hasMetricLeaf(n) {
+	if key == nil && len(siblings) == 0 && len(scope) == 0 && !singleton && !ctx.info && b.hasMetricLeaf(n) {
 		return fmt.Errorf("reply row %s (%s) has no key label: add \"key %s <label> <leaf>\" or \"singleton %s\" to %s; its leaves: %s",
 			p, b.platform, p, p, labelsFile, strings.Join(leafNames(n), ", "))
 	}
@@ -312,9 +330,48 @@ func (b *metricBuilder) singleton(p string) bool {
 	return false
 }
 
+// siblingLeaves runs before n's children are visited. It marks the leaves of n that sibling directives take row
+// labels from, so they are neither metrics nor info text, and checks that each precedes the row it scopes. It fails
+// when n repeats a text leaf beside rows with metrics and no directive names that leaf: in a repeated group such as
+// vpn-name, rows, vpn-name, rows, ... the rows would lose the value they belong to.
+func (b *metricBuilder) siblingLeaves(n *catalog.ReplyNode) error {
+	for i, c := range n.Children {
+		if !c.Row || c.Leaf != "" {
+			continue
+		}
+		for _, e := range b.ov.siblings {
+			if !matchPath(e.path, c.Path()) {
+				continue
+			}
+			j := slices.IndexFunc(n.Children, func(s *catalog.ReplyNode) bool { return s.Name == e.leaves[0] })
+			if j < 0 || n.Children[j].Leaf == "" || j > i {
+				return fmt.Errorf("%s: sibling %s: %s is not a leaf declared before %s in %s (%s); its leaves: %s",
+					e.where(), e.label, e.leaves[0], c.Name, n.Path(), b.platform, strings.Join(leafNames(n), ", "))
+			}
+			b.labelLeaf[n.Children[j]] = true
+		}
+	}
+	var texts, rows []string
+	for _, c := range n.Children {
+		switch {
+		case c.Row && c.Leaf == catalog.Text && !b.labelLeaf[c]:
+			texts = append(texts, c.Name)
+		case c.Row && c.Leaf == "" && b.hasMetricLeaf(c):
+			rows = append(rows, c.Name)
+		}
+	}
+	if len(texts) > 0 && len(rows) > 0 {
+		return fmt.Errorf("reply element %s (%s) repeats the text leaf %s beside the rows %s, which cannot be told apart without it: add \"sibling %s/<row> <label> %s\" to %s for each row",
+			n.Path(), b.platform, strings.Join(texts, ", "), strings.Join(rows, ", "), n.Path(), texts[0], labelsFile)
+	}
+	return nil
+}
+
 // heuristicKey picks a row's key leaf: name, <row>-name, <row>, <word>-name for a word of the row name (last word
-// first); then index, number, id, <word>-id, <word>-number, <word>-index; then the only text leaf ending in -name
-// that is not a VPN leaf. Name-like keys give the label <row>_name, identifiers <row>_<last word of the leaf>.
+// first); then index, number, id, <row>-id, <row>-number, <row>-index, <word>-id, <word>-number, <word>-index; then
+// a bare word of the row name (topic for topic-info). Name-like keys give the label <row>_name, identifiers
+// <row>_<last word of the leaf>, bare words the word itself. Anything else, such as a lone other leaf ending in
+// -name, is left to labels.txt.
 func heuristicKey(n *catalog.ReplyNode) (source, label string) {
 	leaves := map[string]bool{}
 	for _, c := range n.Children {
@@ -324,10 +381,12 @@ func heuristicKey(n *catalog.ReplyNode) (source, label string) {
 	}
 	row, words := labelSafe(n.Name), strings.Split(n.Name, "-")
 	nameLike := []string{"name", n.Name + "-name", n.Name}
-	idLike := []string{"index", "number", "id"}
+	idLike := []string{"index", "number", "id", n.Name + "-id", n.Name + "-number", n.Name + "-index"}
+	var bare []string
 	for i := len(words) - 1; i >= 0; i-- {
 		nameLike = append(nameLike, words[i]+"-name")
 		idLike = append(idLike, words[i]+"-id", words[i]+"-number", words[i]+"-index")
+		bare = append(bare, words[i])
 	}
 	for _, c := range nameLike {
 		if leaves[c] {
@@ -339,14 +398,10 @@ func heuristicKey(n *catalog.ReplyNode) (source, label string) {
 			return c, row + "_" + c[strings.LastIndex(c, "-")+1:]
 		}
 	}
-	var names []string
-	for _, c := range n.Children {
-		if c.Leaf == catalog.Text && !c.Row && strings.HasSuffix(c.Name, "-name") && !slices.Contains(vpnLeafNames(), c.Name) {
-			names = append(names, c.Name)
+	for _, c := range bare {
+		if leaves[c] {
+			return c, labelSafe(c)
 		}
-	}
-	if len(names) == 1 {
-		return names[0], row + "_name"
 	}
 	return "", ""
 }
@@ -560,8 +615,12 @@ func (b *metricBuilder) finishOwner(o *owner) error {
 		return nil
 	}
 	p := o.node.Path()
-	m := &catalog.Metric{Path: p, OTLPName: otlpName(b.nameSegments(o.node)) + "." + infoSuffix, Kind: catalog.Gauge,
-		Info: true, Labels: slices.Clone(o.labels), Text: o.text}
+	name := otlpName(b.nameSegments(o.node))
+	if !endsInInfo(name) {
+		name += "." + infoSuffix
+	}
+	m := &catalog.Metric{Path: p, OTLPName: name, Kind: catalog.Gauge, Info: true, Labels: slices.Clone(o.labels),
+		Text: o.text}
 	for _, t := range o.text {
 		m.Labels = append(m.Labels, t.Name)
 	}
@@ -571,6 +630,12 @@ func (b *metricBuilder) finishOwner(o *owner) error {
 	}
 	o.node.Info = m
 	return b.record(m, o.consts, named)
+}
+
+// endsInInfo reports whether the last word of an OTLP name is info (solace.kerberos.info, solace.x.topic_info).
+func endsInInfo(name string) bool {
+	words := strings.FieldsFunc(name, func(r rune) bool { return r == '.' || r == '_' })
+	return len(words) > 0 && words[len(words)-1] == infoSuffix
 }
 
 // record derives the Prometheus name, checks the label set and keeps the metric for the collision check.

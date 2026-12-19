@@ -9,6 +9,8 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+
+	"solace_semp_exporter/internal/catalog"
 )
 
 // xnode is one element of a parsed XSD document.
@@ -155,12 +157,8 @@ func occurs(x *xnode) (lo, hi int, err error) {
 	return lo, hi, nil
 }
 
-// repeats reports whether a particle may occur more than once.
-func repeats(x *xnode) bool {
-	v := x.attr("maxOccurs")
-	if v == "unbounded" {
-		return true
-	}
-	n, err := strconv.Atoi(v)
-	return err == nil && n > 1
+// repeats reports whether a particle may occur more than once; a malformed minOccurs or maxOccurs is an error.
+func repeats(x *xnode) (bool, error) {
+	_, hi, err := occurs(x)
+	return hi == catalog.Unbounded || hi > 1, err
 }

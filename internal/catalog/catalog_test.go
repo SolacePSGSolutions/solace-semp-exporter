@@ -30,6 +30,20 @@ func TestPromName(t *testing.T) {
 		{"solace.x", "By/{x}", Gauge, "solace_x_bytes"},
 		{"solace.x", "By/", Gauge, "solace_x_bytes"},
 		{"seconds", "s", Gauge, "seconds"},
+		// Upstream otlptranslator cases: unit words found as any token, every total token, collapsed separators.
+		{"solace.x.bytes_sent", "By", Gauge, "solace_x_bytes_sent"},
+		{"solace.x.total_rx", "", Counter, "solace_x_rx_total"},
+		{"solace.x.total_total", "By", Counter, "solace_x_bytes_total"},
+		{"solace.x__y", "", Gauge, "solace_x_y"},
+		{"solace.x.ratio_used", "1", Gauge, "solace_x_used_ratio"},
+		{"solace.x", "kBy", Gauge, "solace_x_kilobytes"},
+		{"solace.x.per_second", "1/s", Gauge, "solace_x_per_second_per_second"},
+		{"solace.x", "{a}", Gauge, "solace_x"},
+		{"solace.x.seconds_total", "s", Counter, "solace_x_seconds_total"},
+		{"solace.x", "m/m", Gauge, "solace_x_meters_per_minute"},
+		{"solace.x.rate", "By/s", Counter, "solace_x_rate_bytes_per_second_total"},
+		{"1x", "", Gauge, "_1x"},
+		{"solace.x", "/s", Gauge, "solace_x_per_second"},
 	}
 	for _, tt := range tests {
 		if got := PromName(tt.otlp, tt.unit, tt.kind); got != tt.want {
@@ -74,6 +88,10 @@ func TestValidUnit(t *testing.T) {
 		{"{message}/m", true},
 		{"By/furlong", false},
 		{"x/s", false},
+		{"By/{x}", true},
+		{"By/MBy", true},
+		{"kBy", true},
+		{"m/m", true},
 	}
 	for _, tt := range tests {
 		if got := ValidUnit(tt.unit); got != tt.want {
@@ -209,6 +227,24 @@ func TestParseErrors(t *testing.T) {
 			"node 1 has depth 0 after depth 0"},
 		{"depth jump", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c"},{"d":2,"name":"d"}]}`),
 			"node 1 has depth 2 after depth 0"},
+		{"unknown command policy", strings.Replace(cmd("both", okGrammar, okReply), `"platform":"both","grammars"`,
+			`"platform":"both","policy":{"class":"maybe"},"grammars"`, 1), `command c: unknown policy class "maybe"`},
+		{"command policy without class", strings.Replace(cmd("both", okGrammar, okReply), `"platform":"both","grammars"`,
+			`"platform":"both","policy":{"target":"c"},"grammars"`, 1), `policy without a class (target "c")`},
+		{"unknown excluded policy", `{"format":1,"excluded":[{"name":"x","platform":"both","policy":{"class":"open-ish"}}]}`,
+			`excluded command x: unknown policy class "open-ish"`},
+		{"unknown node kind", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"group","name":"g"}]}`, okReply),
+			`element g has unknown kind "group"`},
+		{"unknown element policy", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","policy":{"class":"x"}}]}`, okReply),
+			`element k: unknown policy class "x"`},
+		{"unknown leaf kind", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c"},{"d":1,"name":"l","leaf":"blob"}]}`),
+			`element l has unknown leaf kind "blob"`},
+		{"unknown label role", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c","labels":[{"name":"x","role":"guess"}]}]}`),
+			`element c: label x has unknown role "guess"`},
+		{"unknown metric kind", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c","leaf":"number","metric":{"otlp":"solace.c","prom":"solace_c","kind":"summary"}}]}`),
+			`element c: metric solace.c has unknown kind "summary"`},
+		{"unknown text label role", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c","info":{"otlp":"solace.c","prom":"solace_c","kind":"gauge","text":[{"name":"t","role":"x"}]}}]}`),
+			`element c: info: metric solace.c: label t has unknown role "x"`},
 	}
 	for _, tt := range tests {
 		_, err := Parse([]byte(tt.data))

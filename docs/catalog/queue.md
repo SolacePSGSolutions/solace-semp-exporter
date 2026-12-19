@@ -24,19 +24,19 @@ queue
         sequence
           messages  [gated]
           choice?
-            oldest
-            newest
+            oldest  [gated]
+            newest  [gated]
           choice?
             sequence
-              msg-id <MESSAGE_ID_PARAM>
+              msg-id <MESSAGE_ID_PARAM>  [gated]
             sequence
-              replication-group-msg-id <REPL_GROUP_MSG_ID_PARAM>
+              replication-group-msg-id <REPL_GROUP_MSG_ID_PARAM>  [gated]
             sequence
-              priority <JMS_PRIORITY_PARAM>
+              priority <JMS_PRIORITY_PARAM>  [gated]
         sequence
           subscriptions  [gated]
           sequence?
-            topic <TOPIC_SMF_PARAM>
+            topic <TOPIC_SMF_PARAM>  [gated]
         rates
         sort-by-messages-spooled
         sort-by-unacked-messages-spooled
@@ -80,10 +80,10 @@ queue
 |---|---|---|---|---|
 | `name` | `qendpt_NameQueueAllowWildcards_param` | `xs:string` | length 1..200 | open |
 | `vpn-name` | `msgSvc_Name_param` | `xs:string` | length 1..32 | open |
-| `msg-id` | `MESSAGE_ID_PARAM` | `xs:unsignedLong` | range 1..18446744073709551615 | open |
-| `replication-group-msg-id` | `REPL_GROUP_MSG_ID_PARAM` | `xs:string` | length 41..41; pattern `` ^(?:rmid1:[0-9a-fA-F]{5}-[0-9a-fA-F]{11}-[0-9a-fA-F]{8}-[0-9a-fA-F]{8})$ `` | open |
-| `priority` | `JMS_PRIORITY_PARAM` | `xs:int` | range 0..9 | open |
-| `topic` | `TOPIC_SMF_PARAM` | `xs:string` | length 1..250 | open |
+| `msg-id` | `MESSAGE_ID_PARAM` | `xs:unsignedLong` | range 1..18446744073709551615 | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `replication-group-msg-id` | `REPL_GROUP_MSG_ID_PARAM` | `xs:string` | length 41..41; pattern `` ^(?:rmid1:[0-9a-fA-F]{5}-[0-9a-fA-F]{11}-[0-9a-fA-F]{8}-[0-9a-fA-F]{8})$ `` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `priority` | `JMS_PRIORITY_PARAM` | `xs:int` | range 0..9 | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `topic` | `TOPIC_SMF_PARAM` | `xs:string` | length 1..250 | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `dmq-filter` | `qendpt_NameQueueAllowWildcards_param` | `xs:string` | length 1..200 | open |
 | `flow-id` | `WILDCARD_FLOW_ID_PARAM` | `xs:string` | length 1..10 | open |
 | `queue-name-index-param` | `qendpt_NameQueue_param` | `xs:string` | length 1..200; pattern `` ^(?:[^*?'<>&;]+)$ `` | blocked (`*:*-index-param`: paging cursor: the engine follows more-cookies) |
@@ -98,8 +98,10 @@ queue
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
 | `following` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `messages` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `newest` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
 | `no-question-mark-wildcard` | blocked (`*:no-question-mark-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-wildcard` | blocked (`*:no-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
+| `oldest` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
 | `subscriptions` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 
 ## Metrics (software and appliance)
@@ -188,16 +190,16 @@ queue
 | `solace_queue_stats_message_spool_stats_destination_group_error` | `solace.queue.stats.message_spool_stats.destination_group_error` | `-` | gauge | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/destination-group-error` |
 | `solace_queue_stats_message_spool_stats_low_priority_msg_congestion_discard` | `solace.queue.stats.message_spool_stats.low_priority_msg_congestion_discard` | `-` | gauge | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/low-priority-msg-congestion-discard` |
 | `solace_queue_stats_message_spool_stats_xa_transaction_not_supported` | `solace.queue.stats.message_spool_stats.xa_transaction_not_supported` | `-` | gauge | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/xa-transaction-not-supported` |
-| `solace_queue_stats_message_spool_stats_total_deleted_messages_total` | `solace.queue.stats.message_spool_stats.total_deleted_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-deleted-messages` |
-| `solace_queue_stats_message_spool_stats_total_ttl_expired_discard_messages_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_discard_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages` |
-| `solace_queue_stats_message_spool_stats_total_ttl_expired_to_dmq_messages_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_to_dmq_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages` |
-| `solace_queue_stats_message_spool_stats_total_ttl_expired_to_dmq_failures_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_to_dmq_failures` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures` |
+| `solace_queue_stats_message_spool_stats_deleted_messages_total` | `solace.queue.stats.message_spool_stats.total_deleted_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-deleted-messages` |
+| `solace_queue_stats_message_spool_stats_ttl_expired_discard_messages_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_discard_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages` |
+| `solace_queue_stats_message_spool_stats_ttl_expired_to_dmq_messages_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_to_dmq_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages` |
+| `solace_queue_stats_message_spool_stats_ttl_expired_to_dmq_failures_total` | `solace.queue.stats.message_spool_stats.total_ttl_expired_to_dmq_failures` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures` |
 | `solace_queue_stats_message_spool_stats_max_redelivery_exceeded_discard_messages_total` | `solace.queue.stats.message_spool_stats.max_redelivery_exceeded_discard_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-discard-messages` |
 | `solace_queue_stats_message_spool_stats_max_redelivery_exceeded_to_dmq_messages_total` | `solace.queue.stats.message_spool_stats.max_redelivery_exceeded_to_dmq_messages` | `{message}` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages` |
 | `solace_queue_stats_message_spool_stats_max_redelivery_exceeded_to_dmq_failures_total` | `solace.queue.stats.message_spool_stats.max_redelivery_exceeded_to_dmq_failures` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures` |
 | `solace_queue_stats_message_spool_stats_total_ttl_exceeded_discard_messages` | `solace.queue.stats.message_spool_stats.total_ttl_exceeded_discard_messages` | `{message}` | gauge | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-exceeded-discard-messages` |
-| `solace_queue_stats_message_spool_stats_total_bytes_spooled_total` | `solace.queue.stats.message_spool_stats.total_bytes_spooled` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-bytes-spooled` |
-| `solace_queue_stats_message_spool_stats_total_messages_spooled_total` | `solace.queue.stats.message_spool_stats.total_messages_spooled` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-messages-spooled` |
+| `solace_queue_stats_message_spool_stats_bytes_spooled_total` | `solace.queue.stats.message_spool_stats.total_bytes_spooled` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-bytes-spooled` |
+| `solace_queue_stats_message_spool_stats_messages_spooled_total` | `solace.queue.stats.message_spool_stats.total_messages_spooled` | `-` | counter | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/total-messages-spooled` |
 | `solace_queue_stats_message_spool_stats_priority_bytes_spooled` | `solace.queue.stats.message_spool_stats.priority.bytes_spooled` | `-` | gauge | `queue_name`, `vpn_name`, `priority_level` | `queue/queues/queue/stats/message-spool-stats/priorities/priority/bytes-spooled` |
 | `solace_queue_stats_message_spool_stats_priority_messages_spooled` | `solace.queue.stats.message_spool_stats.priority.messages_spooled` | `-` | gauge | `queue_name`, `vpn_name`, `priority_level` | `queue/queues/queue/stats/message-spool-stats/priorities/priority/messages-spooled` |
 | `solace_queue_stats_message_spool_stats_ingress_selector_stats_last_message_id_examined` | `solace.queue.stats.message_spool_stats.ingress_selector_stats.last_message_id_examined` | `-` | gauge | `queue_name`, `vpn_name` | `queue/queues/queue/stats/message-spool-stats/ingress-selector-stats/last-message-id-examined` |

@@ -43,4 +43,4 @@ sequenced-topic
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_sequenced_topic_info` | `solace.sequenced_topic.info` | `-` | info | `vpn_name`, `topic` | `sequenced-topic/sequenced-topics/sequenced-topic` |
+| `solace_sequenced_topic_info` | `solace.sequenced_topic.info` | `-` | info | `topic`, `vpn_name` | `sequenced-topic/sequenced-topics/sequenced-topic` |

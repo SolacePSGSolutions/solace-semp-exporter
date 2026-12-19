@@ -24,9 +24,9 @@ config-sync
       sequence?
         following  [blocked]
         choice
-          router-table
-          message-vpn-table
-        table-name <msgSvc_NameAdmin_param>
+          router-table  [blocked]
+          message-vpn-table  [blocked]
+        table-name <msgSvc_NameAdmin_param>  [blocked]
       sequence?
         count  [blocked]
         num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -35,13 +35,15 @@ config-sync
 | Parameter | Type | Base | Constraints | Policy |
 |---|---|---|---|---|
 | `vpn-name` | `msgSvc_Name_param` | `xs:string` | length 1..32 | open |
-| `table-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | open |
+| `table-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
 
 | Keyword | Policy |
 |---|---|
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
 | `following` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `message-vpn-table` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `router-table` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 
 ## Metrics (software)
 
@@ -55,7 +57,7 @@ config-sync
 | `solace_config_sync_status_authentication_client_certificate_server_certificate_configured` | `solace.config_sync.status.authentication.client_certificate.server_certificate_configured` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/server-certificate-configured` |
 | `solace_config_sync_status_client_profile_tcp_mss` | `solace.config_sync.status.client_profile.tcp.mss` | `-` | gauge | - | `config-sync/status/client-profile/tcp/mss` |
 | `solace_config_sync_status_client_profile_tcp_initial_congestion_window` | `solace.config_sync.status.client_profile.tcp.initial_congestion_window` | `-` | gauge | - | `config-sync/status/client-profile/tcp/initial-congestion-window` |
-| `solace_config_sync_status_client_profile_tcp_maximum_tcp_window_size_kilobytes` | `solace.config_sync.status.client_profile.tcp.maximum_tcp_window_size` | `KBy` | gauge | - | `config-sync/status/client-profile/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_config_sync_status_client_profile_tcp_maximum_tcp_window_size_kibibytes` | `solace.config_sync.status.client_profile.tcp.maximum_tcp_window_size` | `KiBy` | gauge | - | `config-sync/status/client-profile/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_count` | `solace.config_sync.status.client_profile.tcp.keepalive.count` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/count` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_idle` | `solace.config_sync.status.client_profile.tcp.keepalive.idle` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/idle` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_interval` | `solace.config_sync.status.client_profile.tcp.keepalive.interval` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/interval` |
@@ -79,7 +81,7 @@ config-sync
 | `solace_config_sync_status_authentication_client_certificate_server_certificate_configured` | `solace.config_sync.status.authentication.client_certificate.server_certificate_configured` | `-` | gauge | - | `config-sync/status/authentication/client-certificate/server-certificate-configured` |
 | `solace_config_sync_status_client_profile_tcp_mss` | `solace.config_sync.status.client_profile.tcp.mss` | `-` | gauge | - | `config-sync/status/client-profile/tcp/mss` |
 | `solace_config_sync_status_client_profile_tcp_initial_congestion_window` | `solace.config_sync.status.client_profile.tcp.initial_congestion_window` | `-` | gauge | - | `config-sync/status/client-profile/tcp/initial-congestion-window` |
-| `solace_config_sync_status_client_profile_tcp_maximum_tcp_window_size_kilobytes` | `solace.config_sync.status.client_profile.tcp.maximum_tcp_window_size` | `KBy` | gauge | - | `config-sync/status/client-profile/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_config_sync_status_client_profile_tcp_maximum_tcp_window_size_kibibytes` | `solace.config_sync.status.client_profile.tcp.maximum_tcp_window_size` | `KiBy` | gauge | - | `config-sync/status/client-profile/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_count` | `solace.config_sync.status.client_profile.tcp.keepalive.count` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/count` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_idle` | `solace.config_sync.status.client_profile.tcp.keepalive.idle` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/idle` |
 | `solace_config_sync_status_client_profile_tcp_keepalive_interval` | `solace.config_sync.status.client_profile.tcp.keepalive.interval` | `-` | gauge | - | `config-sync/status/client-profile/tcp/keepalive/interval` |

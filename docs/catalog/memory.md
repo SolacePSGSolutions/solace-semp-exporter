@@ -16,23 +16,23 @@ memory
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_memory_physical_memory_memory_info_total_kilobytes` | `solace.memory.physical_memory.memory_info.total` | `KBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/total-in-kb` |
-| `solace_memory_physical_memory_memory_info_used_kilobytes` | `solace.memory.physical_memory.memory_info.used` | `KBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/used-in-kb` |
-| `solace_memory_physical_memory_memory_info_free_kilobytes` | `solace.memory.physical_memory.memory_info.free` | `KBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/free-in-kb` |
-| `solace_memory_physical_memory_memory_info_buffers_kilobytes` | `solace.memory.physical_memory.memory_info.buffers` | `KBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/buffers-in-kb` |
-| `solace_memory_physical_memory_memory_info_cached_kilobytes` | `solace.memory.physical_memory.memory_info.cached` | `KBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/cached-in-kb` |
-| `solace_memory_subscriptions_memory_memory_info_total_kilobytes` | `solace.memory.subscriptions_memory.memory_info.total` | `KBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/total-in-kb` |
-| `solace_memory_subscriptions_memory_memory_info_used_kilobytes` | `solace.memory.subscriptions_memory.memory_info.used` | `KBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/used-in-kb` |
-| `solace_memory_subscriptions_memory_memory_info_free_kilobytes` | `solace.memory.subscriptions_memory.memory_info.free` | `KBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/free-in-kb` |
-| `solace_memory_subscriptions_memory_memory_info_buffers_kilobytes` | `solace.memory.subscriptions_memory.memory_info.buffers` | `KBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/buffers-in-kb` |
-| `solace_memory_subscriptions_memory_memory_info_cached_kilobytes` | `solace.memory.subscriptions_memory.memory_info.cached` | `KBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/cached-in-kb` |
+| `solace_memory_physical_memory_memory_info_total_kibibytes` | `solace.memory.physical_memory.memory_info.total` | `KiBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/total-in-kb` |
+| `solace_memory_physical_memory_memory_info_used_kibibytes` | `solace.memory.physical_memory.memory_info.used` | `KiBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/used-in-kb` |
+| `solace_memory_physical_memory_memory_info_free_kibibytes` | `solace.memory.physical_memory.memory_info.free` | `KiBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/free-in-kb` |
+| `solace_memory_physical_memory_memory_info_buffers_kibibytes` | `solace.memory.physical_memory.memory_info.buffers` | `KiBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/buffers-in-kb` |
+| `solace_memory_physical_memory_memory_info_cached_kibibytes` | `solace.memory.physical_memory.memory_info.cached` | `KiBy` | gauge | `memory_type` | `memory/physical-memory/memory-info/cached-in-kb` |
+| `solace_memory_subscriptions_memory_memory_info_total_kibibytes` | `solace.memory.subscriptions_memory.memory_info.total` | `KiBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/total-in-kb` |
+| `solace_memory_subscriptions_memory_memory_info_used_kibibytes` | `solace.memory.subscriptions_memory.memory_info.used` | `KiBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/used-in-kb` |
+| `solace_memory_subscriptions_memory_memory_info_free_kibibytes` | `solace.memory.subscriptions_memory.memory_info.free` | `KiBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/free-in-kb` |
+| `solace_memory_subscriptions_memory_memory_info_buffers_kibibytes` | `solace.memory.subscriptions_memory.memory_info.buffers` | `KiBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/buffers-in-kb` |
+| `solace_memory_subscriptions_memory_memory_info_cached_kibibytes` | `solace.memory.subscriptions_memory.memory_info.cached` | `KiBy` | gauge | `memory_type` | `memory/subscriptions-memory/memory-info/cached-in-kb` |
 | `solace_memory_ipc_buffers_buffer_info_buffer_size_bytes` | `solace.memory.ipc_buffers.buffer_info.buffer_size` | `By` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/buffer-size-in-bytes` |
 | `solace_memory_ipc_buffers_buffer_info_total_buffers` | `solace.memory.ipc_buffers.buffer_info.total_buffers` | `-` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/total-buffers` |
 | `solace_memory_ipc_buffers_buffer_info_used_buffers` | `solace.memory.ipc_buffers.buffer_info.used_buffers` | `-` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/used-buffers` |
 | `solace_memory_ipc_buffers_buffer_info_free_buffers` | `solace.memory.ipc_buffers.buffer_info.free_buffers` | `-` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/free-buffers` |
-| `solace_memory_ipc_buffers_buffer_info_total_memory_kilobytes` | `solace.memory.ipc_buffers.buffer_info.total_memory` | `KBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/total-memory-in-kb` |
-| `solace_memory_ipc_buffers_buffer_info_used_memory_kilobytes` | `solace.memory.ipc_buffers.buffer_info.used_memory` | `KBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/used-memory-in-kb` |
-| `solace_memory_ipc_buffers_buffer_info_free_memory_kilobytes` | `solace.memory.ipc_buffers.buffer_info.free_memory` | `KBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/free-memory-in-kb` |
+| `solace_memory_ipc_buffers_buffer_info_total_memory_kibibytes` | `solace.memory.ipc_buffers.buffer_info.total_memory` | `KiBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/total-memory-in-kb` |
+| `solace_memory_ipc_buffers_buffer_info_used_memory_kibibytes` | `solace.memory.ipc_buffers.buffer_info.used_memory` | `KiBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/used-memory-in-kb` |
+| `solace_memory_ipc_buffers_buffer_info_free_memory_kibibytes` | `solace.memory.ipc_buffers.buffer_info.free_memory` | `KiBy` | gauge | `pool_id` | `memory/ipc-buffers/buffer-info/free-memory-in-kb` |
 | `solace_memory_physical_memory_usage_percent` | `solace.memory.physical_memory_usage` | `%` | gauge | - | `memory/physical-memory-usage-percent` |
 | `solace_memory_subscription_memory_usage_percent` | `solace.memory.subscription_memory_usage` | `%` | gauge | - | `memory/subscription-memory-usage-percent` |
 | `solace_memory_subscriptions_load_factor_percent` | `solace.memory.subscriptions_load_factor` | `%` | gauge | - | `memory/subscriptions-load-factor-percent` |

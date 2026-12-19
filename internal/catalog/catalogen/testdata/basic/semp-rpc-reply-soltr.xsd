@@ -9,7 +9,7 @@
     <xs:restriction base="xs:unsignedLong"/>
   </xs:simpleType>
   <xs:simpleType name="status-type">
-    <xs:restriction base="status-base"/>
+    <xs:restriction base="xs:string"/>
   </xs:simpleType>
   <xs:simpleType name="ip-or-name">
     <xs:union memberTypes="xs:string xs:int"/>
@@ -42,7 +42,6 @@
       <xs:element name="enabled" type="xs:boolean"/>
       <xs:element name="stats" type="detailStatsType" minOccurs="0"/>
     </xs:sequence>
-    <xs:attribute name="type" type="xs:string"/>
   </xs:complexType>
   <xs:element name="rpc-reply">
     <xs:complexType>
@@ -144,6 +143,9 @@
                                       </xs:element>
                                       <xs:choice minOccurs="0" maxOccurs="unbounded">
                                         <xs:element name="spooled" type="xs:int"/>
+                                        <xs:sequence>
+                                          <xs:element name="note" type="xs:string"/>
+                                        </xs:sequence>
                                         <xs:element name="flow">
                                           <xs:complexType>
                                             <xs:sequence>
@@ -152,9 +154,6 @@
                                             </xs:sequence>
                                           </xs:complexType>
                                         </xs:element>
-                                        <xs:sequence>
-                                          <xs:element name="note" type="xs:string"/>
-                                        </xs:sequence>
                                       </xs:choice>
                                       <xs:any minOccurs="0"/>
                                     </xs:sequence>

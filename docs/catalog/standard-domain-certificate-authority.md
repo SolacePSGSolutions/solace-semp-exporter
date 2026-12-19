@@ -42,4 +42,4 @@ standard-domain-certificate-authority
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
-| `solace_standard_domain_certificate_authority_certificate_configured` | `solace.standard_domain_certificate_authority.certificate_configured` | `-` | gauge | `standard_domain_certificate_authority_name` | `standard-domain-certificate-authority/standard-domain-certificate-authority/certificate-configured` |
+| `solace_standard_domain_certificate_authority_certificate_configured` | `solace.standard_domain_certificate_authority.certificate_configured` | `-` | gauge | `ca_name` | `standard-domain-certificate-authority/standard-domain-certificate-authority/certificate-configured` |

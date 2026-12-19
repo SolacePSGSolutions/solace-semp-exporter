@@ -11,3 +11,9 @@ clock/time
 clock/time-rfc3339
 dns/last-refreshed-time
 sequenced-topic/sequenced-topics/sequenced-topic/next-sequence-number
+
+# Free-text log lines: one new series per line.
+syslog/syslog-diagnostic-logs/log-entry
+log/*/log-entry
+log/login/entry/reason
+log/login/entry/detail

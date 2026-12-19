@@ -6,3 +6,4 @@ key       queue/queues/queue/subscriptions/subscription  topic  topic
 attr      queue/queues/queue             owner          info/owner
 singleton **/rates
 singleton version/counts/sample
+sibling   queue/queues/queue/flow        note           note

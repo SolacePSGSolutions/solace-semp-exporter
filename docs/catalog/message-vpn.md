@@ -30,15 +30,15 @@ message-vpn
                 following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
             sequence
               subscriptions  [gated]
-              primary?
-              backup?
-              static?
+              primary?  [gated]
+              backup?  [gated]
+              static?  [gated]
               sequence?
                 following-topic  [blocked]
-                router-id <CONFIG_ROUTER_INDEX_PARAM>
-                topic-ptr <UINT64_PARAM>
-                block-ptr <UINT64_PARAM>
-                topic-index <UINT32_PARAM>
+                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked]
+                topic-ptr <UINT64_PARAM>  [blocked]
+                block-ptr <UINT64_PARAM>  [blocked]
+                topic-index <UINT32_PARAM>  [blocked]
           sequence?
             count  [blocked]
             num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -151,10 +151,10 @@ message-vpn
                 sequence
                   keytab  [gated]
                   sequence?
-                    entry
+                    entry  [gated]
                     sequence?
-                      encryption-type <kerberos_KeytabEncType_param>
-                      key-version-number <kerberos_KeytabKvno_param>
+                      encryption-type <kerberos_KeytabEncType_param>  [gated]
+                      key-version-number <kerberos_KeytabKvno_param>  [gated]
                 sequence
                   remote-broker <kafka_BrokerName_param>
                 sequence
@@ -169,10 +169,10 @@ message-vpn
                 sequence
                   keytab  [gated]
                   sequence?
-                    entry
+                    entry  [gated]
                     sequence?
-                      encryption-type <kerberos_KeytabEncType_param>
-                      key-version-number <kerberos_KeytabKvno_param>
+                      encryption-type <kerberos_KeytabEncType_param>  [gated]
+                      key-version-number <kerberos_KeytabKvno_param>  [gated]
                 sequence
                   remote-broker <kafka_BrokerName_param>
                 sequence
@@ -224,8 +224,8 @@ message-vpn
                 sequence
                   subscriptions  [gated]
                   sequence?
-                    qos
-                    qos-value <MQTT_QOS_PARAM>
+                    qos  [gated]
+                    qos-value <MQTT_QOS_PARAM>  [gated]
                 stats
                 client
                 queue
@@ -352,10 +352,10 @@ message-vpn
 |---|---|---|---|---|
 | `vpn-name` | `msgSvc_Name_param` | `xs:string` | length 1..32 | open |
 | `following-vpn-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
-| `router-id` | `CONFIG_ROUTER_INDEX_PARAM` | `xs:unsignedInt` | range 0..3 | open |
-| `topic-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | open |
-| `block-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | open |
-| `topic-index` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | open |
+| `router-id` | `CONFIG_ROUTER_INDEX_PARAM` | `xs:unsignedInt` | range 0..3 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `topic-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `block-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `topic-index` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
 | `proxy-name` | `proxy_ProxyNameAllowWildcards_param` | `xs:string` | length 0..32 | open |
 | `following-proxy-name` | `proxy_ProxyName_param` | `xs:string` | length 1..32; pattern `` ^(?:[^#*? ]([^*?]*[^*? ])?)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -375,8 +375,8 @@ message-vpn
 | `following-authorization-vpn-name` | `msgSvc_NameAllowZero_param` | `xs:string` | length 0..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-authorization-group-name` | `AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM` | `xs:string` | length 0..256 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `kafka-sender` | `kafka_NameWildcard_param` | `xs:string` | length 1..100 | open |
-| `encryption-type` | `kerberos_KeytabEncType_param` | `xs:int` | range -2147483648..2147483647 | open |
-| `key-version-number` | `kerberos_KeytabKvno_param` | `xs:unsignedInt` | range 0..4294967295 | open |
+| `encryption-type` | `kerberos_KeytabEncType_param` | `xs:int` | range -2147483648..2147483647 | gated (`*:keytab`: shows Kerberos keytab entries; open it with the allow list) |
+| `key-version-number` | `kerberos_KeytabKvno_param` | `xs:unsignedInt` | range 0..4294967295 | gated (`*:keytab`: shows Kerberos keytab entries; open it with the allow list) |
 | `remote-broker` | `kafka_BrokerName_param` | `xs:string` | length 1..255 | open |
 | `kafka-queue-binding` | `kafka_QueueBindingNameWildcard_param` | `xs:string` | length 0..200 | open |
 | `kafka-receiver` | `kafka_NameWildcard_param` | `xs:string` | length 1..100 | open |
@@ -391,7 +391,7 @@ message-vpn
 | `following-realm-name` | `kerberos_RealmName_param` | `xs:string` | length 2..254; pattern `` ^(?:@[^\n\r]+)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `client-id-pattern` | `MQTT_CLIENTID_ALLOW_ZERO_PARAM` | `xs:string` | length 0..128 | open |
 | `owner-pattern` | `MQTT_OWNER_WILDCARD_PARAM` | `xs:string` | length 0..189 | open |
-| `qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | open |
+| `qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `cache-name` | `MQTT_RETAIN_CACHE_WILDCARD_PARAM` | `xs:string` | length 1..64 | open |
 | `following-client-id` | `MQTT_CLIENTID_PARAM` | `xs:string` | length 1..128 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -423,7 +423,9 @@ message-vpn
 
 | Keyword | Policy |
 |---|---|
+| `backup` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
+| `entry` | gated (`*:keytab`: shows Kerberos keytab entries; open it with the allow list) |
 | `following-attribute-filter` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-auto` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-backup` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -438,6 +440,9 @@ message-vpn
 | `no-claim-wildcard` | blocked (`*:no-claim-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-rdp-wildcard` | blocked (`*:no-rdp-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-wildcard` | blocked (`*:no-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
+| `primary` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `qos` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `static` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `subscriptions` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 
 ## Request grammar (appliance)
@@ -464,15 +469,15 @@ message-vpn
                 following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
             sequence
               subscriptions  [gated]
-              primary?
-              backup?
-              static?
+              primary?  [gated]
+              backup?  [gated]
+              static?  [gated]
               sequence?
                 following-topic  [blocked]
-                router-id <CONFIG_ROUTER_INDEX_PARAM>
-                topic-ptr <UINT64_PARAM>
-                block-ptr <UINT64_PARAM>
-                topic-index <UINT32_PARAM>
+                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked]
+                topic-ptr <UINT64_PARAM>  [blocked]
+                block-ptr <UINT64_PARAM>  [blocked]
+                topic-index <UINT32_PARAM>  [blocked]
           sequence?
             count  [blocked]
             num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
@@ -594,8 +599,8 @@ message-vpn
                 sequence
                   subscriptions  [gated]
                   sequence?
-                    qos
-                    qos-value <MQTT_QOS_PARAM>
+                    qos  [gated]
+                    qos-value <MQTT_QOS_PARAM>  [gated]
                 stats
                 client
                 queue
@@ -722,10 +727,10 @@ message-vpn
 |---|---|---|---|---|
 | `vpn-name` | `msgSvc_Name_param` | `xs:string` | length 1..32 | open |
 | `following-vpn-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
-| `router-id` | `CONFIG_ROUTER_INDEX_PARAM` | `xs:unsignedInt` | range 0..3 | open |
-| `topic-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | open |
-| `block-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | open |
-| `topic-index` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | open |
+| `router-id` | `CONFIG_ROUTER_INDEX_PARAM` | `xs:unsignedInt` | range 0..3 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `topic-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `block-ptr` | `UINT64_PARAM` | `xs:unsignedLong` | range 0..18446744073709551615 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
+| `topic-index` | `UINT32_PARAM` | `xs:unsignedInt` | range 0..4294967295 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
 | `proxy-name` | `proxy_ProxyNameAllowWildcards_param` | `xs:string` | length 0..32 | open |
 | `following-proxy-name` | `proxy_ProxyName_param` | `xs:string` | length 1..32; pattern `` ^(?:[^#*? ]([^*?]*[^*? ])?)$ `` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -746,7 +751,7 @@ message-vpn
 | `following-authorization-group-name` | `AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM` | `xs:string` | length 0..256 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `client-id-pattern` | `MQTT_CLIENTID_ALLOW_ZERO_PARAM` | `xs:string` | length 0..128 | open |
 | `owner-pattern` | `MQTT_OWNER_WILDCARD_PARAM` | `xs:string` | length 0..189 | open |
-| `qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | open |
+| `qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `cache-name` | `MQTT_RETAIN_CACHE_WILDCARD_PARAM` | `xs:string` | length 1..64 | open |
 | `following-client-id` | `MQTT_CLIENTID_PARAM` | `xs:string` | length 1..128 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-qos-value` | `MQTT_QOS_PARAM` | `xs:unsignedInt` | range 0..1 | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -778,6 +783,7 @@ message-vpn
 
 | Keyword | Policy |
 |---|---|
+| `backup` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `count` | blocked (`*:count`: paging token: the engine sets count and num-elements) |
 | `following-attribute-filter` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 | `following-auto` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
@@ -792,6 +798,9 @@ message-vpn
 | `no-claim-wildcard` | blocked (`*:no-claim-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-rdp-wildcard` | blocked (`*:no-rdp-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
 | `no-wildcard` | blocked (`*:no-wildcard`: out of support scope: * and ? in a filter always act as wildcards) |
+| `primary` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `qos` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
+| `static` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 | `subscriptions` | gated (`*:subscriptions`: lists subscriptions one series each; open it with the allow list) |
 
 ## Metrics (software)
@@ -903,15 +912,15 @@ message-vpn
 | `solace_message_vpn_vpn_stats_denied_authorization_failed` | `solace.message_vpn.vpn.stats.denied_authorization_failed` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/denied-authorization-failed` |
 | `solace_message_vpn_vpn_stats_denied_client_connect_acl` | `solace.message_vpn.vpn.stats.denied_client_connect_acl` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/denied-client-connect-acl` |
 | `solace_message_vpn_vpn_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_req_received_rate` | `{request}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_vpn_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_vpn_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_vpn_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_req_received_rate` | `{request}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_vpn_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_update_msgs_received` | `solace.message_vpn.vpn.stats.update_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/update-msgs-received` |
 | `solace_message_vpn_vpn_stats_update_msgs_sent` | `solace.message_vpn.vpn.stats.update_msgs_sent` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/update-msgs-sent` |
 | `solace_message_vpn_vpn_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_vpn_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_vpn_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_vpn_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_vpn_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_keepalive_msgs_received` | `solace.message_vpn.vpn.stats.keepalive_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/keepalive-msgs-received` |
 | `solace_message_vpn_vpn_stats_keepalive_msgs_sent` | `solace.message_vpn.vpn.stats.keepalive_msgs_sent` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_vpn_stats_assured_ctrl_msgs_received` | `solace.message_vpn.vpn.stats.assured_ctrl_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/assured-ctrl-msgs-received` |
@@ -1007,7 +1016,7 @@ message-vpn
 | `solace_message_vpn_vpn_stats_ssl_stats_current_egress_ssl_rate_per_second` | `solace.message_vpn.vpn.stats.ssl_stats.current_egress_ssl_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/current-egress-ssl-rate-per-second` |
 | `solace_message_vpn_vpn_stats_ssl_stats_average_ingress_ssl_rate_per_min` | `solace.message_vpn.vpn.stats.ssl_stats.average_ingress_ssl_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/average-ingress-ssl-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_ssl_stats_average_egress_ssl_rate_per_min` | `solace.message_vpn.vpn.stats.ssl_stats.average_egress_ssl_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/average-egress-ssl-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_ingress_discards_total_ingress_discards_total` | `solace.message_vpn.vpn.stats.ingress_discards.total_ingress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/total-ingress-discards` |
+| `solace_message_vpn_vpn_stats_ingress_discards_ingress_discards_total` | `solace.message_vpn.vpn.stats.ingress_discards.total_ingress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/total-ingress-discards` |
 | `solace_message_vpn_vpn_stats_ingress_discards_no_subscription_match` | `solace.message_vpn.vpn.stats.ingress_discards.no_subscription_match` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/no-subscription-match` |
 | `solace_message_vpn_vpn_stats_ingress_discards_topic_parse_error` | `solace.message_vpn.vpn.stats.ingress_discards.topic_parse_error` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/topic-parse-error` |
 | `solace_message_vpn_vpn_stats_ingress_discards_parse_error` | `solace.message_vpn.vpn.stats.ingress_discards.parse_error` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/parse-error` |
@@ -1018,7 +1027,7 @@ message-vpn
 | `solace_message_vpn_vpn_stats_ingress_discards_message_promotion_congestion` | `solace.message_vpn.vpn.stats.ingress_discards.message_promotion_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/message-promotion-congestion` |
 | `solace_message_vpn_vpn_stats_ingress_discards_message_spool_congestion` | `solace.message_vpn.vpn.stats.ingress_discards.message_spool_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/message-spool-congestion` |
 | `solace_message_vpn_vpn_stats_ingress_discards_msg_spool_discards` | `solace.message_vpn.vpn.stats.ingress_discards.msg_spool_discards` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/msg-spool-discards` |
-| `solace_message_vpn_vpn_stats_egress_discards_total_egress_discards_total` | `solace.message_vpn.vpn.stats.egress_discards.total_egress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/egress-discards/total-egress-discards` |
+| `solace_message_vpn_vpn_stats_egress_discards_egress_discards_total` | `solace.message_vpn.vpn.stats.egress_discards.total_egress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/egress-discards/total-egress-discards` |
 | `solace_message_vpn_vpn_stats_egress_discards_transmit_congestion` | `solace.message_vpn.vpn.stats.egress_discards.transmit_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/transmit-congestion` |
 | `solace_message_vpn_vpn_stats_egress_discards_compression_congestion` | `solace.message_vpn.vpn.stats.egress_discards.compression_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/compression-congestion` |
 | `solace_message_vpn_vpn_stats_egress_discards_message_elided` | `solace.message_vpn.vpn.stats.egress_discards.message_elided` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/message-elided` |
@@ -1310,15 +1319,15 @@ message-vpn
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_denied_authorization_failed` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.denied_authorization_failed` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/denied-authorization-failed` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_denied_client_connect_acl` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.denied_client_connect_acl` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/denied-client-connect-acl` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_update_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.update_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/update-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_update_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.update_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/update-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_keepalive_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.keepalive_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/keepalive-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_keepalive_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.keepalive_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_assured_ctrl_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.assured_ctrl_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/assured-ctrl-msgs-received` |
@@ -1723,15 +1732,15 @@ message-vpn
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_denied_authorization_failed` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.denied_authorization_failed` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/denied-authorization-failed` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_denied_client_connect_acl` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.denied_client_connect_acl` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/denied-client-connect-acl` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_update_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.update_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/update-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_update_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.update_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/update-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_keepalive_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.keepalive_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/keepalive-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_keepalive_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.keepalive_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_assured_ctrl_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.assured_ctrl_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/assured-ctrl-msgs-received` |
@@ -2201,7 +2210,7 @@ message-vpn
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_count` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.count` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/count` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_idle` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.idle` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/idle` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_interval` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.interval` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/interval` |
-| `solace_message_vpn_telemetry_profile_receiver_tcp_maximum_tcp_window_size_kilobytes` | `solace.message_vpn.telemetry_profile.receiver.tcp.maximum_tcp_window_size` | `KBy` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_message_vpn_telemetry_profile_receiver_tcp_maximum_tcp_window_size_kibibytes` | `solace.message_vpn.telemetry_profile.receiver.tcp.maximum_tcp_window_size` | `KiBy` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_mss` | `solace.message_vpn.telemetry_profile.receiver.tcp.mss` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/mss` |
 | `solace_message_vpn_telemetry_profile_receiver_max_connections_per_client_username` | `solace.message_vpn.telemetry_profile.receiver.max_connections_per_client_username` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/max-connections-per-client-username` |
 | `solace_message_vpn_telemetry_profile_receiver_event_event_thresholds_set_value` | `solace.message_vpn.telemetry_profile.receiver.event.event_thresholds.set_value` | `-` | gauge | `telemetry_profile_name`, `vpn_name`, `event_thresholds_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/event/event-thresholds/set-value` |
@@ -2293,15 +2302,15 @@ message-vpn
 | `solace_message_vpn_replication_stats_denied_authorization_failed` | `solace.message_vpn.replication.stats.denied_authorization_failed` | `-` | gauge | - | `message-vpn/replication/stats/denied-authorization-failed` |
 | `solace_message_vpn_replication_stats_denied_client_connect_acl` | `solace.message_vpn.replication.stats.denied_client_connect_acl` | `-` | gauge | - | `message-vpn/replication/stats/denied-client-connect-acl` |
 | `solace_message_vpn_replication_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.replication.stats.current_login_req_received_rate` | `{request}/s` | gauge | - | `message-vpn/replication/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_replication_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | - | `message-vpn/replication/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_replication_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | - | `message-vpn/replication/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_replication_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.replication.stats.average_login_req_received_rate` | `{request}/min` | gauge | - | `message-vpn/replication/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_replication_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | - | `message-vpn/replication/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_replication_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | - | `message-vpn/replication/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_replication_stats_update_msgs_received` | `solace.message_vpn.replication.stats.update_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/update-msgs-received` |
 | `solace_message_vpn_replication_stats_update_msgs_sent` | `solace.message_vpn.replication.stats.update_msgs_sent` | `-` | gauge | - | `message-vpn/replication/stats/update-msgs-sent` |
 | `solace_message_vpn_replication_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_replication_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_replication_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_replication_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_replication_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_replication_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_replication_stats_keepalive_msgs_received` | `solace.message_vpn.replication.stats.keepalive_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/keepalive-msgs-received` |
 | `solace_message_vpn_replication_stats_keepalive_msgs_sent` | `solace.message_vpn.replication.stats.keepalive_msgs_sent` | `-` | gauge | - | `message-vpn/replication/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_replication_stats_assured_ctrl_msgs_received` | `solace.message_vpn.replication.stats.assured_ctrl_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/assured-ctrl-msgs-received` |
@@ -2499,14 +2508,14 @@ message-vpn
 | `solace_message_vpn_rest_ssl_server_certificate_validation_max_certificate_chain_depth` | `solace.message_vpn.rest.ssl.server_certificate_validation.max_certificate_chain_depth` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/max-certificate-chain-depth` |
 | `solace_message_vpn_rest_ssl_server_certificate_validation_validate_certificate_date` | `solace.message_vpn.rest.ssl.server_certificate_validation.validate_certificate_date` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/validate-certificate-date` |
 | `solace_message_vpn_rest_ssl_server_certificate_validation_validate_server_name` | `solace.message_vpn.rest.ssl.server_certificate_validation.validate_server_name` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/validate-server-name` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_delivery_points_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_delivery_points_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumers_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumers_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumer_outgoing_connections_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumer_outgoing_connections_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_queue_bindings_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_queue_bindings_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumer_outgoing_connections_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumer_outgoing_connections_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured` |
 | `solace_message_vpn_rest_rest_delivery_point_enabled` | `solace.message_vpn.rest.rest_delivery_point.enabled` | `-` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled` |
 | `solace_message_vpn_rest_rest_delivery_point_operating_status` | `solace.message_vpn.rest.rest_delivery_point.operating_status` | `-` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status` |
 | `solace_message_vpn_rest_rest_delivery_point_last_failure_time_seconds` | `solace.message_vpn.rest.rest_delivery_point.last_failure_time` | `s` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/last-failure-time-seconds` |
@@ -2727,15 +2736,15 @@ message-vpn
 | `solace_message_vpn_vpn_stats_denied_authorization_failed` | `solace.message_vpn.vpn.stats.denied_authorization_failed` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/denied-authorization-failed` |
 | `solace_message_vpn_vpn_stats_denied_client_connect_acl` | `solace.message_vpn.vpn.stats.denied_client_connect_acl` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/denied-client-connect-acl` |
 | `solace_message_vpn_vpn_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_req_received_rate` | `{request}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_vpn_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_vpn_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_vpn_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_req_received_rate` | `{request}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_vpn_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_update_msgs_received` | `solace.message_vpn.vpn.stats.update_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/update-msgs-received` |
 | `solace_message_vpn_vpn_stats_update_msgs_sent` | `solace.message_vpn.vpn.stats.update_msgs_sent` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/update-msgs-sent` |
 | `solace_message_vpn_vpn_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_vpn_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_vpn_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.vpn.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_vpn_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_vpn_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.vpn.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_keepalive_msgs_received` | `solace.message_vpn.vpn.stats.keepalive_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/keepalive-msgs-received` |
 | `solace_message_vpn_vpn_stats_keepalive_msgs_sent` | `solace.message_vpn.vpn.stats.keepalive_msgs_sent` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_vpn_stats_assured_ctrl_msgs_received` | `solace.message_vpn.vpn.stats.assured_ctrl_msgs_received` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/assured-ctrl-msgs-received` |
@@ -2831,7 +2840,7 @@ message-vpn
 | `solace_message_vpn_vpn_stats_ssl_stats_current_egress_ssl_rate_per_second` | `solace.message_vpn.vpn.stats.ssl_stats.current_egress_ssl_rate` | `{message}/s` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/current-egress-ssl-rate-per-second` |
 | `solace_message_vpn_vpn_stats_ssl_stats_average_ingress_ssl_rate_per_min` | `solace.message_vpn.vpn.stats.ssl_stats.average_ingress_ssl_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/average-ingress-ssl-rate-per-minute` |
 | `solace_message_vpn_vpn_stats_ssl_stats_average_egress_ssl_rate_per_min` | `solace.message_vpn.vpn.stats.ssl_stats.average_egress_ssl_rate` | `{message}/min` | gauge | `vpn_name` | `message-vpn/vpn/stats/ssl-stats/average-egress-ssl-rate-per-minute` |
-| `solace_message_vpn_vpn_stats_ingress_discards_total_ingress_discards_total` | `solace.message_vpn.vpn.stats.ingress_discards.total_ingress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/total-ingress-discards` |
+| `solace_message_vpn_vpn_stats_ingress_discards_ingress_discards_total` | `solace.message_vpn.vpn.stats.ingress_discards.total_ingress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/total-ingress-discards` |
 | `solace_message_vpn_vpn_stats_ingress_discards_no_subscription_match` | `solace.message_vpn.vpn.stats.ingress_discards.no_subscription_match` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/no-subscription-match` |
 | `solace_message_vpn_vpn_stats_ingress_discards_topic_parse_error` | `solace.message_vpn.vpn.stats.ingress_discards.topic_parse_error` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/topic-parse-error` |
 | `solace_message_vpn_vpn_stats_ingress_discards_parse_error` | `solace.message_vpn.vpn.stats.ingress_discards.parse_error` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/parse-error` |
@@ -2842,7 +2851,7 @@ message-vpn
 | `solace_message_vpn_vpn_stats_ingress_discards_message_promotion_congestion` | `solace.message_vpn.vpn.stats.ingress_discards.message_promotion_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/message-promotion-congestion` |
 | `solace_message_vpn_vpn_stats_ingress_discards_message_spool_congestion` | `solace.message_vpn.vpn.stats.ingress_discards.message_spool_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/message-spool-congestion` |
 | `solace_message_vpn_vpn_stats_ingress_discards_msg_spool_discards` | `solace.message_vpn.vpn.stats.ingress_discards.msg_spool_discards` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/msg-spool-discards` |
-| `solace_message_vpn_vpn_stats_egress_discards_total_egress_discards_total` | `solace.message_vpn.vpn.stats.egress_discards.total_egress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/egress-discards/total-egress-discards` |
+| `solace_message_vpn_vpn_stats_egress_discards_egress_discards_total` | `solace.message_vpn.vpn.stats.egress_discards.total_egress_discards` | `-` | counter | `vpn_name` | `message-vpn/vpn/stats/egress-discards/total-egress-discards` |
 | `solace_message_vpn_vpn_stats_egress_discards_transmit_congestion` | `solace.message_vpn.vpn.stats.egress_discards.transmit_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/transmit-congestion` |
 | `solace_message_vpn_vpn_stats_egress_discards_compression_congestion` | `solace.message_vpn.vpn.stats.egress_discards.compression_congestion` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/compression-congestion` |
 | `solace_message_vpn_vpn_stats_egress_discards_message_elided` | `solace.message_vpn.vpn.stats.egress_discards.message_elided` | `-` | gauge | `vpn_name` | `message-vpn/vpn/stats/egress-discards/message-elided` |
@@ -3041,15 +3050,15 @@ message-vpn
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_denied_authorization_failed` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.denied_authorization_failed` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/denied-authorization-failed` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_denied_client_connect_acl` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.denied_client_connect_acl` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/denied-client-connect-acl` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_update_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.update_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/update-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_update_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.update_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/update-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_keepalive_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.keepalive_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/keepalive-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_keepalive_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.keepalive_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_info_stats_assured_ctrl_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_info.stats.assured_ctrl_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/stats/assured-ctrl-msgs-received` |
@@ -3454,15 +3463,15 @@ message-vpn
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_denied_authorization_failed` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.denied_authorization_failed` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/denied-authorization-failed` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_denied_client_connect_acl` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.denied_client_connect_acl` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/denied-client-connect-acl` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_update_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.update_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/update-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_update_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.update_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/update-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_keepalive_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.keepalive_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/keepalive-msgs-received` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_keepalive_msgs_sent` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.keepalive_msgs_sent` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_mqtt_mqtt_session_client_connections_info_stats_assured_ctrl_msgs_received` | `solace.message_vpn.mqtt.mqtt_session.client_connections_info.stats.assured_ctrl_msgs_received` | `-` | gauge | `client_id`, `vpn_name`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/stats/assured-ctrl-msgs-received` |
@@ -3932,7 +3941,7 @@ message-vpn
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_count` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.count` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/count` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_idle` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.idle` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/idle` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_keepalive_interval` | `solace.message_vpn.telemetry_profile.receiver.tcp.keepalive.interval` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/keepalive/interval` |
-| `solace_message_vpn_telemetry_profile_receiver_tcp_maximum_tcp_window_size_kilobytes` | `solace.message_vpn.telemetry_profile.receiver.tcp.maximum_tcp_window_size` | `KBy` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/maximum-tcp-window-size-in-KB` |
+| `solace_message_vpn_telemetry_profile_receiver_tcp_maximum_tcp_window_size_kibibytes` | `solace.message_vpn.telemetry_profile.receiver.tcp.maximum_tcp_window_size` | `KiBy` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/maximum-tcp-window-size-in-KB` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_mss` | `solace.message_vpn.telemetry_profile.receiver.tcp.mss` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/mss` |
 | `solace_message_vpn_telemetry_profile_receiver_tcp_slow_start_after_idle` | `solace.message_vpn.telemetry_profile.receiver.tcp.slow_start_after_idle` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/tcp/slow-start-after-idle` |
 | `solace_message_vpn_telemetry_profile_receiver_max_connections_per_client_username` | `solace.message_vpn.telemetry_profile.receiver.max_connections_per_client_username` | `-` | gauge | `telemetry_profile_name`, `vpn_name` | `message-vpn/telemetry-profiles/telemetry-profile/receiver/max-connections-per-client-username` |
@@ -4025,15 +4034,15 @@ message-vpn
 | `solace_message_vpn_replication_stats_denied_authorization_failed` | `solace.message_vpn.replication.stats.denied_authorization_failed` | `-` | gauge | - | `message-vpn/replication/stats/denied-authorization-failed` |
 | `solace_message_vpn_replication_stats_denied_client_connect_acl` | `solace.message_vpn.replication.stats.denied_client_connect_acl` | `-` | gauge | - | `message-vpn/replication/stats/denied-client-connect-acl` |
 | `solace_message_vpn_replication_stats_current_login_req_received_rate_per_second` | `solace.message_vpn.replication.stats.current_login_req_received_rate` | `{request}/s` | gauge | - | `message-vpn/replication/stats/current-login-req-received-rate-per-second` |
-| `solace_message_vpn_replication_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_login_rsp_sent_rate` | `{message}/s` | gauge | - | `message-vpn/replication/stats/current-login-rsp-sent-rate-per-second` |
+| `solace_message_vpn_replication_stats_current_login_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_login_rsp_sent_rate` | `{response}/s` | gauge | - | `message-vpn/replication/stats/current-login-rsp-sent-rate-per-second` |
 | `solace_message_vpn_replication_stats_average_login_req_received_rate_per_min` | `solace.message_vpn.replication.stats.average_login_req_received_rate` | `{request}/min` | gauge | - | `message-vpn/replication/stats/average-login-req-received-rate-per-minute` |
-| `solace_message_vpn_replication_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_login_rsp_sent_rate` | `{message}/min` | gauge | - | `message-vpn/replication/stats/average-login-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_replication_stats_average_login_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_login_rsp_sent_rate` | `{response}/min` | gauge | - | `message-vpn/replication/stats/average-login-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_replication_stats_update_msgs_received` | `solace.message_vpn.replication.stats.update_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/update-msgs-received` |
 | `solace_message_vpn_replication_stats_update_msgs_sent` | `solace.message_vpn.replication.stats.update_msgs_sent` | `-` | gauge | - | `message-vpn/replication/stats/update-msgs-sent` |
 | `solace_message_vpn_replication_stats_current_jndi_req_received_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_req_received_rate` | `{request}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-req-received-rate-per-second` |
-| `solace_message_vpn_replication_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_rsp_sent_rate` | `{message}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-rsp-sent-rate-per-second` |
+| `solace_message_vpn_replication_stats_current_jndi_rsp_sent_rate_per_second` | `solace.message_vpn.replication.stats.current_jndi_rsp_sent_rate` | `{response}/s` | gauge | - | `message-vpn/replication/stats/current-jndi-rsp-sent-rate-per-second` |
 | `solace_message_vpn_replication_stats_average_jndi_req_received_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_req_received_rate` | `{request}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-req-received-rate-per-minute` |
-| `solace_message_vpn_replication_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_rsp_sent_rate` | `{message}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-rsp-sent-rate-per-minute` |
+| `solace_message_vpn_replication_stats_average_jndi_rsp_sent_rate_per_min` | `solace.message_vpn.replication.stats.average_jndi_rsp_sent_rate` | `{response}/min` | gauge | - | `message-vpn/replication/stats/average-jndi-rsp-sent-rate-per-minute` |
 | `solace_message_vpn_replication_stats_keepalive_msgs_received` | `solace.message_vpn.replication.stats.keepalive_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/keepalive-msgs-received` |
 | `solace_message_vpn_replication_stats_keepalive_msgs_sent` | `solace.message_vpn.replication.stats.keepalive_msgs_sent` | `-` | gauge | - | `message-vpn/replication/stats/keepalive-msgs-sent` |
 | `solace_message_vpn_replication_stats_assured_ctrl_msgs_received` | `solace.message_vpn.replication.stats.assured_ctrl_msgs_received` | `-` | gauge | - | `message-vpn/replication/stats/assured-ctrl-msgs-received` |
@@ -4231,14 +4240,14 @@ message-vpn
 | `solace_message_vpn_rest_ssl_server_certificate_validation_max_certificate_chain_depth` | `solace.message_vpn.rest.ssl.server_certificate_validation.max_certificate_chain_depth` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/max-certificate-chain-depth` |
 | `solace_message_vpn_rest_ssl_server_certificate_validation_validate_certificate_date` | `solace.message_vpn.rest.ssl.server_certificate_validation.validate_certificate_date` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/validate-certificate-date` |
 | `solace_message_vpn_rest_ssl_server_certificate_validation_validate_server_name` | `solace.message_vpn.rest.ssl.server_certificate_validation.validate_server_name` | `-` | gauge | `vpn_name` | `message-vpn/rest/ssl/server-certificate-validation/validate-server-name` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_delivery_points_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_delivery_points_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumers_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumers_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumer_outgoing_connections_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_rest_consumer_outgoing_connections_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_queue_bindings_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up` |
-| `solace_message_vpn_rest_rest_delivery_points_totals_total_queue_bindings_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumer_outgoing_connections_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_rest_consumer_outgoing_connections_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumer_outgoing_connections_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_up_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up` |
+| `solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_configured_total` | `solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured` | `-` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured` |
 | `solace_message_vpn_rest_rest_delivery_point_enabled` | `solace.message_vpn.rest.rest_delivery_point.enabled` | `-` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled` |
 | `solace_message_vpn_rest_rest_delivery_point_operating_status` | `solace.message_vpn.rest.rest_delivery_point.operating_status` | `-` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status` |
 | `solace_message_vpn_rest_rest_delivery_point_last_failure_time_seconds` | `solace.message_vpn.rest.rest_delivery_point.last_failure_time` | `s` | gauge | `rest_delivery_point_name`, `vpn_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/last-failure-time-seconds` |

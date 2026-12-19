@@ -24,16 +24,16 @@ replay-log
         sequence
           messages  [gated]
           choice?
-            oldest
-            newest
+            oldest  [gated]
+            newest  [gated]
           choice?
             sequence
-              msg-id <MESSAGE_ID_PARAM>
+              msg-id <MESSAGE_ID_PARAM>  [gated]
             sequence
-              replication-group-msg-id <REPL_GROUP_MSG_ID_PARAM>
+              replication-group-msg-id <REPL_GROUP_MSG_ID_PARAM>  [gated]
             sequence
-              priority <JMS_PRIORITY_PARAM>
-          detail?
+              priority <JMS_PRIORITY_PARAM>  [gated]
+          detail?  [gated]
         sequence
           topic-filters
           sequence?
@@ -49,15 +49,18 @@ replay-log
 | `follow-replay-log-name` | `replayLog_Name_param` | `xs:string` | length 1..185; pattern `` ^(?:[^*?'<>&;]+)$ `` | blocked (`*:follow-*`: paging cursor: the engine follows more-cookies) |
 | `follow-vpn-name` | `msgSvc_NameAdmin_param` | `xs:string` | length 1..32 | blocked (`*:follow-*`: paging cursor: the engine follows more-cookies) |
 | `follow-subscription-name` | `topic_StringAllowNoExportBlockShared_param` | `xs:string` | length 1..250 | blocked (`*:follow-*`: paging cursor: the engine follows more-cookies) |
-| `msg-id` | `MESSAGE_ID_PARAM` | `xs:unsignedLong` | range 1..18446744073709551615 | open |
-| `replication-group-msg-id` | `REPL_GROUP_MSG_ID_PARAM` | `xs:string` | length 41..41; pattern `` ^(?:rmid1:[0-9a-fA-F]{5}-[0-9a-fA-F]{11}-[0-9a-fA-F]{8}-[0-9a-fA-F]{8})$ `` | open |
-| `priority` | `JMS_PRIORITY_PARAM` | `xs:int` | range 0..9 | open |
+| `msg-id` | `MESSAGE_ID_PARAM` | `xs:unsignedLong` | range 1..18446744073709551615 | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `replication-group-msg-id` | `REPL_GROUP_MSG_ID_PARAM` | `xs:string` | length 41..41; pattern `` ^(?:rmid1:[0-9a-fA-F]{5}-[0-9a-fA-F]{11}-[0-9a-fA-F]{8}-[0-9a-fA-F]{8})$ `` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `priority` | `JMS_PRIORITY_PARAM` | `xs:int` | range 0..9 | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
 | `topic` | `topic_StringAllowNoExportBlockShared_param` | `xs:string` | length 1..250 | open |
 | `num-elements` | `MORE_COOKIE_COUNT_PARAM` | `xs:unsignedInt` | range 1..4294967295 | blocked (`*:num-elements`: paging token: the engine sets count and num-elements) |
 
 | Keyword | Policy |
 |---|---|
+| `detail` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
 | `messages` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `newest` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
+| `oldest` | gated (`*:messages`: lists spooled messages one series each; open it with the allow list) |
 
 ## Metrics (software and appliance)
 

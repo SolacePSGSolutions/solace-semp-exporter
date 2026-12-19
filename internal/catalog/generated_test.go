@@ -89,7 +89,8 @@ func TestCatalogPins(t *testing.T) {
 	commandPolicy := map[string]catalog.PolicyClass{
 		"authentication": catalog.Gated, "kerberos": catalog.Gated, "log": catalog.Gated, "process": catalog.Gated,
 		"product-key": catalog.Gated, "semp-session": catalog.Gated, "session": catalog.Gated, "snmp": catalog.Gated,
-		"username": catalog.Gated, "queue": catalog.Open, "client": catalog.Open, "message-vpn": catalog.Open,
+		"username": catalog.Gated, "syslog": catalog.Gated, "queue": catalog.Open, "client": catalog.Open,
+		"message-vpn": catalog.Open,
 	}
 	for name, class := range commandPolicy {
 		c, ok := cat.Command(name)
@@ -130,6 +131,86 @@ func TestCatalogPins(t *testing.T) {
 	for name := range elementPolicy {
 		if !seen[name] {
 			t.Errorf("no grammar has an element %s", name)
+		}
+	}
+}
+
+// TestCatalogPolicyPropagation checks that no keyword or parameter is more open than an element it can only be sent
+// with: an ancestor element, or a required (minOccurs >= 1) element of an enclosing sequence.
+func TestCatalogPolicyPropagation(t *testing.T) {
+	t.Parallel()
+
+	rank := map[catalog.PolicyClass]int{catalog.Open: 0, catalog.Gated: 1, catalog.Blocked: 2}
+	cat := load(t)
+	var check func(cmd string, n *catalog.GrammarNode, need catalog.Policy)
+	check = func(cmd string, n *catalog.GrammarNode, need catalog.Policy) {
+		if n.Name != "" {
+			if rank[n.Policy.Class] < rank[need.Class] {
+				t.Errorf("%s: element %s is %s but needs %s (%s)", cmd, n.Name, n.Policy.Class, need.Target, need.Class)
+			}
+			if rank[n.Policy.Class] > rank[need.Class] {
+				need = n.Policy
+			}
+		}
+		if n.Kind == catalog.Sequence {
+			for _, c := range n.Children {
+				if c.Name != "" && c.Min >= 1 && rank[c.Policy.Class] > rank[need.Class] {
+					need = c.Policy
+				}
+			}
+		}
+		for _, c := range n.Children {
+			check(cmd, c, need)
+		}
+	}
+	for _, c := range cat.Commands {
+		for _, g := range c.Grammars {
+			check(c.Name, g.Root, catalog.Policy{Class: catalog.Open})
+		}
+	}
+
+	// Gated keywords cover their descendants; parameters after a blocked following-* keyword are blocked too.
+	pins := []struct {
+		cmd, below, name string
+		class            catalog.PolicyClass
+	}{
+		{"smrp", "", "subscription-block", catalog.Gated},
+		{"smrp", "subscription-block", "starting-topic-index", catalog.Blocked},
+		{"cache-instance", "", "topics", catalog.Gated},
+		{"message-vpn", "", "topic-index", catalog.Blocked},
+		{"transaction", "", "message-counter-param", catalog.Blocked},
+	}
+	for _, p := range pins {
+		c, ok := cat.Command(p.cmd)
+		if !ok {
+			t.Fatalf("no command %s", p.cmd)
+		}
+		found := 0
+		for _, g := range c.Grammars {
+			walk(g.Root, func(n *catalog.GrammarNode) {
+				if p.below != "" && n.Name != p.below {
+					return
+				}
+				walk(n, func(m *catalog.GrammarNode) {
+					if m.Name != p.name || m == g.Root {
+						return
+					}
+					found++
+					if m.Policy.Class != p.class {
+						t.Errorf("%s: element %s has policy %s, want %s", p.cmd, m.Name, m.Policy.Class, p.class)
+					}
+					if p.name == "topics" {
+						walk(m, func(d *catalog.GrammarNode) {
+							if d.Name != "" && d.Policy.Class == catalog.Open {
+								t.Errorf("cache-instance: %s below topics is open", d.Name)
+							}
+						})
+					}
+				})
+			})
+		}
+		if found == 0 {
+			t.Errorf("%s: no element %s", p.cmd, p.name)
 		}
 	}
 }
