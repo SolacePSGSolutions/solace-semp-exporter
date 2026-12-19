@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!-- Synthetic appliance request schema for the catalogen tests. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:complexType name="keywordType">
+  </xs:complexType>
+  <xs:simpleType name="name_param">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="32"/><xs:pattern value="[^?]+|\*"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="vpn_param">
+    <xs:restriction base="xs:string"><xs:maxLength value="16"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="count_param">
+    <xs:restriction base="xs:unsignedInt"><xs:minInclusive value="1"/><xs:maxInclusive value="1000"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="mode_param">
+    <xs:restriction base="xs:string"><xs:enumeration value="fast"/><xs:enumeration value="slow"/></xs:restriction>
+  </xs:simpleType>
+  <xs:element name="rpc">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element name="admin" type="keywordType"/>
+        <xs:element name="show">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:choice minOccurs="0">
+                <xs:element name="client">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="name" type="name_param"/>
+                      <xs:sequence minOccurs="0">
+                        <xs:element name="vpn-name" type="vpn_param"/>
+                      </xs:sequence>
+                      <xs:choice minOccurs="0">
+                        <xs:element name="stats">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="detail" minOccurs="0" type="keywordType"/>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="subscriptions" type="keywordType"/>
+                        <xs:element name="clear-high-water-marks" type="keywordType"/>
+                      </xs:choice>
+                      <xs:element name="topic" minOccurs="0" maxOccurs="unbounded" type="xs:string"/>
+                      <xs:sequence minOccurs="0">
+                        <xs:element name="count" type="keywordType"/>
+                        <xs:element name="num-elements" type="count_param"/>
+                      </xs:sequence>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+                <xs:element name="debug">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="mode" type="mode_param"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+                <xs:element name="hardware">
+                </xs:element>
+                <xs:element name="queue">
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:element name="name" type="name_param"/>
+                      <xs:element name="messages" minOccurs="0" type="keywordType"/>
+                      <xs:element name="rates" minOccurs="0" type="keywordType"/>
+                    </xs:sequence>
+                  </xs:complexType>
+                </xs:element>
+                <xs:element name="version">
+                </xs:element>
+              </xs:choice>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+      <xs:attribute name="semp-version" use="optional" default="app/1.0.0"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

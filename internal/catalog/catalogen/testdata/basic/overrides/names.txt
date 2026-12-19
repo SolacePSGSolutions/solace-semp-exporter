@@ -1,0 +1,3 @@
+# Names fixture for the catalogen tests.
+name hardware/fans/fan/speed-rpm solace.hardware.fan.speed
+unit hardware/fans/fan/speed-rpm {rpm}

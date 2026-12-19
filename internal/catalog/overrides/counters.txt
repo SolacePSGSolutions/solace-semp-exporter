@@ -1,0 +1,8 @@
+# counters.txt -- reply leaves whose metric is a monotonic counter (read by tools/catalogen).
+#
+# Format: one element path per line, '#' starts a comment.
+# Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
+# queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
+# *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
+# Only numeric leaves can be counters; every other metric is a gauge. Every entry must match at least one schema
+# path on at least one platform.

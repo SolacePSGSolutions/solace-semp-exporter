@@ -1,0 +1,29 @@
+# names.txt -- metric name and unit overrides (read by tools/catalogen).
+#
+# Format: one entry per line, '#' starts a comment, fields are separated by whitespace, "double quotes" group text.
+#
+#   name <path> <otlp-name>   the OTLP name of the metric of a leaf (or of the info metric of a row)
+#   unit <path> <ucum-unit>   the unit of a leaf's metric; "" for none
+#
+# Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
+# queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
+# *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
+# An OTLP name is solace.<segment>[.<segment>...] with segments of [a-zA-Z0-9_]; the Prometheus name is derived
+# from it. Units: By KBy MBy GBy s ms us ns min h d % 1 {annotation}, and X/Y of those (By/s, {message}/min).
+# Every entry must match at least one schema path on at least one platform.
+
+# Name collisions: the uptime-type leaf and the -seconds leaf next to it carry the same duration.
+name cluster/clusters/cluster/oper-uptime                                  solace.cluster.oper_uptime_duration
+name cluster/clusters/cluster/links/link/oper-uptime                       solace.cluster.link.oper_uptime_duration
+name cluster/clusters/cluster/links/link/channels/channel/oper-uptime      solace.cluster.link.channel.oper_uptime_duration
+# crl/operational-status-up and its sibling crl-operational-status-up give the same Prometheus name.
+name client-certificate-authority/client-certificate-authority/crl/operational-status-up  solace.client_certificate_authority.crl.oper_status_up
+# The client command's own count would share its name with the per-client count once the virtual-router branches
+# collapse.
+name client/count                                                          solace.client.client_count
+
+# Not message rates: binds, and JNDI and login requests.
+unit **/*-bind-rate-per-second               {bind}/s
+unit **/*-bind-rate-per-minute               {bind}/min
+unit **/*-req-received-rate-per-second       {request}/s
+unit **/*-req-received-rate-per-minute       {request}/min

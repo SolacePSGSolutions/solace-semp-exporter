@@ -1,0 +1,2 @@
+# Volatile fixture for the catalogen tests.
+hostname/boot-time

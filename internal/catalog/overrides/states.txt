@@ -1,0 +1,11 @@
+# states.txt -- text leaves mapped to numbers (read by tools/catalogen).
+#
+# Format: one entry per line, '#' starts a comment, fields are separated by whitespace, "double quotes" group text.
+#
+#   <path> <text>=<number> [<text>=<number> ...]   e.g.  queue/queues/queue/info/ingress-config-status Up=1 Down=0
+#
+# Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
+# queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
+# *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
+# The leaf becomes a gauge whose value is the number of its text; a text not listed emits nothing. Numbers must be
+# finite. Every entry must match at least one text leaf on at least one platform.

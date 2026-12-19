@@ -44,13 +44,19 @@ internal/semp/                    SEMP access layer
   semp1fixture/                   Generator for the synthetic SEMP v1 replies of the golden tests
   testdata/                       Golden-test data: synthetic replies, realistic scenarios, golden files
 internal/version/                 Link-time build metadata + the solace_exporter_build_info collector
+internal/catalog/                 SEMP v1 catalog for the rebuild: types, Load(), embedded catalog.json (generated)
+  catalogen/                      Generator: the four XSDs in sempv1/ + overrides/*.txt -> catalog.json and docs
+  overrides/                      Curated generator input: policy, labels, names, counters, states, volatile
 internal/web/                     Index page handler/template + exporter Basic Auth wrapper
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
+docs/CATALOG.md, docs/catalog/    Generated reference of every show command and its metrics (do not edit)
 examples/                         Grafana dashboards and an NGINX reverse-proxy Helm chart
 scripts/                          dev.sh / dev.ps1 task scripts: the only build, lint, test and scan entry point
 test/                             Captured SEMP fixtures (test/data) and an OAuth e2e stack (test/oauth)
 tools/semp1fixtures/              CLI behind `go generate ./internal/semp` (regenerates the synthetic replies)
+tools/catalogen/                  CLI behind `go generate ./internal/catalog` (regenerates the catalog and its docs)
+sempv1/                           The four SEMP v1 XSDs (10.26.0; request + reply, software + appliance)
 ```
 
 ## 3. Coding Standards & Conventions
@@ -141,6 +147,11 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   realistic values for string-dependent branches). Metric names, help texts and labels are pinned in
   `testdata/golden/metric_descriptions.golden`. A diff in a golden file is a behaviour change: only regenerate with
   `go test ./internal/semp -run TestGolden -update` when the change is intended, and review the diff.
+* **Catalog:** `internal/catalog/catalog.json`, `docs/CATALOG.md` and `docs/catalog/` are generated from `sempv1/`
+  and `internal/catalog/overrides/` by `tools/catalogen`; `TestCatalogIsUpToDate` fails when they are stale.
+  Regenerate with `CATALOG_UPDATE=1 ./scripts/dev.sh test` (or `go generate ./internal/catalog`) and review the
+  diff. The format of each override file is described at its top; an entry that matches no schema path fails the
+  generation. `TestCatalogCoversCapturedReplies` checks that every element in the captured replies is in the catalog.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and

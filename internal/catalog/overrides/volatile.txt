@@ -1,0 +1,13 @@
+# volatile.txt -- text leaves left out of info metrics (read by tools/catalogen).
+#
+# Format: one element path per line, '#' starts a comment.
+# Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
+# queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
+# *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
+# A text leaf whose value changes all the time (a clock, an uptime string, a timestamp) would start a new info
+# series on every scrape. Every entry must match at least one text leaf on at least one platform.
+
+clock/time
+clock/time-rfc3339
+dns/last-refreshed-time
+sequenced-topic/sequenced-topics/sequenced-topic/next-sequence-number

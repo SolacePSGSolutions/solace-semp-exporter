@@ -1,0 +1,241 @@
+<?xml version="1.0"?>
+<!-- Synthetic appliance reply schema for the catalogen tests. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" version="app/1.0.0">
+  <xs:annotation><xs:documentation>Reply fixture.</xs:documentation></xs:annotation>
+  <xs:simpleType name="yes-no-type">
+    <xs:restriction base="xs:string"><xs:enumeration value="yes"/><xs:enumeration value="Yes"/><xs:enumeration value="no"/><xs:enumeration value="No"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="counter-type">
+    <xs:restriction base="xs:unsignedLong"/>
+  </xs:simpleType>
+  <xs:simpleType name="status-type">
+    <xs:restriction base="status-base"/>
+  </xs:simpleType>
+  <xs:simpleType name="ip-or-name">
+    <xs:union memberTypes="xs:string xs:int"/>
+  </xs:simpleType>
+  <xs:complexType name="uptime-type">
+    <xs:sequence>
+      <xs:element name="days" type="xs:int"/>
+      <xs:element name="secs" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="statsType">
+    <xs:sequence>
+      <xs:element name="rx-msgs" type="counter-type"/>
+      <xs:element name="rx-bytes" type="xs:unsignedLong"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="detailStatsType">
+    <xs:complexContent>
+      <xs:extension base="statsType">
+        <xs:sequence>
+          <xs:element name="discard-rate-per-second" type="xs:unsignedLong"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="clientType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="message-vpn" type="xs:string"/>
+      <xs:element name="enabled" type="xs:boolean"/>
+      <xs:element name="stats" type="detailStatsType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="type" type="xs:string"/>
+  </xs:complexType>
+  <xs:element name="rpc-reply">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="rpc" minOccurs="0">
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="show">
+                <xs:complexType>
+                  <xs:choice>
+                    <xs:element name="client">
+                      <xs:complexType>
+                        <xs:choice>
+                          <xs:element name="primary-virtual-router">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="client" type="clientType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="backup-virtual-router">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="client" type="clientType" minOccurs="0" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:sequence>
+                            <xs:element name="client" type="clientType" minOccurs="0" maxOccurs="unbounded"/>
+                          </xs:sequence>
+                        </xs:choice>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="hardware">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="fans">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="fan" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="number" type="xs:int"/>
+                                      <xs:element name="speed-rpm" type="xs:int"/>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="queue">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="queues" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="queue" minOccurs="0" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="name" type="xs:string"/>
+                                      <xs:element name="info">
+                                        <xs:complexType>
+                                          <xs:all>
+                                            <xs:element name="message-vpn" type="xs:string"/>
+                                            <xs:element name="oper-status" type="xs:string"/>
+                                            <xs:element name="owner" type="xs:string"/>
+                                            <xs:element name="durable" type="yes-no-type"/>
+                                            <xs:element name="uptime" type="uptime-type"/>
+                                            <xs:element name="quota-in-mb" type="xs:unsignedInt"/>
+                                            <xs:element name="usage-in-bytes" type="xs:unsignedLong"/>
+                                            <xs:element name="usage-mb" type="xs:unsignedInt"/>
+                                            <xs:element name="peer" type="ip-or-name"/>
+                                            <xs:element name="spool-usage-percentage" type="xs:float"/>
+                                            <xs:element name="mode">
+                                              <xs:simpleType>
+                                                <xs:restriction base="xs:string"><xs:enumeration value="exclusive"/></xs:restriction>
+                                              </xs:simpleType>
+                                            </xs:element>
+                                          </xs:all>
+                                        </xs:complexType>
+                                      </xs:element>
+                                      <xs:element name="subscriptions" minOccurs="0">
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="subscription" maxOccurs="unbounded">
+                                              <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="topic" type="xs:string"/>
+                                                  <xs:element name="hits" type="xs:unsignedLong"/>
+                                                </xs:sequence>
+                                              </xs:complexType>
+                                            </xs:element>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+                                      <xs:element name="rates" maxOccurs="unbounded">
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="ingress-rate-per-minute" type="xs:unsignedLong"/>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+                                      <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                        <xs:element name="spooled" type="xs:int"/>
+                                        <xs:element name="flow">
+                                          <xs:complexType>
+                                            <xs:sequence>
+                                              <xs:element name="flow-id" type="xs:int"/>
+                                              <xs:element name="window" type="xs:int"/>
+                                            </xs:sequence>
+                                          </xs:complexType>
+                                        </xs:element>
+                                        <xs:sequence>
+                                          <xs:element name="note" type="xs:string"/>
+                                        </xs:sequence>
+                                      </xs:choice>
+                                      <xs:any minOccurs="0"/>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="version">
+                      <xs:complexType>
+                        <xs:choice>
+                          <xs:element name="description">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="text" type="xs:string"/>
+                                <xs:element name="build" type="status-type"/>
+                                <xs:element name="modules">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="module" maxOccurs="unbounded">
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="name" type="xs:string"/>
+                                            <xs:element name="rev" type="xs:string"/>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="notes">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="note" maxOccurs="unbounded">
+                                        <xs:complexType>
+                                          <xs:sequence>
+                                            <xs:element name="msg" type="xs:string"/>
+                                          </xs:sequence>
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="counts">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="uptime-seconds" type="xs:int"/>
+                                <xs:element name="sample" type="xs:int" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="tags">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="tag" type="xs:string" maxOccurs="unbounded"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:choice>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="reply-only" type="xs:string"/>
+                  </xs:choice>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

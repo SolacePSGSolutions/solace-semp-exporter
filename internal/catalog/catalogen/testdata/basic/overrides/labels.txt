@@ -1,0 +1,8 @@
+# Labels fixture for the catalogen tests.
+const     client/primary-virtual-router  virtual_router=primary
+const     client/backup-virtual-router   virtual_router=backup
+const     client/client                  virtual_router=""
+key       queue/queues/queue/subscriptions/subscription  topic  topic
+attr      queue/queues/queue             owner          info/owner
+singleton **/rates
+singleton version/counts/sample

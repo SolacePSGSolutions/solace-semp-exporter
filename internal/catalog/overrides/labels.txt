@@ -1,0 +1,71 @@
+# labels.txt -- label fixes for reply rows (read by tools/catalogen).
+#
+# Format: one entry per line, '#' starts a comment, fields are separated by whitespace, "double quotes" group text.
+#
+#   key       <rowpath> <label> <leaf>[,<leaf>...]   the row's key label; the first leaf present gives the value
+#   attr      <rowpath> <label> <leaf>[,<leaf>...]   an extra label taken from a text leaf of the row
+#   singleton <rowpath>                              the row repeats in the schema but needs no key (first one wins)
+#   const     <path> <label>=<value>                 a fixed label for every metric at or below <path>; the last
+#                                                    element of <path> is dropped from those metric names
+#
+# Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
+# queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
+# *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
+# Leaves are paths relative to the row, e.g. info/message-vpn. Label names match [a-zA-Z_][a-zA-Z0-9_]*. Every entry
+# must match at least one schema path on at least one platform, and a key or attr entry must name an existing leaf
+# of every row it matches.
+#
+# Without an entry, a row's key comes from these leaves, first match wins: name, <row>-name, <row>, <word>-name
+# (label <row>_name); index, number, id, <word>-id, <word>-number, <word>-index (label <row>_<id word>); the only
+# other text leaf ending in -name. The scope label vpn_name comes from vpn-name, message-vpn, msg-vpn-name or
+# message-vpn-name, directly in the row or one container deep. Nested rows inherit the labels above them.
+
+# The client command reports clients per virtual router; the branches share one set of metric names.
+const     client/primary-virtual-router            virtual_router=primary
+const     client/backup-virtual-router             virtual_router=backup
+const     client/internal-virtual-router           virtual_router=internal
+const     client/client                            virtual_router=""
+
+# Rows of the client type (client, bridge, mqtt-session and stats client replies).
+key       **/client-queue                          queue_priority        queue-priority
+key       **/subscription-entry                    subscription          subscription
+singleton **/web-transport
+
+# Certificate chains and priorities.
+key       **/chained-certificate                   chain_depth           chain-depth
+key       **/priorities/priority                   priority_level        level
+
+# Totals and summaries the schema declares as repeated.
+singleton */*/*/rates
+singleton */*/total-rates
+singleton message-spool/message-spool-rates/total-message-vpn-spool-rates
+singleton message-spool/message-vpn/total-message-spool-rates
+singleton message-spool/message-spool-info/spool-files
+singleton message-spool/message-spool-info/spool-sync
+singleton ip/vrf/route
+singleton ip/vrf/vrf-element/interfaces
+
+# Subscriptions identified by their topic.
+key       **/subscriptions/subscription            topic                 topic,subscription
+key       bridge/bridges/bridge/remote-subscriptions/subscription  topic  topic
+
+# Rows identified by a leaf the heuristic does not know.
+key       message-spool/message-spool-info/disk-infos/disk-info    partition             partition
+key       disk/disk-infos/disk-info                                file_system           file-system
+key       memory/*/memory-info                                     memory_type           type
+key       memory/ipc-buffers/buffer-info                           pool_id               pool-id
+key       memory/slot-infos/slot-info                              slot                  slot
+key       cluster/clusters/cluster/links/link                      link_name             remote-node-name
+key       cspf/database/database-table-entries/database-table-entry  source              source
+key       cspf/neighbor/neighbors/neighbor/queue-stats/*/queue/queue-entry  priority     priority
+key       cspf/stats/packets/packet                                packet_type           type
+key       interface/interfaces/interface                           interface_name        phy-interface
+key       interface/interfaces/interface/lag/*/member              member_interface      interface-id
+key       ip/vrf/vrf-element/interfaces/intf-element               interface_name        interface
+key       logging/debug/logging-entry                              subsystem_id          subsystem-id
+key       message-vpn/kafka/*/*/keytab-entry                       key_version_number    key-version-number
+key       redundancy/ipat/virtual-ip-addresses/virtual-ip-address  virtual_ip_address    ip-address
+key       replication/mate/connect-via                             connect_via_address   address
+key       snmp/snmp-server/hosts/host                              host_address          ip-address
+key       ssl/certificate-files/certificate-file                   certificate_file_name filename
+key       clock/synchronization/ntp-source                         ntp_server_address    ntp-server-address

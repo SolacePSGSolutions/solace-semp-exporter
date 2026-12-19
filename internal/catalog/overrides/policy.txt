@@ -1,0 +1,62 @@
+# policy.txt -- which show commands and request elements the exporter may send (read by tools/catalogen).
+#
+# Format: one entry per line, '#' starts a comment, fields are separated by whitespace, "double quotes" group text.
+#
+#   blocked <target> <reason...>   never sent, whatever the configuration says
+#   gated   <target> <reason...>   sent only when the exporter-wide allow list names it
+#
+# <target> is one of
+#   <command>             a whole show command, e.g. semp-session
+#   *:<element>           a keyword or parameter element in every command that has it, e.g. *:subscriptions
+#   <command>:<element>   the element in one command, e.g. queue:messages
+# Names are request-schema element names; <element> may use the glob characters * ? [ ] (Go path.Match), e.g.
+# *:following*. Blocked beats gated; within a class the first matching entry wins. Every entry must match at least
+# one command or element of a request schema; the reason is shown in the error the exporter returns.
+
+# --- always blocked ----------------------------------------------------------------------------------------------
+blocked debug                         "debug commands are never run by the exporter"
+blocked *:clear-high-water-marks      "mutating flag: it resets the broker's high-water marks"
+blocked *:sempv2                      "SEMP v2 output flag: the exporter speaks SEMP v1 only"
+blocked *:no-wildcard                 "out of support scope: * and ? in a filter always act as wildcards"
+blocked *:no-question-mark-wildcard   "out of support scope: * and ? in a filter always act as wildcards"
+blocked *:no-claim-wildcard           "out of support scope: * and ? in a filter always act as wildcards"
+blocked *:no-rdp-wildcard             "out of support scope: * and ? in a filter always act as wildcards"
+
+# Paging: the engine sets count and num-elements itself and follows more-cookies; cursor tokens are never set by hand.
+blocked *:count                       "paging token: the engine sets count and num-elements"
+blocked *:count-qe                    "paging token: the engine sets count and num-elements"
+blocked *:num-elements                "paging token: the engine sets count and num-elements"
+blocked *:num-qe-elements             "paging token: the engine sets count and num-elements"
+blocked *:rates-count                 "paging token: the engine sets count and num-elements"
+blocked *:following*                  "paging cursor: the engine follows more-cookies"
+blocked *:follow-*                    "paging cursor: the engine follows more-cookies"
+blocked *:rates-following-*           "paging cursor: the engine follows more-cookies"
+blocked *:message-spool-following-client "paging cursor: the engine follows more-cookies"
+blocked *:fap-*                       "paging cursor: the engine follows more-cookies"
+blocked *:fc-*                        "paging cursor: the engine follows more-cookies"
+blocked *:fe-*                        "paging cursor: the engine follows more-cookies"
+blocked *:ff-*                        "paging cursor: the engine follows more-cookies"
+blocked *:fp-*                        "paging cursor: the engine follows more-cookies"
+blocked *:fs-*                        "paging cursor: the engine follows more-cookies"
+blocked *:ft-*                        "paging cursor: the engine follows more-cookies"
+blocked *:fu-*                        "paging cursor: the engine follows more-cookies"
+blocked *:*-index-param               "paging cursor: the engine follows more-cookies"
+
+# --- gated commands ----------------------------------------------------------------------------------------------
+gated authentication                  "shows user authentication settings; open it with the allow list"
+gated current-semp-session            "shows the exporter's own SEMP session; open it with the allow list"
+gated kerberos                        "shows Kerberos keytab details; open it with the allow list"
+gated log                             "returns broker log lines, unbounded text; open it with the allow list"
+gated process                         "shows operating system processes; open it with the allow list"
+gated product-key                     "shows licence keys; open it with the allow list"
+gated semp-session                    "shows management sessions and user names; open it with the allow list"
+gated session                         "shows CLI sessions and user names; open it with the allow list"
+gated snmp                            "shows SNMP communities; open it with the allow list"
+gated username                        "shows management user accounts; open it with the allow list"
+
+# --- gated keywords ----------------------------------------------------------------------------------------------
+gated *:messages                      "lists spooled messages one series each; open it with the allow list"
+gated *:subscriptions                 "lists subscriptions one series each; open it with the allow list"
+gated *:raw-content                   "returns raw certificate content; open it with the allow list"
+gated *:users                         "lists user names; open it with the allow list"
+gated *:keytab                        "shows Kerberos keytab entries; open it with the allow list"

@@ -1,0 +1,2 @@
+# Counters fixture for the catalogen tests.
+client/**/rx-msgs

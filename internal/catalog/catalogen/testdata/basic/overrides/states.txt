@@ -1,0 +1,2 @@
+# States fixture for the catalogen tests.
+queue/queues/queue/info/oper-status Up=1 Down=0 "Not Ready=-1"
