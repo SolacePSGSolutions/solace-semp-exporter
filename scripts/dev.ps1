@@ -112,7 +112,6 @@ $CmdPkg         = './cmd/solace-semp-exporter'
 $VersionPkg     = 'solace_semp_exporter/internal/version'
 $PromVersionPkg = 'github.com/prometheus/common/version'
 $ImageRepo      = Split-Path -Leaf $RepoRoot
-$ComposeFile    = Join-Path $RepoRoot 'test/oauth/docker-compose.yaml'
 
 # Write-LogLine <task> <text> -- one line to the console and to the task's log.
 function Write-LogLine {
@@ -341,20 +340,6 @@ function Task-scan {
   return $code
 }
 
-# The compose stack is the OAuth end-to-end check: Keycloak, a broker, the
-# exporter built from this tree, and a one-shot scrape check whose exit code is
-# the verdict.
-function Task-up {
-  $c = Invoke-Logged 'up' 'docker' @('compose', '-f', $ComposeFile, 'up', '--build', '--wait', '--wait-timeout', '600')
-  if ($c -ne 0) { return $c }
-  $id = "$(@(& docker compose -f $ComposeFile ps -aq check_metric_scrape 2>$null)[0])".Trim()
-  $status = "$(@(& docker inspect -f '{{.State.ExitCode}}' $id 2>&1)[0])".Trim()
-  Write-LogLine 'up' "check_metric_scrape exit code: $status"
-  if ($status -ceq '0') { return 0 }
-  return 1
-}
-function Task-down { return (Invoke-Logged 'down' 'docker' @('compose', '-f', $ComposeFile, 'down')) }
-
 # Local only: the graph is a developer artifact, not a CI output.
 function Task-graphify {
   if ($env:CI) { Warn 'graphify is local-only; skipping in CI'; return 0 }
@@ -368,13 +353,13 @@ function Task-graphify {
 $All  = @('build','vet','test')
 $Full = @('build','vet','test','cov','image','scan','graphify')
 # Every task name, for the exact check below. Keep in step with the Task-* functions.
-$KnownTasks = @('build','vet','test','cov','scan','image','up','down','graphify')
+$KnownTasks = @('build','vet','test','cov','scan','image','graphify')
 
 function Show-Usage {
   @"
 usage: dev.ps1 <task>...
 
-  build vet test cov scan image up down graphify
+  build vet test cov scan image graphify
   all   = $($All -join ' ')            (what CI runs, as: all cov scan)
   full  = $($Full -join ' ')           (pre-tag sweep)
 "@ | Write-Host

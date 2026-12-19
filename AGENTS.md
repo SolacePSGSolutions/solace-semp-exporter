@@ -148,8 +148,9 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
 * **Static checks:** `./scripts/dev.sh vet` must pass; it also fails when `go.mod`/`go.sum` are not tidy, so run
   `go mod tidy` after touching dependencies. `./scripts/dev.sh scan` runs `govulncheck` and a trivy scan of a
   freshly built image.
-* **End-to-end:** `test/oauth/docker-compose.yaml` spins up Keycloak + a Solace broker + a scrape check to exercise
-  the OAuth path; run it locally with `./scripts/dev.sh up` (and `down`). It is not part of CI.
+* **End-to-end:** the dev scripts do not start a broker; checks against a live broker use an existing test broker.
+  `test/oauth/docker-compose.yaml` (Keycloak + a Solace broker + a scrape check for the OAuth path) stays as an
+  example to run by hand with `docker compose`. Neither is part of CI.
 
 ## 7. Project-Specific Patterns & Invariants
 

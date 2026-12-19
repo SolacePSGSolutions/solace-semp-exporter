@@ -405,7 +405,6 @@ CI calls the same task names:
 ./scripts/dev.sh cov     # the suite with coverage -> coverage.html; fails below the last recorded total
 ./scripts/dev.sh scan    # govulncheck + trivy over a freshly built image
 ./scripts/dev.sh image   # docker build -> solace-semp-exporter:<version>
-./scripts/dev.sh up      # OAuth end-to-end stack (test/oauth); `down` stops it
 ./scripts/dev.sh all     # build vet test; CI runs `all cov scan`
 ```
 
@@ -413,7 +412,8 @@ Each task writes `scripts/logs/<task>.log`. The Go toolchain is pinned by the `t
 
 Unit tests are table-driven against captured SEMP payloads under [`test/data`](test/data). An OAuth end-to-end
 suite (Keycloak + a Solace broker + a scrape check) is defined in
-[`test/oauth/docker-compose.yaml`](test/oauth) and runs in CI. Continuous integration lints, checks `go mod tidy`,
+[`test/oauth/docker-compose.yaml`](test/oauth); the dev scripts do not start it, so run it by hand with
+`docker compose` as its README describes. Continuous integration lints, checks `go mod tidy`,
 runs the tests and publishes the Docker image. Dependabot pull requests with minor or patch updates are
 squash-merged automatically once the whole test pipeline is green; major updates stay open for manual review.
 

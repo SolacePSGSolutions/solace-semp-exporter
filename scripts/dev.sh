@@ -68,7 +68,6 @@ CMD_PKG=./cmd/solace-semp-exporter
 VERSION_PKG=solace_semp_exporter/internal/version
 PROM_VERSION_PKG=github.com/prometheus/common/version
 IMAGE_REPO="$(basename "$REPO_ROOT")"
-COMPOSE_FILE="$REPO_ROOT/test/oauth/docker-compose.yaml"
 
 # logline <task> <text> -- one line to the console and to the task's log.
 logline() { printf '%s\n' "$2" | tee -a "$LOG_DIR/$1.log"; }
@@ -247,19 +246,6 @@ task_scan() {
   return $code
 }
 
-# The compose stack is the OAuth end-to-end check: Keycloak, a broker, the
-# exporter built from this tree, and a one-shot scrape check whose exit code is
-# the verdict.
-task_up() {
-  local id status
-  run up docker compose -f "$COMPOSE_FILE" up --build --wait --wait-timeout 600 || return $?
-  id="$(docker compose -f "$COMPOSE_FILE" ps -aq check_metric_scrape 2>/dev/null | head -n 1)"
-  status="$(docker inspect -f '{{.State.ExitCode}}' "$id" 2>&1 | head -n 1)"
-  logline up "check_metric_scrape exit code: $status"
-  [ "$status" = 0 ]
-}
-task_down() { run down docker compose -f "$COMPOSE_FILE" down; }
-
 # Local only: the graph is a developer artifact, not a CI output.
 task_graphify() {
   [ -n "${CI:-}" ] && { warn "graphify is local-only; skipping in CI"; return 0; }
@@ -275,7 +261,7 @@ usage() {
   cat <<EOF
 usage: $(basename "$0") <task>...
 
-  build vet test cov scan image up down graphify
+  build vet test cov scan image graphify
   all   = $ALL            (what CI runs, as: all cov scan)
   full  = $FULL           (pre-tag sweep)
 EOF
