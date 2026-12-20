@@ -75,7 +75,8 @@ func TestLoadOverrides(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(ov.policy) != 8 || len(ov.consts) != 3 || len(ov.keys) != 1 || len(ov.attrs) != 1 || len(ov.singletons) != 2 ||
-		len(ov.names) != 1 || len(ov.units) != 1 || len(ov.counters) != 1 || len(ov.states) != 1 || len(ov.volatile) != 1 {
+		len(ov.names) != 1 || len(ov.units) != 1 || len(ov.counters) != 1 || len(ov.states) != 1 || len(ov.volatile) != 1 ||
+		len(ov.wildcards) != 1 {
 		t.Errorf("entry counts: %+v", ov)
 	}
 	p := ov.policy[4]

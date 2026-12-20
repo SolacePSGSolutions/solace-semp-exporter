@@ -8,6 +8,8 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 log
   sequence
@@ -96,6 +98,8 @@ log
 | `name` | `WILDCARD_CLIENT_NAME_PARAM` | `xs:string` | length 1..160 | open |
 
 ## Request grammar (appliance)
+
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
 
 ```text
 log

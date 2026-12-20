@@ -8,11 +8,13 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> none (give `*`).
+
 ```text
 message-vpn
   sequence
     sequence
-      vpn-name <msgSvc_Name_param>
+      vpn-name <msgSvc_Name_param>  [default *]
       choice
         sequence
           choice?
@@ -64,7 +66,7 @@ message-vpn
           choice?
             sequence
               rest-delivery-point
-              rdp-name <rest_DeliveryPointName_param>
+              rdp-name <rest_DeliveryPointName_param>  [default *]
               no-wildcard?  [blocked]
               choice?
                 stats
@@ -92,11 +94,11 @@ message-vpn
                   following-header-name <rest_HeaderNameShow_param>?  [blocked]
             sequence
               rest-consumer
-              rest-consumer-name <rest_ConsumerName_param>
+              rest-consumer-name <rest_ConsumerName_param>  [default *]
               no-wildcard?  [blocked]
               sequence?
                 rest-delivery-point
-                rdp-name <rest_DeliveryPointName_param>
+                rdp-name <rest_DeliveryPointName_param>  [default *]
                 no-rdp-wildcard?  [blocked]
               choice?
                 stats
@@ -447,11 +449,13 @@ message-vpn
 
 ## Request grammar (appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> none (give `*`).
+
 ```text
 message-vpn
   sequence
     sequence
-      vpn-name <msgSvc_Name_param>
+      vpn-name <msgSvc_Name_param>  [default *]
       choice
         sequence
           choice?
@@ -503,7 +507,7 @@ message-vpn
           choice?
             sequence
               rest-delivery-point
-              rdp-name <rest_DeliveryPointName_param>
+              rdp-name <rest_DeliveryPointName_param>  [default *]
               no-wildcard?  [blocked]
               choice?
                 stats
@@ -531,11 +535,11 @@ message-vpn
                   following-header-name <rest_HeaderNameShow_param>?  [blocked]
             sequence
               rest-consumer
-              rest-consumer-name <rest_ConsumerName_param>
+              rest-consumer-name <rest_ConsumerName_param>  [default *]
               no-wildcard?  [blocked]
               sequence?
                 rest-delivery-point
-                rdp-name <rest_DeliveryPointName_param>
+                rdp-name <rest_DeliveryPointName_param>  [default *]
                 no-rdp-wildcard?  [blocked]
               choice?
                 stats

@@ -84,6 +84,15 @@ const staticReference = `
   leaf), and a ` + "`vpn_name`" + ` label from ` + "`vpn-name`" + `, ` + "`message-vpn`" + `, ` + "`msg-vpn-name`" + `
   or such a leaf one container deep. Nested rows inherit the labels above them. ` + "`overrides/labels.txt`" + ` sets
   keys, attribute labels, singleton rows and constant labels.
+- **Positional values**: a show value ` + "`<command>(<vpn>|<item>)`" + ` puts its first positional value into the
+  command-level parameter ` + "`vpn-name`" + ` and its second into the first mandatory command-level parameter other than
+  ` + "`vpn-name`" + `; each command page names both slots. A command-level parameter is reached from the command through
+  sequences and choices only, without a keyword its sequence requires. A slot the command does not have takes only
+  ` + "`*`" + `.
+- **Wildcard defaults**: a mandatory parameter listed in ` + "`overrides/wildcards.txt`" + ` (by command, the
+  keywords its branch requires, and name) is sent as ` + "`*`" + ` when a show value leaves it out
+  (` + "`[default *]`" + ` in the grammar); any other omitted mandatory parameter is an error. An omitted optional
+  parameter is left out.
 - **Text**: in a reply branch without any number (an alternative of the command's top-level choice, or the whole
   reply), every row gives one ` + "`_info`" + ` metric, value 1, with its text leaves as labels, except the volatile
   ones in ` + "`overrides/volatile.txt`" + `. Elsewhere text is emitted only when ` + "`overrides/states.txt`" + ` maps
@@ -187,7 +196,7 @@ func renderCommand(c *catalog.Command) string {
 		c.Name, regenerateHint)
 	fmt.Fprintf(&b, "- Platforms: %s\n- Policy: %s\n", platformText(c.Platform), policyText(c.Policy))
 	for _, g := range c.Grammars {
-		fmt.Fprintf(&b, "\n## Request grammar (%s)\n\n```text\n", platformText(g.Platform))
+		fmt.Fprintf(&b, "\n## Request grammar (%s)\n\n%s\n\n```text\n", platformText(g.Platform), slotText(g))
 		renderGrammar(&b, g.Root, 0)
 		b.WriteString("```\n")
 		renderParams(&b, g.Root)
@@ -219,6 +228,17 @@ func renderCommand(c *catalog.Command) string {
 	return b.String()
 }
 
+// slotText describes where the two positional values of a show value go.
+func slotText(g *catalog.Grammar) string {
+	slot := func(name string) string {
+		if name == "" {
+			return "none (give `*`)"
+		}
+		return "`" + name + "`"
+	}
+	return fmt.Sprintf("Positional values `(<vpn>|<item>)`: VPN filter -> %s, item -> %s.", slot(g.VPNSlot), slot(g.ItemSlot))
+}
+
 func occursText(n *catalog.GrammarNode) string {
 	switch {
 	case n.Min == 1 && n.Max == 1:
@@ -246,6 +266,9 @@ func renderGrammar(b *strings.Builder, n *catalog.GrammarNode, depth int) {
 		b.WriteString(string(n.Kind))
 	}
 	b.WriteString(occursText(n))
+	if n.Default != "" {
+		fmt.Fprintf(b, "  [default %s]", n.Default)
+	}
 	if n.Policy.Class == catalog.Blocked || n.Policy.Class == catalog.Gated {
 		fmt.Fprintf(b, "  [%s]", n.Policy.Class)
 	}

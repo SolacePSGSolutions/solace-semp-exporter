@@ -362,12 +362,17 @@ func TestGenerateDocs(t *testing.T) {
 		"| `name` | `name_param` | `xs:string` | length 1..32; pattern `` ^(?:[^?]+\\|\\*)$ `` | open |",
 		"| `num-elements` | `count_param` | `xs:unsignedInt` | range 1..1000 | blocked (`*:num-elements`: paging token) |",
 		"| `subscriptions` | gated (`*:subscriptions`: lists subscriptions) |",
+		"Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> `name`.\n",
+		"  name <name_param>  [default *]\n",
 		"## Metrics (software and appliance)",
 		"| `solace_client_stats_rx_msgs_total` | `solace.client.stats.rx_msgs` | `{message}` | counter | `virtual_router`, `client_name`, `vpn_name` | `client/primary-virtual-router/client/stats/rx-msgs` |",
 	} {
 		if !strings.Contains(client, s) {
 			t.Errorf("client doc does not contain %q:\n%s", s, client)
 		}
+	}
+	if !strings.Contains(string(files["docs/catalog/version.md"]), "Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).") {
+		t.Errorf("version doc:\n%s", files["docs/catalog/version.md"])
 	}
 	if host := string(files["docs/catalog/hostname.md"]); !strings.Contains(host, "| `solace_hostname_info` | `solace.hostname.info` | `-` | info | `hostname`, `status` | `hostname` |") {
 		t.Errorf("hostname doc:\n%s", host)

@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name-pattern`, item -> `bridge-name-pattern`.
+
 ```text
 bridge
   sequence
     sequence
-      bridge-name-pattern <BRIDGE_NAME_PATTERN_ALLOW_ZERO_PARAM>
+      bridge-name-pattern <BRIDGE_NAME_PATTERN_ALLOW_ZERO_PARAM>  [default *]
       sequence?
         vpn-name-pattern <msgSvc_Name_param>
       sequence?

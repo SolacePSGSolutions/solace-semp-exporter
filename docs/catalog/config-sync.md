@@ -8,6 +8,8 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 config-sync
   sequence
@@ -17,7 +19,7 @@ config-sync
         router
         sequence
           message-vpn
-          vpn-name <msgSvc_Name_param>
+          vpn-name <msgSvc_Name_param>  [default *]
       choice?
         detail
         remote

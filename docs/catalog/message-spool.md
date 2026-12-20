@@ -8,6 +8,8 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> none (give `*`).
+
 ```text
 message-spool
   sequence

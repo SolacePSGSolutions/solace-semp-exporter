@@ -18,12 +18,13 @@ import (
 // Override files, read from Options.OverrideDir. Their formats are documented at the top of each file and in
 // docs/CATALOG.md; every file is optional.
 const (
-	policyFile   = "policy.txt"
-	labelsFile   = "labels.txt"
-	namesFile    = "names.txt"
-	countersFile = "counters.txt"
-	statesFile   = "states.txt"
-	volatileFile = "volatile.txt"
+	policyFile    = "policy.txt"
+	labelsFile    = "labels.txt"
+	namesFile     = "names.txt"
+	countersFile  = "counters.txt"
+	statesFile    = "states.txt"
+	volatileFile  = "volatile.txt"
+	wildcardsFile = "wildcards.txt"
 )
 
 // entry is one override line.
@@ -68,6 +69,13 @@ type pathEntry struct {
 	path string
 }
 
+type wildcardEntry struct {
+	entry
+	command string
+	path    []string // the keywords the parameter's branch requires, outer to inner
+	param   string
+}
+
 type stateEntry struct {
 	entry
 	path   string
@@ -87,6 +95,7 @@ type overrides struct {
 	counters   []pathEntry
 	states     []stateEntry
 	volatile   []pathEntry
+	wildcards  []wildcardEntry
 	used       map[string]bool // entry.where() -> matched
 }
 
@@ -121,6 +130,9 @@ func (o *overrides) unused() []string {
 	for _, e := range o.states {
 		all = append(all, e.entry)
 	}
+	for _, e := range o.wildcards {
+		all = append(all, e.entry)
+	}
 	var out []string
 	for _, e := range all {
 		if !o.used[e.where()] {
@@ -145,6 +157,7 @@ func loadOverrides(dir string) (*overrides, error) {
 		{countersFile, func(e entry) error { return o.parsePath(e, &o.counters) }},
 		{statesFile, o.parseState},
 		{volatileFile, func(e entry) error { return o.parsePath(e, &o.volatile) }},
+		{wildcardsFile, o.parseWildcard},
 	}
 	for _, p := range parsers {
 		entries, err := readEntries(dir, p.file)
@@ -394,6 +407,25 @@ func (o *overrides) parsePathAt(e entry, i int, form string, into *[]pathEntry) 
 		return err
 	}
 	*into = append(*into, pathEntry{entry: e, path: e.fields[i]})
+	return nil
+}
+
+func (o *overrides) parseWildcard(e entry) error {
+	const form = "<command>[:<keyword>...]:<parameter>"
+	if err := wantFields(e, 1, form); err != nil {
+		return err
+	}
+	names := strings.Split(e.fields[0], pathSep)
+	if len(names) < 2 {
+		return fmt.Errorf("want %q, got %q", form, e.fields[0])
+	}
+	for _, n := range names {
+		if !validElementName(n) {
+			return fmt.Errorf("want %q with plain element names, got %q", form, e.fields[0])
+		}
+	}
+	o.wildcards = append(o.wildcards, wildcardEntry{entry: e, command: names[0], path: names[1 : len(names)-1],
+		param: names[len(names)-1]})
 	return nil
 }
 

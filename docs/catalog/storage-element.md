@@ -8,11 +8,13 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> `pattern`.
+
 ```text
 storage-element
   sequence
     sequence
-      pattern <STORAGE_NAME_PARAM>
+      pattern <STORAGE_NAME_PARAM>  [default *]
       detail?
 ```
 

@@ -67,17 +67,27 @@ type wireCommand struct {
 
 type wireGrammar struct {
 	Platform Platform          `json:"platform"`
+	VPNSlot  string            `json:"vpnSlot,omitempty"`
+	ItemSlot string            `json:"itemSlot,omitempty"`
 	Nodes    []wireGrammarNode `json:"nodes"`
 }
 
+// wireGrammarHeader is a grammar without its nodes, written before the node lines.
+type wireGrammarHeader struct {
+	Platform Platform `json:"platform"`
+	VPNSlot  string   `json:"vpnSlot,omitempty"`
+	ItemSlot string   `json:"itemSlot,omitempty"`
+}
+
 type wireGrammarNode struct {
-	D      int         `json:"d"`
-	Kind   NodeKind    `json:"kind"`
-	Name   string      `json:"name,omitempty"`
-	Min    *int        `json:"min,omitempty"`
-	Max    *int        `json:"max,omitempty"`
-	Type   string      `json:"type,omitempty"`
-	Policy *wirePolicy `json:"policy,omitempty"`
+	D       int         `json:"d"`
+	Kind    NodeKind    `json:"kind"`
+	Name    string      `json:"name,omitempty"`
+	Min     *int        `json:"min,omitempty"`
+	Max     *int        `json:"max,omitempty"`
+	Type    string      `json:"type,omitempty"`
+	Default string      `json:"default,omitempty"`
+	Policy  *wirePolicy `json:"policy,omitempty"`
 }
 
 type wireReply struct {
@@ -140,9 +150,7 @@ func Encode(c *Catalog) ([]byte, error) {
 	for i, cmd := range c.Commands {
 		w.open(wireCommandHeader{Name: cmd.Name, Platform: cmd.Platform, Policy: toWirePolicy(cmd.Policy)}, "grammars")
 		for j, g := range cmd.Grammars {
-			w.open(struct {
-				Platform Platform `json:"platform"`
-			}{g.Platform}, "nodes")
+			w.open(wireGrammarHeader{Platform: g.Platform, VPNSlot: g.VPNSlot, ItemSlot: g.ItemSlot}, "nodes")
 			nodes := grammarLines(g.Root)
 			for k, n := range nodes {
 				w.line(n, k < len(nodes)-1)
@@ -268,7 +276,7 @@ func grammarLines(root *GrammarNode) []wireGrammarNode {
 	var walk func(n *GrammarNode, d int)
 	walk = func(n *GrammarNode, d int) {
 		w := wireGrammarNode{D: d, Kind: n.Kind, Name: n.Name, Min: occursPtr(n.Min), Max: occursPtr(n.Max),
-			Policy: toWirePolicy(n.Policy)}
+			Default: n.Default, Policy: toWirePolicy(n.Policy)}
 		if n.Type != nil {
 			w.Type = n.Type.Name
 		}
@@ -394,7 +402,10 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 					return nil, fmt.Errorf("element %s: %w", w.Name, err)
 				}
 				n := &GrammarNode{Kind: w.Kind, Name: w.Name, Min: occursValue(w.Min), Max: occursValue(w.Max),
-					Policy: policy}
+					Policy: policy, Default: w.Default}
+				if w.Default != "" && w.Kind != Param {
+					return nil, fmt.Errorf("element %s has a default but is a %s, not a param", w.Name, w.Kind)
+				}
 				if w.Type != "" {
 					n.Type = types[w.Type]
 					if n.Type == nil {
@@ -407,7 +418,13 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 		if err != nil {
 			return nil, fmt.Errorf("%s grammar: %w", wg.Platform, err)
 		}
-		cmd.Grammars = append(cmd.Grammars, &Grammar{Platform: wg.Platform, Root: root})
+		for _, slot := range []string{wg.VPNSlot, wg.ItemSlot} {
+			if slot != "" && !hasParam(root, slot) {
+				return nil, fmt.Errorf("%s grammar: positional slot %q names no parameter of the grammar", wg.Platform, slot)
+			}
+		}
+		cmd.Grammars = append(cmd.Grammars, &Grammar{Platform: wg.Platform, Root: root, VPNSlot: wg.VPNSlot,
+			ItemSlot: wg.ItemSlot})
 	}
 	for _, wr := range wc.Replies {
 		if !validPlatform(wr.Platform) {
@@ -445,6 +462,19 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 		cmd.Replies = append(cmd.Replies, r)
 	}
 	return cmd, nil
+}
+
+// hasParam reports whether the grammar below n has a parameter called name.
+func hasParam(n *GrammarNode, name string) bool {
+	if n.Kind == Param && n.Name == name {
+		return true
+	}
+	for _, c := range n.Children {
+		if hasParam(c, name) {
+			return true
+		}
+	}
+	return false
 }
 
 func fromWireLabels(ws []wireLabel) ([]Label, error) {

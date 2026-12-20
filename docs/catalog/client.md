@@ -8,20 +8,22 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> `name`.
+
 ```text
 client
   sequence
     sequence
-      name <WILDCARD_CLIENT_NAME_PARAM>
+      name <WILDCARD_CLIENT_NAME_PARAM>  [default *]
       no-wildcard?  [blocked]
       sequence?
         client-username
-        username <WILDCARD_CLIENT_USERNAME_PARAM>
+        username <WILDCARD_CLIENT_USERNAME_PARAM>  [default *]
       sequence?
         vpn-name <msgSvc_Name_param>
       sequence?
         authorization-group
-        group-name <AUTHORIZATION_GROUP_WILDCARD_PARAM>
+        group-name <AUTHORIZATION_GROUP_WILDCARD_PARAM>  [default *]
       choice?
         sequence
           choice?

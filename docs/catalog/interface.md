@@ -8,6 +8,8 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 interface
   sequence
@@ -21,6 +23,8 @@ interface
 | `phy-interface` | `INTERFACE_ID_PARAM` | `xs:string` | length 1..15 | open |
 
 ## Request grammar (appliance)
+
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
 
 ```text
 interface

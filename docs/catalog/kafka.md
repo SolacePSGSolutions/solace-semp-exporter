@@ -8,6 +8,8 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 kafka
 ```

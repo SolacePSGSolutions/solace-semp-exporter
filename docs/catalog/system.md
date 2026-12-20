@@ -8,6 +8,8 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 system
   sequence
@@ -18,6 +20,8 @@ system
 ```
 
 ## Request grammar (appliance)
+
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
 
 ```text
 system

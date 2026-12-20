@@ -8,6 +8,8 @@
 
 ## Request grammar (software)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 redundancy
   sequence
@@ -45,6 +47,8 @@ redundancy
 | `following-virtual-ip` | blocked (`*:following*`: paging cursor: the engine follows more-cookies) |
 
 ## Request grammar (appliance)
+
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
 
 ```text
 redundancy

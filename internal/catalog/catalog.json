@@ -163,11 +163,11 @@
 ],
 "commands":[
 {"name":"acl-profile","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"acl-profile"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"name","type":"aclProfile_Name_param"},
+{"d":3,"kind":"param","name":"name","type":"aclProfile_Name_param","default":"*"},
 {"d":3,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
@@ -378,11 +378,11 @@
 ]}
 ]},
 {"name":"bridge","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name-pattern","itemSlot":"bridge-name-pattern","nodes":[
 {"d":0,"kind":"keyword","name":"bridge"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"bridge-name-pattern","type":"BRIDGE_NAME_PATTERN_ALLOW_ZERO_PARAM"},
+{"d":3,"kind":"param","name":"bridge-name-pattern","type":"BRIDGE_NAME_PATTERN_ALLOW_ZERO_PARAM","default":"*"},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name-pattern","type":"msgSvc_Name_param"},
 {"d":3,"kind":"sequence","min":0},
@@ -1679,7 +1679,7 @@
 ]}
 ]},
 {"name":"cache-cluster","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"cache-cluster"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -1788,7 +1788,7 @@
 ]}
 ]},
 {"name":"cache-instance","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"cache-instance"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -1984,20 +1984,20 @@
 ]}
 ]},
 {"name":"client","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"client"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"name","type":"WILDCARD_CLIENT_NAME_PARAM"},
+{"d":3,"kind":"param","name":"name","type":"WILDCARD_CLIENT_NAME_PARAM","default":"*"},
 {"d":3,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"keyword","name":"client-username"},
-{"d":4,"kind":"param","name":"username","type":"WILDCARD_CLIENT_USERNAME_PARAM"},
+{"d":4,"kind":"param","name":"username","type":"WILDCARD_CLIENT_USERNAME_PARAM","default":"*"},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"keyword","name":"authorization-group"},
-{"d":4,"kind":"param","name":"group-name","type":"AUTHORIZATION_GROUP_WILDCARD_PARAM"},
+{"d":4,"kind":"param","name":"group-name","type":"AUTHORIZATION_GROUP_WILDCARD_PARAM","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"choice","min":0},
@@ -4273,11 +4273,11 @@
 ]}
 ]},
 {"name":"client-profile","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"client-profile"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"name","type":"clientProfile_NameWildcard_param"},
+{"d":3,"kind":"param","name":"name","type":"clientProfile_NameWildcard_param","default":"*"},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
 {"d":3,"kind":"keyword","name":"detail","min":0},
@@ -4485,11 +4485,11 @@
 ]}
 ]},
 {"name":"client-username","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"client-username"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"name","type":"WILDCARD_CLIENT_USERNAME_PARAM"},
+{"d":3,"kind":"param","name":"name","type":"WILDCARD_CLIENT_USERNAME_PARAM","default":"*"},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
 {"d":3,"kind":"sequence","min":0},
@@ -4650,7 +4650,7 @@
 ]}
 ]},
 {"name":"cluster","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"cluster-name-pattern","nodes":[
 {"d":0,"kind":"keyword","name":"cluster"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -5031,7 +5031,7 @@
 {"d":4,"kind":"keyword","name":"router"},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"keyword","name":"message-vpn"},
-{"d":5,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
+{"d":5,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"keyword","name":"detail"},
 {"d":4,"kind":"keyword","name":"remote"},
@@ -6021,7 +6021,7 @@
 ]}
 ]},
 {"name":"distributed-cache","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","nodes":[
 {"d":0,"kind":"keyword","name":"distributed-cache"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -6089,11 +6089,11 @@
 ]}
 ]},
 {"name":"domain-certificate-authority","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"ca-name","nodes":[
 {"d":0,"kind":"keyword","name":"domain-certificate-authority"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"ca-name","type":"certAuth_NameWildcard_param"},
+{"d":3,"kind":"param","name":"ca-name","type":"certAuth_NameWildcard_param","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"keyword","name":"cert"},
@@ -7061,11 +7061,11 @@
 ]}
 ]},
 {"name":"ldap-profile","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"profile-name","nodes":[
 {"d":0,"kind":"keyword","name":"ldap-profile"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"profile-name","type":"LDAP_PROFILE_NAME_WILDCARD_PARAM"},
+{"d":3,"kind":"param","name":"profile-name","type":"LDAP_PROFILE_NAME_WILDCARD_PARAM","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"keyword","name":"detail"},
 {"d":4,"kind":"sequence"},
@@ -7551,7 +7551,7 @@
 ]}
 ]},
 {"name":"message-spool","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","nodes":[
 {"d":0,"kind":"keyword","name":"message-spool"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -8336,11 +8336,11 @@
 ]}
 ]},
 {"name":"message-vpn","platform":"both","grammars":[
-{"platform":"software","nodes":[
+{"platform":"software","vpnSlot":"vpn-name","nodes":[
 {"d":0,"kind":"keyword","name":"message-vpn"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
+{"d":3,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param","default":"*"},
 {"d":3,"kind":"choice"},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"choice","min":0},
@@ -8392,7 +8392,7 @@
 {"d":5,"kind":"choice","min":0},
 {"d":6,"kind":"sequence"},
 {"d":7,"kind":"keyword","name":"rest-delivery-point"},
-{"d":7,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param"},
+{"d":7,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param","default":"*"},
 {"d":7,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":7,"kind":"choice","min":0},
 {"d":8,"kind":"keyword","name":"stats"},
@@ -8420,11 +8420,11 @@
 {"d":9,"kind":"param","name":"following-header-name","min":0,"type":"rest_HeaderNameShow_param","policy":{"class":"blocked","reason":"paging cursor: the engine follows more-cookies","target":"*:following*"}},
 {"d":6,"kind":"sequence"},
 {"d":7,"kind":"keyword","name":"rest-consumer"},
-{"d":7,"kind":"param","name":"rest-consumer-name","type":"rest_ConsumerName_param"},
+{"d":7,"kind":"param","name":"rest-consumer-name","type":"rest_ConsumerName_param","default":"*"},
 {"d":7,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":7,"kind":"sequence","min":0},
 {"d":8,"kind":"keyword","name":"rest-delivery-point"},
-{"d":8,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param"},
+{"d":8,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param","default":"*"},
 {"d":8,"kind":"keyword","name":"no-rdp-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-rdp-wildcard"}},
 {"d":7,"kind":"choice","min":0},
 {"d":8,"kind":"keyword","name":"stats"},
@@ -8675,11 +8675,11 @@
 {"d":6,"kind":"keyword","name":"count","policy":{"class":"blocked","reason":"paging token: the engine sets count and num-elements","target":"*:count"}},
 {"d":6,"kind":"param","name":"num-elements","type":"MORE_COOKIE_COUNT_PARAM","policy":{"class":"blocked","reason":"paging token: the engine sets count and num-elements","target":"*:num-elements"}}
 ]},
-{"platform":"appliance","nodes":[
+{"platform":"appliance","vpnSlot":"vpn-name","nodes":[
 {"d":0,"kind":"keyword","name":"message-vpn"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
+{"d":3,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param","default":"*"},
 {"d":3,"kind":"choice"},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"choice","min":0},
@@ -8731,7 +8731,7 @@
 {"d":5,"kind":"choice","min":0},
 {"d":6,"kind":"sequence"},
 {"d":7,"kind":"keyword","name":"rest-delivery-point"},
-{"d":7,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param"},
+{"d":7,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param","default":"*"},
 {"d":7,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":7,"kind":"choice","min":0},
 {"d":8,"kind":"keyword","name":"stats"},
@@ -8759,11 +8759,11 @@
 {"d":9,"kind":"param","name":"following-header-name","min":0,"type":"rest_HeaderNameShow_param","policy":{"class":"blocked","reason":"paging cursor: the engine follows more-cookies","target":"*:following*"}},
 {"d":6,"kind":"sequence"},
 {"d":7,"kind":"keyword","name":"rest-consumer"},
-{"d":7,"kind":"param","name":"rest-consumer-name","type":"rest_ConsumerName_param"},
+{"d":7,"kind":"param","name":"rest-consumer-name","type":"rest_ConsumerName_param","default":"*"},
 {"d":7,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":7,"kind":"sequence","min":0},
 {"d":8,"kind":"keyword","name":"rest-delivery-point"},
-{"d":8,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param"},
+{"d":8,"kind":"param","name":"rdp-name","type":"rest_DeliveryPointName_param","default":"*"},
 {"d":8,"kind":"keyword","name":"no-rdp-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-rdp-wildcard"}},
 {"d":7,"kind":"choice","min":0},
 {"d":8,"kind":"keyword","name":"stats"},
@@ -14025,7 +14025,7 @@
 ]}
 ]},
 {"name":"oauth-profile","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"profile-name-pattern","nodes":[
 {"d":0,"kind":"keyword","name":"oauth-profile"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -14331,7 +14331,7 @@
 ]}
 ]},
 {"name":"proxy","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"proxy-name","nodes":[
 {"d":0,"kind":"keyword","name":"proxy"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -14362,11 +14362,11 @@
 ]}
 ]},
 {"name":"queue","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"queue"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"name","type":"qendpt_NameQueueAllowWildcards_param"},
+{"d":3,"kind":"param","name":"name","type":"qendpt_NameQueueAllowWildcards_param","default":"*"},
 {"d":3,"kind":"keyword","name":"no-wildcard","min":0,"policy":{"class":"blocked","reason":"out of support scope: * and ? in a filter always act as wildcards","target":"*:no-wildcard"}},
 {"d":3,"kind":"sequence","min":0},
 {"d":4,"kind":"param","name":"vpn-name","type":"msgSvc_Name_param"},
@@ -14780,7 +14780,7 @@
 ]}
 ]},
 {"name":"queue-template","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"queue-template"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -14840,11 +14840,11 @@
 ]}
 ]},
 {"name":"radius-profile","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"profile-name","nodes":[
 {"d":0,"kind":"keyword","name":"radius-profile"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"profile-name","type":"RADIUS_PROFILE_NAME_WILDCARD_PARAM"},
+{"d":3,"kind":"param","name":"profile-name","type":"RADIUS_PROFILE_NAME_WILDCARD_PARAM","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"keyword","name":"detail"},
 {"d":4,"kind":"keyword","name":"stats"}
@@ -15446,7 +15446,7 @@
 ]}
 ]},
 {"name":"replay-log","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"replay-log"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -15524,7 +15524,7 @@
 ]}
 ]},
 {"name":"replicated-topic","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"topic","nodes":[
 {"d":0,"kind":"keyword","name":"replicated-topic"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -15699,7 +15699,7 @@
 ]}
 ]},
 {"name":"sequenced-topic","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"topic","nodes":[
 {"d":0,"kind":"keyword","name":"sequenced-topic"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -16262,11 +16262,11 @@
 ]}
 ]},
 {"name":"standard-domain-certificate-authority","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"ca-name","nodes":[
 {"d":0,"kind":"keyword","name":"standard-domain-certificate-authority"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"ca-name","type":"certAuth_NameWildcard_param"},
+{"d":3,"kind":"param","name":"ca-name","type":"certAuth_NameWildcard_param","default":"*"},
 {"d":3,"kind":"choice","min":0},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"keyword","name":"cert"},
@@ -17045,11 +17045,11 @@
 ]}
 ]},
 {"name":"storage-element","platform":"software","grammars":[
-{"platform":"software","nodes":[
+{"platform":"software","itemSlot":"pattern","nodes":[
 {"d":0,"kind":"keyword","name":"storage-element"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"pattern","type":"STORAGE_NAME_PARAM"},
+{"d":3,"kind":"param","name":"pattern","type":"STORAGE_NAME_PARAM","default":"*"},
 {"d":3,"kind":"keyword","name":"detail","min":0}
 ]}
 ],"replies":[
@@ -17234,7 +17234,7 @@
 ]}
 ]},
 {"name":"topic-endpoint","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"topic-endpoint"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -17542,7 +17542,7 @@
 ]}
 ]},
 {"name":"topic-endpoint-template","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"topic-endpoint-template"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -17602,7 +17602,7 @@
 ]}
 ]},
 {"name":"transaction","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","vpnSlot":"vpn-name","nodes":[
 {"d":0,"kind":"keyword","name":"transaction"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
@@ -17664,11 +17664,11 @@
 ]}
 ]},
 {"name":"username","platform":"both","policy":{"class":"gated","reason":"shows management user accounts; open it with the allow list","target":"username"},"grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"username-pattern","nodes":[
 {"d":0,"kind":"keyword","name":"username"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"sequence"},
-{"d":3,"kind":"param","name":"username-pattern","type":"CLI_USER_NAME_WILDCARD_PARAM"},
+{"d":3,"kind":"param","name":"username-pattern","type":"CLI_USER_NAME_WILDCARD_PARAM","default":"*"},
 {"d":3,"kind":"keyword","name":"detail","min":0},
 {"d":3,"kind":"keyword","name":"sempv2","min":0,"policy":{"class":"blocked","reason":"SEMP v2 output flag: the exporter speaks SEMP v1 only","target":"*:sempv2"}},
 {"d":3,"kind":"sequence","min":0},

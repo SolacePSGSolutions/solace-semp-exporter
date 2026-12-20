@@ -79,12 +79,15 @@ const Unbounded = -1
 // GrammarNode is one node of a command's request grammar, a 1:1 image of the XSD content model. The root is the
 // command's own keyword.
 type GrammarNode struct {
-	Kind     NodeKind
-	Name     string // element name; empty for sequence and choice
-	Min      int
-	Max      int        // Unbounded for maxOccurs="unbounded"
-	Type     *ValueType // Param only
-	Policy   Policy     // Keyword and Param; Class Open unless policy.txt says otherwise
+	Kind   NodeKind
+	Name   string // element name; empty for sequence and choice
+	Min    int
+	Max    int        // Unbounded for maxOccurs="unbounded"
+	Type   *ValueType // Param only
+	Policy Policy     // Keyword and Param; Class Open unless policy.txt says otherwise
+	// Default is the value a show request sends for this parameter when it is required and not given; empty for
+	// none. Set from overrides/wildcards.txt, only on mandatory text parameters whose type accepts it.
+	Default  string
 	Children []*GrammarNode
 }
 
@@ -205,9 +208,17 @@ func (n *ReplyNode) Child(name string) *ReplyNode {
 }
 
 // Grammar is a command's request grammar on Platform (Both when it is the same on both platforms).
+//
+// VPNSlot and ItemSlot name the parameters that take the two positional values of a show value (VPN filter, then
+// item), computed once by the generator: the VPN slot is the command-level parameter vpn-name, the item slot the
+// first mandatory command-level parameter other than vpn-name. A command-level parameter is one the command takes
+// without any keyword: it is reached from the root through sequences and choices only, and no enclosing sequence
+// requires a keyword. An empty slot means the command has no such parameter.
 type Grammar struct {
 	Platform Platform
 	Root     *GrammarNode
+	VPNSlot  string
+	ItemSlot string
 }
 
 // Reply is a command's reply tree on Platform (Both when it is the same on both platforms).

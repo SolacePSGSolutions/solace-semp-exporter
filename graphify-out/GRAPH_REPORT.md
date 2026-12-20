@@ -1,17 +1,17 @@
 # Graph Report - solace-semp-exporter  (2026-12-20)
 
 ## Corpus Check
-- 232 files · ~292,708 words
+- 254 files · ~314,531 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 23 file(s) not represented in the graph (top: (none) 8, .xsd 4, .bru 4)
+- Unclassified: 24 file(s) not represented in the graph (top: (none) 8, .xsd 4, .bru 4)
 
 ## Summary
-- 1656 nodes · 4519 edges · 132 communities (124 shown, 8 thin omitted)
-- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 655 edges (avg confidence: 0.85)
+- 1878 nodes · 5311 edges · 152 communities (143 shown, 9 thin omitted)
+- Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 817 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aad93fbd`
+- Built from commit: `299239fd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - updates
 - exporter_proxy
 - ReplyNode
-- catalogen/main_test.go
+- xnode
 - encode.go
 - spec
 - catalogen.go
@@ -71,7 +71,7 @@
 - ignored_matches
 - Sample nginx + solace exporter
 - CATALOG.md
-- lineWriter
+- GrammarNode
 - healthcheck
 - ulimits
 - watch-nginx.sh
@@ -83,7 +83,7 @@
 - show clock
 - show interface
 - show redundancy
-- Get-Log
+- resolve.go
 - show bridge
 - show client-profile
 - show cluster
@@ -147,30 +147,49 @@
 - show username
 - show version
 - show web-manager
+- showcmd/request.go
+- invalidf
+- testEngine
+- hashicorp_backend.go
+- wantError
+- allow.go
+- catalogen/main_test.go
+- newFakeBroker
+- regression_test.go
+- version_test.go
+- AsyncFetcher
+- newVersionTestSemp
+- reply_test.go
+- WriteFiles
+- go_pkg_regexp
+- Configuration
+- sync.Mutex
+- Running
+- oAuthTokenCache
 
 ## God Nodes (most connected - your core abstractions)
 1. `Semp` - 74 edges
 2. `PrometheusMetric` - 67 edges
-3. `ReplyNode` - 36 edges
-4. `semp1Escape()` - 33 edges
-5. `with` - 33 edges
-6. `fetchSemp1Pages()` - 29 edges
-7. `metricBuilder` - 28 edges
-8. `Config` - 26 edges
-9. `xnode` - 22 edges
-10. `drain()` - 22 edges
+3. `GrammarNode` - 50 edges
+4. `ReplyNode` - 36 edges
+5. `Platform` - 35 edges
+6. `semp1Escape()` - 33 edges
+7. `with` - 33 edges
+8. `fetchSemp1Pages()` - 29 edges
+9. `metricBuilder` - 28 edges
+10. `Config` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Request grammar (software and appliance)` --references--> `index`  [INFERRED]
+  docs/catalog/client.md → internal/showcmd/resolve.go
 - `catalog.json` --references--> `Load()`  [INFERRED]
   docs/CATALOG.md → internal/catalog/catalog.go
 - `How the catalog is derived` --references--> `PromName()`  [INFERRED]
   docs/CATALOG.md → internal/catalog/catalog.go
-- `Metrics (appliance)` --references--> `owner`  [INFERRED]
-  docs/catalog/message-vpn.md → internal/catalog/catalogen/metrics.go
-- `Metrics (software)` --references--> `owner`  [INFERRED]
-  docs/catalog/message-vpn.md → internal/catalog/catalogen/metrics.go
 - `Request grammar (software)` --references--> `entry`  [INFERRED]
   docs/catalog/message-vpn.md → internal/catalog/catalogen/overrides.go
+- `6. Testing` --references--> `TestCatalogCoversCapturedReplies()`  [INFERRED]
+  AGENTS.md → internal/catalog/generated_test.go
 
 ## Import Cycles
 - 2-file cycle: `internal/catalog/catalogen/catalogen.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/catalogen.go`
@@ -187,9 +206,11 @@
 - 2-file cycle: `internal/catalog/catalogen/reply_test.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/reply_test.go`
 - 2-file cycle: `internal/catalog/catalogen/request.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/request.go`
 - 2-file cycle: `internal/catalog/catalogen/request_test.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/request_test.go`
+- 2-file cycle: `internal/catalog/catalogen/slots.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/slots.go`
+- 2-file cycle: `internal/catalog/catalogen/slots_test.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/slots_test.go`
 - 2-file cycle: `internal/catalog/catalogen/xsd.go -> internal/catalog/generated_test.go -> internal/catalog/catalogen/xsd.go`
 
-## Communities (132 total, 8 thin omitted)
+## Communities (152 total, 9 thin omitted)
 
 ### Community 0 - "dispatch_golden_test.go"
 Cohesion: 0.09
@@ -197,11 +218,11 @@ Nodes (14): parseCertTextCN(), TestParseCertTextCN(), mapItems(), queryEscape(),
 
 ### Community 1 - "golden_test.go"
 Cohesion: 0.07
-Nodes (50): 1. Technology Stack, 2. Project Structure, 3. Coding Standards & Conventions, 4. Scrape Handlers & SEMP Access, 5. Adding a Metric or Scrape Target, 6. Testing, 7. Project-Specific Patterns & Invariants, 8. Example (+42 more)
+Nodes (49): 1. Technology Stack, 2. Project Structure, 3. Coding Standards & Conventions, 4. Scrape Handlers & SEMP Access, 5. Adding a Metric or Scrape Target, 7. Project-Specific Patterns & Invariants, 8. Example, graphify (+41 more)
 
 ### Community 2 - "go_pkg_testing"
-Cohesion: 0.11
-Nodes (36): alarmReply(), TestDiskAndAlarmFailurePaths(), TestGetAlarmSemp1ReportsPresence(), TestGetDiskSemp1EmitsPerMountMetrics(), TestGetDiskSemp1NoDisksEmitsNothing(), TestGetDiskSemp1UnparsablePercentFallsBackToZero(), metricValuesByFQName(), newSempReplyingWith() (+28 more)
+Cohesion: 0.13
+Nodes (28): alarmReply(), TestDiskAndAlarmFailurePaths(), TestGetAlarmSemp1ReportsPresence(), TestGetDiskSemp1EmitsPerMountMetrics(), TestGetDiskSemp1NoDisksEmitsNothing(), TestGetDiskSemp1UnparsablePercentFallsBackToZero(), metricValuesByFQName(), newSempReplyingWith() (+20 more)
 
 ### Community 3 - "config.struct.go"
 Cohesion: 0.17
@@ -212,8 +233,8 @@ Cohesion: 0.16
 Nodes (30): c(), check_stamp(), expand(), finish(), go_test(), has_linux_docker(), host_arch(), host_os() (+22 more)
 
 ### Community 5 - "dev.ps1"
-Cohesion: 0.17
-Nodes (18): ConvertTo-Number(), Invoke-GoTest(), Invoke-Logged(), Invoke-Trivy(), Build-Image(), Die(), Task-build(), Task-cov() (+10 more)
+Cohesion: 0.14
+Nodes (24): Add-LogText(), ConvertTo-Number(), Get-Log(), Get-Now(), Invoke-GoTest(), Invoke-Logged(), Invoke-Trivy(), Build-Image() (+16 more)
 
 ### Community 6 - "steps"
 Cohesion: 0.06
@@ -224,20 +245,20 @@ Cohesion: 0.11
 Nodes (10): TestSemp1FixturesAreUpToDate(), Generate(), identName(), replyFor(), TestGenerateFillsEveryFieldWithUniqueValuesAndRepeatsTheLastListElement(), xmlTag(), element, generator (+2 more)
 
 ### Community 8 - "resolver_test.go"
-Cohesion: 0.07
-Nodes (47): Backends, 🛠 Custom Endpoint Aliases (INI Config), 💡 Examples, Per-request backend override, 🔐 Secret Management, applyJitter(), authenticate(), hasVaultEnv() (+39 more)
+Cohesion: 0.11
+Nodes (29): authenticate(), IsRef(), NewResolver(), NewResolverFromConfig(), restoreEnv(), saveAndClearEnv(), TestApplyJitter(), TestAuthenticateNeitherSet() (+21 more)
 
 ### Community 9 - "with"
 Cohesion: 0.07
 Nodes (30): with, build-args, cache-from, cache-to, context, exit-code, fetch-depth, file (+22 more)
 
 ### Community 10 - "doHandle"
-Cohesion: 0.10
-Nodes (19): newMockBroker(), TestConcurrentScrapesDoNotLeakCredentials(), scrapeUp(), TestDoHandleEndToEnd(), TestDoHandleExporterAuthProtectsEndpoint(), doHandle(), firstNonEmpty(), resolveRequestConfig() (+11 more)
+Cohesion: 0.20
+Nodes (12): newMockBroker(), TestConcurrentScrapesDoNotLeakCredentials(), scrapeUp(), TestDoHandleEndToEnd(), TestDoHandleExporterAuthProtectsEndpoint(), doHandle(), firstNonEmpty(), resolveRequestConfig() (+4 more)
 
 ### Community 11 - "testing.T"
-Cohesion: 0.08
-Nodes (40): newOAuthConfig(), newOAuthTokenServer(), TestGetOAuthTokenIsCachedAcrossConcurrentRequests(), TestOAuthTokenCacheIsSharedAcrossClones(), TestSetAuthHeaderOAuthReFetchesToken(), TestEveryScrapeTargetIsCharacterized(), TestEncodeMetricBool(), TestEncodeMetricMulti() (+32 more)
+Cohesion: 0.13
+Nodes (22): newOAuthConfig(), newOAuthTokenServer(), TestGetOAuthTokenIsCachedAcrossConcurrentRequests(), TestOAuthTokenCacheIsSharedAcrossClones(), TestSetAuthHeaderOAuthReFetchesToken(), TestEveryScrapeTargetIsCharacterized(), TestEncodeMetricBool(), TestEncodeMetricMulti() (+14 more)
 
 ### Community 12 - "updates"
 Cohesion: 0.11
@@ -249,39 +270,39 @@ Nodes (16): exporter_proxy, cpuMax, cpuMin, hostname, imageVersion, memoryMax, m
 
 ### Community 14 - "ReplyNode"
 Cohesion: 0.06
-Nodes (58): Metric, ReplyNode, constEntry, entry, labelEntry, metricBuilder, overrides, owner (+50 more)
+Nodes (63): Label, Metric, ReplyNode, constEntry, entry, labelEntry, metricBuilder, overrides (+55 more)
 
-### Community 15 - "catalogen/main_test.go"
-Cohesion: 0.07
-Nodes (49): LeafKind, replySchema, requestSchema, schemaDoc, xnode, parseReply(), parseRequest(), replyXSD() (+41 more)
+### Community 15 - "xnode"
+Cohesion: 0.22
+Nodes (15): LeafKind, replySchema, requestSchema, schemaDoc, xnode, buildReply(), builtinKind(), childTags() (+7 more)
 
 ### Community 16 - "encode.go"
-Cohesion: 0.14
-Nodes (35): Label, LabelRole, NodeKind, wireCatalog, wireCommand, wireCommandHeader, wireExcluded, wireGrammar (+27 more)
+Cohesion: 0.11
+Nodes (36): LabelRole, lineWriter, NodeKind, wireCatalog, wireCommand, wireCommandHeader, wireExcluded, wireGrammar (+28 more)
 
 ### Community 17 - "spec"
 Cohesion: 0.13
 Nodes (14): apiVersion, kind, metadata, name, name, port, protocol, targetPort (+6 more)
 
 ### Community 18 - "catalogen.go"
-Cohesion: 0.16
-Nodes (20): ValueType, Options, platformInput, assemble(), build(), commandNames(), dedup(), extraDocs() (+12 more)
+Cohesion: 0.18
+Nodes (14): platformInput, assemble(), commandNames(), dedup(), grammarKey(), mergeTypes(), platformTag(), referencedTypes() (+6 more)
 
 ### Community 19 - "env"
 Cohesion: 0.14
 Nodes (15): env, BUILD_TARGETS, DOCKERFILE, GH_TOKEN, LATEST, NO_COLOR, PLATFORMS, REF (+7 more)
 
 ### Community 20 - "Solace SEMP Exporter"
-Cohesion: 0.08
-Nodes (26): Binary, Build information, Building & Testing, Command-line flags, Configuration, Contributing, Docker, Endpoint alias sections (+18 more)
+Cohesion: 0.14
+Nodes (14): Build information, Building & Testing, Contributing, Endpoints & Scrape Modes, Features, Grafana dashboards, License, Metrics (+6 more)
 
 ### Community 21 - "Contributor Covenant Code of Conduct"
 Cohesion: 0.17
 Nodes (12): 1. Correction, 2. Warning, 3. Temporary Ban, 4. Permanent Ban, Attribution, Contributor Covenant Code of Conduct, Enforcement, Enforcement Guidelines (+4 more)
 
 ### Community 23 - "Config"
-Cohesion: 0.13
-Nodes (12): doHandleAsync(), AsyncFetcher, AuthType, Config, NewAsyncFetcher(), readMetrics(), TestDeprecateAllAndDeleteDeprecated(), TestNewAsyncFetcher() (+4 more)
+Cohesion: 0.16
+Nodes (8): doHandleAsync(), AuthType, Config, TestCloneIsolatesCredentials(), TestGetOAuthTokenNilCacheReturnsError(), TestIssuerPrefixedToken(), TestSetAuthHeaderBasic(), NewExporter()
 
 ### Community 24 - "services"
 Cohesion: 0.15
@@ -296,8 +317,8 @@ Cohesion: 0.22
 Nodes (9): DataSource, Exporter, collectAll(), compareGolden(), newDispatchExporter(), runDispatch(), TestGoldenDispatch(), scrapeClientMessageSpoolStats() (+1 more)
 
 ### Community 27 - "catalog.go"
-Cohesion: 0.14
-Nodes (22): MetricKind, State, Commands, How the catalog is derived, Left out: no reply schema, SEMP v1 show command catalog, Unit inference, addUnitTokens() (+14 more)
+Cohesion: 0.16
+Nodes (21): MetricKind, State, addUnitTokens(), cleanUnit(), isAnnotation(), isMetricChar(), perUnitWord(), PromName() (+13 more)
 
 ### Community 28 - "prometheus_exporter"
 Cohesion: 0.17
@@ -308,12 +329,12 @@ Cohesion: 0.17
 Nodes (12): keycloak, condition, solbroker, depends_on, env_file, hostname, image, networks (+4 more)
 
 ### Community 30 - "catalogen_test.go"
-Cohesion: 0.20
-Nodes (21): metricRow, Generate(), buildFixture(), grammarOutline(), metricRows(), TestBuildFailures(), TestBuildGrammarAndPolicy(), TestBuildInfoNameOverride() (+13 more)
+Cohesion: 0.32
+Nodes (12): metricRow, buildFixture(), grammarOutline(), metricRows(), TestBuildGrammarAndPolicy(), TestBuildInfoNameOverride(), TestBuildLabelsAndInfo(), TestBuildMetrics() (+4 more)
 
 ### Community 31 - "docs.go"
-Cohesion: 0.19
-Nodes (19): cell(), constraints(), dedupSorted(), distinctMetrics(), intText(), keywordSummary(), occursText(), platformText() (+11 more)
+Cohesion: 0.17
+Nodes (21): cell(), constraints(), dedupSorted(), distinctMetrics(), intText(), keywordSummary(), occursText(), platformText() (+13 more)
 
 ### Community 32 - "image"
 Cohesion: 0.18
@@ -324,20 +345,20 @@ Cohesion: 0.18
 Nodes (11): command, depends_on, hostname, image, networks, secrets, volumes, working_dir (+3 more)
 
 ### Community 34 - "handler.go"
-Cohesion: 0.33
-Nodes (4): NewHandler(), EndpointView, Handler, TemplateData
+Cohesion: 0.17
+Nodes (9): TestParseDataSources(), logDataSource(), main(), parseDataSources(), ListenAndServeTLS(), NewHandler(), EndpointView, Handler (+1 more)
 
 ### Community 35 - "Platform"
 Cohesion: 0.18
-Nodes (14): Catalog, Command, Excluded, Grammar, Platform, Reply, Schema, catalog.json (+6 more)
+Nodes (15): Catalog, Command, Excluded, Grammar, Platform, Reply, Schema, wireGrammarHeader (+7 more)
 
 ### Community 36 - "HashiCorp Vault setup sample"
-Cohesion: 0.22
-Nodes (9): Config examples, Dynamic secrets, HashiCorp Vault setup sample, KV layout, Static secret caching, Token options, Token renewal, Vault env vars (+1 more)
+Cohesion: 0.14
+Nodes (14): Backends, Config examples, 🛠 Custom Endpoint Aliases (INI Config), Dynamic secrets, 💡 Examples, HashiCorp Vault setup sample, KV layout, Per-request backend override (+6 more)
 
 ### Community 37 - "GrammarNode"
-Cohesion: 0.32
-Nodes (12): GrammarNode, Policy, PolicyClass, matchSegments(), applyPolicy(), atLeast(), globMatch(), policyRank() (+4 more)
+Cohesion: 0.26
+Nodes (13): Policy, PolicyClass, TestStronger(), matchSegments(), applyPolicy(), atLeast(), globMatch(), policyRank() (+5 more)
 
 ### Community 38 - "tag.yml"
 Cohesion: 0.22
@@ -388,8 +409,8 @@ Cohesion: 0.29
 Nodes (7): plan, latest, ship_binaries, ship_image, ship_library, outputs, runs-on
 
 ### Community 50 - "main"
-Cohesion: 0.20
-Nodes (12): TestParseDataSources(), logDataSource(), main(), parseDataSources(), ExporterAuthConfig, ListenAndServeTLS(), basicAuth(), newTestHandler() (+4 more)
+Cohesion: 0.43
+Nodes (7): ExporterAuthConfig, basicAuth(), newTestHandler(), TestWrapWithAuthBasicAuthFailure(), TestWrapWithAuthBasicAuthSuccess(), TestWrapWithAuthNoAuthRequired(), WrapWithAuth()
 
 ### Community 51 - "Chart.yaml"
 Cohesion: 0.33
@@ -407,6 +428,10 @@ Nodes (4): How to scrape those endpoints, Purpose, Sample nginx + solace exporte
 Cohesion: 0.22
 Nodes (6): Metrics (software and appliance), Request grammar (software and appliance), show acl-profile, Metrics (software and appliance), Request grammar (software and appliance), show standard-domain-certificate-authority
 
+### Community 55 - "GrammarNode"
+Cohesion: 0.15
+Nodes (29): GrammarNode, ValueType, grammarParam, acceptsValue(), applyWildcards(), checkWildcard(), grammarParams(), paramPath() (+21 more)
+
 ### Community 56 - "healthcheck"
 Cohesion: 0.60
 Nodes (5): retries, start_period, test, healthcheck, healthcheck
@@ -416,8 +441,8 @@ Cohesion: 0.40
 Nodes (5): hard, soft, ulimits, memlock, nofile
 
 ### Community 64 - "generated_test.go"
-Cohesion: 0.57
-Nodes (6): load(), replyPaths(), TestCatalogCoversCapturedReplies(), TestCatalogPins(), TestCatalogPolicyPropagation(), walk()
+Cohesion: 0.11
+Nodes (23): catalog.json, Commands, How the catalog is derived, Left out: no reply schema, SEMP v1 show command catalog, Unit inference, Load(), inCatalog() (+15 more)
 
 ### Community 65 - "show clock"
 Cohesion: 0.33
@@ -431,9 +456,9 @@ Nodes (5): Metrics (appliance), Metrics (software), Request grammar (appliance),
 Cohesion: 0.33
 Nodes (5): Metrics (appliance), Metrics (software), Request grammar (appliance), Request grammar (software), show redundancy
 
-### Community 68 - "Get-Log"
-Cohesion: 0.40
-Nodes (6): Add-LogText(), Get-Log(), Get-Now(), Set-LogText(), Start-TaskLog(), Write-Finish()
+### Community 68 - "resolve.go"
+Cohesion: 0.14
+Nodes (22): commandDocs(), forbiddenf(), checkValues(), combine(), editDistance(), freeze(), gatedError(), indexGrammar() (+14 more)
 
 ### Community 69 - "show bridge"
 Cohesion: 0.40
@@ -687,25 +712,97 @@ Nodes (3): Metrics (software and appliance), Request grammar (software and appli
 Cohesion: 0.50
 Nodes (3): Metrics (software and appliance), Request grammar (software and appliance), show web-manager
 
+### Community 132 - "showcmd/request.go"
+Cohesion: 0.12
+Nodes (10): checkCookieShape(), writeCookie(), TestTokenWriter(), validXMLName(), writeElements(), writePaging(), cookieNode, Pager (+2 more)
+
+### Community 133 - "invalidf"
+Cohesion: 0.15
+Nodes (21): NewAliasTable(), parseAlias(), splitPlaceholders(), invalidf(), checkName(), checkText(), escapeValue(), isXMLChar() (+13 more)
+
+### Community 134 - "testEngine"
+Cohesion: 0.10
+Nodes (22): TestAliasExpandErrors(), TestAliasTable(), TestNewAliasTableErrors(), TestFollowUp(), TestFollowUpRefused(), TestPager(), testEngine(), wantErr() (+14 more)
+
+### Community 135 - "hashicorp_backend.go"
+Cohesion: 0.18
+Nodes (13): applyJitter(), hasVaultEnv(), lookupTokenRenewability(), maybeStartTokenRenewal(), newHashicorpBackend(), nextRenewalRetryDelay(), parseTokenRenewability(), startTokenRenewal() (+5 more)
+
+### Community 136 - "wantError"
+Cohesion: 0.22
+Nodes (17): Options, build(), Generate(), TestBuildFailures(), TestBuildJoinsErrors(), TestBuildReportsUnusedOnlyWithoutOtherErrors(), TestGenerateDocs(), TestGenerateIsDeterministic() (+9 more)
+
+### Community 137 - "allow.go"
+Cohesion: 0.19
+Nodes (11): allowSuggestion(), eachNode(), elementDiagnosis(), gatedTarget(), NewAllowList(), targetElement(), TestNewAllowList(), TestNewAllowListErrors() (+3 more)
+
+### Community 138 - "catalogen/main_test.go"
+Cohesion: 0.20
+Nodes (9): loadSchema(), newSchemaDoc(), TestNewSchemaDocErrors(), TestOccurs(), TestSchemaDocLookups(), main(), run(), TestRun() (+1 more)
+
+### Community 139 - "newFakeBroker"
+Cohesion: 0.29
+Nodes (10): newFakeBroker(), firstCommand(), TestFetchSemp1DecodesReplyWithEmbeddedEnvelope(), TestFetchSemp1FailedResultIsTyped(), TestFetchSemp1PagesFollowsMoreCookie(), TestFetchSemp1PagesStopsOnFailingPageAndKeepsEarlierPages(), TestFetchSemp1ReturnContract(), testReplyXML() (+2 more)
+
+### Community 140 - "regression_test.go"
+Cohesion: 0.38
+Nodes (8): differsOnlyBy(), goldenRPC(), readAliasGolden(), readAliasINI(), readLines(), TestLegacyAliasRegression(), aliasException, aliasGolden
+
+### Community 141 - "version_test.go"
+Cohesion: 0.36
+Nodes (8): NewCollector(), TestCollectorEmitsExactlyOneSeries(), TestCollectorExposesBuildInfo(), TestCollectorIsRegisterable(), TestFallbacksWhenNotInjected(), TestStringCarriesAllThreeStamps(), TestStringFallbacksWhenNotInjected(), withBuildInfo()
+
+### Community 142 - "AsyncFetcher"
+Cohesion: 0.36
+Nodes (5): AsyncFetcher, NewAsyncFetcher(), readMetrics(), TestDeprecateAllAndDeleteDeprecated(), TestNewAsyncFetcher()
+
+### Community 143 - "newVersionTestSemp"
+Cohesion: 0.39
+Nodes (8): newVersionTestSemp(), replyWith(), TestGetVersionSemp1AgainstCapturedBrokerPayload(), TestGetVersionSemp1EncodesLoadAsZeroPaddedNumber(), TestGetVersionSemp1MalformedXMLIsRecoverable(), TestGetVersionSemp1RejectsNotOkResult(), valuesByMetricName(), versionReply()
+
+### Community 144 - "reply_test.go"
+Cohesion: 0.42
+Nodes (8): parseReply(), replyXSD(), TestRowNamedByItsVPN(), lookupAny(), TestBuildReplyBranches(), TestBuildReplyErrors(), TestBuildReplyKinds(), TestBuildReplyStructureErrors()
+
+### Community 145 - "WriteFiles"
+Cohesion: 0.39
+Nodes (8): 6. Testing, extraDocs(), sortedKeys(), Stale(), TestWriteFilesAndStale(), TestWriteFilesAndStaleErrors(), WriteFiles(), TestCatalogIsUpToDate()
+
+### Community 146 - "go_pkg_regexp"
+Cohesion: 0.39
+Nodes (5): TestTranslatePattern(), TestTranslatePatternErrors(), translateEscape(), translateOne(), translatePattern()
+
+### Community 147 - "Configuration"
+Cohesion: 0.29
+Nodes (7): Command-line flags, Configuration, Endpoint alias sections, OAuth 2.0 client credentials (broker auth), Protecting the exporter's own endpoints, Serving over TLS, The `[solace]` section
+
+### Community 148 - "sync.Mutex"
+Cohesion: 0.40
+Nodes (4): dispatchBroker, newDispatchBroker(), fakeBroker, mockBroker
+
+### Community 149 - "Running"
+Cohesion: 0.40
+Nodes (5): Binary, Docker, Kubernetes, Prometheus scrape config, Running
+
 ## Knowledge Gaps
-- **6 isolated node(s):** `solace_semp_exporter`, `NO_COLOR`, `TOKEN`, `TOKEN`, `REALM` (+1 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 461 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 isolated node(s):** `TOKEN`, `REALM`, `TOKEN`, `NO_COLOR`, `TOKEN` (+1 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 476 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SEMP v1 show command catalog` connect `catalog.go` to `Platform`, `CATALOG.md`?**
-  _High betweenness centrality (0.217) - this node is a cross-community bridge._
-- **What connects `solace_semp_exporter`, `NO_COLOR`, `TOKEN` to the rest of the system?**
+- **Why does `SEMP v1 show command catalog` connect `generated_test.go` to `CATALOG.md`?**
+  _High betweenness centrality (0.223) - this node is a cross-community bridge._
+- **What connects `TOKEN`, `REALM`, `TOKEN` to the rest of the system?**
   _6 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dispatch_golden_test.go` be split into smaller, more focused modules?**
-  _Cohesion score 0.0919988013185496 - nodes in this community are weakly interconnected._
-- **Why does `6. Testing` connect `golden_test.go` to `generated_test.go`, `catalogen.go`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+  _Cohesion score 0.09118773946360154 - nodes in this community are weakly interconnected._
+- **Why does `6. Testing` connect `WriteFiles` to `generated_test.go`, `golden_test.go`?**
+  _High betweenness centrality (0.131) - this node is a cross-community bridge._
 - **Should `golden_test.go` be split into smaller, more focused modules?**
-  _Cohesion score 0.06551777674274181 - nodes in this community are weakly interconnected._
-- **Why does `Load()` connect `Platform` to `generated_test.go`, `catalog.go`?**
-  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+  _Cohesion score 0.06652970922882427 - nodes in this community are weakly interconnected._
+- **Why does `Load()` connect `generated_test.go` to `Platform`, `catalog.go`?**
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Should `go_pkg_testing` be split into smaller, more focused modules?**
-  _Cohesion score 0.11470985155195682 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12962962962962962 - nodes in this community are weakly interconnected._

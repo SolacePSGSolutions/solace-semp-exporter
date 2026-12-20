@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> `profile-name`.
+
 ```text
 radius-profile
   sequence
     sequence
-      profile-name <RADIUS_PROFILE_NAME_WILDCARD_PARAM>
+      profile-name <RADIUS_PROFILE_NAME_WILDCARD_PARAM>  [default *]
       choice?
         detail
         stats

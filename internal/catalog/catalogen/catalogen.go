@@ -115,13 +115,14 @@ func assemble(opts Options) (*catalog.Catalog, error) {
 			catalog.Schema{Role: "reply", Platform: in.platform, File: names[1], Version: in.reply.version})
 	}
 	mergeTypes(inputs[0].request, inputs[1].request)
-	cmdPolicy := applyPolicy(ov, []*requestSchema{inputs[0].request, inputs[1].request})
+	requests := []*requestSchema{inputs[0].request, inputs[1].request}
+	cmdPolicy := applyPolicy(ov, requests)
+	errs := applyWildcards(ov, requests)
 
 	builders := map[catalog.Platform]*metricBuilder{}
 	for _, in := range inputs {
 		builders[in.platform] = newMetricBuilder(ov, in.platform)
 	}
-	var errs []error
 	for _, name := range commandNames(inputs) {
 		var requested, available []*platformInput
 		for _, in := range inputs {
@@ -249,12 +250,16 @@ func dedup(name string, ins []*platformInput) ([]*catalog.Grammar, []*catalog.Re
 	var grammars []*catalog.Grammar
 	var replies []*catalog.Reply
 	for _, in := range ins {
-		grammars = append(grammars, &catalog.Grammar{Platform: in.platform, Root: in.request.commands[name]})
+		root := in.request.commands[name]
+		vpn, item := positionalSlots(root)
+		grammars = append(grammars, &catalog.Grammar{Platform: in.platform, Root: root, VPNSlot: vpn, ItemSlot: item})
 		replies = append(replies, &catalog.Reply{Platform: in.platform, Root: in.reply.commands[name]})
 	}
 	if len(ins) == 2 {
 		if grammarKey(grammars[0].Root) == grammarKey(grammars[1].Root) {
-			grammars = []*catalog.Grammar{{Platform: catalog.Both, Root: grammars[0].Root}}
+			g := *grammars[0]
+			g.Platform = catalog.Both
+			grammars = []*catalog.Grammar{&g}
 		}
 		if replyKey(replies[0].Root) == replyKey(replies[1].Root) {
 			replies = []*catalog.Reply{{Platform: catalog.Both, Root: replies[0].Root}}
@@ -271,7 +276,7 @@ func grammarKey(n *catalog.GrammarNode) string {
 		if n.Type != nil {
 			t = n.Type.Name
 		}
-		fmt.Fprintf(&b, "%d|%s|%s|%d|%d|%s|%v\n", d, n.Kind, n.Name, n.Min, n.Max, t, n.Policy)
+		fmt.Fprintf(&b, "%d|%s|%s|%d|%d|%s|%q|%v\n", d, n.Kind, n.Name, n.Min, n.Max, t, n.Default, n.Policy)
 		for _, c := range n.Children {
 			walk(c, d+1)
 		}

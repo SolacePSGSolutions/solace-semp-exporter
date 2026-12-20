@@ -8,6 +8,8 @@
 
 ## Request grammar (appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).
+
 ```text
 ip
   sequence

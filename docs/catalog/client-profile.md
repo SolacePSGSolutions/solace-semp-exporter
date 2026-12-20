@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> `vpn-name`, item -> `name`.
+
 ```text
 client-profile
   sequence
     sequence
-      name <clientProfile_NameWildcard_param>
+      name <clientProfile_NameWildcard_param>  [default *]
       sequence?
         vpn-name <msgSvc_Name_param>
       detail?

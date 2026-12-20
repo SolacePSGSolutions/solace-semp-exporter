@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> `ca-name`.
+
 ```text
 standard-domain-certificate-authority
   sequence
     sequence
-      ca-name <certAuth_NameWildcard_param>
+      ca-name <certAuth_NameWildcard_param>  [default *]
       choice?
         sequence
           cert

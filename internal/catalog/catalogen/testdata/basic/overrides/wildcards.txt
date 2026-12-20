@@ -1,0 +1,2 @@
+# Wildcard fixture for the catalogen tests.
+client:name

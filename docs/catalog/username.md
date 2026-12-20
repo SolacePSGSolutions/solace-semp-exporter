@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> `username-pattern`.
+
 ```text
 username
   sequence
     sequence
-      username-pattern <CLI_USER_NAME_WILDCARD_PARAM>
+      username-pattern <CLI_USER_NAME_WILDCARD_PARAM>  [default *]
       detail?
       sempv2?  [blocked]
       sequence?

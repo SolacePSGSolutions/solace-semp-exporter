@@ -1,0 +1,46 @@
+# wildcards.txt -- mandatory parameters a show value may leave out; the exporter then sends * (read by tools/catalogen).
+#
+# Format: one entry per line, '#' starts a comment.
+#
+#   <command>[:<keyword>...]:<parameter>
+#
+# The keywords are those the parameter's branch requires, outer to inner, as the command's grammar in
+# docs/catalog/<command>.md shows them: the keyword elements that contain the parameter and the required keywords of
+# every sequence around it (client:client-username:username). A command-level parameter, one the command takes
+# without any keyword, has none (queue:name). The path tells apart parameters with the same name in different
+# branches. The parameter must be mandatory on its path (sent whenever its keywords are) and its type must be text that
+# accepts *, on every platform that has it; the generator refuses any other entry, and every entry must match a
+# parameter on at least one platform. List a parameter only after a check on a live broker confirmed that the broker
+# treats * in it as a wildcard. A mandatory parameter that is not listed must be given; an optional one that is left
+# out is not sent (an omitted vpn-name means all VPNs on the broker).
+
+# Confirmed on a test broker, 2026-12-19.
+acl-profile:name
+bridge:bridge-name-pattern
+client:name
+client-profile:name
+client-username:name
+domain-certificate-authority:ca-name
+ldap-profile:profile-name
+message-vpn:vpn-name
+queue:name
+radius-profile:profile-name
+standard-domain-certificate-authority:ca-name
+storage-element:pattern
+username:username-pattern
+
+# Inside keyword branches: sent as * when the keyword is given without a value. Confirmed on a test broker, 2026-12-20.
+client:client-username:username
+client:authorization-group:group-name
+config-sync:database:message-vpn:vpn-name
+message-vpn:rest:rest-delivery-point:rdp-name
+message-vpn:rest:rest-consumer:rest-consumer-name
+message-vpn:rest:rest-consumer:rest-delivery-point:rdp-name
+
+# Not listed: the optional parameters a broker check also confirmed as wildcards (vpn-name of acl-profile, client,
+# client-profile, message-spool, queue, replicated-topic and transaction; bridge vpn-name-pattern, client-username
+# group-name, queue dmq-filter): an omitted optional parameter is left out, so they need no default. Accepted by the
+# schema but unconfirmed (no objects on the test broker), so given explicitly until a broker check confirms them:
+# cache-cluster, cache-instance, client-certificate-authority, cluster, distributed-cache, home-cache-cluster,
+# oauth-profile, proxy, queue-template, replay-log, replicated-topic, sequenced-topic, topic-endpoint,
+# topic-endpoint-template.

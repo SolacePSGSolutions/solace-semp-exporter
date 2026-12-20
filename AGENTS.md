@@ -46,7 +46,9 @@ internal/semp/                    SEMP access layer
 internal/version/                 Link-time build metadata + the solace_exporter_build_info collector
 internal/catalog/                 SEMP v1 catalog for the rebuild: types, Load(), embedded catalog.json (generated)
   catalogen/                      Generator: the four XSDs in sempv1/ + overrides/*.txt -> catalog.json and docs
-  overrides/                      Curated generator input: policy, labels, names, counters, states, volatile
+  overrides/                      Curated generator input: policy, labels, names, counters, states, volatile, wildcards
+internal/showcmd/                 show= grammar for the rebuild: parser, resolver, value validation (the input gate),
+                                  policy + allow list, alias table, request kinds, canonical form, RPC builder, paging
 internal/web/                     Index page handler/template + exporter Basic Auth wrapper
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
@@ -152,6 +154,11 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   Regenerate with `CATALOG_UPDATE=1 ./scripts/dev.sh test` (or `go generate ./internal/catalog`) and review the
   diff. The format of each override file is described at its top; an entry that matches no schema path fails the
   generation. `TestCatalogCoversCapturedReplies` checks that every element in the captured replies is in the catalog.
+* **Show requests:** `internal/showcmd` turns a `show=` value or an `m.<Name>` alias into the SEMP v1 RPC. Every user
+  value is checked against its catalog value type and the RPC is written with `encoding/xml`; never build an RPC by
+  string formatting. `regression_test.go` expands the legacy alias table (`testdata/aliases.ini`, today's 49 targets
+  and their `...V1` names) and compares each RPC with the request the old getter sends in its golden file; every
+  difference is a named exception with its reason.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and

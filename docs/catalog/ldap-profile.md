@@ -8,11 +8,13 @@
 
 ## Request grammar (software and appliance)
 
+Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> `profile-name`.
+
 ```text
 ldap-profile
   sequence
     sequence
-      profile-name <LDAP_PROFILE_NAME_WILDCARD_PARAM>
+      profile-name <LDAP_PROFILE_NAME_WILDCARD_PARAM>  [default *]
       choice?
         detail
         sequence

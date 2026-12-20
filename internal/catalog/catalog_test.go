@@ -113,10 +113,10 @@ const sample = `{"format":1,
 ],
 "commands":[
 {"name":"queue","platform":"both","grammars":[
-{"platform":"both","nodes":[
+{"platform":"both","itemSlot":"name","nodes":[
 {"d":0,"kind":"keyword","name":"queue"},
 {"d":1,"kind":"sequence"},
-{"d":2,"kind":"param","name":"name","type":"t"},
+{"d":2,"kind":"param","name":"name","type":"t","default":"a"},
 {"d":2,"kind":"keyword","name":"messages","min":0,"max":-1,"policy":{"class":"gated","reason":"lists","target":"*:messages"}}
 ]}
 ],"replies":[
@@ -174,6 +174,9 @@ func TestLookups(t *testing.T) {
 	messages := q.Grammar(Software).Root.Children[0].Children[1]
 	if messages.Min != 0 || messages.Max != Unbounded || messages.Policy.Class != Gated || messages.Policy.Target != "*:messages" {
 		t.Errorf("messages = %+v", messages)
+	}
+	if g := q.Grammar(Software); g.ItemSlot != "name" || g.VPNSlot != "" || g.Root.Children[0].Children[0].Default != "a" {
+		t.Errorf("slots %q/%q, default %q", g.VPNSlot, g.ItemSlot, g.Root.Children[0].Children[0].Default)
 	}
 	typ := q.Grammar(Software).Root.Children[0].Children[0].Type
 	if typ != c.Types[0] || !typ.Regexp().MatchString("aa") || typ.Regexp().MatchString("b") || *typ.MaxLength != 4 {
@@ -237,6 +240,10 @@ func TestParseErrors(t *testing.T) {
 			`element g has unknown kind "group"`},
 		{"unknown element policy", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","policy":{"class":"x"}}]}`, okReply),
 			`element k: unknown policy class "x"`},
+		{"default on a keyword", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","default":"*"}]}`, okReply),
+			`element k has a default but is a keyword, not a param`},
+		{"slot without a parameter", cmd("both", `{"platform":"both","vpnSlot":"vpn-name","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"vpn-name"}]}`, okReply),
+			`both grammar: positional slot "vpn-name" names no parameter of the grammar`},
 		{"unknown leaf kind", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c"},{"d":1,"name":"l","leaf":"blob"}]}`),
 			`element l has unknown leaf kind "blob"`},
 		{"unknown label role", cmd("both", okGrammar, `{"platform":"both","nodes":[{"d":0,"name":"c","labels":[{"name":"x","role":"guess"}]}]}`),
