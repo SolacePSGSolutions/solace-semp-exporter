@@ -1,0 +1,12 @@
+## reply 1: show config-sync (software)
+result: "ok" more-cookie: no
+skip unknown_state config-sync/status/admin-status "1"
+skip unknown_state config-sync/status/oper-status "2"
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=2 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync (appliance)
+result: "ok" more-cookie: no
+skip unknown_state config-sync/status/admin-status "1"
+skip unknown_state config-sync/status/oper-status "2"
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=2 bad_values=0 long_labels=0 replaced_chars=0
+

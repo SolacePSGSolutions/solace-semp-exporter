@@ -1,0 +1,16 @@
+## reply 1: show log (software and appliance)
+result: "ok" more-cookie: no
+solace.log.acl.client_connect.entry.info - gauge | solace_log_acl_client_connect_entry_info{vpn_name="vpn-name-11",timestamp="timestamp-7",address="address-8",client_name="client-name-9",client_username="client-username-10",acl_profile="acl-profile-12"} 1
+solace.log.acl.client_connect.entry.info - gauge | solace_log_acl_client_connect_entry_info{vpn_name="vpn-name-5",timestamp="timestamp-1",address="address-2",client_name="client-name-3",client_username="client-username-4",acl_profile="acl-profile-6"} 1
+solace.log.acl.publish_topic.entry.info - gauge | solace_log_acl_publish_topic_entry_info{vpn_name="vpn-name-16",timestamp="timestamp-13",client_name="client-name-14",client_username="client-username-15",topic="topic-17",acl_profile="acl-profile-18"} 1
+solace.log.acl.publish_topic.entry.info - gauge | solace_log_acl_publish_topic_entry_info{vpn_name="vpn-name-22",timestamp="timestamp-19",client_name="client-name-20",client_username="client-username-21",topic="topic-23",acl_profile="acl-profile-24"} 1
+solace.log.acl.subscribe_topic.entry.info - gauge | solace_log_acl_subscribe_topic_entry_info{vpn_name="vpn-name-28",timestamp="timestamp-25",client_name="client-name-26",client_username="client-username-27",topic="topic-29",acl_profile="acl-profile-30"} 1
+solace.log.acl.subscribe_topic.entry.info - gauge | solace_log_acl_subscribe_topic_entry_info{vpn_name="vpn-name-34",timestamp="timestamp-31",client_name="client-name-32",client_username="client-username-33",topic="topic-35",acl_profile="acl-profile-36"} 1
+solace.log.login.entry.info - gauge | solace_log_login_entry_info{vpn_name="vpn-name-42",timestamp="timestamp-38",local_address="local-address-39",remote_address="remote-address-40",protocol="protocol-41",client_username="client-username-43",client_name="client-name-44"} 1
+solace.log.login.entry.info - gauge | solace_log_login_entry_info{vpn_name="vpn-name-51",timestamp="timestamp-47",local_address="local-address-48",remote_address="remote-address-49",protocol="protocol-50",client_username="client-username-52",client_name="client-name-53"} 1
+solace.log.no_subscription_match.entry.info - gauge | solace_log_no_subscription_match_entry_info{vpn_name="vpn-name-78",timestamp="timestamp-75",client_name="client-name-76",client_username="client-username-77",topic="topic-79"} 1
+solace.log.no_subscription_match.entry.info - gauge | solace_log_no_subscription_match_entry_info{vpn_name="vpn-name-83",timestamp="timestamp-80",client_name="client-name-81",client_username="client-username-82",topic="topic-84"} 1
+solace.log.rest.entry.info - gauge | solace_log_rest_entry_info{vpn_name="vpn-name-57",timestamp="timestamp-56",rdp_name="rdp-name-58",rest_consumer_name="rest-consumer-name-59",local_address="local-address-60",remote_address="remote-address-61",rest_error_responses="rest-error-responses-62"} 1
+solace.log.rest.entry.info - gauge | solace_log_rest_entry_info{vpn_name="vpn-name-64",timestamp="timestamp-63",rdp_name="rdp-name-65",rest_consumer_name="rest-consumer-name-66",local_address="local-address-67",remote_address="remote-address-68",rest_error_responses="rest-error-responses-69"} 1
+stats: pages=1 series=12 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

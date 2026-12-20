@@ -1,0 +1,13 @@
+## reply 1: show syslog (software and appliance)
+result: "ok" more-cookie: no
+solace.syslog.info - gauge | solace_syslog_info{syslog_status="syslog-status-1"} 1
+solace.syslog.syslog_element.facility.info - gauge | solace_syslog_syslog_element_facility_info{syslog_element_name="name-3",facility="facility-4"} 1
+solace.syslog.syslog_element.facility.info - gauge | solace_syslog_syslog_element_facility_info{syslog_element_name="name-8",facility="facility-9"} 1
+solace.syslog.syslog_element.file.info - gauge | solace_syslog_syslog_element_file_info{syslog_element_name="name-3",file="file-5"} 1
+solace.syslog.syslog_element.file.info - gauge | solace_syslog_syslog_element_file_info{syslog_element_name="name-8",file="file-10"} 1
+solace.syslog.syslog_element.host.info - gauge | solace_syslog_syslog_element_host_info{syslog_element_name="name-3",address="address-6",transport="transport-7"} 1
+solace.syslog.syslog_element.host.info - gauge | solace_syslog_syslog_element_host_info{syslog_element_name="name-8",address="address-11",transport="transport-12"} 1
+solace.syslog.syslog_element.info - gauge | solace_syslog_syslog_element_info{syslog_element_name="name-3"} 1
+solace.syslog.syslog_element.info - gauge | solace_syslog_syslog_element_info{syslog_element_name="name-8"} 1
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

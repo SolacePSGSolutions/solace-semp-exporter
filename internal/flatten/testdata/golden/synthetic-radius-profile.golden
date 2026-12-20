@@ -1,0 +1,28 @@
+## reply 1: show radius-profile (software and appliance)
+result: "ok" more-cookie: no
+solace.radius_profile.radius_server.errors - gauge | solace_radius_profile_radius_server_errors{radius_profile_name="profile-name-1",radius_server_index="13"} 20
+solace.radius_profile.radius_server.errors - gauge | solace_radius_profile_radius_server_errors{radius_profile_name="profile-name-1",radius_server_index="5"} 12
+solace.radius_profile.radius_server.errors - gauge | solace_radius_profile_radius_server_errors{radius_profile_name="profile-name-25",radius_server_index="29"} 36
+solace.radius_profile.radius_server.errors - gauge | solace_radius_profile_radius_server_errors{radius_profile_name="profile-name-25",radius_server_index="37"} 44
+solace.radius_profile.radius_server.requests_accepted - gauge | solace_radius_profile_radius_server_requests_accepted{radius_profile_name="profile-name-1",radius_server_index="13"} 16
+solace.radius_profile.radius_server.requests_accepted - gauge | solace_radius_profile_radius_server_requests_accepted{radius_profile_name="profile-name-1",radius_server_index="5"} 8
+solace.radius_profile.radius_server.requests_accepted - gauge | solace_radius_profile_radius_server_requests_accepted{radius_profile_name="profile-name-25",radius_server_index="29"} 32
+solace.radius_profile.radius_server.requests_accepted - gauge | solace_radius_profile_radius_server_requests_accepted{radius_profile_name="profile-name-25",radius_server_index="37"} 40
+solace.radius_profile.radius_server.requests_rejected - gauge | solace_radius_profile_radius_server_requests_rejected{radius_profile_name="profile-name-1",radius_server_index="13"} 17
+solace.radius_profile.radius_server.requests_rejected - gauge | solace_radius_profile_radius_server_requests_rejected{radius_profile_name="profile-name-1",radius_server_index="5"} 9
+solace.radius_profile.radius_server.requests_rejected - gauge | solace_radius_profile_radius_server_requests_rejected{radius_profile_name="profile-name-25",radius_server_index="29"} 33
+solace.radius_profile.radius_server.requests_rejected - gauge | solace_radius_profile_radius_server_requests_rejected{radius_profile_name="profile-name-25",radius_server_index="37"} 41
+solace.radius_profile.radius_server.server_unavailable - gauge | solace_radius_profile_radius_server_server_unavailable{radius_profile_name="profile-name-1",radius_server_index="13"} 19
+solace.radius_profile.radius_server.server_unavailable - gauge | solace_radius_profile_radius_server_server_unavailable{radius_profile_name="profile-name-1",radius_server_index="5"} 11
+solace.radius_profile.radius_server.server_unavailable - gauge | solace_radius_profile_radius_server_server_unavailable{radius_profile_name="profile-name-25",radius_server_index="29"} 35
+solace.radius_profile.radius_server.server_unavailable - gauge | solace_radius_profile_radius_server_server_unavailable{radius_profile_name="profile-name-25",radius_server_index="37"} 43
+solace.radius_profile.radius_server.timeouts - gauge | solace_radius_profile_radius_server_timeouts{radius_profile_name="profile-name-1",radius_server_index="13"} 18
+solace.radius_profile.radius_server.timeouts - gauge | solace_radius_profile_radius_server_timeouts{radius_profile_name="profile-name-1",radius_server_index="5"} 10
+solace.radius_profile.radius_server.timeouts - gauge | solace_radius_profile_radius_server_timeouts{radius_profile_name="profile-name-25",radius_server_index="29"} 34
+solace.radius_profile.radius_server.timeouts - gauge | solace_radius_profile_radius_server_timeouts{radius_profile_name="profile-name-25",radius_server_index="37"} 42
+solace.radius_profile.retransmit - gauge | solace_radius_profile_retransmit{radius_profile_name="profile-name-1"} 3
+solace.radius_profile.retransmit - gauge | solace_radius_profile_retransmit{radius_profile_name="profile-name-25"} 27
+solace.radius_profile.timeout - gauge | solace_radius_profile_timeout{radius_profile_name="profile-name-1"} 4
+solace.radius_profile.timeout - gauge | solace_radius_profile_timeout{radius_profile_name="profile-name-25"} 28
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

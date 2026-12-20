@@ -1,0 +1,55 @@
+## reply 1: show memory (software and appliance)
+result: "ok" more-cookie: no
+solace.memory.event_thresholds.clear % gauge | solace_memory_event_thresholds_clear_percent{event_thresholds_name="name-49"} 55
+solace.memory.event_thresholds.clear % gauge | solace_memory_event_thresholds_clear_percent{event_thresholds_name="name-56"} 62
+solace.memory.event_thresholds.clear_value - gauge | solace_memory_event_thresholds_clear_value{event_thresholds_name="name-49"} 51
+solace.memory.event_thresholds.clear_value - gauge | solace_memory_event_thresholds_clear_value{event_thresholds_name="name-56"} 58
+solace.memory.event_thresholds.clear_value_float - gauge | solace_memory_event_thresholds_clear_value_float{event_thresholds_name="name-49"} 53.5
+solace.memory.event_thresholds.clear_value_float - gauge | solace_memory_event_thresholds_clear_value_float{event_thresholds_name="name-56"} 60.5
+solace.memory.event_thresholds.set % gauge | solace_memory_event_thresholds_set_percent{event_thresholds_name="name-49"} 54
+solace.memory.event_thresholds.set % gauge | solace_memory_event_thresholds_set_percent{event_thresholds_name="name-56"} 61
+solace.memory.event_thresholds.set_value - gauge | solace_memory_event_thresholds_set_value{event_thresholds_name="name-49"} 50
+solace.memory.event_thresholds.set_value - gauge | solace_memory_event_thresholds_set_value{event_thresholds_name="name-56"} 57
+solace.memory.event_thresholds.set_value_float - gauge | solace_memory_event_thresholds_set_value_float{event_thresholds_name="name-49"} 52.5
+solace.memory.event_thresholds.set_value_float - gauge | solace_memory_event_thresholds_set_value_float{event_thresholds_name="name-56"} 59.5
+solace.memory.ipc_buffers.buffer_info.buffer_size By gauge | solace_memory_ipc_buffers_buffer_info_buffer_size_bytes{pool_id="25"} 26
+solace.memory.ipc_buffers.buffer_info.buffer_size By gauge | solace_memory_ipc_buffers_buffer_info_buffer_size_bytes{pool_id="33"} 34
+solace.memory.ipc_buffers.buffer_info.free_buffers - gauge | solace_memory_ipc_buffers_buffer_info_free_buffers{pool_id="25"} 29
+solace.memory.ipc_buffers.buffer_info.free_buffers - gauge | solace_memory_ipc_buffers_buffer_info_free_buffers{pool_id="33"} 37
+solace.memory.ipc_buffers.buffer_info.free_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_free_memory_kibibytes{pool_id="25"} 32
+solace.memory.ipc_buffers.buffer_info.free_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_free_memory_kibibytes{pool_id="33"} 40
+solace.memory.ipc_buffers.buffer_info.total_buffers - gauge | solace_memory_ipc_buffers_buffer_info_total_buffers{pool_id="25"} 27
+solace.memory.ipc_buffers.buffer_info.total_buffers - gauge | solace_memory_ipc_buffers_buffer_info_total_buffers{pool_id="33"} 35
+solace.memory.ipc_buffers.buffer_info.total_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_total_memory_kibibytes{pool_id="25"} 30
+solace.memory.ipc_buffers.buffer_info.total_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_total_memory_kibibytes{pool_id="33"} 38
+solace.memory.ipc_buffers.buffer_info.used_buffers - gauge | solace_memory_ipc_buffers_buffer_info_used_buffers{pool_id="25"} 28
+solace.memory.ipc_buffers.buffer_info.used_buffers - gauge | solace_memory_ipc_buffers_buffer_info_used_buffers{pool_id="33"} 36
+solace.memory.ipc_buffers.buffer_info.used_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_used_memory_kibibytes{pool_id="25"} 31
+solace.memory.ipc_buffers.buffer_info.used_memory KiBy gauge | solace_memory_ipc_buffers_buffer_info_used_memory_kibibytes{pool_id="33"} 39
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="type-1"} 5
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="type-7"} 11
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="type-1"} 6
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="type-7"} 12
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="type-1"} 4
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="type-7"} 10
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="type-1"} 2
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="type-7"} 8
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="type-1"} 3
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="type-7"} 9
+solace.memory.physical_memory_usage % gauge | solace_memory_physical_memory_usage_percent 41.5
+solace.memory.slot_info.nab_buffer_load_factor - gauge | solace_memory_slot_info_nab_buffer_load_factor{slot="slot-45"} 46
+solace.memory.slot_info.nab_buffer_load_factor - gauge | solace_memory_slot_info_nab_buffer_load_factor{slot="slot-47"} 48
+solace.memory.subscription_memory_usage % gauge | solace_memory_subscription_memory_usage_percent 42.5
+solace.memory.subscriptions_load_factor % gauge | solace_memory_subscriptions_load_factor_percent 43
+solace.memory.subscriptions_memory.memory_info.buffers KiBy gauge | solace_memory_subscriptions_memory_memory_info_buffers_kibibytes{memory_type="type-13"} 17
+solace.memory.subscriptions_memory.memory_info.buffers KiBy gauge | solace_memory_subscriptions_memory_memory_info_buffers_kibibytes{memory_type="type-19"} 23
+solace.memory.subscriptions_memory.memory_info.cached KiBy gauge | solace_memory_subscriptions_memory_memory_info_cached_kibibytes{memory_type="type-13"} 18
+solace.memory.subscriptions_memory.memory_info.cached KiBy gauge | solace_memory_subscriptions_memory_memory_info_cached_kibibytes{memory_type="type-19"} 24
+solace.memory.subscriptions_memory.memory_info.free KiBy gauge | solace_memory_subscriptions_memory_memory_info_free_kibibytes{memory_type="type-13"} 16
+solace.memory.subscriptions_memory.memory_info.free KiBy gauge | solace_memory_subscriptions_memory_memory_info_free_kibibytes{memory_type="type-19"} 22
+solace.memory.subscriptions_memory.memory_info.total KiBy gauge | solace_memory_subscriptions_memory_memory_info_total_kibibytes{memory_type="type-13"} 14
+solace.memory.subscriptions_memory.memory_info.total KiBy gauge | solace_memory_subscriptions_memory_memory_info_total_kibibytes{memory_type="type-19"} 20
+solace.memory.subscriptions_memory.memory_info.used KiBy gauge | solace_memory_subscriptions_memory_memory_info_used_kibibytes{memory_type="type-13"} 15
+solace.memory.subscriptions_memory.memory_info.used KiBy gauge | solace_memory_subscriptions_memory_memory_info_used_kibibytes{memory_type="type-19"} 21
+stats: pages=1 series=51 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

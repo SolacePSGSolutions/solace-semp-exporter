@@ -1,0 +1,25 @@
+## reply 1: show distributed-cache (software and appliance)
+result: "ok" more-cookie: no
+solace.distributed_cache.cache_management.admin_state - gauge | solace_distributed_cache_cache_management_admin_state{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 0
+solace.distributed_cache.cache_management.admin_state - gauge | solace_distributed_cache_cache_management_admin_state{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 1
+solace.distributed_cache.cache_management.last_failure_time s gauge | solace_distributed_cache_cache_management_last_failure_time_seconds{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 8
+solace.distributed_cache.cache_management.last_failure_time s gauge | solace_distributed_cache_cache_management_last_failure_time_seconds{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 27
+solace.distributed_cache.cache_management_enabled - gauge | solace_distributed_cache_cache_management_enabled{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 1
+solace.distributed_cache.cache_management_enabled - gauge | solace_distributed_cache_cache_management_enabled{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 0
+solace.distributed_cache.heartbeat_interval - gauge | solace_distributed_cache_heartbeat_interval{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 13
+solace.distributed_cache.heartbeat_interval - gauge | solace_distributed_cache_heartbeat_interval{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 32
+solace.distributed_cache.lost_message - gauge | solace_distributed_cache_lost_message{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 1
+solace.distributed_cache.lost_message - gauge | solace_distributed_cache_lost_message{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 0
+solace.distributed_cache.num_clusters_configured - gauge | solace_distributed_cache_num_clusters_configured{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 16
+solace.distributed_cache.num_clusters_configured - gauge | solace_distributed_cache_num_clusters_configured{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 35
+solace.distributed_cache.num_clusters_up - gauge | solace_distributed_cache_num_clusters_up{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 15
+solace.distributed_cache.num_clusters_up - gauge | solace_distributed_cache_num_clusters_up{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 34
+solace.distributed_cache.num_instances_configured - gauge | solace_distributed_cache_num_instances_configured{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 18
+solace.distributed_cache.num_instances_configured - gauge | solace_distributed_cache_num_instances_configured{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 37
+solace.distributed_cache.num_instances_up - gauge | solace_distributed_cache_num_instances_up{distributed_cache_name="name-1",vpn_name="message-vpn-2"} 17
+solace.distributed_cache.num_instances_up - gauge | solace_distributed_cache_num_instances_up{distributed_cache_name="name-20",vpn_name="message-vpn-21"} 36
+solace.distributed_cache.summary.total_cache_clusters - gauge | solace_distributed_cache_summary_total_cache_clusters 40
+solace.distributed_cache.summary.total_cache_instances - gauge | solace_distributed_cache_summary_total_cache_instances 41
+solace.distributed_cache.summary.total_distributed_caches - gauge | solace_distributed_cache_summary_total_distributed_caches 39
+stats: pages=1 series=21 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

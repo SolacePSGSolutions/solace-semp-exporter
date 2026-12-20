@@ -1,0 +1,24 @@
+## reply 1: show acl-profile (software and appliance)
+result: "ok" more-cookie: no
+solace.acl_profile.client_connect.allow_default_action - gauge | solace_acl_profile_client_connect_allow_default_action{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 1
+solace.acl_profile.client_connect.allow_default_action - gauge | solace_acl_profile_client_connect_allow_default_action{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 1
+solace.acl_profile.client_connect.num_exceptions - gauge | solace_acl_profile_client_connect_num_exceptions{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 4
+solace.acl_profile.client_connect.num_exceptions - gauge | solace_acl_profile_client_connect_num_exceptions{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 26
+solace.acl_profile.profile_user.num_clients - gauge | solace_acl_profile_profile_user_num_clients{acl_profile_name="profile-name-1",vpn_name="vpn-name-2",profile_user_name="name-16"} 18
+solace.acl_profile.profile_user.num_clients - gauge | solace_acl_profile_profile_user_num_clients{acl_profile_name="profile-name-1",vpn_name="vpn-name-2",profile_user_name="name-20"} 22
+solace.acl_profile.profile_user.num_clients - gauge | solace_acl_profile_profile_user_num_clients{acl_profile_name="profile-name-23",vpn_name="vpn-name-24",profile_user_name="name-38"} 40
+solace.acl_profile.profile_user.num_clients - gauge | solace_acl_profile_profile_user_num_clients{acl_profile_name="profile-name-23",vpn_name="vpn-name-24",profile_user_name="name-42"} 44
+solace.acl_profile.publish_topic.allow_default_action - gauge | solace_acl_profile_publish_topic_allow_default_action{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 0
+solace.acl_profile.publish_topic.allow_default_action - gauge | solace_acl_profile_publish_topic_allow_default_action{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 0
+solace.acl_profile.publish_topic.num_exceptions - gauge | solace_acl_profile_publish_topic_num_exceptions{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 7
+solace.acl_profile.publish_topic.num_exceptions - gauge | solace_acl_profile_publish_topic_num_exceptions{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 29
+solace.acl_profile.subscribe_share_name.allow_default_action - gauge | solace_acl_profile_subscribe_share_name_allow_default_action{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 0
+solace.acl_profile.subscribe_share_name.allow_default_action - gauge | solace_acl_profile_subscribe_share_name_allow_default_action{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 0
+solace.acl_profile.subscribe_share_name.num_exceptions - gauge | solace_acl_profile_subscribe_share_name_num_exceptions{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 13
+solace.acl_profile.subscribe_share_name.num_exceptions - gauge | solace_acl_profile_subscribe_share_name_num_exceptions{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 35
+solace.acl_profile.subscribe_topic.allow_default_action - gauge | solace_acl_profile_subscribe_topic_allow_default_action{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 1
+solace.acl_profile.subscribe_topic.allow_default_action - gauge | solace_acl_profile_subscribe_topic_allow_default_action{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 1
+solace.acl_profile.subscribe_topic.num_exceptions - gauge | solace_acl_profile_subscribe_topic_num_exceptions{acl_profile_name="profile-name-1",vpn_name="vpn-name-2"} 10
+solace.acl_profile.subscribe_topic.num_exceptions - gauge | solace_acl_profile_subscribe_topic_num_exceptions{acl_profile_name="profile-name-23",vpn_name="vpn-name-24"} 32
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

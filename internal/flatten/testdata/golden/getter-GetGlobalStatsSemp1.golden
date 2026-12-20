@@ -1,0 +1,15 @@
+## reply 1: show stats (software and appliance)
+result: "ok" more-cookie: no
+solace.stats.client.global.stats.client_data_bytes_received - counter | solace_stats_client_global_stats_client_data_bytes_received_total 4
+solace.stats.client.global.stats.client_data_bytes_sent - counter | solace_stats_client_global_stats_client_data_bytes_sent_total 5
+solace.stats.client.global.stats.client_data_messages_received - counter | solace_stats_client_global_stats_client_data_messages_received_total 2
+solace.stats.client.global.stats.client_data_messages_sent - counter | solace_stats_client_global_stats_client_data_messages_sent_total 3
+solace.stats.client.global.stats.current_egress_byte_rate By/s gauge | solace_stats_client_global_stats_current_egress_byte_rate_bytes_per_second 9
+solace.stats.client.global.stats.current_egress_rate {message}/s gauge | solace_stats_client_global_stats_current_egress_rate_per_second 7
+solace.stats.client.global.stats.current_ingress_byte_rate By/s gauge | solace_stats_client_global_stats_current_ingress_byte_rate_bytes_per_second 8
+solace.stats.client.global.stats.current_ingress_rate {message}/s gauge | solace_stats_client_global_stats_current_ingress_rate_per_second 6
+solace.stats.client.global.stats.egress_discards.total_egress_discards - counter | solace_stats_client_global_stats_egress_discards_egress_discards_total 11
+solace.stats.client.global.stats.ingress_discards.total_ingress_discards - counter | solace_stats_client_global_stats_ingress_discards_ingress_discards_total 10
+solace.stats.client.global.stats.total_clients_connected - gauge | solace_stats_client_global_stats_total_clients_connected 1
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

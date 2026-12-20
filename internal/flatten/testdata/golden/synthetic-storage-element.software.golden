@@ -1,0 +1,20 @@
+## reply 1: show storage-element (software)
+result: "ok" more-cookie: no
+solace.storage_element.available_blocks - gauge | solace_storage_element_available_blocks{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 7
+solace.storage_element.available_blocks - gauge | solace_storage_element_available_blocks{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 20
+solace.storage_element.event_threshold - gauge | solace_storage_element_event_threshold{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 9
+solace.storage_element.event_threshold - gauge | solace_storage_element_event_threshold{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 22
+solace.storage_element.minimum_device_size - gauge | solace_storage_element_minimum_device_size{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 11
+solace.storage_element.minimum_device_size - gauge | solace_storage_element_minimum_device_size{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 24
+solace.storage_element.storage_element_usage_threshold - gauge | solace_storage_element_storage_element_usage_threshold{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 13
+solace.storage_element.storage_element_usage_threshold - gauge | solace_storage_element_storage_element_usage_threshold{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 26
+solace.storage_element.storage_element_used - gauge | solace_storage_element_storage_element_used{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 12
+solace.storage_element.storage_element_used - gauge | solace_storage_element_storage_element_used{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 25
+solace.storage_element.total_blocks - gauge | solace_storage_element_total_blocks{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 5
+solace.storage_element.total_blocks - gauge | solace_storage_element_total_blocks{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 18
+solace.storage_element.used % gauge | solace_storage_element_used_percent{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 8.5
+solace.storage_element.used % gauge | solace_storage_element_used_percent{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 21.5
+solace.storage_element.used_blocks - gauge | solace_storage_element_used_blocks{storage_element_name="name-1",path="path-2",device_name="device-name-4"} 6
+solace.storage_element.used_blocks - gauge | solace_storage_element_used_blocks{storage_element_name="name-14",path="path-15",device_name="device-name-17"} 19
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

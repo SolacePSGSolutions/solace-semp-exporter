@@ -1,0 +1,15 @@
+## reply 1: show process (software and appliance)
+result: "ok" more-cookie: no
+solace.process.nice_value - gauge | solace_process_nice_value{process_id="35"} 38
+solace.process.nice_value - gauge | solace_process_nice_value{process_id="48"} 51
+solace.process.tasks.running - gauge | solace_process_tasks_running 8
+solace.process.tasks.sleeping - gauge | solace_process_tasks_sleeping 9
+solace.process.tasks.stopped - gauge | solace_process_tasks_stopped 10
+solace.process.tasks.total - gauge | solace_process_tasks_total 7
+solace.process.tasks.zombie - gauge | solace_process_tasks_zombie 11
+solace.process.top.load_avg_15_min - gauge | solace_process_top_load_avg_15_min 6.5
+solace.process.top.load_avg_1_min - gauge | solace_process_top_load_avg_1_min 4.5
+solace.process.top.load_avg_5_min - gauge | solace_process_top_load_avg_5_min 5.5
+solace.process.top.number_users_logged_on - gauge | solace_process_top_number_users_logged_on 3
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

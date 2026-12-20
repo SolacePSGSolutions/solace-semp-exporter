@@ -1,0 +1,62 @@
+## reply 1: show cluster (software)
+result: "ok" more-cookie: no
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 5
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip bad_value cluster/clusters/cluster/links/link/enabled "15"
+skip bad_value cluster/clusters/cluster/links/link/enabled "15"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "3"
+skip bad_value cluster/clusters/cluster/links/link/enabled "8"
+skip bad_value cluster/clusters/cluster/links/link/enabled "8"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "16"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "16"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "4"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "9"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "9"
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=5 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=18 long_labels=0 replaced_chars=0
+
+## reply 1: show cluster (appliance)
+result: "ok" more-cookie: no
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 5
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip bad_value cluster/clusters/cluster/links/link/enabled "15"
+skip bad_value cluster/clusters/cluster/links/link/enabled "15"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "20"
+skip bad_value cluster/clusters/cluster/links/link/enabled "3"
+skip bad_value cluster/clusters/cluster/links/link/enabled "8"
+skip bad_value cluster/clusters/cluster/links/link/enabled "8"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "16"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "16"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "21"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "4"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "9"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "9"
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=5 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=18 long_labels=0 replaced_chars=0
+

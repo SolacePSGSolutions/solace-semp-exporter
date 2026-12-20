@@ -1,0 +1,6 @@
+## reply 1: show web-manager (software and appliance)
+result: "ok" more-cookie: no
+solace.web_manager.allow_unencrypted_wizards - gauge | solace_web_manager_allow_unencrypted_wizards 1
+solace.web_manager.redirect_http_override_ssl_port - gauge | solace_web_manager_redirect_http_override_ssl_port 6
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

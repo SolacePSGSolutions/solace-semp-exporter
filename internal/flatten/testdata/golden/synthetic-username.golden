@@ -1,0 +1,10 @@
+## reply 1: show username (software and appliance)
+result: "ok" more-cookie: no
+solace.username.user.info - gauge | solace_username_user_info{user_name="name-1",user_type="user-type-2",global_access_level="read-only",default_vpn_access_level="none",password_hash_algorithm="invalid"} 1
+solace.username.user.info - gauge | solace_username_user_info{user_name="name-10",user_type="user-type-11",global_access_level="read-write",default_vpn_access_level="read-only",password_hash_algorithm="value-not-configured"} 1
+solace.username.user.vpn_access_level_exception.info - gauge | solace_username_user_vpn_access_level_exception_info{user_name="name-1",vpn_name="vpn-name-6",access_level="none"} 1
+solace.username.user.vpn_access_level_exception.info - gauge | solace_username_user_vpn_access_level_exception_info{user_name="name-1",vpn_name="vpn-name-8",access_level="read-only"} 1
+solace.username.user.vpn_access_level_exception.info - gauge | solace_username_user_vpn_access_level_exception_info{user_name="name-10",vpn_name="vpn-name-15",access_level="read-write"} 1
+solace.username.user.vpn_access_level_exception.info - gauge | solace_username_user_vpn_access_level_exception_info{user_name="name-10",vpn_name="vpn-name-17",access_level="none"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

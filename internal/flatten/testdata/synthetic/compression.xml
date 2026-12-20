@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><compression><compression-mode>compression-mode-1</compression-mode><work-queue-depth-current>2</work-queue-depth-current><work-queue-depth-hwm>3</work-queue-depth-hwm><compress-error-count>4</compress-error-count><decompress-error-count>5</decompress-error-count></compression></show></rpc><execute-result code="ok"/></rpc-reply>

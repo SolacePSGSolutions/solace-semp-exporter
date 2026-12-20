@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><telemetry><trace><trace-mode>demo</trace-mode><trace-demo-state>active</trace-demo-state><trace-demo-expiry-time>3</trace-demo-expiry-time></trace></telemetry></show></rpc><execute-result code="ok"/></rpc-reply>

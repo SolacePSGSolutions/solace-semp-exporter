@@ -1,0 +1,28 @@
+## reply 1: show snmp (appliance)
+result: "ok" more-cookie: no
+solace.snmp.snmp_server.host.port - gauge | solace_snmp_snmp_server_host_port{host_address="ip-address-19"} 23
+solace.snmp.snmp_server.host.port - gauge | solace_snmp_snmp_server_host_port{host_address="ip-address-25"} 29
+solace.snmp.snmp_server.snmp_agent_running - gauge | solace_snmp_snmp_server_snmp_agent_running 1
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.asn_parse_error - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_asn_parse_error 52
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.bad_community_name - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_bad_community_name 48
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.bad_community_use - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_bad_community_use 50
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.decryption_error - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_decryption_error 53
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.invalid_message - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_invalid_message 45
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.unknown_context - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_unknown_context 54
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.unknown_usm_user - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_unknown_usm_user 49
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.unsupported_sec_levels - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_unsupported_sec_levels 47
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.wrong_snmp_version - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_wrong_snmp_version 46
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.error_stats.wrong_usm_digest - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_error_stats_wrong_usm_digest 51
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.get_nexts - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_get_nexts 40
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.get_requests - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_get_requests 38
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.get_responses - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_get_responses 39
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.packets_in - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_packets_in 36
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.packets_out - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_packets_out 37
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.set_requests - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_set_requests 42
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.total_req_vars - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_total_req_vars 43
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.total_set_vars - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_total_set_vars 44
+solace.snmp.snmp_server.snmp_stats.snmp_stats_entries.regular_stats.traps - gauge | solace_snmp_snmp_server_snmp_stats_snmp_stats_entries_regular_stats_traps 41
+solace.snmp.snmp_server.traps_enabled - gauge | solace_snmp_snmp_server_traps_enabled 0
+solace.snmp.snmp_traps.trap.info - gauge | solace_snmp_snmp_traps_trap_info{trap_type="trap-type-1",configured="configured-2",set_value="set-value-3",clear_value="clear-value-4"} 1
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

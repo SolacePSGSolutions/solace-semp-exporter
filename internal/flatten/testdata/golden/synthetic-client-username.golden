@@ -1,0 +1,38 @@
+## reply 1: show client-username (software and appliance)
+result: "ok" more-cookie: no
+solace.client_username.client_usernames.max_num_total_client_usernames - gauge | solace_client_username_client_usernames_max_num_total_client_usernames 2
+solace.client_username.client_usernames.num_configured_client_usernames - gauge | solace_client_username_client_usernames_num_configured_client_usernames 3
+solace.client_username.client_usernames.num_dynamic_client_usernames - gauge | solace_client_username_client_usernames_num_dynamic_client_usernames 4
+solace.client_username.client_usernames.num_total_client_usernames - gauge | solace_client_username_client_usernames_num_total_client_usernames 1
+solace.client_username.denied_login_authorization_failed - gauge | solace_client_username_denied_login_authorization_failed{client_username_name="client-username-33",vpn_name="message-vpn-34"} 49
+solace.client_username.denied_login_authorization_failed - gauge | solace_client_username_denied_login_authorization_failed{client_username_name="client-username-5",vpn_name="message-vpn-6"} 21
+solace.client_username.denied_login_client_username_shutdown - gauge | solace_client_username_denied_login_client_username_shutdown{client_username_name="client-username-33",vpn_name="message-vpn-34"} 50
+solace.client_username.denied_login_client_username_shutdown - gauge | solace_client_username_denied_login_client_username_shutdown{client_username_name="client-username-5",vpn_name="message-vpn-6"} 22
+solace.client_username.dynamically_configured - gauge | solace_client_username_dynamically_configured{client_username_name="client-username-33",vpn_name="message-vpn-34"} 0
+solace.client_username.dynamically_configured - gauge | solace_client_username_dynamically_configured{client_username_name="client-username-5",vpn_name="message-vpn-6"} 1
+solace.client_username.enabled - gauge | solace_client_username_enabled{client_username_name="client-username-33",vpn_name="message-vpn-34"} 0
+solace.client_username.enabled - gauge | solace_client_username_enabled{client_username_name="client-username-5",vpn_name="message-vpn-6"} 1
+solace.client_username.guaranteed_endpoint_permission_override - gauge | solace_client_username_guaranteed_endpoint_permission_override{client_username_name="client-username-33",vpn_name="message-vpn-34"} 1
+solace.client_username.guaranteed_endpoint_permission_override - gauge | solace_client_username_guaranteed_endpoint_permission_override{client_username_name="client-username-5",vpn_name="message-vpn-6"} 0
+solace.client_username.max_connections - gauge | solace_client_username_max_connections{client_username_name="client-username-33",vpn_name="message-vpn-34"} 46
+solace.client_username.max_connections - gauge | solace_client_username_max_connections{client_username_name="client-username-5",vpn_name="message-vpn-6"} 18
+solace.client_username.max_connections_service_smf - gauge | solace_client_username_max_connections_service_smf{client_username_name="client-username-33",vpn_name="message-vpn-34"} 47
+solace.client_username.max_connections_service_smf - gauge | solace_client_username_max_connections_service_smf{client_username_name="client-username-5",vpn_name="message-vpn-6"} 19
+solace.client_username.max_connections_service_web - gauge | solace_client_username_max_connections_service_web{client_username_name="client-username-33",vpn_name="message-vpn-34"} 48
+solace.client_username.max_connections_service_web - gauge | solace_client_username_max_connections_service_web{client_username_name="client-username-5",vpn_name="message-vpn-6"} 20
+solace.client_username.max_endpoints - gauge | solace_client_username_max_endpoints{client_username_name="client-username-33",vpn_name="message-vpn-34"} 60
+solace.client_username.max_endpoints - gauge | solace_client_username_max_endpoints{client_username_name="client-username-5",vpn_name="message-vpn-6"} 32
+solace.client_username.num_clients - gauge | solace_client_username_num_clients{client_username_name="client-username-33",vpn_name="message-vpn-34"} 43
+solace.client_username.num_clients - gauge | solace_client_username_num_clients{client_username_name="client-username-5",vpn_name="message-vpn-6"} 15
+solace.client_username.num_clients_service_smf - gauge | solace_client_username_num_clients_service_smf{client_username_name="client-username-33",vpn_name="message-vpn-34"} 44
+solace.client_username.num_clients_service_smf - gauge | solace_client_username_num_clients_service_smf{client_username_name="client-username-5",vpn_name="message-vpn-6"} 16
+solace.client_username.num_clients_service_web - gauge | solace_client_username_num_clients_service_web{client_username_name="client-username-33",vpn_name="message-vpn-34"} 45
+solace.client_username.num_clients_service_web - gauge | solace_client_username_num_clients_service_web{client_username_name="client-username-5",vpn_name="message-vpn-6"} 17
+solace.client_username.num_endpoints - gauge | solace_client_username_num_endpoints{client_username_name="client-username-33",vpn_name="message-vpn-34"} 59
+solace.client_username.num_endpoints - gauge | solace_client_username_num_endpoints{client_username_name="client-username-5",vpn_name="message-vpn-6"} 31
+solace.client_username.password_configured - gauge | solace_client_username_password_configured{client_username_name="client-username-33",vpn_name="message-vpn-34"} 1
+solace.client_username.password_configured - gauge | solace_client_username_password_configured{client_username_name="client-username-5",vpn_name="message-vpn-6"} 0
+solace.client_username.subscription_manager - gauge | solace_client_username_subscription_manager{client_username_name="client-username-33",vpn_name="message-vpn-34"} 0
+solace.client_username.subscription_manager - gauge | solace_client_username_subscription_manager{client_username_name="client-username-5",vpn_name="message-vpn-6"} 1
+stats: pages=1 series=34 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

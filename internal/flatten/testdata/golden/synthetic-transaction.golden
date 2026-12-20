@@ -1,0 +1,19 @@
+## reply 1: show transaction (software and appliance)
+result: "ok" more-cookie: no
+solace.transaction.client_id - gauge | solace_transaction_client_id{vpn_name="message-vpn-2"} 4
+solace.transaction.client_id - gauge | solace_transaction_client_id{vpn_name="message-vpn-29"} 31
+solace.transaction.idle_timeout - gauge | solace_transaction_idle_timeout{vpn_name="message-vpn-2"} 8
+solace.transaction.idle_timeout - gauge | solace_transaction_idle_timeout{vpn_name="message-vpn-29"} 35
+solace.transaction.last_state_change s gauge | solace_transaction_last_state_change_seconds{vpn_name="message-vpn-2"} 1.040523e+06
+solace.transaction.last_state_change s gauge | solace_transaction_last_state_change_seconds{vpn_name="message-vpn-29"} 3.373323e+06
+solace.transaction.msgs - gauge | solace_transaction_msgs{vpn_name="message-vpn-2"} 13
+solace.transaction.msgs - gauge | solace_transaction_msgs{vpn_name="message-vpn-29"} 40
+solace.transaction.msgs_consumed - gauge | solace_transaction_msgs_consumed{vpn_name="message-vpn-2"} 15
+solace.transaction.msgs_consumed - gauge | solace_transaction_msgs_consumed{vpn_name="message-vpn-29"} 42
+solace.transaction.msgs_published - gauge | solace_transaction_msgs_published{vpn_name="message-vpn-2"} 14
+solace.transaction.msgs_published - gauge | solace_transaction_msgs_published{vpn_name="message-vpn-29"} 41
+solace.transaction.session_id - gauge | solace_transaction_session_id{vpn_name="message-vpn-2"} 7
+solace.transaction.session_id - gauge | solace_transaction_session_id{vpn_name="message-vpn-29"} 34
+solace.transaction.transactions.count - gauge | solace_transaction_transactions_count 55
+stats: pages=1 series=15 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

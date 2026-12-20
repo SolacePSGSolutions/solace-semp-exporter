@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><mqtt><retain-cache><max-memory-global>1</max-memory-global><max-memory-per-vpn>2</max-memory-per-vpn></retain-cache></mqtt></show></rpc><execute-result code="ok"/></rpc-reply>

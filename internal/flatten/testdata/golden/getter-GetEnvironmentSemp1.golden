@@ -1,0 +1,16 @@
+## reply 1: show environment (software and appliance)
+result: "ok" more-cookie: no
+skip unknown_state environment/mainboard/sensors/sensor/status "10"
+skip unknown_state environment/mainboard/sensors/sensor/status "10"
+skip unknown_state environment/mainboard/sensors/sensor/status "5"
+skip unknown_state environment/slots/slot/sensors/sensor/status "17"
+skip unknown_state environment/slots/slot/sensors/sensor/status "22"
+skip unknown_state environment/slots/slot/sensors/sensor/status "22"
+skip unknown_state environment/slots/slot/sensors/sensor/status "29"
+skip unknown_state environment/slots/slot/sensors/sensor/status "29"
+skip unknown_state environment/slots/slot/sensors/sensor/status "34"
+skip unknown_state environment/slots/slot/sensors/sensor/status "34"
+skip unknown_state environment/slots/slot/sensors/sensor/status "34"
+skip unknown_state environment/slots/slot/sensors/sensor/status "34"
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=12 bad_values=0 long_labels=0 replaced_chars=0
+

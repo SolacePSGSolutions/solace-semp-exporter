@@ -1,0 +1,262 @@
+## reply 1: show redundancy (software)
+result: "ok" more-cookie: no
+solace.redundancy.active_standby_role - gauge | solace_redundancy_active_standby_role 1
+solace.redundancy.auto_revert - gauge | solace_redundancy_auto_revert 0
+solace.redundancy.config_status - gauge | solace_redundancy_config_status 1
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 1
+solace.redundancy.redundancy_mode - gauge | solace_redundancy_redundancy_mode 1
+solace.redundancy.redundancy_status - gauge | solace_redundancy_redundancy_status 1
+solace.redundancy.virtual_routers.backup.config.vrrp_vrid - gauge | solace_redundancy_virtual_routers_backup_config_vrrp_vrid -1
+solace.redundancy.virtual_routers.primary.config.vrrp_vrid - gauge | solace_redundancy_virtual_routers_primary_config_vrrp_vrid -1
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show redundancy (appliance)
+result: "ok" more-cookie: no
+solace.redundancy.active_standby_role - gauge | solace_redundancy_active_standby_role 1
+solace.redundancy.auto_revert - gauge | solace_redundancy_auto_revert 0
+solace.redundancy.config_status - gauge | solace_redundancy_config_status 1
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 1
+solace.redundancy.redundancy_mode - gauge | solace_redundancy_redundancy_mode 1
+solace.redundancy.redundancy_status - gauge | solace_redundancy_redundancy_status 1
+solace.redundancy.virtual_routers.backup.config.vrrp_vrid - gauge | solace_redundancy_virtual_routers_backup_config_vrrp_vrid -1
+solace.redundancy.virtual_routers.primary.config.vrrp_vrid - gauge | solace_redundancy_virtual_routers_primary_config_vrrp_vrid -1
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show stats (software and appliance)
+result: "ok" more-cookie: no
+solace.stats.client.global.stats.add_subscription_manager_msgs_received - gauge | solace_stats_client_global_stats_add_subscription_manager_msgs_received 0
+solace.stats.client.global.stats.add_subscription_manager_msgs_sent - gauge | solace_stats_client_global_stats_add_subscription_manager_msgs_sent 0
+solace.stats.client.global.stats.add_subscription_msgs_received - gauge | solace_stats_client_global_stats_add_subscription_msgs_received 6
+solace.stats.client.global.stats.add_subscription_msgs_sent - gauge | solace_stats_client_global_stats_add_subscription_msgs_sent 6
+solace.stats.client.global.stats.already_exists_msgs_sent - gauge | solace_stats_client_global_stats_already_exists_msgs_sent 0
+solace.stats.client.global.stats.assured_ctrl_msgs_received - gauge | solace_stats_client_global_stats_assured_ctrl_msgs_received 1776
+solace.stats.client.global.stats.assured_ctrl_msgs_sent - gauge | solace_stats_client_global_stats_assured_ctrl_msgs_sent 892
+solace.stats.client.global.stats.average_egress_byte_rate By/min gauge | solace_stats_client_global_stats_average_egress_byte_rate_bytes_per_min 89
+solace.stats.client.global.stats.average_egress_rate {message}/min gauge | solace_stats_client_global_stats_average_egress_rate_per_min 0
+solace.stats.client.global.stats.average_ingress_byte_rate By/min gauge | solace_stats_client_global_stats_average_ingress_byte_rate_bytes_per_min 83
+solace.stats.client.global.stats.average_ingress_rate {message}/min gauge | solace_stats_client_global_stats_average_ingress_rate_per_min 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.allowed_revoked - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_allowed_revoked 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.allowed_unknown - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_allowed_unknown 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.allowed_valid - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_allowed_valid 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.denied_revoked - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_denied_revoked 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.denied_unknown - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_denied_unknown 0
+solace.stats.client.global.stats.certificate_revocation_check_stats.total - gauge | solace_stats_client_global_stats_certificate_revocation_check_stats_total 0
+solace.stats.client.global.stats.client_control_bytes_received - gauge | solace_stats_client_global_stats_client_control_bytes_received 128902
+solace.stats.client.global.stats.client_control_bytes_sent - gauge | solace_stats_client_global_stats_client_control_bytes_sent 95926
+solace.stats.client.global.stats.client_control_messages_received - gauge | solace_stats_client_global_stats_client_control_messages_received 4683
+solace.stats.client.global.stats.client_control_messages_sent - gauge | solace_stats_client_global_stats_client_control_messages_sent 3795
+solace.stats.client.global.stats.client_data_bytes_received - counter | solace_stats_client_global_stats_client_data_bytes_received_total 388745
+solace.stats.client.global.stats.client_data_bytes_sent - counter | solace_stats_client_global_stats_client_data_bytes_sent_total 416873
+solace.stats.client.global.stats.client_data_messages_received - counter | solace_stats_client_global_stats_client_data_messages_received_total 1758
+solace.stats.client.global.stats.client_data_messages_sent - counter | solace_stats_client_global_stats_client_data_messages_sent_total 1758
+solace.stats.client.global.stats.client_direct_bytes_received - gauge | solace_stats_client_global_stats_client_direct_bytes_received 0
+solace.stats.client.global.stats.client_direct_bytes_sent - gauge | solace_stats_client_global_stats_client_direct_bytes_sent 0
+solace.stats.client.global.stats.client_direct_messages_received - gauge | solace_stats_client_global_stats_client_direct_messages_received 0
+solace.stats.client.global.stats.client_direct_messages_sent - gauge | solace_stats_client_global_stats_client_direct_messages_sent 0
+solace.stats.client.global.stats.client_non_persistent_bytes_received - gauge | solace_stats_client_global_stats_client_non_persistent_bytes_received 0
+solace.stats.client.global.stats.client_non_persistent_bytes_sent - gauge | solace_stats_client_global_stats_client_non_persistent_bytes_sent 0
+solace.stats.client.global.stats.client_non_persistent_messages_received - gauge | solace_stats_client_global_stats_client_non_persistent_messages_received 0
+solace.stats.client.global.stats.client_non_persistent_messages_sent - gauge | solace_stats_client_global_stats_client_non_persistent_messages_sent 0
+solace.stats.client.global.stats.client_persistent_bytes_received - gauge | solace_stats_client_global_stats_client_persistent_bytes_received 388745
+solace.stats.client.global.stats.client_persistent_bytes_sent - gauge | solace_stats_client_global_stats_client_persistent_bytes_sent 416873
+solace.stats.client.global.stats.client_persistent_messages_received - gauge | solace_stats_client_global_stats_client_persistent_messages_received 1758
+solace.stats.client.global.stats.client_persistent_messages_sent - gauge | solace_stats_client_global_stats_client_persistent_messages_sent 1758
+solace.stats.client.global.stats.current_egress_byte_rate By/s gauge | solace_stats_client_global_stats_current_egress_byte_rate_bytes_per_second 0
+solace.stats.client.global.stats.current_egress_rate {message}/s gauge | solace_stats_client_global_stats_current_egress_rate_per_second 0
+solace.stats.client.global.stats.current_ingress_byte_rate By/s gauge | solace_stats_client_global_stats_current_ingress_byte_rate_bytes_per_second 0
+solace.stats.client.global.stats.current_ingress_rate {message}/s gauge | solace_stats_client_global_stats_current_ingress_rate_per_second 0
+solace.stats.client.global.stats.denied_authorization_failed - gauge | solace_stats_client_global_stats_denied_authorization_failed 21
+solace.stats.client.global.stats.denied_client_connect_acl - gauge | solace_stats_client_global_stats_denied_client_connect_acl 0
+solace.stats.client.global.stats.denied_duplicate_clients - gauge | solace_stats_client_global_stats_denied_duplicate_clients 0
+solace.stats.client.global.stats.denied_subscribe_permission - gauge | solace_stats_client_global_stats_denied_subscribe_permission 0
+solace.stats.client.global.stats.denied_subscribe_topic_acl - gauge | solace_stats_client_global_stats_denied_subscribe_topic_acl 0
+solace.stats.client.global.stats.denied_subscribe_topic_reserved - gauge | solace_stats_client_global_stats_denied_subscribe_topic_reserved 0
+solace.stats.client.global.stats.denied_unsubscribe_permission - gauge | solace_stats_client_global_stats_denied_unsubscribe_permission 0
+solace.stats.client.global.stats.denied_unsubscribe_topic_acl - gauge | solace_stats_client_global_stats_denied_unsubscribe_topic_acl 0
+solace.stats.client.global.stats.dto_messages_received - gauge | solace_stats_client_global_stats_dto_messages_received 0
+solace.stats.client.global.stats.egress_compressed By gauge | solace_stats_client_global_stats_egress_compressed_bytes 0
+solace.stats.client.global.stats.egress_discards.client_not_connected - gauge | solace_stats_client_global_stats_egress_discards_client_not_connected 0
+solace.stats.client.global.stats.egress_discards.compression_congestion - gauge | solace_stats_client_global_stats_egress_discards_compression_congestion 0
+solace.stats.client.global.stats.egress_discards.message_elided - gauge | solace_stats_client_global_stats_egress_discards_message_elided 0
+solace.stats.client.global.stats.egress_discards.message_promotion_congestion - gauge | solace_stats_client_global_stats_egress_discards_message_promotion_congestion 0
+solace.stats.client.global.stats.egress_discards.message_spool_congestion - gauge | solace_stats_client_global_stats_egress_discards_message_spool_congestion 0
+solace.stats.client.global.stats.egress_discards.msg_spool_egress_discards - gauge | solace_stats_client_global_stats_egress_discards_msg_spool_egress_discards 0
+solace.stats.client.global.stats.egress_discards.payload_could_not_be_formatted - gauge | solace_stats_client_global_stats_egress_discards_payload_could_not_be_formatted 0
+solace.stats.client.global.stats.egress_discards.total_egress_discards - counter | solace_stats_client_global_stats_egress_discards_egress_discards_total 0
+solace.stats.client.global.stats.egress_discards.transmit_congestion - gauge | solace_stats_client_global_stats_egress_discards_transmit_congestion 0
+solace.stats.client.global.stats.egress_discards.ttl_exceeded - gauge | solace_stats_client_global_stats_egress_discards_ttl_exceeded 0
+solace.stats.client.global.stats.ingress_compressed By gauge | solace_stats_client_global_stats_ingress_compressed_bytes 0
+solace.stats.client.global.stats.ingress_discards.message_promotion_congestion - gauge | solace_stats_client_global_stats_ingress_discards_message_promotion_congestion 0
+solace.stats.client.global.stats.ingress_discards.message_spool_congestion - gauge | solace_stats_client_global_stats_ingress_discards_message_spool_congestion 0
+solace.stats.client.global.stats.ingress_discards.msg_spool_discards - gauge | solace_stats_client_global_stats_ingress_discards_msg_spool_discards 0
+solace.stats.client.global.stats.ingress_discards.msg_too_big - gauge | solace_stats_client_global_stats_ingress_discards_msg_too_big 0
+solace.stats.client.global.stats.ingress_discards.no_subscription_match - gauge | solace_stats_client_global_stats_ingress_discards_no_subscription_match 0
+solace.stats.client.global.stats.ingress_discards.parse_error - gauge | solace_stats_client_global_stats_ingress_discards_parse_error 0
+solace.stats.client.global.stats.ingress_discards.publish_topic_acl - gauge | solace_stats_client_global_stats_ingress_discards_publish_topic_acl 0
+solace.stats.client.global.stats.ingress_discards.topic_parse_error - gauge | solace_stats_client_global_stats_ingress_discards_topic_parse_error 0
+solace.stats.client.global.stats.ingress_discards.total_ingress_discards - counter | solace_stats_client_global_stats_ingress_discards_ingress_discards_total 0
+solace.stats.client.global.stats.ingress_discards.ttl_exceeded - gauge | solace_stats_client_global_stats_ingress_discards_ttl_exceeded 0
+solace.stats.client.global.stats.ingress_discards.web_parse_error - gauge | solace_stats_client_global_stats_ingress_discards_web_parse_error 0
+solace.stats.client.global.stats.keepalive_msgs_received - gauge | solace_stats_client_global_stats_keepalive_msgs_received 2891
+solace.stats.client.global.stats.keepalive_msgs_sent - gauge | solace_stats_client_global_stats_keepalive_msgs_sent 2891
+solace.stats.client.global.stats.large_messages_received - gauge | solace_stats_client_global_stats_large_messages_received 0
+solace.stats.client.global.stats.login_msgs_received - gauge | solace_stats_client_global_stats_login_msgs_received 27
+solace.stats.client.global.stats.login_msgs_sent - gauge | solace_stats_client_global_stats_login_msgs_sent 27
+solace.stats.client.global.stats.max_exceeded_msgs_sent - gauge | solace_stats_client_global_stats_max_exceeded_msgs_sent 0
+solace.stats.client.global.stats.not_enough_space_msgs_sent - gauge | solace_stats_client_global_stats_not_enough_space_msgs_sent 0
+solace.stats.client.global.stats.not_found_msgs_sent - gauge | solace_stats_client_global_stats_not_found_msgs_sent 0
+solace.stats.client.global.stats.parse_error_on_add_msgs_sent - gauge | solace_stats_client_global_stats_parse_error_on_add_msgs_sent 0
+solace.stats.client.global.stats.parse_error_on_remove_msgs_sent - gauge | solace_stats_client_global_stats_parse_error_on_remove_msgs_sent 0
+solace.stats.client.global.stats.remove_subscription_manager_msgs_received - gauge | solace_stats_client_global_stats_remove_subscription_manager_msgs_received 0
+solace.stats.client.global.stats.remove_subscription_manager_msgs_sent - gauge | solace_stats_client_global_stats_remove_subscription_manager_msgs_sent 0
+solace.stats.client.global.stats.remove_subscription_msgs_received - gauge | solace_stats_client_global_stats_remove_subscription_msgs_received 4
+solace.stats.client.global.stats.remove_subscription_msgs_sent - gauge | solace_stats_client_global_stats_remove_subscription_msgs_sent 0
+solace.stats.client.global.stats.shared_subscription_permission_denied - gauge | solace_stats_client_global_stats_shared_subscription_permission_denied 0
+solace.stats.client.global.stats.subscribe_client_not_found - gauge | solace_stats_client_global_stats_subscribe_client_not_found 0
+solace.stats.client.global.stats.subscription_manager_shared_subscription_permission_denied - gauge | solace_stats_client_global_stats_subscription_manager_shared_subscription_permission_denied 0
+solace.stats.client.global.stats.total_client_bytes_received - gauge | solace_stats_client_global_stats_total_client_bytes_received 517647
+solace.stats.client.global.stats.total_client_bytes_sent - gauge | solace_stats_client_global_stats_total_client_bytes_sent 512799
+solace.stats.client.global.stats.total_client_messages_received - gauge | solace_stats_client_global_stats_total_client_messages_received 6441
+solace.stats.client.global.stats.total_client_messages_sent - gauge | solace_stats_client_global_stats_total_client_messages_sent 5553
+solace.stats.client.global.stats.total_clients - gauge | solace_stats_client_global_stats_total_clients 4
+solace.stats.client.global.stats.total_clients_connected - gauge | solace_stats_client_global_stats_total_clients_connected 4
+solace.stats.client.global.stats.total_clients_connected_service_mqtt - gauge | solace_stats_client_global_stats_total_clients_connected_service_mqtt 0
+solace.stats.client.global.stats.total_clients_connected_service_rest - gauge | solace_stats_client_global_stats_total_clients_connected_service_rest 0
+solace.stats.client.global.stats.total_clients_connected_service_smf - gauge | solace_stats_client_global_stats_total_clients_connected_service_smf 4
+solace.stats.client.global.stats.total_clients_connected_service_web - gauge | solace_stats_client_global_stats_total_clients_connected_service_web 0
+solace.stats.client.global.stats.total_clients_connected_with_compression - gauge | solace_stats_client_global_stats_total_clients_connected_with_compression 0
+solace.stats.client.global.stats.total_clients_connected_with_ssl - gauge | solace_stats_client_global_stats_total_clients_connected_with_ssl 0
+solace.stats.client.global.stats.unsubscribe_client_not_found - gauge | solace_stats_client_global_stats_unsubscribe_client_not_found 0
+solace.stats.client.global.stats.update_msgs_received - gauge | solace_stats_client_global_stats_update_msgs_received 0
+solace.stats.client.global.stats.update_msgs_sent - gauge | solace_stats_client_global_stats_update_msgs_sent 0
+stats: pages=1 series=105 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue (software and appliance)
+result: "ok" more-cookie: no
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="my/queue",vpn_name="default"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="my/queue",vpn_name="default"} 0
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 1
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 1
+solace.queue.info.durable - gauge | solace_queue_info_durable{queue_name="my/queue",vpn_name="default"} 1
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.egress_selector_present - gauge | solace_queue_info_egress_selector_present{queue_name="my/queue",vpn_name="default"} 0
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 9.44138e-05
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 9.44138e-05
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 0.000102997
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 0.000103951
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.high_water_mark_megabytes MBy gauge | solace_queue_info_high_water_mark_megabytes{queue_name="my/queue",vpn_name="default"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="my/queue",vpn_name="default"} 0
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG",vpn_name="#config-sync"} 2
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG",vpn_name="#config-sync"} 2
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG",vpn_name="#config-sync"} 2
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG",vpn_name="#config-sync"} 2
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK",vpn_name="#config-sync"} 0
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="my/queue",vpn_name="default"} 1
+stats: pages=1 series=42 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client (software and appliance)
+result: "ok" more-cookie: no
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="internal",client_name="#client",vpn_name="#config-sync",client_username="",client_profile="#client-profile",acl_profile=""} 6
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="internal",client_name="#client",vpn_name="default",client_username="",client_profile="#client-profile",acl_profile=""} 6
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="primary",client_name="#config-sync/solace1",vpn_name="#config-sync",client_username="",client_profile="#config-sync",acl_profile=""} 1
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="primary",client_name="#config-sync/solace2",vpn_name="#config-sync",client_username="",client_profile="#config-sync",acl_profile=""} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool (software)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 2
+solace.message_spool.message_spool_info.current_disk_usage - gauge | solace_message_spool_message_spool_info_current_disk_usage 1.39929
+solace.message_spool.message_spool_info.current_persist_usage - gauge | solace_message_spool_message_spool_info_current_persist_usage 7.12134
+solace.message_spool.message_spool_info.current_rfad_usage - gauge | solace_message_spool_message_spool_info_current_rfad_usage 5.72205
+solace.message_spool.message_spool_info.datapath_up - gauge | solace_message_spool_message_spool_info_datapath_up 0
+solace.message_spool.message_spool_info.disk_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_disk_messages_currently_spooled 91704
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1500
+solace.message_spool.message_spool_info.next_message_id - gauge | solace_message_spool_message_spool_info_next_message_id 409922
+solace.message_spool.message_spool_info.num_delete_in_progress - gauge | solace_message_spool_message_spool_info_num_delete_in_progress 0
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 5
+solace.message_spool.message_spool_info.rfad_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_rfad_messages_currently_spooled 6000
+solace.message_spool.message_spool_info.spool_while_charging - gauge | solace_message_spool_message_spool_info_spool_while_charging 0
+solace.message_spool.message_spool_info.spool_without_flash - gauge | solace_message_spool_message_spool_info_spool_without_flash 0
+solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 97704
+solace.message_spool.message_spool_info.using_internal_disk - gauge | solace_message_spool_message_spool_info_using_internal_disk 1
+skip unknown_state message-spool/message-spool-info/synchronization-status "Unknown"
+stats: pages=1 series=15 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=1 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool (appliance)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 2
+solace.message_spool.message_spool_info.current_disk_usage - gauge | solace_message_spool_message_spool_info_current_disk_usage 1.39929
+solace.message_spool.message_spool_info.current_persist_usage - gauge | solace_message_spool_message_spool_info_current_persist_usage 7.12134
+solace.message_spool.message_spool_info.current_rfad_usage - gauge | solace_message_spool_message_spool_info_current_rfad_usage 5.72205
+solace.message_spool.message_spool_info.datapath_up - gauge | solace_message_spool_message_spool_info_datapath_up 0
+solace.message_spool.message_spool_info.disk_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_disk_messages_currently_spooled 91704
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1500
+solace.message_spool.message_spool_info.next_message_id - gauge | solace_message_spool_message_spool_info_next_message_id 409922
+solace.message_spool.message_spool_info.num_delete_in_progress - gauge | solace_message_spool_message_spool_info_num_delete_in_progress 0
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 5
+solace.message_spool.message_spool_info.rfad_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_rfad_messages_currently_spooled 6000
+solace.message_spool.message_spool_info.spool_while_charging - gauge | solace_message_spool_message_spool_info_spool_while_charging 0
+solace.message_spool.message_spool_info.spool_without_flash - gauge | solace_message_spool_message_spool_info_spool_without_flash 0
+solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 97704
+solace.message_spool.message_spool_info.using_internal_disk - gauge | solace_message_spool_message_spool_info_using_internal_disk 1
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-reason"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-time"
+skip unknown_element message-spool/message-spool-info/"spool-sync-status"
+skip unknown_state message-spool/message-spool-info/synchronization-status "Unknown"
+stats: pages=1 series=15 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=1 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 6: show system (software and appliance)
+result: "ok" more-cookie: no
+solace.system.health.compute_latency_average_value us gauge | solace_system_health_compute_latency_average_value_microseconds 1577
+solace.system.health.compute_latency_current_value us gauge | solace_system_health_compute_latency_current_value_microseconds 1213
+solace.system.health.compute_latency_high_threshold - gauge | solace_system_health_compute_latency_high_threshold 500000
+solace.system.health.compute_latency_maximum_value us gauge | solace_system_health_compute_latency_maximum_value_microseconds 215156
+solace.system.health.compute_latency_minimum_value us gauge | solace_system_health_compute_latency_minimum_value_microseconds 900
+solace.system.health.compute_latency_suppressed_events - gauge | solace_system_health_compute_latency_suppressed_events 0
+solace.system.health.disk_latency_average_value us gauge | solace_system_health_disk_latency_average_value_microseconds 762
+solace.system.health.disk_latency_current_value us gauge | solace_system_health_disk_latency_current_value_microseconds 207
+solace.system.health.disk_latency_high_threshold - gauge | solace_system_health_disk_latency_high_threshold 1e+07
+solace.system.health.disk_latency_maximum_value us gauge | solace_system_health_disk_latency_maximum_value_microseconds 1.146195e+06
+solace.system.health.disk_latency_minimum_value us gauge | solace_system_health_disk_latency_minimum_value_microseconds 47
+solace.system.health.disk_latency_suppressed_events - gauge | solace_system_health_disk_latency_suppressed_events 0
+solace.system.health.last_clear_time - gauge | solace_system_health_last_clear_time 1.575629491e+09
+solace.system.health.mate_link_latency_average_value us gauge | solace_system_health_mate_link_latency_average_value_microseconds 764
+solace.system.health.mate_link_latency_current_value us gauge | solace_system_health_mate_link_latency_current_value_microseconds 189
+solace.system.health.mate_link_latency_high_threshold - gauge | solace_system_health_mate_link_latency_high_threshold 2e+06
+solace.system.health.mate_link_latency_maximum_value us gauge | solace_system_health_mate_link_latency_maximum_value_microseconds 65509
+solace.system.health.mate_link_latency_minimum_value us gauge | solace_system_health_mate_link_latency_minimum_value_microseconds 109
+solace.system.health.mate_link_latency_suppressed_events - gauge | solace_system_health_mate_link_latency_suppressed_events 0
+solace.system.health.network_latency_average_value us gauge | solace_system_health_network_latency_average_value_microseconds 756
+solace.system.health.network_latency_current_value us gauge | solace_system_health_network_latency_current_value_microseconds 182
+solace.system.health.network_latency_high_threshold - gauge | solace_system_health_network_latency_high_threshold 2e+06
+solace.system.health.network_latency_maximum_value us gauge | solace_system_health_network_latency_maximum_value_microseconds 65502
+solace.system.health.network_latency_minimum_value us gauge | solace_system_health_network_latency_minimum_value_microseconds 108
+solace.system.health.network_latency_suppressed_events - gauge | solace_system_health_network_latency_suppressed_events 0
+stats: pages=1 series=25 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

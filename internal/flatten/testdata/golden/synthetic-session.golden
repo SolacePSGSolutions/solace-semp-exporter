@@ -1,0 +1,6 @@
+## reply 1: show session (software and appliance)
+result: "ok" more-cookie: no
+solace.session.timeout min gauge | solace_session_timeout_minutes{session_id="1"} 6
+solace.session.timeout min gauge | solace_session_timeout_minutes{session_id="7"} 12
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

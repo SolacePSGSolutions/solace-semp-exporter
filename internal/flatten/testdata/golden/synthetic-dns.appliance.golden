@@ -1,0 +1,6 @@
+## reply 1: show dns (appliance)
+result: "ok" more-cookie: no
+solace.dns.info - gauge | solace_dns_info{search_domain_list="search-domain-list-1",polled_domain_name="polled-domain-name-2"} 1
+solace.dns.name_server.info - gauge | solace_dns_name_server_info{ip_address="ip-address-4",source="source-5",operational_status="operational-status-6"} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,14 @@
+## reply 1: show message-spool (software)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 1
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1000
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 4
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool (appliance)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 1
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1000
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 4
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

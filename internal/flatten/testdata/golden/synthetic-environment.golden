@@ -1,0 +1,10 @@
+## reply 1: show environment (software and appliance)
+result: "ok" more-cookie: no
+solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="name-2"} 0
+solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="name-7"} 1
+solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="slot-number-11",sensor_name="name-14"} 0
+solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="slot-number-11",sensor_name="name-19"} 1
+solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="slot-number-23",sensor_name="name-26"} 2
+solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="slot-number-23",sensor_name="name-31"} 0
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

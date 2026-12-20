@@ -1,0 +1,10 @@
+## reply 1: show replicated-topic (software and appliance)
+result: "ok" more-cookie: no
+solace.replicated_topic.message_vpn.info - gauge | solace_replicated_topic_message_vpn_info{vpn_name="vpn-name-1"} 1
+solace.replicated_topic.message_vpn.info - gauge | solace_replicated_topic_message_vpn_info{vpn_name="vpn-name-6"} 1
+solace.replicated_topic.message_vpn.replicated_topic.info - gauge | solace_replicated_topic_message_vpn_replicated_topic_info{vpn_name="vpn-name-1",topic="topic-2",replication_mode="replication-mode-3"} 1
+solace.replicated_topic.message_vpn.replicated_topic.info - gauge | solace_replicated_topic_message_vpn_replicated_topic_info{vpn_name="vpn-name-1",topic="topic-4",replication_mode="replication-mode-5"} 1
+solace.replicated_topic.message_vpn.replicated_topic.info - gauge | solace_replicated_topic_message_vpn_replicated_topic_info{vpn_name="vpn-name-6",topic="topic-7",replication_mode="replication-mode-8"} 1
+solace.replicated_topic.message_vpn.replicated_topic.info - gauge | solace_replicated_topic_message_vpn_replicated_topic_info{vpn_name="vpn-name-6",topic="topic-9",replication_mode="replication-mode-10"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

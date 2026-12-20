@@ -1,0 +1,7 @@
+## reply 1: show console (software and appliance)
+result: "ok" more-cookie: no
+solace.console.baud_rate - gauge | solace_console_baud_rate 2
+solace.console.inactivity_timeout min gauge | solace_console_inactivity_timeout_minutes 1
+solace.console.login_banner_use_default - gauge | solace_console_login_banner_use_default 1
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

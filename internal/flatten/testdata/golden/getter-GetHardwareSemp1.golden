@@ -1,0 +1,37 @@
+## reply 1: show hardware (appliance)
+result: "ok" more-cookie: no
+solace.hardware.fabric.slot.operational_state_up - gauge | solace_hardware_fabric_slot_operational_state_up{fabric_number="",slot_number="19"} 0
+solace.hardware.fabric.slot.operational_state_up - gauge | solace_hardware_fabric_slot_operational_state_up{fabric_number="",slot_number="2"} 1
+skip duplicate hardware/fabric/slot/operational-state-up | solace_hardware_fabric_slot_operational_state_up{fabric_number="",slot_number="19"} 0
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "10"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "13"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "13"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "27"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "27"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "30"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "30"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "30"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "30"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "11"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "14"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "14"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "28"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "28"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "31"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "31"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "31"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "31"
+skip unknown_state hardware/fabric/slot/flash-card-state "22"
+skip unknown_state hardware/fabric/slot/flash-card-state "22"
+skip unknown_state hardware/fabric/slot/flash-card-state "5"
+skip unknown_state hardware/fabric/slot/mate-link-1-state "24"
+skip unknown_state hardware/fabric/slot/mate-link-1-state "24"
+skip unknown_state hardware/fabric/slot/mate-link-1-state "7"
+skip unknown_state hardware/fabric/slot/mate-link-2-state "25"
+skip unknown_state hardware/fabric/slot/mate-link-2-state "25"
+skip unknown_state hardware/fabric/slot/mate-link-2-state "8"
+skip unknown_state hardware/fabric/slot/power-module-state "23"
+skip unknown_state hardware/fabric/slot/power-module-state "23"
+skip unknown_state hardware/fabric/slot/power-module-state "6"
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=30 bad_values=0 long_labels=0 replaced_chars=0
+

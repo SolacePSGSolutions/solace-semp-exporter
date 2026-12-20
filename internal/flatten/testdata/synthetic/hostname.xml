@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><hostname><hostname>hostname-1</hostname><deferred-hostname>deferred-hostname-2</deferred-hostname></hostname></show></rpc><execute-result code="ok"/></rpc-reply>

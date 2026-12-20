@@ -1,0 +1,11 @@
+## reply 1: show logging (software and appliance)
+result: "ok" more-cookie: no
+solace.logging.command.logging_entry.info - gauge | solace_logging_command_logging_entry_info{interface="interface-1",mode="mode-2"} 1
+solace.logging.config.max_json_message_size - gauge | solace_logging_config_max_json_message_size 20
+solace.logging.config.millisecond_timestamp_enabled - gauge | solace_logging_config_millisecond_timestamp_enabled 1
+solace.logging.debug.logging_entry.mask - gauge | solace_logging_debug_logging_entry_mask{subsystem_id="subsystem-id-3"} 7
+solace.logging.debug.logging_entry.mask - gauge | solace_logging_debug_logging_entry_mask{subsystem_id="subsystem-id-8"} 12
+solace.logging.event.publish_system_event_messages_enabled - gauge | solace_logging_event_publish_system_event_messages_enabled 1
+solace.logging.subscription.subscription_logging_enabled - gauge | solace_logging_subscription_subscription_logging_enabled 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

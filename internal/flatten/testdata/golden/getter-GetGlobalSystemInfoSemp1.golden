@@ -1,0 +1,9 @@
+## reply 1: show system (software and appliance)
+result: "ok" more-cookie: no
+solace.system.cpu_cores - gauge | solace_system_cpu_cores 4
+solace.system.max_connections - counter | solace_system_max_connections_total 2
+solace.system.max_queue_messages {message} gauge | solace_system_max_queue_messages 3
+solace.system.system_memory - gauge | solace_system_system_memory 5
+solace.system.system_uptime s counter | solace_system_system_uptime_seconds_total 1
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

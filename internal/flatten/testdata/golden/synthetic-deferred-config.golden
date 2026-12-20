@@ -1,0 +1,6 @@
+## reply 1: show deferred-config (software and appliance)
+result: "ok" more-cookie: no
+solace.deferred_config.router_name.current_value_mirroring_hostname - gauge | solace_deferred_config_router_name_current_value_mirroring_hostname 1
+solace.deferred_config.router_name.deferred_value_mirroring_hostname - gauge | solace_deferred_config_router_name_deferred_value_mirroring_hostname 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,11 @@
+## reply 1: show kafka (software)
+result: "ok" more-cookie: no
+solace.kafka.kafka_broker_connection_count - gauge | solace_kafka_kafka_broker_connection_count 1
+solace.kafka.kafka_receiver_count - gauge | solace_kafka_kafka_receiver_count 4
+solace.kafka.kafka_receiver_operational_count - gauge | solace_kafka_kafka_receiver_operational_count 5
+solace.kafka.kafka_sender_count - gauge | solace_kafka_kafka_sender_count 6
+solace.kafka.kafka_sender_operational_count - gauge | solace_kafka_kafka_sender_operational_count 7
+solace.kafka.max_kafka_bridge_count - gauge | solace_kafka_max_kafka_bridge_count 3
+solace.kafka.max_kafka_broker_connection_count - gauge | solace_kafka_max_kafka_broker_connection_count 2
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,14 @@
+## reply 1: show clock (appliance)
+result: "ok" more-cookie: no
+solace.clock.detail.admin_state - gauge | solace_clock_detail_admin_state 1
+solace.clock.detail.ntp_server_reachable - gauge | solace_clock_detail_ntp_server_reachable 1
+solace.clock.detail.nts - gauge | solace_clock_detail_nts 0
+solace.clock.detail.ptp_in_sync - gauge | solace_clock_detail_ptp_in_sync 0
+solace.clock.info - gauge | solace_clock_info{timezone="timezone-2",timezone_offset="timezone-offset-3"} 1
+solace.clock.synchronization.ntp_source.admin_state - gauge | solace_clock_synchronization_ntp_source_admin_state{ntp_server_address="ntp-server-address-23"} 1
+solace.clock.synchronization.ntp_source.admin_state - gauge | solace_clock_synchronization_ntp_source_admin_state{ntp_server_address="ntp-server-address-26"} 1
+solace.clock.synchronization.ntp_source.nts - gauge | solace_clock_synchronization_ntp_source_nts{ntp_server_address="ntp-server-address-23"} 0
+solace.clock.synchronization.ntp_source.nts - gauge | solace_clock_synchronization_ntp_source_nts{ntp_server_address="ntp-server-address-26"} 0
+solace.clock.timezone.info - gauge | solace_clock_timezone_info{timezone="timezone-29"} 1
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><console><inactivity-timeout-minutes>1</inactivity-timeout-minutes><baud-rate>2</baud-rate><login-banner>login-banner-3</login-banner><login-banner-configured>login-banner-configured-4</login-banner-configured><login-banner-use-default>true</login-banner-use-default></console></show></rpc><execute-result code="ok"/></rpc-reply>

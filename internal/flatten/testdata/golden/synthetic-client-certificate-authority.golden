@@ -1,0 +1,57 @@
+## reply 1: show client-certificate-authority (software and appliance)
+result: "ok" more-cookie: no
+solace.client_certificate_authority.certificate_configured - gauge | solace_client_certificate_authority_certificate_configured{ca_name="ca-name-1"} 1
+solace.client_certificate_authority.certificate_configured - gauge | solace_client_certificate_authority_certificate_configured{ca_name="ca-name-38"} 0
+solace.client_certificate_authority.crl.last_error_time s gauge | solace_client_certificate_authority_crl_last_error_time_seconds{ca_name="ca-name-1"} 14
+solace.client_certificate_authority.crl.last_error_time s gauge | solace_client_certificate_authority_crl_last_error_time_seconds{ca_name="ca-name-38"} 51
+solace.client_certificate_authority.crl.last_successful_download_time s gauge | solace_client_certificate_authority_crl_last_successful_download_time_seconds{ca_name="ca-name-1"} 11
+solace.client_certificate_authority.crl.last_successful_download_time s gauge | solace_client_certificate_authority_crl_last_successful_download_time_seconds{ca_name="ca-name-38"} 48
+solace.client_certificate_authority.crl.next_download_time s gauge | solace_client_certificate_authority_crl_next_download_time_seconds{ca_name="ca-name-1"} 12
+solace.client_certificate_authority.crl.next_download_time s gauge | solace_client_certificate_authority_crl_next_download_time_seconds{ca_name="ca-name-38"} 49
+solace.client_certificate_authority.crl.oper_status_up - gauge | solace_client_certificate_authority_crl_oper_status_up{ca_name="ca-name-1"} 0
+solace.client_certificate_authority.crl.oper_status_up - gauge | solace_client_certificate_authority_crl_oper_status_up{ca_name="ca-name-38"} 1
+solace.client_certificate_authority.crl_operational_status_up - gauge | solace_client_certificate_authority_crl_operational_status_up{ca_name="ca-name-1"} 1
+solace.client_certificate_authority.crl_operational_status_up - gauge | solace_client_certificate_authority_crl_operational_status_up{ca_name="ca-name-38"} 0
+solace.client_certificate_authority.global_stats.revocation_checks.crl.revoked - gauge | solace_client_certificate_authority_global_stats_revocation_checks_crl_revoked 76
+solace.client_certificate_authority.global_stats.revocation_checks.crl.unknown - gauge | solace_client_certificate_authority_global_stats_revocation_checks_crl_unknown 77
+solace.client_certificate_authority.global_stats.revocation_checks.crl.valid - gauge | solace_client_certificate_authority_global_stats_revocation_checks_crl_valid 75
+solace.client_certificate_authority.global_stats.revocation_checks.ocsp.revoked - gauge | solace_client_certificate_authority_global_stats_revocation_checks_ocsp_revoked 79
+solace.client_certificate_authority.global_stats.revocation_checks.ocsp.unknown - gauge | solace_client_certificate_authority_global_stats_revocation_checks_ocsp_unknown 80
+solace.client_certificate_authority.global_stats.revocation_checks.ocsp.valid - gauge | solace_client_certificate_authority_global_stats_revocation_checks_ocsp_valid 78
+solace.client_certificate_authority.global_stats.revocation_checks.ocsp_fallback_to_crl - gauge | solace_client_certificate_authority_global_stats_revocation_checks_ocsp_fallback_to_crl 81
+solace.client_certificate_authority.ocsp.allow_non_responder_cert - gauge | solace_client_certificate_authority_ocsp_allow_non_responder_cert{ca_name="ca-name-1"} 1
+solace.client_certificate_authority.ocsp.allow_non_responder_cert - gauge | solace_client_certificate_authority_ocsp_allow_non_responder_cert{ca_name="ca-name-38"} 0
+solace.client_certificate_authority.ocsp.last_fail_time s gauge | solace_client_certificate_authority_ocsp_last_fail_time_seconds{ca_name="ca-name-1"} 21
+solace.client_certificate_authority.ocsp.last_fail_time s gauge | solace_client_certificate_authority_ocsp_last_fail_time_seconds{ca_name="ca-name-38"} 58
+solace.client_certificate_authority.ocsp.timeout s gauge | solace_client_certificate_authority_ocsp_timeout_seconds{ca_name="ca-name-1"} 18
+solace.client_certificate_authority.ocsp.timeout s gauge | solace_client_certificate_authority_ocsp_timeout_seconds{ca_name="ca-name-38"} 55
+solace.client_certificate_authority.revocation_status_enabled - gauge | solace_client_certificate_authority_revocation_status_enabled{ca_name="ca-name-1"} 0
+solace.client_certificate_authority.revocation_status_enabled - gauge | solace_client_certificate_authority_revocation_status_enabled{ca_name="ca-name-38"} 1
+solace.client_certificate_authority.stats.ocsp_requests.connection_failures - gauge | solace_client_certificate_authority_stats_ocsp_requests_connection_failures{ca_name="ca-name-1"} 37
+solace.client_certificate_authority.stats.ocsp_requests.connection_failures - gauge | solace_client_certificate_authority_stats_ocsp_requests_connection_failures{ca_name="ca-name-38"} 74
+solace.client_certificate_authority.stats.ocsp_requests.requests_sent - gauge | solace_client_certificate_authority_stats_ocsp_requests_requests_sent{ca_name="ca-name-1"} 32
+solace.client_certificate_authority.stats.ocsp_requests.requests_sent - gauge | solace_client_certificate_authority_stats_ocsp_requests_requests_sent{ca_name="ca-name-38"} 69
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.definitive - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_definitive{ca_name="ca-name-1"} 34
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.definitive - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_definitive{ca_name="ca-name-38"} 71
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.exceptions - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_exceptions{ca_name="ca-name-1"} 35
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.exceptions - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_exceptions{ca_name="ca-name-38"} 72
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.timeout - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_timeout{ca_name="ca-name-1"} 36
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.timeout - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_timeout{ca_name="ca-name-38"} 73
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.total - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_total{ca_name="ca-name-1"} 33
+solace.client_certificate_authority.stats.ocsp_requests.responses_received.total - gauge | solace_client_certificate_authority_stats_ocsp_requests_responses_received_total{ca_name="ca-name-38"} 70
+solace.client_certificate_authority.stats.revocation_checks.crl.revoked - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_revoked{ca_name="ca-name-1"} 26
+solace.client_certificate_authority.stats.revocation_checks.crl.revoked - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_revoked{ca_name="ca-name-38"} 63
+solace.client_certificate_authority.stats.revocation_checks.crl.unknown - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_unknown{ca_name="ca-name-1"} 27
+solace.client_certificate_authority.stats.revocation_checks.crl.unknown - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_unknown{ca_name="ca-name-38"} 64
+solace.client_certificate_authority.stats.revocation_checks.crl.valid - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_valid{ca_name="ca-name-1"} 25
+solace.client_certificate_authority.stats.revocation_checks.crl.valid - gauge | solace_client_certificate_authority_stats_revocation_checks_crl_valid{ca_name="ca-name-38"} 62
+solace.client_certificate_authority.stats.revocation_checks.ocsp.revoked - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_revoked{ca_name="ca-name-1"} 29
+solace.client_certificate_authority.stats.revocation_checks.ocsp.revoked - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_revoked{ca_name="ca-name-38"} 66
+solace.client_certificate_authority.stats.revocation_checks.ocsp.unknown - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_unknown{ca_name="ca-name-1"} 30
+solace.client_certificate_authority.stats.revocation_checks.ocsp.unknown - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_unknown{ca_name="ca-name-38"} 67
+solace.client_certificate_authority.stats.revocation_checks.ocsp.valid - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_valid{ca_name="ca-name-1"} 28
+solace.client_certificate_authority.stats.revocation_checks.ocsp.valid - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_valid{ca_name="ca-name-38"} 65
+solace.client_certificate_authority.stats.revocation_checks.ocsp_fallback_to_crl - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_fallback_to_crl{ca_name="ca-name-1"} 31
+solace.client_certificate_authority.stats.revocation_checks.ocsp_fallback_to_crl - gauge | solace_client_certificate_authority_stats_revocation_checks_ocsp_fallback_to_crl{ca_name="ca-name-38"} 68
+stats: pages=1 series=53 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

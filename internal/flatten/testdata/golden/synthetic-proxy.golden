@@ -1,0 +1,10 @@
+## reply 1: show proxy (software and appliance)
+result: "ok" more-cookie: no
+solace.proxy.authentication.basic.password_configured - gauge | solace_proxy_authentication_basic_password_configured{proxy_name="name-1"} 0
+solace.proxy.authentication.basic.password_configured - gauge | solace_proxy_authentication_basic_password_configured{proxy_name="name-9"} 0
+solace.proxy.enabled - gauge | solace_proxy_enabled{proxy_name="name-1"} 1
+solace.proxy.enabled - gauge | solace_proxy_enabled{proxy_name="name-9"} 1
+solace.proxy.port - gauge | solace_proxy_port{proxy_name="name-1"} 4
+solace.proxy.port - gauge | solace_proxy_port{proxy_name="name-9"} 12
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

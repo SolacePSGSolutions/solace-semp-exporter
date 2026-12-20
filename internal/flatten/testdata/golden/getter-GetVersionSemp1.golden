@@ -1,0 +1,5 @@
+## reply 1: show version (software and appliance)
+result: "ok" more-cookie: no
+solace.version.uptime s gauge | solace_version_uptime_seconds 7
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

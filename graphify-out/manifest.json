@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797729772.1059213,
-    "seen": 1797729838.1818945,
-    "ast_hash": "3106f0a805fa4981695cf112691ed9d9",
+    "mtime": 1797746730.2957795,
+    "seen": 1797746908.4021952,
+    "ast_hash": "c29afa3286972018b62cc033265aa69c",
     "semantic_hash": ""
   },
   "CODE_OF_CONDUCT.md": {
@@ -1599,6 +1599,108 @@
     "mtime": 1797727749.5896575,
     "seen": 1797729838.1828582,
     "ast_hash": "c7fd7609ce68a3800a1d10b81fc48496",
+    "semantic_hash": ""
+  },
+  "internal/flatten/compile.go": {
+    "mtime": 1797746196.6547725,
+    "seen": 1797746908.3948483,
+    "ast_hash": "0d125887db23ac76070030e6e539293e",
+    "semantic_hash": ""
+  },
+  "internal/flatten/compile_test.go": {
+    "mtime": 1797744063.216443,
+    "seen": 1797744430.2622626,
+    "ast_hash": "fb3541bc3804a07537ff583f173fc966",
+    "semantic_hash": ""
+  },
+  "internal/flatten/doc.go": {
+    "mtime": 1797746298.1452491,
+    "seen": 1797746908.3949122,
+    "ast_hash": "bd7482a506de7c2f2d741b91e7de0c40",
+    "semantic_hash": ""
+  },
+  "internal/flatten/flatten.go": {
+    "mtime": 1797746173.266046,
+    "seen": 1797746908.3949144,
+    "ast_hash": "23226631381371f752d79cf1f5c4b495",
+    "semantic_hash": ""
+  },
+  "internal/flatten/flatten_test.go": {
+    "mtime": 1797746655.6542518,
+    "seen": 1797746908.394916,
+    "ast_hash": "8e8220f73b1e1b9d197f00d7fe7bdec6",
+    "semantic_hash": ""
+  },
+  "internal/flatten/fuzz_test.go": {
+    "mtime": 1797746446.5270169,
+    "seen": 1797746908.3949187,
+    "ast_hash": "794ccc64c243335cc0dccff0e40cbf95",
+    "semantic_hash": ""
+  },
+  "internal/flatten/golden_test.go": {
+    "mtime": 1797746593.5346606,
+    "seen": 1797746908.394921,
+    "ast_hash": "266931fc5895628a557e822600ce07b4",
+    "semantic_hash": ""
+  },
+  "internal/flatten/helper_test.go": {
+    "mtime": 1797746446.5258374,
+    "seen": 1797746908.3949234,
+    "ast_hash": "2d9560d83e1a9b0b997f1047e8802ed6",
+    "semantic_hash": ""
+  },
+  "internal/flatten/parse.go": {
+    "mtime": 1797746271.6417189,
+    "seen": 1797746908.3949258,
+    "ast_hash": "73c322c9610bc28ee44f39a10074d0b9",
+    "semantic_hash": ""
+  },
+  "internal/flatten/reader.go": {
+    "mtime": 1797746228.3629832,
+    "seen": 1797746908.3949275,
+    "ast_hash": "25b730741cb66145abefbb3c684ee523",
+    "semantic_hash": ""
+  },
+  "internal/flatten/replyfixture/facets.go": {
+    "mtime": 1797742907.36899,
+    "seen": 1797744430.2622745,
+    "ast_hash": "9c0560864a5fd484b8754fab29333528",
+    "semantic_hash": ""
+  },
+  "internal/flatten/replyfixture/replyfixture.go": {
+    "mtime": 1797746530.5381272,
+    "seen": 1797746908.3950253,
+    "ast_hash": "8bf71a1ebff320ebc567f7fb52670651",
+    "semantic_hash": ""
+  },
+  "internal/flatten/replyfixture/replyfixture_test.go": {
+    "mtime": 1797746593.5351608,
+    "seen": 1797746908.395028,
+    "ast_hash": "887bda6461320d45e7596026520a940e",
+    "semantic_hash": ""
+  },
+  "internal/flatten/values.go": {
+    "mtime": 1797746207.824006,
+    "seen": 1797746908.3950307,
+    "ast_hash": "667adc7b96e923a0710c0612e9ac8fd2",
+    "semantic_hash": ""
+  },
+  "internal/flatten/values_test.go": {
+    "mtime": 1797746346.1009948,
+    "seen": 1797746908.395033,
+    "ast_hash": "355800ee2be863b595833e808fd753dc",
+    "semantic_hash": ""
+  },
+  "tools/replyfixtures/main.go": {
+    "mtime": 1797742932.008722,
+    "seen": 1797744430.2692158,
+    "ast_hash": "dca2257fe87b42ae191fe909e0853824",
+    "semantic_hash": ""
+  },
+  "tools/replyfixtures/main_test.go": {
+    "mtime": 1797742988.280629,
+    "seen": 1797744430.2692177,
+    "ast_hash": "ad279260ca683288528c9d22a19f5ce3",
     "semantic_hash": ""
   }
 }

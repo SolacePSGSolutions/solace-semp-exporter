@@ -1,0 +1,35 @@
+## reply 1: show config-sync (appliance)
+result: "ok" more-cookie: no
+solace.config_sync.database.local.table.ownership - gauge | solace_config_sync_database_local_table_ownership{table_name="name-24"} 0
+solace.config_sync.database.local.table.ownership - gauge | solace_config_sync_database_local_table_ownership{table_name="name-35"} 1
+solace.config_sync.database.local.table.sync_state - gauge | solace_config_sync_database_local_table_sync_state{table_name="name-24"} 0
+solace.config_sync.database.local.table.sync_state - gauge | solace_config_sync_database_local_table_sync_state{table_name="name-35"} 1
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="name-24"} 29
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="name-35"} 40
+solace.config_sync.database.local.table.type - gauge | solace_config_sync_database_local_table_type{table_name="name-24"} 0
+solace.config_sync.database.local.table.type - gauge | solace_config_sync_database_local_table_type{table_name="name-35"} 1
+solace.config_sync.database.remote.table.source_router.time_in_state s gauge | solace_config_sync_database_remote_table_source_router_time_in_state_seconds{table_name="name-46",source_router_name="name-47"} 53
+solace.config_sync.database.remote.table.source_router.time_in_state s gauge | solace_config_sync_database_remote_table_source_router_time_in_state_seconds{table_name="name-46",source_router_name="name-56"} 62
+solace.config_sync.database.remote.table.source_router.time_in_state s gauge | solace_config_sync_database_remote_table_source_router_time_in_state_seconds{table_name="name-66",source_router_name="name-67"} 73
+solace.config_sync.database.remote.table.source_router.time_in_state s gauge | solace_config_sync_database_remote_table_source_router_time_in_state_seconds{table_name="name-66",source_router_name="name-76"} 82
+solace.config_sync.database.remote.table.source_router.time_last_msg_received s gauge | solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds{table_name="name-46",source_router_name="name-47"} 55
+solace.config_sync.database.remote.table.source_router.time_last_msg_received s gauge | solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds{table_name="name-46",source_router_name="name-56"} 64
+solace.config_sync.database.remote.table.source_router.time_last_msg_received s gauge | solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds{table_name="name-66",source_router_name="name-67"} 75
+solace.config_sync.database.remote.table.source_router.time_last_msg_received s gauge | solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds{table_name="name-66",source_router_name="name-76"} 84
+solace.config_sync.status.admin_status - gauge | solace_config_sync_status_admin_status 0
+solace.config_sync.status.authentication.client_certificate.max_certificate_chain_depth - gauge | solace_config_sync_status_authentication_client_certificate_max_certificate_chain_depth 6
+solace.config_sync.status.authentication.client_certificate.server_certificate_configured - gauge | solace_config_sync_status_authentication_client_certificate_server_certificate_configured 1
+solace.config_sync.status.authentication.client_certificate.validate_certificate_date - gauge | solace_config_sync_status_authentication_client_certificate_validate_certificate_date 0
+solace.config_sync.status.client_profile.tcp.initial_congestion_window - gauge | solace_config_sync_status_client_profile_tcp_initial_congestion_window 10
+solace.config_sync.status.client_profile.tcp.keepalive.count - gauge | solace_config_sync_status_client_profile_tcp_keepalive_count 12
+solace.config_sync.status.client_profile.tcp.keepalive.idle - gauge | solace_config_sync_status_client_profile_tcp_keepalive_idle 13
+solace.config_sync.status.client_profile.tcp.keepalive.interval - gauge | solace_config_sync_status_client_profile_tcp_keepalive_interval 14
+solace.config_sync.status.client_profile.tcp.maximum_tcp_window_size KiBy gauge | solace_config_sync_status_client_profile_tcp_maximum_tcp_window_size_kibibytes 11
+solace.config_sync.status.client_profile.tcp.mss - gauge | solace_config_sync_status_client_profile_tcp_mss 9
+solace.config_sync.status.client_profile.tcp.slow_start_after_idle - gauge | solace_config_sync_status_client_profile_tcp_slow_start_after_idle 0
+solace.config_sync.status.oper_status - gauge | solace_config_sync_status_oper_status 0
+solace.config_sync.status.ssl - gauge | solace_config_sync_status_ssl 1
+solace.config_sync.status.synchronize_config.synchronize - gauge | solace_config_sync_status_synchronize_config_synchronize{synchronize_config_name="name-19"} 1
+solace.config_sync.status.synchronize_config.synchronize - gauge | solace_config_sync_status_synchronize_config_synchronize{synchronize_config_name="name-21"} 0
+stats: pages=1 series=31 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

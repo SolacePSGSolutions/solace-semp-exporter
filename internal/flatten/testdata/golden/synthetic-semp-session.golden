@@ -1,0 +1,8 @@
+## reply 1: show semp-session (software and appliance)
+result: "ok" more-cookie: no
+solace.semp_session.create_time - gauge | solace_semp_session_create_time{semp_session_id="id-2"} 3
+solace.semp_session.create_time - gauge | solace_semp_session_create_time{semp_session_id="id-6"} 7
+solace.semp_session.last_activity_time - gauge | solace_semp_session_last_activity_time{semp_session_id="id-2"} 4
+solace.semp_session.last_activity_time - gauge | solace_semp_session_last_activity_time{semp_session_id="id-6"} 8
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

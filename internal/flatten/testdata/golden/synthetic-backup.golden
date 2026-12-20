@@ -1,0 +1,6 @@
+## reply 1: show backup (software and appliance)
+result: "ok" more-cookie: no
+solace.backup.backup_status_changed - gauge | solace_backup_backup_status_changed 1
+solace.backup.max_backups - gauge | solace_backup_max_backups 4
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

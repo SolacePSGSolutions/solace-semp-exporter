@@ -1,0 +1,13 @@
+## reply 1: show disk (appliance)
+result: "ok" more-cookie: no
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="2",path="1"} 5
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="8",path="7"} 11
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="2",path="1"} 3
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="8",path="7"} 9
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="2",path="1"} 4
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="8",path="7"} 10
+skip duplicate disk/disk-infos/disk-info/available | solace_disk_disk_info_available{file_system="8",path="7"} 11
+skip duplicate disk/disk-infos/disk-info/blocks | solace_disk_disk_info_blocks{file_system="8",path="7"} 9
+skip duplicate disk/disk-infos/disk-info/used | solace_disk_disk_info_used{file_system="8",path="7"} 10
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

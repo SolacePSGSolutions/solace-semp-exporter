@@ -1,0 +1,48 @@
+## reply 1: show queue-template (software and appliance)
+result: "ok" more-cookie: no
+solace.queue_template.delivery_delay - gauge | solace_queue_template_delivery_delay{queue_template_name="name-1",vpn_name="message-vpn-2"} 24
+solace.queue_template.delivery_delay - gauge | solace_queue_template_delivery_delay{queue_template_name="name-44",vpn_name="message-vpn-45"} 67
+solace.queue_template.event.event_thresholds.clear % gauge | solace_queue_template_event_event_thresholds_clear_percent{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 36
+solace.queue_template.event.event_thresholds.clear % gauge | solace_queue_template_event_event_thresholds_clear_percent{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 43
+solace.queue_template.event.event_thresholds.clear % gauge | solace_queue_template_event_event_thresholds_clear_percent{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 79
+solace.queue_template.event.event_thresholds.clear % gauge | solace_queue_template_event_event_thresholds_clear_percent{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 86
+solace.queue_template.event.event_thresholds.clear_value - gauge | solace_queue_template_event_event_thresholds_clear_value{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 32
+solace.queue_template.event.event_thresholds.clear_value - gauge | solace_queue_template_event_event_thresholds_clear_value{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 39
+solace.queue_template.event.event_thresholds.clear_value - gauge | solace_queue_template_event_event_thresholds_clear_value{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 75
+solace.queue_template.event.event_thresholds.clear_value - gauge | solace_queue_template_event_event_thresholds_clear_value{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 82
+solace.queue_template.event.event_thresholds.clear_value_float - gauge | solace_queue_template_event_event_thresholds_clear_value_float{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 34.5
+solace.queue_template.event.event_thresholds.clear_value_float - gauge | solace_queue_template_event_event_thresholds_clear_value_float{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 41.5
+solace.queue_template.event.event_thresholds.clear_value_float - gauge | solace_queue_template_event_event_thresholds_clear_value_float{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 77.5
+solace.queue_template.event.event_thresholds.clear_value_float - gauge | solace_queue_template_event_event_thresholds_clear_value_float{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 84.5
+solace.queue_template.event.event_thresholds.set % gauge | solace_queue_template_event_event_thresholds_set_percent{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 35
+solace.queue_template.event.event_thresholds.set % gauge | solace_queue_template_event_event_thresholds_set_percent{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 42
+solace.queue_template.event.event_thresholds.set % gauge | solace_queue_template_event_event_thresholds_set_percent{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 78
+solace.queue_template.event.event_thresholds.set % gauge | solace_queue_template_event_event_thresholds_set_percent{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 85
+solace.queue_template.event.event_thresholds.set_value - gauge | solace_queue_template_event_event_thresholds_set_value{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 31
+solace.queue_template.event.event_thresholds.set_value - gauge | solace_queue_template_event_event_thresholds_set_value{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 38
+solace.queue_template.event.event_thresholds.set_value - gauge | solace_queue_template_event_event_thresholds_set_value{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 74
+solace.queue_template.event.event_thresholds.set_value - gauge | solace_queue_template_event_event_thresholds_set_value{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 81
+solace.queue_template.event.event_thresholds.set_value_float - gauge | solace_queue_template_event_event_thresholds_set_value_float{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-30"} 33.5
+solace.queue_template.event.event_thresholds.set_value_float - gauge | solace_queue_template_event_event_thresholds_set_value_float{queue_template_name="name-1",vpn_name="message-vpn-2",event_thresholds_name="name-37"} 40.5
+solace.queue_template.event.event_thresholds.set_value_float - gauge | solace_queue_template_event_event_thresholds_set_value_float{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-73"} 76.5
+solace.queue_template.event.event_thresholds.set_value_float - gauge | solace_queue_template_event_event_thresholds_set_value_float{queue_template_name="name-44",vpn_name="message-vpn-45",event_thresholds_name="name-80"} 83.5
+solace.queue_template.max_bind_count - gauge | solace_queue_template_max_bind_count{queue_template_name="name-1",vpn_name="message-vpn-2"} 29
+solace.queue_template.max_bind_count - gauge | solace_queue_template_max_bind_count{queue_template_name="name-44",vpn_name="message-vpn-45"} 72
+solace.queue_template.max_delivered_unacked_msgs_per_flow - gauge | solace_queue_template_max_delivered_unacked_msgs_per_flow{queue_template_name="name-1",vpn_name="message-vpn-2"} 16
+solace.queue_template.max_delivered_unacked_msgs_per_flow - gauge | solace_queue_template_max_delivered_unacked_msgs_per_flow{queue_template_name="name-44",vpn_name="message-vpn-45"} 59
+solace.queue_template.max_message_size - gauge | solace_queue_template_max_message_size{queue_template_name="name-1",vpn_name="message-vpn-2"} 28
+solace.queue_template.max_message_size - gauge | solace_queue_template_max_message_size{queue_template_name="name-44",vpn_name="message-vpn-45"} 71
+solace.queue_template.max_redelivery - gauge | solace_queue_template_max_redelivery{queue_template_name="name-1",vpn_name="message-vpn-2"} 18
+solace.queue_template.max_redelivery - gauge | solace_queue_template_max_redelivery{queue_template_name="name-44",vpn_name="message-vpn-45"} 61
+solace.queue_template.quota - gauge | solace_queue_template_quota{queue_template_name="name-1",vpn_name="message-vpn-2"} 7
+solace.queue_template.quota - gauge | solace_queue_template_quota{queue_template_name="name-44",vpn_name="message-vpn-45"} 50
+solace.queue_template.redelivery_delay_initial_interval - gauge | solace_queue_template_redelivery_delay_initial_interval{queue_template_name="name-1",vpn_name="message-vpn-2"} 22
+solace.queue_template.redelivery_delay_initial_interval - gauge | solace_queue_template_redelivery_delay_initial_interval{queue_template_name="name-44",vpn_name="message-vpn-45"} 65
+solace.queue_template.redelivery_delay_max_interval - gauge | solace_queue_template_redelivery_delay_max_interval{queue_template_name="name-1",vpn_name="message-vpn-2"} 23
+solace.queue_template.redelivery_delay_max_interval - gauge | solace_queue_template_redelivery_delay_max_interval{queue_template_name="name-44",vpn_name="message-vpn-45"} 66
+solace.queue_template.redelivery_delay_multiplier_x100 - gauge | solace_queue_template_redelivery_delay_multiplier_x100{queue_template_name="name-1",vpn_name="message-vpn-2"} 21
+solace.queue_template.redelivery_delay_multiplier_x100 - gauge | solace_queue_template_redelivery_delay_multiplier_x100{queue_template_name="name-44",vpn_name="message-vpn-45"} 64
+solace.queue_template.reject_low_priority_msg_limit - gauge | solace_queue_template_reject_low_priority_msg_limit{queue_template_name="name-1",vpn_name="message-vpn-2"} 27
+solace.queue_template.reject_low_priority_msg_limit - gauge | solace_queue_template_reject_low_priority_msg_limit{queue_template_name="name-44",vpn_name="message-vpn-45"} 70
+stats: pages=1 series=44 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

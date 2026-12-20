@@ -1,0 +1,5 @@
+## reply 1: show hostname (software and appliance)
+result: "ok" more-cookie: no
+solace.hostname.info - gauge | solace_hostname_info{hostname="hostname-1",deferred_hostname="deferred-hostname-2"} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

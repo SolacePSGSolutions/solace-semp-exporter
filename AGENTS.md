@@ -49,6 +49,8 @@ internal/catalog/                 SEMP v1 catalog for the rebuild: types, Load()
   overrides/                      Curated generator input: policy, labels, names, counters, states, volatile, wildcards
 internal/showcmd/                 show= grammar for the rebuild: parser, resolver, value validation (the input gate),
                                   policy + allow list, alias table, request kinds, canonical form, RPC builder, paging
+internal/flatten/                 Reply side of the rebuild: streams one SEMP v1 reply page into samples guided by the
+                                  catalog (labels, values, info series, duplicates, series cap); golden test in testdata/
 internal/web/                     Index page handler/template + exporter Basic Auth wrapper
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
@@ -159,6 +161,14 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   string formatting. `regression_test.go` expands the legacy alias table (`testdata/aliases.ini`, today's 49 targets
   and their `...V1` names) and compares each RPC with the request the old getter sends in its golden file; every
   difference is a named exception with its reason.
+* **Reply flattening:** `internal/flatten` turns a reply page into samples with the catalog's labels and values. Its
+  golden test flattens every reply in `test/data/semp1-*.txt`, the getter scenarios and synthetic replies of
+  `internal/semp/testdata/` and the catalog-generated replies in `internal/flatten/testdata/synthetic/`, and lists every
+  sample, skip (unknown element, duplicate series, page conflict, unknown state, bad value, long label) and the stats
+  in `internal/flatten/testdata/golden/`. The synthetic replies must emit every metric of their tree and skip nothing;
+  regenerate them with `go generate ./internal/flatten/...` after a catalog change. A diff in a golden file is a
+  behaviour change: regenerate with `go test ./internal/flatten -run TestFlattenGolden -update` and review it.
+  `FuzzPage` runs its seeds in the gate; fuzz longer by hand with `go test ./internal/flatten -run '^$' -fuzz FuzzPage`.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and

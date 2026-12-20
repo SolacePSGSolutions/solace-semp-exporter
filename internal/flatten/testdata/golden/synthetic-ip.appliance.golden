@@ -1,0 +1,26 @@
+## reply 1: show ip (appliance)
+result: "ok" more-cookie: no
+solace.ip.route.vrf_routes.num_config_static_routes - gauge | solace_ip_route_vrf_routes_num_config_static_routes{vrf_routes_name="vrf-name-1"} 8
+solace.ip.route.vrf_routes.num_config_static_routes - gauge | solace_ip_route_vrf_routes_num_config_static_routes{vrf_routes_name="vrf-name-19"} 26
+solace.ip.route.vrf_routes.num_static_routes - gauge | solace_ip_route_vrf_routes_num_static_routes{vrf_routes_name="vrf-name-1"} 2
+solace.ip.route.vrf_routes.num_static_routes - gauge | solace_ip_route_vrf_routes_num_static_routes{vrf_routes_name="vrf-name-19"} 20
+solace.ip.vrf.route.vrf_routes.num_config_static_routes - gauge | solace_ip_vrf_route_vrf_routes_num_config_static_routes{vrf_routes_name="vrf-name-125"} 132
+solace.ip.vrf.route.vrf_routes.num_config_static_routes - gauge | solace_ip_vrf_route_vrf_routes_num_config_static_routes{vrf_routes_name="vrf-name-143"} 150
+solace.ip.vrf.route.vrf_routes.num_static_routes - gauge | solace_ip_vrf_route_vrf_routes_num_static_routes{vrf_routes_name="vrf-name-125"} 126
+solace.ip.vrf.route.vrf_routes.num_static_routes - gauge | solace_ip_vrf_route_vrf_routes_num_static_routes{vrf_routes_name="vrf-name-143"} 144
+solace.ip.vrf.vrf_element.interfaces.intf_element.connections - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_connections{vrf_element_name="vrf-name-37",interface_name="interface-39"} 52
+solace.ip.vrf.vrf_element.interfaces.intf_element.connections - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_connections{vrf_element_name="vrf-name-37",interface_name="interface-54"} 67
+solace.ip.vrf.vrf_element.interfaces.intf_element.connections - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_connections{vrf_element_name="vrf-name-81",interface_name="interface-83"} 96
+solace.ip.vrf.vrf_element.interfaces.intf_element.connections - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_connections{vrf_element_name="vrf-name-81",interface_name="interface-98"} 111
+solace.ip.vrf.vrf_element.interfaces.intf_element.fragments - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_fragments{vrf_element_name="vrf-name-37",interface_name="interface-39"} 53
+solace.ip.vrf.vrf_element.interfaces.intf_element.fragments - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_fragments{vrf_element_name="vrf-name-37",interface_name="interface-54"} 68
+solace.ip.vrf.vrf_element.interfaces.intf_element.fragments - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_fragments{vrf_element_name="vrf-name-81",interface_name="interface-83"} 97
+solace.ip.vrf.vrf_element.interfaces.intf_element.fragments - gauge | solace_ip_vrf_vrf_element_interfaces_intf_element_fragments{vrf_element_name="vrf-name-81",interface_name="interface-98"} 112
+solace.ip.vrf.vrf_element.num_interface_static_routes - gauge | solace_ip_vrf_vrf_element_num_interface_static_routes{vrf_element_name="vrf-name-37"} 75
+solace.ip.vrf.vrf_element.num_interface_static_routes - gauge | solace_ip_vrf_vrf_element_num_interface_static_routes{vrf_element_name="vrf-name-81"} 119
+solace.ip.vrf.vrf_element.num_interfaces - gauge | solace_ip_vrf_vrf_element_num_interfaces{vrf_element_name="vrf-name-37"} 38
+solace.ip.vrf.vrf_element.num_interfaces - gauge | solace_ip_vrf_vrf_element_num_interfaces{vrf_element_name="vrf-name-81"} 82
+solace.ip.vrf.vrf_element.num_static_routes - gauge | solace_ip_vrf_vrf_element_num_static_routes{vrf_element_name="vrf-name-37"} 69
+solace.ip.vrf.vrf_element.num_static_routes - gauge | solace_ip_vrf_vrf_element_num_static_routes{vrf_element_name="vrf-name-81"} 113
+stats: pages=1 series=22 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,14 @@
+## reply 1: show clock (software)
+result: "ok" more-cookie: no
+solace.clock.detail.admin_state - gauge | solace_clock_detail_admin_state 1
+solace.clock.detail.ntp_server_reachable - gauge | solace_clock_detail_ntp_server_reachable 1
+solace.clock.info - gauge | solace_clock_info{timezone="",timezone_offset=""} 1
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show clock (appliance)
+result: "ok" more-cookie: no
+solace.clock.detail.admin_state - gauge | solace_clock_detail_admin_state 1
+solace.clock.detail.ntp_server_reachable - gauge | solace_clock_detail_ntp_server_reachable 1
+solace.clock.info - gauge | solace_clock_info{timezone="",timezone_offset=""} 1
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

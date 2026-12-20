@@ -1,0 +1,7 @@
+## reply 1: show routing (software and appliance)
+result: "ok" more-cookie: no
+solace.routing.dynamic_message_routing.cluster_count - gauge | solace_routing_dynamic_message_routing_cluster_count 4
+solace.routing.routing_enabled - gauge | solace_routing_routing_enabled 1
+solace.routing.total_num_conflicting_destinations - gauge | solace_routing_total_num_conflicting_destinations 8
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

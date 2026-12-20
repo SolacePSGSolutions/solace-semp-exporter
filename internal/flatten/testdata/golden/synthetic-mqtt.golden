@@ -1,0 +1,6 @@
+## reply 1: show mqtt (software and appliance)
+result: "ok" more-cookie: no
+solace.mqtt.retain_cache.max_memory_global - gauge | solace_mqtt_retain_cache_max_memory_global 1
+solace.mqtt.retain_cache.max_memory_per_vpn - gauge | solace_mqtt_retain_cache_max_memory_per_vpn 2
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

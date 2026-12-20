@@ -1,0 +1,8 @@
+## reply 1: show authentication (software and appliance)
+result: "ok" more-cookie: no
+solace.authentication.authentications.brute_force_protection - gauge | solace_authentication_authentications_brute_force_protection 1
+solace.authentication.authentications.replace_duplicate_client_connections - gauge | solace_authentication_authentications_replace_duplicate_client_connections 0
+solace.authentication.authentications.shell_user.direct_shell_login - gauge | solace_authentication_authentications_shell_user_direct_shell_login{shell_user_name="name-46"} 1
+solace.authentication.authentications.shell_user.direct_shell_login - gauge | solace_authentication_authentications_shell_user_direct_shell_login{shell_user_name="name-48"} 0
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

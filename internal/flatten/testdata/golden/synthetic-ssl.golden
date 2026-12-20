@@ -1,0 +1,23 @@
+## reply 1: show ssl (software and appliance)
+result: "ok" more-cookie: no
+solace.ssl.allow_tls_version.block_tls_1_0 - gauge | solace_ssl_allow_tls_version_block_tls_1_0 1
+solace.ssl.allow_tls_version.block_tls_1_1 - gauge | solace_ssl_allow_tls_version_block_tls_1_1 0
+solace.ssl.allow_tls_version.block_tls_1_2 - gauge | solace_ssl_allow_tls_version_block_tls_1_2 1
+solace.ssl.certificate_file.certificate - gauge | solace_ssl_certificate_file_certificate{certificate_file_name="filename-11"} 1
+solace.ssl.certificate_file.certificate - gauge | solace_ssl_certificate_file_certificate{certificate_file_name="filename-20"} 0
+solace.ssl.certificate_file.private_key - gauge | solace_ssl_certificate_file_private_key{certificate_file_name="filename-11"} 0
+solace.ssl.certificate_file.private_key - gauge | solace_ssl_certificate_file_private_key{certificate_file_name="filename-20"} 1
+solace.ssl.certificate_file.private_key_password - gauge | solace_ssl_certificate_file_private_key_password{certificate_file_name="filename-11"} 1
+solace.ssl.certificate_file.private_key_password - gauge | solace_ssl_certificate_file_private_key_password{certificate_file_name="filename-20"} 0
+solace.ssl.cipher_suite_list.cipher_suites.name.info - gauge | solace_ssl_cipher_suite_list_cipher_suites_name_info{name="name-30"} 1
+solace.ssl.cipher_suite_list.info - gauge | solace_ssl_cipher_suite_list_info{default_cipher_suite_list="default-cipher-suite-list-29",cipher_suite_list_string="cipher-suite-list-string-32"} 1
+solace.ssl.cipher_suite_list.name.info - gauge | solace_ssl_cipher_suite_list_name_info{name="name-31"} 1
+solace.ssl.crime_exploit_protection.enabled - gauge | solace_ssl_crime_exploit_protection_enabled 0
+solace.ssl.server_certificate.configuration_time s gauge | solace_ssl_server_certificate_configuration_time_seconds 4
+solace.ssl.standard_domain_certificate_authorities.enabled - gauge | solace_ssl_standard_domain_certificate_authorities_enabled 1
+solace.ssl.supported_cipher_suites.info - gauge | solace_ssl_supported_cipher_suites_info{supported_cipher_suite_list="supported-cipher-suite-list-34"} 1
+solace.ssl.supported_cipher_suites.name.info - gauge | solace_ssl_supported_cipher_suites_name_info{name="name-33"} 1
+solace.ssl.supported_tls_versions.supported_version_list.info - gauge | solace_ssl_supported_tls_versions_supported_version_list_info{supported_version_list="supported-version-list-39"} 1
+solace.ssl.tls_session_timeout - gauge | solace_ssl_tls_session_timeout 1
+stats: pages=1 series=19 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

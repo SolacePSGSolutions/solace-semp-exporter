@@ -1,0 +1,7 @@
+## reply 1: show version (software and appliance)
+result: "ok" more-cookie: no
+solace.version.load.is_solbase_present - gauge | solace_version_load_is_solbase_present{load_index="15"} 1
+solace.version.load.is_solbase_present - gauge | solace_version_load_is_solbase_present{load_index="19"} 0
+solace.version.uptime s gauge | solace_version_uptime_seconds 2.336523e+06
+stats: pages=1 series=3 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

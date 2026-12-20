@@ -1,0 +1,27 @@
+## reply 1: show replication (software and appliance)
+result: "ok" more-cookie: no
+solace.replication.stats.active_stats.ack_propagation.msgs_tx_to_standby - counter | solace_replication_stats_active_stats_ack_propagation_msgs_tx_to_standby_total 10
+solace.replication.stats.active_stats.ack_propagation.rec_req_from_standby - counter | solace_replication_stats_active_stats_ack_propagation_rec_req_from_standby_total 11
+solace.replication.stats.active_stats.message_processing.async_msgs_queued_to_standby - counter | solace_replication_stats_active_stats_message_processing_async_msgs_queued_to_standby_total 6
+solace.replication.stats.active_stats.message_processing.promoted_msgs_queued_to_standby - counter | solace_replication_stats_active_stats_message_processing_promoted_msgs_queued_to_standby_total 7
+solace.replication.stats.active_stats.message_processing.pruned_locally_consumed_msgs {message} counter | solace_replication_stats_active_stats_message_processing_pruned_locally_consumed_msgs_total 8
+solace.replication.stats.active_stats.message_processing.sync_msgs_queued_to_standby - counter | solace_replication_stats_active_stats_message_processing_sync_msgs_queued_to_standby_total 4
+solace.replication.stats.active_stats.message_processing.sync_msgs_queued_to_standby_as_async - counter | solace_replication_stats_active_stats_message_processing_sync_msgs_queued_to_standby_as_async_total 5
+solace.replication.stats.active_stats.sync_replication.transitions_to_ineligible - counter | solace_replication_stats_active_stats_sync_replication_transitions_to_ineligible_total 9
+solace.replication.stats.standby_stats.ack_propagation.ack_prop_msgs_rx - counter | solace_replication_stats_standby_stats_ack_propagation_ack_prop_msgs_rx_total 13
+solace.replication.stats.standby_stats.ack_propagation.out_of_seq_rx - counter | solace_replication_stats_standby_stats_ack_propagation_out_of_seq_rx_total 15
+solace.replication.stats.standby_stats.ack_propagation.recon_req_tx - counter | solace_replication_stats_standby_stats_ack_propagation_recon_req_tx_total 14
+solace.replication.stats.standby_stats.message_processing.msgs_rx_from_active - counter | solace_replication_stats_standby_stats_message_processing_msgs_rx_from_active_total 12
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-fail"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-fail-commit"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-fail-prepare"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-fail-rollback"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-success"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-success-commit"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-success-prepare"
+skip unknown_element replication/stats/standby-stats/transaction-replication/"transaction-request-success-rollback"
+skip unknown_state replication/config-sync/bridge/admin-state "2"
+skip unknown_state replication/config-sync/bridge/state "3"
+stats: pages=1 series=12 unknown_elements=9 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=2 bad_values=0 long_labels=0 replaced_chars=0
+

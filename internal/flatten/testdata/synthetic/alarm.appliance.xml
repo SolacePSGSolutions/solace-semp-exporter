@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><alarm><alarms><alarm><source>source-1</source><slot-number>slot-number-2</slot-number><message>message-3</message></alarm></alarms></alarm></show></rpc><execute-result code="ok"/></rpc-reply>

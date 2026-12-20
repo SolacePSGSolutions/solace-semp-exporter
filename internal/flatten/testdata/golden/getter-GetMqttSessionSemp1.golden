@@ -1,0 +1,38 @@
+## reply 1: show message-vpn (software)
+result: "ok" more-cookie: no
+solace.message_vpn.mqtt.mqtt_session.num_subscriptions - gauge | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="1",vpn_name="3",owner="2"} 4
+solace.message_vpn.mqtt.mqtt_session.num_subscriptions - gauge | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="12",vpn_name="14",owner="13"} 15
+solace.message_vpn.mqtt.mqtt_session.uptime s gauge | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="1",vpn_name="3",owner="2"} 724211
+solace.message_vpn.mqtt.mqtt_session.uptime s gauge | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="12",vpn_name="14",owner="13"} 1.714882e+06
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "17"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "17"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "6"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "18"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "18"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "7"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "16"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "16"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "5"
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="12",vpn_name="14",owner="13"} 15
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="12",vpn_name="14",owner="13"} 1.714882e+06
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=2 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=9 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn (appliance)
+result: "ok" more-cookie: no
+solace.message_vpn.mqtt.mqtt_session.num_subscriptions - gauge | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="1",vpn_name="3",owner="2"} 4
+solace.message_vpn.mqtt.mqtt_session.num_subscriptions - gauge | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="12",vpn_name="14",owner="13"} 15
+solace.message_vpn.mqtt.mqtt_session.uptime s gauge | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="1",vpn_name="3",owner="2"} 724211
+solace.message_vpn.mqtt.mqtt_session.uptime s gauge | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="12",vpn_name="14",owner="13"} 1.714882e+06
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "17"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "17"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/clean "6"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "18"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "18"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/durable "7"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "16"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "16"
+skip bad_value message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled "5"
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions | solace_message_vpn_mqtt_mqtt_session_num_subscriptions{client_id="12",vpn_name="14",owner="13"} 15
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime | solace_message_vpn_mqtt_mqtt_session_uptime_seconds{client_id="12",vpn_name="14",owner="13"} 1.714882e+06
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=2 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=9 long_labels=0 replaced_chars=0
+

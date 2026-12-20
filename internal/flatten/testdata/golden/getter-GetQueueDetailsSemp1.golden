@@ -1,0 +1,19 @@
+## reply 1: show queue (software and appliance)
+result: "ok" more-cookie: no
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="1",vpn_name="2"} 6
+solace.queue.info.bind_count - gauge | solace_queue_info_bind_count{queue_name="8",vpn_name="9"} 13
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="1",vpn_name="2"} 4
+solace.queue.info.current_spool_usage_megabytes MBy counter | solace_queue_info_current_spool_usage_megabytes_total{queue_name="8",vpn_name="9"} 11
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="1",vpn_name="2"} 5
+solace.queue.info.num_messages_spooled - gauge | solace_queue_info_num_messages_spooled{queue_name="8",vpn_name="9"} 12
+solace.queue.info.quota - gauge | solace_queue_info_quota{queue_name="1",vpn_name="2"} 3
+solace.queue.info.quota - gauge | solace_queue_info_quota{queue_name="8",vpn_name="9"} 10
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="1",vpn_name="2"} 7
+solace.queue.info.topic_subscription_count - gauge | solace_queue_info_topic_subscription_count{queue_name="8",vpn_name="9"} 14
+skip duplicate queue/queues/queue/info/bind-count | solace_queue_info_bind_count{queue_name="8",vpn_name="9"} 13
+skip duplicate queue/queues/queue/info/current-spool-usage-in-mb | solace_queue_info_current_spool_usage_megabytes_total{queue_name="8",vpn_name="9"} 11
+skip duplicate queue/queues/queue/info/num-messages-spooled | solace_queue_info_num_messages_spooled{queue_name="8",vpn_name="9"} 12
+skip duplicate queue/queues/queue/info/quota | solace_queue_info_quota{queue_name="8",vpn_name="9"} 10
+skip duplicate queue/queues/queue/info/topic-subscription-count | solace_queue_info_topic_subscription_count{queue_name="8",vpn_name="9"} 14
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=5 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

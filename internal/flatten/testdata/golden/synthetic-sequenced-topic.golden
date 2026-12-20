@@ -1,0 +1,6 @@
+## reply 1: show sequenced-topic (software and appliance)
+result: "ok" more-cookie: no
+solace.sequenced_topic.info - gauge | solace_sequenced_topic_info{topic="topic-1",vpn_name="message-vpn-2"} 1
+solace.sequenced_topic.info - gauge | solace_sequenced_topic_info{topic="topic-4",vpn_name="message-vpn-5"} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

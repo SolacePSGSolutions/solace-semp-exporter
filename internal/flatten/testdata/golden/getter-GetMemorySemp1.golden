@@ -1,0 +1,24 @@
+## reply 1: show memory (software and appliance)
+result: "ok" more-cookie: no
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="1"} 5
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="7"} 11
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="1"} 6
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="7"} 12
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="1"} 4
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="7"} 10
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="1"} 2
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="7"} 8
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="1"} 3
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="7"} 9
+solace.memory.physical_memory_usage % gauge | solace_memory_physical_memory_usage_percent 13
+solace.memory.slot_info.nab_buffer_load_factor - gauge | solace_memory_slot_info_nab_buffer_load_factor{slot="15"} 16
+solace.memory.slot_info.nab_buffer_load_factor - gauge | solace_memory_slot_info_nab_buffer_load_factor{slot="17"} 18
+skip duplicate memory/physical-memory/memory-info/buffers-in-kb | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="7"} 11
+skip duplicate memory/physical-memory/memory-info/cached-in-kb | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="7"} 12
+skip duplicate memory/physical-memory/memory-info/free-in-kb | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="7"} 10
+skip duplicate memory/physical-memory/memory-info/total-in-kb | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="7"} 8
+skip duplicate memory/physical-memory/memory-info/used-in-kb | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="7"} 9
+skip duplicate memory/slot-infos/slot-info/nab-buffer-load-factor | solace_memory_slot_info_nab_buffer_load_factor{slot="17"} 18
+skip unknown_element memory/"SubscriptionUsagePercent"
+stats: pages=1 series=13 unknown_elements=1 duplicate_series=6 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

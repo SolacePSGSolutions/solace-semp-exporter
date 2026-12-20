@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_26"><rpc><show><product-key><product-keys><product-key><value>value-1</value><unlocked-features><feature>feature-2</feature></unlocked-features></product-key></product-keys></product-key></show></rpc><execute-result code="ok"/></rpc-reply>

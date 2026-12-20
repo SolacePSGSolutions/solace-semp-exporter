@@ -1,0 +1,16 @@
+## reply 1: show storage-element (software)
+result: "ok" more-cookie: no
+solace.storage_element.available_blocks - gauge | solace_storage_element_available_blocks{storage_element_name="1",path="2",device_name="3"} 6
+solace.storage_element.available_blocks - gauge | solace_storage_element_available_blocks{storage_element_name="8",path="9",device_name="10"} 13
+solace.storage_element.total_blocks - gauge | solace_storage_element_total_blocks{storage_element_name="1",path="2",device_name="3"} 4
+solace.storage_element.total_blocks - gauge | solace_storage_element_total_blocks{storage_element_name="8",path="9",device_name="10"} 11
+solace.storage_element.used % gauge | solace_storage_element_used_percent{storage_element_name="1",path="2",device_name="3"} 7
+solace.storage_element.used % gauge | solace_storage_element_used_percent{storage_element_name="8",path="9",device_name="10"} 14
+solace.storage_element.used_blocks - gauge | solace_storage_element_used_blocks{storage_element_name="1",path="2",device_name="3"} 5
+solace.storage_element.used_blocks - gauge | solace_storage_element_used_blocks{storage_element_name="8",path="9",device_name="10"} 12
+skip duplicate storage-element/storage-element/available-blocks | solace_storage_element_available_blocks{storage_element_name="8",path="9",device_name="10"} 13
+skip duplicate storage-element/storage-element/total-blocks | solace_storage_element_total_blocks{storage_element_name="8",path="9",device_name="10"} 11
+skip duplicate storage-element/storage-element/used-blocks | solace_storage_element_used_blocks{storage_element_name="8",path="9",device_name="10"} 12
+skip duplicate storage-element/storage-element/used-percentage | solace_storage_element_used_percent{storage_element_name="8",path="9",device_name="10"} 14
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

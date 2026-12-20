@@ -1,0 +1,66 @@
+## reply 1: show message-vpn (software)
+result: "ok" more-cookie: no
+solace.message_vpn.rest.rest_delivery_point.blocked_conns % counter | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="18",vpn_name="19"} 26
+solace.message_vpn.rest.rest_delivery_point.blocked_conns % counter | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="9",vpn_name="10"} 17
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="18",vpn_name="19"} 23
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="9",vpn_name="10"} 14
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections_up - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="18",vpn_name="19"} 22
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections_up - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="9",vpn_name="10"} 13
+solace.message_vpn.rest.rest_delivery_point.enabled - gauge | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="18",vpn_name="19"} 1
+solace.message_vpn.rest.rest_delivery_point.enabled - gauge | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="9",vpn_name="10"} 0
+solace.message_vpn.rest.rest_delivery_point.operating_status - gauge | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="18",vpn_name="19"} 0
+solace.message_vpn.rest.rest_delivery_point.operating_status - gauge | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="9",vpn_name="10"} 1
+solace.message_vpn.rest.rest_delivery_point.queue_bindings - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="18",vpn_name="19"} 25
+solace.message_vpn.rest.rest_delivery_point.queue_bindings - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="9",vpn_name="10"} 16
+solace.message_vpn.rest.rest_delivery_point.queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="18",vpn_name="19"} 24
+solace.message_vpn.rest.rest_delivery_point.queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="9",vpn_name="10"} 15
+solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_configured_total 8
+solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_up_total 7
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_configured_total 4
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_up_total 3
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_configured_total 2
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_up_total 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="18",vpn_name="19"} 26
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="18",vpn_name="19"} 23
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="18",vpn_name="19"} 22
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="18",vpn_name="19"} 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="18",vpn_name="19"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="18",vpn_name="19"} 25
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="18",vpn_name="19"} 24
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=20 unknown_elements=2 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn (appliance)
+result: "ok" more-cookie: no
+solace.message_vpn.rest.rest_delivery_point.blocked_conns % counter | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="18",vpn_name="19"} 26
+solace.message_vpn.rest.rest_delivery_point.blocked_conns % counter | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="9",vpn_name="10"} 17
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="18",vpn_name="19"} 23
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="9",vpn_name="10"} 14
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections_up - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="18",vpn_name="19"} 22
+solace.message_vpn.rest.rest_delivery_point.consumer_out_connections_up - counter | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="9",vpn_name="10"} 13
+solace.message_vpn.rest.rest_delivery_point.enabled - gauge | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="18",vpn_name="19"} 1
+solace.message_vpn.rest.rest_delivery_point.enabled - gauge | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="9",vpn_name="10"} 0
+solace.message_vpn.rest.rest_delivery_point.operating_status - gauge | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="18",vpn_name="19"} 0
+solace.message_vpn.rest.rest_delivery_point.operating_status - gauge | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="9",vpn_name="10"} 1
+solace.message_vpn.rest.rest_delivery_point.queue_bindings - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="18",vpn_name="19"} 25
+solace.message_vpn.rest.rest_delivery_point.queue_bindings - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="9",vpn_name="10"} 16
+solace.message_vpn.rest.rest_delivery_point.queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="18",vpn_name="19"} 24
+solace.message_vpn.rest.rest_delivery_point.queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="9",vpn_name="10"} 15
+solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_configured_total 8
+solace.message_vpn.rest.rest_delivery_points.totals.total_queue_bindings_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_queue_bindings_up_total 7
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_configured_total 4
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_consumers_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_consumers_up_total 3
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_configured - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_configured_total 2
+solace.message_vpn.rest.rest_delivery_points.totals.total_rest_delivery_points_up - counter | solace_message_vpn_rest_rest_delivery_points_totals_rest_delivery_points_up_total 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent | solace_message_vpn_rest_rest_delivery_point_blocked_conns_percent_total{rest_delivery_point_name="18",vpn_name="19"} 26
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_total{rest_delivery_point_name="18",vpn_name="19"} 23
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up | solace_message_vpn_rest_rest_delivery_point_consumer_out_connections_up_total{rest_delivery_point_name="18",vpn_name="19"} 22
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled | solace_message_vpn_rest_rest_delivery_point_enabled{rest_delivery_point_name="18",vpn_name="19"} 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status | solace_message_vpn_rest_rest_delivery_point_operating_status{rest_delivery_point_name="18",vpn_name="19"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings | solace_message_vpn_rest_rest_delivery_point_queue_bindings_total{rest_delivery_point_name="18",vpn_name="19"} 25
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up | solace_message_vpn_rest_rest_delivery_point_queue_bindings_up_total{rest_delivery_point_name="18",vpn_name="19"} 24
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=20 unknown_elements=2 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

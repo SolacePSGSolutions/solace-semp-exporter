@@ -1,0 +1,28 @@
+## reply 1: show topic-endpoint (software and appliance)
+result: "ok" more-cookie: no
+solace.topic_endpoint.rates.qendpt_data_rates.average_egress_byte_rate By/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_byte_rate_bytes_per_min{topic_endpoint_name="1",vpn_name="2"} 5
+solace.topic_endpoint.rates.qendpt_data_rates.average_egress_byte_rate By/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_byte_rate_bytes_per_min{topic_endpoint_name="11",vpn_name="12"} 15
+solace.topic_endpoint.rates.qendpt_data_rates.average_egress_rate {message}/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_rate_per_min{topic_endpoint_name="1",vpn_name="2"} 6
+solace.topic_endpoint.rates.qendpt_data_rates.average_egress_rate {message}/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_rate_per_min{topic_endpoint_name="11",vpn_name="12"} 16
+solace.topic_endpoint.rates.qendpt_data_rates.average_ingress_byte_rate By/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_byte_rate_bytes_per_min{topic_endpoint_name="1",vpn_name="2"} 3
+solace.topic_endpoint.rates.qendpt_data_rates.average_ingress_byte_rate By/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_byte_rate_bytes_per_min{topic_endpoint_name="11",vpn_name="12"} 13
+solace.topic_endpoint.rates.qendpt_data_rates.average_ingress_rate {message}/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_rate_per_min{topic_endpoint_name="1",vpn_name="2"} 4
+solace.topic_endpoint.rates.qendpt_data_rates.average_ingress_rate {message}/min gauge | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_rate_per_min{topic_endpoint_name="11",vpn_name="12"} 14
+solace.topic_endpoint.rates.qendpt_data_rates.current_egress_byte_rate By/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_byte_rate_bytes_per_second{topic_endpoint_name="1",vpn_name="2"} 9
+solace.topic_endpoint.rates.qendpt_data_rates.current_egress_byte_rate By/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_byte_rate_bytes_per_second{topic_endpoint_name="11",vpn_name="12"} 19
+solace.topic_endpoint.rates.qendpt_data_rates.current_egress_rate {message}/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_rate_per_second{topic_endpoint_name="1",vpn_name="2"} 10
+solace.topic_endpoint.rates.qendpt_data_rates.current_egress_rate {message}/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_rate_per_second{topic_endpoint_name="11",vpn_name="12"} 20
+solace.topic_endpoint.rates.qendpt_data_rates.current_ingress_byte_rate By/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_byte_rate_bytes_per_second{topic_endpoint_name="1",vpn_name="2"} 7
+solace.topic_endpoint.rates.qendpt_data_rates.current_ingress_byte_rate By/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_byte_rate_bytes_per_second{topic_endpoint_name="11",vpn_name="12"} 17
+solace.topic_endpoint.rates.qendpt_data_rates.current_ingress_rate {message}/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_rate_per_second{topic_endpoint_name="1",vpn_name="2"} 8
+solace.topic_endpoint.rates.qendpt_data_rates.current_ingress_rate {message}/s gauge | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_rate_per_second{topic_endpoint_name="11",vpn_name="12"} 18
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/average-egress-byte-rate-per-minute | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_byte_rate_bytes_per_min{topic_endpoint_name="11",vpn_name="12"} 15
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/average-egress-rate-per-minute | solace_topic_endpoint_rates_qendpt_data_rates_average_egress_rate_per_min{topic_endpoint_name="11",vpn_name="12"} 16
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/average-ingress-byte-rate-per-minute | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_byte_rate_bytes_per_min{topic_endpoint_name="11",vpn_name="12"} 13
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/average-ingress-rate-per-minute | solace_topic_endpoint_rates_qendpt_data_rates_average_ingress_rate_per_min{topic_endpoint_name="11",vpn_name="12"} 14
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/current-egress-byte-rate-per-second | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_byte_rate_bytes_per_second{topic_endpoint_name="11",vpn_name="12"} 19
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/current-egress-rate-per-second | solace_topic_endpoint_rates_qendpt_data_rates_current_egress_rate_per_second{topic_endpoint_name="11",vpn_name="12"} 20
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/current-ingress-byte-rate-per-second | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_byte_rate_bytes_per_second{topic_endpoint_name="11",vpn_name="12"} 17
+skip duplicate topic-endpoint/topic-endpoints/topic-endpoint/rates/qendpt-data-rates/current-ingress-rate-per-second | solace_topic_endpoint_rates_qendpt_data_rates_current_ingress_rate_per_second{topic_endpoint_name="11",vpn_name="12"} 18
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

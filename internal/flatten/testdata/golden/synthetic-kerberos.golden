@@ -1,0 +1,15 @@
+## reply 1: show kerberos (software and appliance)
+result: "ok" more-cookie: no
+solace.kerberos.info - gauge | solace_kerberos_info{num_keytab_entries="num-keytab-entries-33"} 1
+solace.kerberos.info.interface_entry.info - gauge | solace_kerberos_info_interface_entry_info{interface="interface-34",ip_addr="ip-addr-35",principal="principal-36"} 1
+solace.kerberos.info.interface_entry.info - gauge | solace_kerberos_info_interface_entry_info{interface="interface-37",ip_addr="ip-addr-38",principal="principal-39"} 1
+solace.kerberos.keytab.entry.info - gauge | solace_kerberos_keytab_entry_info{entry_index="index-1",kvno="kvno-2",principal="principal-3",timestamp="timestamp-4",encryption="encryption-5"} 1
+solace.kerberos.keytab.entry.info - gauge | solace_kerberos_keytab_entry_info{entry_index="index-6",kvno="kvno-7",principal="principal-8",timestamp="timestamp-9",encryption="encryption-10"} 1
+solace.kerberos.keytab_file.file_info - gauge | solace_kerberos_keytab_file_file_info{file_info_name="file-name-11"} 1
+solace.kerberos.keytab_file.file_info - gauge | solace_kerberos_keytab_file_file_info{file_info_name="file-name-22"} 1
+solace.kerberos.keytab_file.file_info.entry.info - gauge | solace_kerberos_keytab_file_file_info_entry_info{file_info_name="file-name-11",entry_index="index-12",kvno="kvno-13",principal="principal-14",timestamp="timestamp-15",encryption="encryption-16"} 1
+solace.kerberos.keytab_file.file_info.entry.info - gauge | solace_kerberos_keytab_file_file_info_entry_info{file_info_name="file-name-11",entry_index="index-17",kvno="kvno-18",principal="principal-19",timestamp="timestamp-20",encryption="encryption-21"} 1
+solace.kerberos.keytab_file.file_info.entry.info - gauge | solace_kerberos_keytab_file_file_info_entry_info{file_info_name="file-name-22",entry_index="index-23",kvno="kvno-24",principal="principal-25",timestamp="timestamp-26",encryption="encryption-27"} 1
+solace.kerberos.keytab_file.file_info.entry.info - gauge | solace_kerberos_keytab_file_file_info_entry_info{file_info_name="file-name-22",entry_index="index-28",kvno="kvno-29",principal="principal-30",timestamp="timestamp-31",encryption="encryption-32"} 1
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

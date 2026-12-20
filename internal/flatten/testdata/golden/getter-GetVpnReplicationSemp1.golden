@@ -1,0 +1,26 @@
+## reply 1: show message-vpn (software)
+result: "ok" more-cookie: no
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "2"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "6"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "6"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "3"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "7"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "7"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "4"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "8"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "8"
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn (appliance)
+result: "ok" more-cookie: no
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "2"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "6"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/admin-state "6"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "3"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "7"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/config-state "7"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "4"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "8"
+skip unknown_state message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode "8"
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+

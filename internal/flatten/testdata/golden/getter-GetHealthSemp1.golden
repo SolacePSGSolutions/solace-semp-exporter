@@ -1,0 +1,16 @@
+## reply 1: show system (software and appliance)
+result: "ok" more-cookie: no
+solace.system.health.compute_latency_average_value us gauge | solace_system_health_compute_latency_average_value_microseconds 7
+solace.system.health.compute_latency_current_value us gauge | solace_system_health_compute_latency_current_value_microseconds 8
+solace.system.health.compute_latency_maximum_value us gauge | solace_system_health_compute_latency_maximum_value_microseconds 6
+solace.system.health.compute_latency_minimum_value us gauge | solace_system_health_compute_latency_minimum_value_microseconds 5
+solace.system.health.disk_latency_average_value us gauge | solace_system_health_disk_latency_average_value_microseconds 3
+solace.system.health.disk_latency_current_value us gauge | solace_system_health_disk_latency_current_value_microseconds 4
+solace.system.health.disk_latency_maximum_value us gauge | solace_system_health_disk_latency_maximum_value_microseconds 2
+solace.system.health.disk_latency_minimum_value us gauge | solace_system_health_disk_latency_minimum_value_microseconds 1
+solace.system.health.mate_link_latency_average_value us gauge | solace_system_health_mate_link_latency_average_value_microseconds 11
+solace.system.health.mate_link_latency_current_value us gauge | solace_system_health_mate_link_latency_current_value_microseconds 12
+solace.system.health.mate_link_latency_maximum_value us gauge | solace_system_health_mate_link_latency_maximum_value_microseconds 10
+solace.system.health.mate_link_latency_minimum_value us gauge | solace_system_health_mate_link_latency_minimum_value_microseconds 9
+stats: pages=1 series=12 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

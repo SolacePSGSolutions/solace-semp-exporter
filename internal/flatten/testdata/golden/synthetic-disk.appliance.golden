@@ -1,0 +1,20 @@
+## reply 1: show disk (appliance)
+result: "ok" more-cookie: no
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="file-system-1",path="mounted-on-7"} 5
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="file-system-8",path="mounted-on-14"} 12
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="file-system-1",path="mounted-on-7"} 3
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="file-system-8",path="mounted-on-14"} 10
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="file-system-1",path="mounted-on-7"} 4
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="file-system-8",path="mounted-on-14"} 11
+solace.disk.disk_infos.external_disk.configured - gauge | solace_disk_disk_infos_external_disk_configured 1
+solace.disk.disk_infos.external_disk.partition.mounted - gauge | solace_disk_disk_infos_external_disk_partition_mounted{partition_number="48"} 0
+solace.disk.disk_infos.external_disk.partition.mounted - gauge | solace_disk_disk_infos_external_disk_partition_mounted{partition_number="51"} 1
+solace.disk.disk_infos.internal_disks.disk_info.administrative_state_enabled - gauge | solace_disk_disk_infos_internal_disks_disk_info_administrative_state_enabled{disk_info_number="34",device_model="device-model-37"} 1
+solace.disk.disk_infos.internal_disks.disk_info.administrative_state_enabled - gauge | solace_disk_disk_infos_internal_disks_disk_info_administrative_state_enabled{disk_info_number="39",device_model="device-model-42"} 0
+solace.disk.disk_infos.internal_disks.disk_info.state - gauge | solace_disk_disk_infos_internal_disks_disk_info_state{disk_info_number="34",device_model="device-model-37"} 0
+solace.disk.disk_infos.internal_disks.disk_info.state - gauge | solace_disk_disk_infos_internal_disks_disk_info_state{disk_info_number="39",device_model="device-model-42"} 1
+solace.disk.disk_infos.internal_disks.raid_state - gauge | solace_disk_disk_infos_internal_disks_raid_state 0
+solace.disk.disk_infos.raid.raid_device.blocks - gauge | solace_disk_disk_infos_raid_raid_device_blocks{raid_device_name="device-name-16"} 17
+solace.disk.disk_infos.raid.raid_device.blocks - gauge | solace_disk_disk_infos_raid_raid_device_blocks{raid_device_name="device-name-24"} 25
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

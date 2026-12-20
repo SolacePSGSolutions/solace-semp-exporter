@@ -1,0 +1,50 @@
+## reply 1: show client-profile (software)
+result: "ok" more-cookie: no
+solace.client_profile.profile.max_connections_per_client_username - gauge | solace_client_profile_profile_max_connections_per_client_username{profile_name="1",vpn_name="2"} 4
+solace.client_profile.profile.max_connections_per_client_username - gauge | solace_client_profile_profile_max_connections_per_client_username{profile_name="10",vpn_name="11"} 13
+solace.client_profile.profile.max_subscriptions_effective - gauge | solace_client_profile_profile_max_subscriptions_effective{profile_name="1",vpn_name="2"} 9
+solace.client_profile.profile.max_subscriptions_effective - gauge | solace_client_profile_profile_max_subscriptions_effective{profile_name="10",vpn_name="11"} 18
+solace.client_profile.profile.maximum_egress_flows_effective - gauge | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="1",vpn_name="2"} 6
+solace.client_profile.profile.maximum_egress_flows_effective - gauge | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="10",vpn_name="11"} 15
+solace.client_profile.profile.maximum_endpoints_per_client_username_effective - gauge | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="1",vpn_name="2"} 5
+solace.client_profile.profile.maximum_endpoints_per_client_username_effective - gauge | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="10",vpn_name="11"} 14
+solace.client_profile.profile.maximum_ingress_flows_effective - gauge | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="1",vpn_name="2"} 7
+solace.client_profile.profile.maximum_ingress_flows_effective - gauge | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="10",vpn_name="11"} 16
+solace.client_profile.profile.maximum_transacted_sessions_effective - gauge | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="1",vpn_name="2"} 8
+solace.client_profile.profile.maximum_transacted_sessions_effective - gauge | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="10",vpn_name="11"} 17
+solace.client_profile.profile.num_users - gauge | solace_client_profile_profile_num_users{profile_name="1",vpn_name="2"} 3
+solace.client_profile.profile.num_users - gauge | solace_client_profile_profile_num_users{profile_name="10",vpn_name="11"} 12
+skip duplicate client-profile/profiles/profile/max-connections-per-client-username | solace_client_profile_profile_max_connections_per_client_username{profile_name="10",vpn_name="11"} 13
+skip duplicate client-profile/profiles/profile/max-subscriptions-effective | solace_client_profile_profile_max_subscriptions_effective{profile_name="10",vpn_name="11"} 18
+skip duplicate client-profile/profiles/profile/maximum-egress-flows-effective | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="10",vpn_name="11"} 15
+skip duplicate client-profile/profiles/profile/maximum-endpoints-per-client-username-effective | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="10",vpn_name="11"} 14
+skip duplicate client-profile/profiles/profile/maximum-ingress-flows-effective | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="10",vpn_name="11"} 16
+skip duplicate client-profile/profiles/profile/maximum-transacted-sessions-effective | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="10",vpn_name="11"} 17
+skip duplicate client-profile/profiles/profile/num-users | solace_client_profile_profile_num_users{profile_name="10",vpn_name="11"} 12
+stats: pages=1 series=14 unknown_elements=0 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client-profile (appliance)
+result: "ok" more-cookie: no
+solace.client_profile.profile.max_connections_per_client_username - gauge | solace_client_profile_profile_max_connections_per_client_username{profile_name="1",vpn_name="2"} 4
+solace.client_profile.profile.max_connections_per_client_username - gauge | solace_client_profile_profile_max_connections_per_client_username{profile_name="10",vpn_name="11"} 13
+solace.client_profile.profile.max_subscriptions_effective - gauge | solace_client_profile_profile_max_subscriptions_effective{profile_name="1",vpn_name="2"} 9
+solace.client_profile.profile.max_subscriptions_effective - gauge | solace_client_profile_profile_max_subscriptions_effective{profile_name="10",vpn_name="11"} 18
+solace.client_profile.profile.maximum_egress_flows_effective - gauge | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="1",vpn_name="2"} 6
+solace.client_profile.profile.maximum_egress_flows_effective - gauge | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="10",vpn_name="11"} 15
+solace.client_profile.profile.maximum_endpoints_per_client_username_effective - gauge | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="1",vpn_name="2"} 5
+solace.client_profile.profile.maximum_endpoints_per_client_username_effective - gauge | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="10",vpn_name="11"} 14
+solace.client_profile.profile.maximum_ingress_flows_effective - gauge | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="1",vpn_name="2"} 7
+solace.client_profile.profile.maximum_ingress_flows_effective - gauge | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="10",vpn_name="11"} 16
+solace.client_profile.profile.maximum_transacted_sessions_effective - gauge | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="1",vpn_name="2"} 8
+solace.client_profile.profile.maximum_transacted_sessions_effective - gauge | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="10",vpn_name="11"} 17
+solace.client_profile.profile.num_users - gauge | solace_client_profile_profile_num_users{profile_name="1",vpn_name="2"} 3
+solace.client_profile.profile.num_users - gauge | solace_client_profile_profile_num_users{profile_name="10",vpn_name="11"} 12
+skip duplicate client-profile/profiles/profile/max-connections-per-client-username | solace_client_profile_profile_max_connections_per_client_username{profile_name="10",vpn_name="11"} 13
+skip duplicate client-profile/profiles/profile/max-subscriptions-effective | solace_client_profile_profile_max_subscriptions_effective{profile_name="10",vpn_name="11"} 18
+skip duplicate client-profile/profiles/profile/maximum-egress-flows-effective | solace_client_profile_profile_maximum_egress_flows_effective{profile_name="10",vpn_name="11"} 15
+skip duplicate client-profile/profiles/profile/maximum-endpoints-per-client-username-effective | solace_client_profile_profile_maximum_endpoints_per_client_username_effective{profile_name="10",vpn_name="11"} 14
+skip duplicate client-profile/profiles/profile/maximum-ingress-flows-effective | solace_client_profile_profile_maximum_ingress_flows_effective{profile_name="10",vpn_name="11"} 16
+skip duplicate client-profile/profiles/profile/maximum-transacted-sessions-effective | solace_client_profile_profile_maximum_transacted_sessions_effective{profile_name="10",vpn_name="11"} 17
+skip duplicate client-profile/profiles/profile/num-users | solace_client_profile_profile_num_users{profile_name="10",vpn_name="11"} 12
+stats: pages=1 series=14 unknown_elements=0 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
