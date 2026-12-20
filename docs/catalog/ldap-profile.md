@@ -17,7 +17,7 @@ ldap-profile
         detail
         sequence
           sequence?
-            server-index <LDAP_SERVER_INDEX_PARAM>
+            server-index <LDAP_SERVER_INDEX_PARAM>  [blocked]
           stats
         users  [gated]
 ```
@@ -25,7 +25,7 @@ ldap-profile
 | Parameter | Type | Base | Constraints | Policy |
 |---|---|---|---|---|
 | `profile-name` | `LDAP_PROFILE_NAME_WILDCARD_PARAM` | `xs:string` | length 1..32; pattern `` ^(?:[A-Za-z0-9_?*]+)$ `` | open |
-| `server-index` | `LDAP_SERVER_INDEX_PARAM` | `xs:unsignedInt` | range 1..3 | open |
+| `server-index` | `LDAP_SERVER_INDEX_PARAM` | `xs:unsignedInt` | range 1..3 | blocked (`ldap-profile:server-index`: per-server LDAP stats are not exposed; stats covers every server of the profile) |
 
 | Keyword | Policy |
 |---|---|

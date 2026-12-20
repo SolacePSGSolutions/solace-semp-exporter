@@ -41,6 +41,7 @@ blocked *:fs-*                        "paging cursor: the engine follows more-co
 blocked *:ft-*                        "paging cursor: the engine follows more-cookies"
 blocked *:fu-*                        "paging cursor: the engine follows more-cookies"
 blocked *:*-index-param               "paging cursor: the engine follows more-cookies"
+blocked ldap-profile:server-index    "per-server LDAP stats are not exposed; stats covers every server of the profile"
 
 # --- gated commands ----------------------------------------------------------------------------------------------
 gated authentication                  "shows user authentication settings; open it with the allow list"

@@ -179,6 +179,7 @@ func TestCatalogPolicyPropagation(t *testing.T) {
 		{"cache-instance", "", "topics", catalog.Gated},
 		{"message-vpn", "", "topic-index", catalog.Blocked},
 		{"transaction", "", "message-counter-param", catalog.Blocked},
+		{"ldap-profile", "", "server-index", catalog.Blocked},
 	}
 	for _, p := range pins {
 		c, ok := cat.Command(p.cmd)

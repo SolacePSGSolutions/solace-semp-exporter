@@ -7070,7 +7070,7 @@
 {"d":4,"kind":"keyword","name":"detail"},
 {"d":4,"kind":"sequence"},
 {"d":5,"kind":"sequence","min":0},
-{"d":6,"kind":"param","name":"server-index","type":"LDAP_SERVER_INDEX_PARAM"},
+{"d":6,"kind":"param","name":"server-index","type":"LDAP_SERVER_INDEX_PARAM","policy":{"class":"blocked","reason":"per-server LDAP stats are not exposed; stats covers every server of the profile","target":"ldap-profile:server-index"}},
 {"d":5,"kind":"keyword","name":"stats"},
 {"d":4,"kind":"keyword","name":"users","policy":{"class":"gated","reason":"lists user names; open it with the allow list","target":"*:users"}}
 ]}
