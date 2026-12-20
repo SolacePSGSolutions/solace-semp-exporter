@@ -44,6 +44,7 @@ type wirePolicy struct {
 	Class  PolicyClass `json:"class"`
 	Reason string      `json:"reason,omitempty"`
 	Target string      `json:"target,omitempty"`
+	Paging bool        `json:"paging,omitempty"`
 }
 
 type wireExcluded struct {
@@ -221,7 +222,7 @@ func toWirePolicy(p Policy) *wirePolicy {
 	if p.Class == "" || p.Class == Open {
 		return nil
 	}
-	return &wirePolicy{Class: p.Class, Reason: p.Reason, Target: p.Target}
+	return &wirePolicy{Class: p.Class, Reason: p.Reason, Target: p.Target, Paging: p.Paging}
 }
 
 // fromWirePolicy reads a policy; an absent one is Open, an unknown or missing class is an error, so a consumer never
@@ -230,9 +231,12 @@ func fromWirePolicy(p *wirePolicy) (Policy, error) {
 	if p == nil {
 		return Policy{Class: Open}, nil
 	}
+	if p.Paging && p.Class != Blocked {
+		return Policy{}, fmt.Errorf("policy class %q marked paging (target %q); only blocked can be", p.Class, p.Target)
+	}
 	switch p.Class {
 	case Open, Gated, Blocked:
-		return Policy{Class: p.Class, Reason: p.Reason, Target: p.Target}, nil
+		return Policy{Class: p.Class, Reason: p.Reason, Target: p.Target, Paging: p.Paging}, nil
 	case "":
 		return Policy{}, fmt.Errorf("policy without a class (target %q)", p.Target)
 	}

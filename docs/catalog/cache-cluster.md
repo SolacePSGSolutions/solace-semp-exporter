@@ -37,25 +37,25 @@ cache-cluster
             sequence
               topic-string <TOPIC_WIRELINE_PARAM>
             sequence
-              following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
-              following-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked]
-              following-cache-cluster-name <SOL_CACHE_CLUSTER_NAME_PARAM>  [blocked]
+              following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
+              following-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked, paging]
+              following-cache-cluster-name <SOL_CACHE_CLUSTER_NAME_PARAM>  [blocked, paging]
               choice
                 sequence
-                  following-local-topic-string <TOPIC_WIRELINE_PARAM>  [blocked]
+                  following-local-topic-string <TOPIC_WIRELINE_PARAM>  [blocked, paging]
                 sequence
-                  following-global-topic-string <TOPIC_WIRELINE_PARAM>  [blocked]
-                  following-global-home-cache-cluster-name <SOL_CACHE_HOME_CACHE_CLUSTER_NAME_PARAM>  [blocked]
+                  following-global-topic-string <TOPIC_WIRELINE_PARAM>  [blocked, paging]
+                  following-global-home-cache-cluster-name <SOL_CACHE_HOME_CACHE_CLUSTER_NAME_PARAM>  [blocked, paging]
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       config-api-only?
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       sequence?
-        following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked]
-        following-distributed-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked]
-        following-cache-cluster-name <SOL_CACHE_CLUSTER_NAME_PARAM>  [blocked]
+        following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked, paging]
+        following-distributed-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked, paging]
+        following-cache-cluster-name <SOL_CACHE_CLUSTER_NAME_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

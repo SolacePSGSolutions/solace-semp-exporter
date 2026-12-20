@@ -61,13 +61,13 @@ topic-endpoint
       sequence?
         flow-id <WILDCARD_FLOW_ID_PARAM>
       sequence?
-        following  [blocked]
-        topic-endpoint-name-index-param <QENDPT_TE_NAME_PARAM>  [blocked]
-        vpn-id-index-param <UINT32_PARAM>  [blocked]
-        flow-id-index-param <WILDCARD_FLOW_ID_PARAM>?  [blocked]
+        following  [blocked, paging]
+        topic-endpoint-name-index-param <QENDPT_TE_NAME_PARAM>  [blocked, paging]
+        vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+        flow-id-index-param <WILDCARD_FLOW_ID_PARAM>?  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

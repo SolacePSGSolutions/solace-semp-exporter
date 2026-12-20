@@ -4,6 +4,8 @@
 #
 #   blocked <target> <reason...>   never sent, whatever the configuration says
 #   gated   <target> <reason...>   sent only when the exporter-wide allow list names it
+#   paging  <target> <reason...>   blocked in show values: the engine sets count and num-elements itself, and a
+#                                  more-cookie follow-up may carry the broker's cursor elements (elements only)
 #
 # <target> is one of
 #   <command>             a whole show command, e.g. semp-session
@@ -11,7 +13,8 @@
 #   <command>:<element>   the element in one command, e.g. queue:messages
 # Names are request-schema element names; <element> may use the glob characters * ? [ ] (Go path.Match), e.g.
 # *:following*. Blocked beats gated; within a class the first matching entry wins. Every entry must match at least
-# one command or element of a request schema; the reason is shown in the error the exporter returns.
+# one command or element of a request schema; the reason is shown in the error the exporter returns. A blocked entry
+# beats a paging one, so a mutating flag never passes as a cursor.
 
 # --- always blocked ----------------------------------------------------------------------------------------------
 blocked debug                         "debug commands are never run by the exporter"
@@ -23,24 +26,24 @@ blocked *:no-claim-wildcard           "out of support scope: * and ? in a filter
 blocked *:no-rdp-wildcard             "out of support scope: * and ? in a filter always act as wildcards"
 
 # Paging: the engine sets count and num-elements itself and follows more-cookies; cursor tokens are never set by hand.
-blocked *:count                       "paging token: the engine sets count and num-elements"
-blocked *:count-qe                    "paging token: the engine sets count and num-elements"
-blocked *:num-elements                "paging token: the engine sets count and num-elements"
-blocked *:num-qe-elements             "paging token: the engine sets count and num-elements"
-blocked *:rates-count                 "paging token: the engine sets count and num-elements"
-blocked *:following*                  "paging cursor: the engine follows more-cookies"
-blocked *:follow-*                    "paging cursor: the engine follows more-cookies"
-blocked *:rates-following-*           "paging cursor: the engine follows more-cookies"
-blocked *:message-spool-following-client "paging cursor: the engine follows more-cookies"
-blocked *:fap-*                       "paging cursor: the engine follows more-cookies"
-blocked *:fc-*                        "paging cursor: the engine follows more-cookies"
-blocked *:fe-*                        "paging cursor: the engine follows more-cookies"
-blocked *:ff-*                        "paging cursor: the engine follows more-cookies"
-blocked *:fp-*                        "paging cursor: the engine follows more-cookies"
-blocked *:fs-*                        "paging cursor: the engine follows more-cookies"
-blocked *:ft-*                        "paging cursor: the engine follows more-cookies"
-blocked *:fu-*                        "paging cursor: the engine follows more-cookies"
-blocked *:*-index-param               "paging cursor: the engine follows more-cookies"
+paging  *:count                       "paging token: the engine sets count and num-elements"
+paging  *:count-qe                    "paging token: the engine sets count and num-elements"
+paging  *:num-elements                "paging token: the engine sets count and num-elements"
+paging  *:num-qe-elements             "paging token: the engine sets count and num-elements"
+paging  *:rates-count                 "paging token: the engine sets count and num-elements"
+paging  *:following*                  "paging cursor: the engine follows more-cookies"
+paging  *:follow-*                    "paging cursor: the engine follows more-cookies"
+paging  *:rates-following-*           "paging cursor: the engine follows more-cookies"
+paging  *:message-spool-following-client "paging cursor: the engine follows more-cookies"
+paging  *:fap-*                       "paging cursor: the engine follows more-cookies"
+paging  *:fc-*                        "paging cursor: the engine follows more-cookies"
+paging  *:fe-*                        "paging cursor: the engine follows more-cookies"
+paging  *:ff-*                        "paging cursor: the engine follows more-cookies"
+paging  *:fp-*                        "paging cursor: the engine follows more-cookies"
+paging  *:fs-*                        "paging cursor: the engine follows more-cookies"
+paging  *:ft-*                        "paging cursor: the engine follows more-cookies"
+paging  *:fu-*                        "paging cursor: the engine follows more-cookies"
+paging  *:*-index-param               "paging cursor: the engine follows more-cookies"
 blocked ldap-profile:server-index    "per-server LDAP stats are not exposed; stats covers every server of the profile"
 
 # --- gated commands ----------------------------------------------------------------------------------------------

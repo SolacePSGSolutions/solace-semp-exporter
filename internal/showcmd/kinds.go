@@ -46,8 +46,8 @@ func Classify(query url.Values) (Kind, error) {
 	switch {
 	case show && len(aliases) > 0:
 		sort.Strings(aliases)
-		return KindNone, invalidf("", aliases[0], "", "a request uses show= lines or m. lines, not both (show= and %s)",
-			aliases[0])
+		return KindNone, invalidf("", "", "", "a request uses show= lines or m. lines, not both (show= and %s)",
+			quoteText(aliases[0]))
 	case show:
 		return KindShow, nil
 	case len(aliases) > 0:

@@ -2,6 +2,7 @@ package showcmd
 
 import (
 	"net/url"
+	"strings"
 	"testing"
 )
 
@@ -17,7 +18,9 @@ func TestClassify(t *testing.T) {
 		{"show=", KindShow, ""},
 		{"m.QueueStats=*|*&m.VpnStats=*|*&username=u", KindAlias, ""},
 		{"m.=x", KindAlias, ""},
-		{"show=version&m.Version=*|*", KindNone, "a request uses show= lines or m. lines, not both (show= and m.Version)"},
+		{"show=version&m.Version=*|*", KindNone, `a request uses show= lines or m. lines, not both (show= and "m.Version")`},
+		{"show=version&m.%0AVersion%1B=*|*", KindNone, `(show= and "m.\nVersion\x1b")`},
+		{"show=version&m." + strings.Repeat("V", 1<<20) + "=*|*", KindNone, `"m.` + strings.Repeat("V", maxQuoted-2) + `"... (1048578 bytes)`},
 		{"Show=version&M.Version=x", KindNone, ""},
 	}
 	for _, tt := range tests {

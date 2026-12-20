@@ -10,8 +10,10 @@ import (
 // Limits of one show value; they bound the resolver's work.
 const (
 	maxValueBytes = 4096 // bytes in a show value or a substituted alias value
+	maxNameBytes  = 128  // bytes in a command, keyword, parameter or alias name
 	maxElements   = 32   // keywords plus parts in one show value
 	maxPositional = 2    // VPN filter, then item
+	maxQuoted     = 64   // bytes of user text quoted in an error before it is cut
 )
 
 // Syntax characters of a show value.
@@ -42,7 +44,8 @@ type Named struct {
 }
 
 // Parse reads a show value, show=<command>[:<keyword>...][(<part>|<part>...)]. See the package documentation for
-// the grammar and the escapes. It checks the syntax only; Engine.Resolve checks the value against the catalog.
+// the grammar and the escapes. It checks the syntax and the rules of Value.validate; Engine.Resolve checks the value
+// against the catalog.
 func Parse(s string) (*Value, error) {
 	if s == "" {
 		return nil, invalidf("", "", "", "empty show value; give show=<command>[:<keyword>...][(<part>|...)]")
@@ -59,41 +62,24 @@ func Parse(s string) (*Value, error) {
 	}
 	names := strings.Split(head, string(keywordSep))
 	v := &Value{Command: names[0], Keywords: names[1:]}
-	if err := checkName("command", v.Command, ""); err != nil {
-		return nil, err
-	}
-	seen := map[string]bool{}
-	for _, k := range v.Keywords {
-		if err := checkName("keyword", k, v.Command); err != nil {
-			return nil, err
-		}
-		if seen[k] {
-			return nil, invalidf(v.Command, k, "", "keyword %q is given twice", k)
-		}
-		seen[k] = true
-	}
 	if hasParts {
 		if err := v.parseParts(body); err != nil {
 			return nil, err
 		}
 	}
-	if n := len(v.Keywords) + len(v.Positional) + len(v.Named); n > maxElements {
-		return nil, invalidf(v.Command, "", "", "%d keywords and parts; at most %d", n, maxElements)
+	if err := v.validate(); err != nil {
+		return nil, err
 	}
 	return v, nil
 }
 
-// parseParts splits the text between the parentheses into positional and named parts.
+// parseParts splits the text between the parentheses into positional and named parts. It checks what only the text
+// shows (a positional part after a named one, an empty value); validate checks the rest.
 func (v *Value) parseParts(body string) error {
 	parts, err := splitParts(v.Command, body)
 	if err != nil {
 		return err
 	}
-	keywords := map[string]bool{}
-	for _, k := range v.Keywords {
-		keywords[k] = true
-	}
-	seen := map[string]bool{}
 	for i, p := range parts {
 		if p.eq < 0 {
 			if len(v.Named) > 0 {
@@ -104,24 +90,68 @@ func (v *Value) parseParts(body string) error {
 			continue
 		}
 		name, value := p.text[:p.eq], p.text[p.eq+1:]
-		if err := checkName("parameter", name, v.Command); err != nil {
+		if name != "" && value == "" {
+			return invalidf(v.Command, name, "", "part %d, %s=, has an empty value; give a value or leave the "+
+				"parameter out", i+1, quoteName(name))
+		}
+		v.Named = append(v.Named, Named{Name: name, Value: value})
+	}
+	return nil
+}
+
+// validate checks the rules of a show value that do not depend on its text form, so that a Value built in code meets
+// them as well as a parsed one: the element limit, names, keywords given once, none or two positional values, every
+// parameter set once with a non-empty value, and text a show value can carry. Engine.Resolve runs it first.
+func (v *Value) validate() error {
+	if v == nil {
+		return invalidf("", "", "", "no show value")
+	}
+	if n := len(v.Keywords) + len(v.Positional) + len(v.Named); n > maxElements {
+		return invalidf(v.Command, "", "", "%d keywords and parts; at most %d", n, maxElements)
+	}
+	if err := checkName("command", v.Command, ""); err != nil {
+		return err
+	}
+	keywords := map[string]bool{}
+	for _, k := range v.Keywords {
+		if err := checkName("keyword", k, v.Command); err != nil {
 			return err
 		}
-		switch {
-		case value == "":
-			return invalidf(v.Command, name, "", "part %d, %s=, has an empty value; give a value or leave the "+
-				"parameter out", i+1, name)
-		case seen[name]:
-			return invalidf(v.Command, name, value, "parameter %q is set twice", name)
-		case keywords[name]:
-			return invalidf(v.Command, name, value, "%q is given as a keyword and as %s=<value>; give it once, "+
-				"as %s=<value>", name, name, name)
+		if keywords[k] {
+			return invalidf(v.Command, k, "", "keyword %q is given twice", k)
 		}
-		seen[name] = true
-		v.Named = append(v.Named, Named{Name: name, Value: value})
+		keywords[k] = true
+	}
+	for _, p := range v.Positional {
+		if p == "" {
+			return invalidf(v.Command, "", "", "empty positional value; give a filter such as *")
+		}
+		if err := checkText(p); err != nil {
+			return err
+		}
 	}
 	if n := len(v.Positional); n != 0 && n != maxPositional {
 		return invalidf(v.Command, "", "", "%d positional values; give none or two (VPN filter, then item)", n)
+	}
+	named := map[string]bool{}
+	for _, n := range v.Named {
+		if err := checkName("parameter", n.Name, v.Command); err != nil {
+			return err
+		}
+		switch {
+		case n.Value == "":
+			return invalidf(v.Command, n.Name, "", "parameter %s has an empty value; give a value or leave it out",
+				n.Name)
+		case named[n.Name]:
+			return invalidf(v.Command, n.Name, n.Value, "parameter %q is set twice", n.Name)
+		case keywords[n.Name]:
+			return invalidf(v.Command, n.Name, n.Value, "%q is given as a keyword and as %s=<value>; give it once, "+
+				"as %s=<value>", n.Name, n.Name, n.Name)
+		}
+		if err := checkText(n.Value); err != nil {
+			return err
+		}
+		named[n.Name] = true
 	}
 	return nil
 }
@@ -238,10 +268,15 @@ func isXMLChar(r rune) bool {
 		(r >= 0x10000 && r <= 0x10FFFF)
 }
 
-// checkName checks a command, keyword or parameter name: a schema element name, [A-Za-z0-9][A-Za-z0-9._-]*.
+// checkName checks a command, keyword, parameter or alias name: a schema element name, [A-Za-z0-9][A-Za-z0-9._-]*,
+// of at most maxNameBytes.
 func checkName(what, name, command string) error {
 	if name == "" {
 		return invalidf(command, "", "", "empty %s name; check for a doubled or trailing %c", what, keywordSep)
+	}
+	if len(name) > maxNameBytes {
+		return invalidf(command, "", "", "%s name of %d bytes, %s; at most %d", what, len(name), quoteText(name),
+			maxNameBytes)
 	}
 	if name == noWildcard {
 		return forbiddenf(command, name, "%s %s", noWildcard, wildcardOut)
@@ -255,6 +290,27 @@ func checkName(what, name, command string) error {
 		}
 	}
 	return nil
+}
+
+// quoteText quotes user text for an error message: Go-escaped, so control characters and newlines never reach a log
+// raw, and cut to maxQuoted bytes.
+func quoteText(s string) string {
+	if len(s) <= maxQuoted {
+		return fmt.Sprintf("%q", s)
+	}
+	cut := maxQuoted
+	for cut > 0 && !utf8.RuneStart(s[cut]) {
+		cut--
+	}
+	return fmt.Sprintf("%q... (%d bytes)", s[:cut], len(s))
+}
+
+// quoteName renders a name for a message: as is when it is a plain name, quoted otherwise.
+func quoteName(name string) string {
+	if checkName("", name, "") == nil {
+		return name
+	}
+	return quoteText(name)
 }
 
 func placeholderHint(name string) string {

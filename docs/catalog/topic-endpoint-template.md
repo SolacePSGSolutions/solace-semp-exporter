@@ -19,10 +19,10 @@ topic-endpoint-template
         vpn-name <msgSvc_Name_param>
       detail?
       sequence?
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         sequence?
-          following-message-vpn-name <msgSvc_NameAdmin_param>  [blocked]
-          following-topic-endpoint-template-name <qendptTemplate_Name_param>  [blocked]
+          following-message-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
+          following-topic-endpoint-template-name <qendptTemplate_Name_param>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

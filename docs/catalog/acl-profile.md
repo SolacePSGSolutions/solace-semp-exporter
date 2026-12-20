@@ -35,37 +35,37 @@ acl-profile
               smf
               mqtt
             sequence?
-              following-exception  [blocked]
-              fe-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked]
-              fe-vpn-id <SERVICE_ID_PARAM>  [blocked]
+              following-exception  [blocked, paging]
+              fe-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked, paging]
+              fe-vpn-id <SERVICE_ID_PARAM>  [blocked, paging]
               choice
-                fe-client-connect  [blocked]
+                fe-client-connect  [blocked, paging]
                 sequence
                   choice
-                    fe-publish-topic  [blocked]
-                    fe-subscribe-topic  [blocked]
-                    fe-subscribe-share-name  [blocked]
+                    fe-publish-topic  [blocked, paging]
+                    fe-subscribe-topic  [blocked, paging]
+                    fe-subscribe-share-name  [blocked, paging]
                   choice
-                    fe-topic-smf  [blocked]
-                    fe-topic-mqtt  [blocked]
-              fe-exception <ACL_EXCEPTION_PARAM>  [blocked]
+                    fe-topic-smf  [blocked, paging]
+                    fe-topic-mqtt  [blocked, paging]
+              fe-exception <ACL_EXCEPTION_PARAM>  [blocked, paging]
         sequence
           users  [gated]
           sequence?
-            following-user  [blocked]
-            fu-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked]
-            fu-vpn-id <SERVICE_ID_PARAM>  [blocked]
+            following-user  [blocked, paging]
+            fu-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked, paging]
+            fu-vpn-id <SERVICE_ID_PARAM>  [blocked, paging]
             choice?
-              fu-client-username <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked]
-              fu-authorization-group <AUTHORIZATION_GROUP_VALUE_PARAM>  [blocked]
+              fu-client-username <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked, paging]
+              fu-authorization-group <AUTHORIZATION_GROUP_VALUE_PARAM>  [blocked, paging]
         sequence
-          following-acl-profile  [blocked]
-          fap-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked]
-          fap-vpn-id <SERVICE_ID_PARAM>  [blocked]
+          following-acl-profile  [blocked, paging]
+          fap-profile-name <aclProfile_NameConfigAllowInternal_param>  [blocked, paging]
+          fap-vpn-id <SERVICE_ID_PARAM>  [blocked, paging]
       config-api-only?
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

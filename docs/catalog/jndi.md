@@ -25,12 +25,12 @@ jndi
               property-value <jndi_PropValue_param>
             detail?
             sequence?
-              following  [blocked]
-              vpn-id-index-param <UINT32_PARAM>  [blocked]
-              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked]
+              following  [blocked, paging]
+              vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       object
         sequence
           sequence
@@ -38,12 +38,12 @@ jndi
             sequence?
               vpn-name <msgSvc_Name_param>
             sequence?
-              following  [blocked]
-              vpn-id-index-param <UINT32_PARAM>  [blocked]
-              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked]
+              following  [blocked, paging]
+              vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       queue
         sequence
           sequence
@@ -55,12 +55,12 @@ jndi
               property-value <jndi_PropValue_param>
             detail?
             sequence?
-              following  [blocked]
-              vpn-id-index-param <UINT32_PARAM>  [blocked]
-              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked]
+              following  [blocked, paging]
+              vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       schema
         sequence
           choice?
@@ -82,12 +82,12 @@ jndi
               property-value <jndi_PropValue_param>
             detail?
             sequence?
-              following  [blocked]
-              vpn-id-index-param <UINT32_PARAM>  [blocked]
-              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked]
+              following  [blocked, paging]
+              vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+              jndi-name-index-param <jndi_NameWithoutWildcardsOrSpaces_param>  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

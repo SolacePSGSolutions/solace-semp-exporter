@@ -28,15 +28,15 @@ transaction
       no-messages?
       sequence?
         sequence?
-          following  [blocked]
-          marker-index-param <UINT16_PARAM>  [blocked]
-          xid-index-param <UINT16_PARAM>  [blocked]
-          seq-no-index-param <UINT64_PARAM>  [blocked]
-          last-seq-no-index-param <UINT64_PARAM>  [blocked]
-          vpn-id-index-param <UINT32_PARAM>  [blocked]
-          message-counter-param <UINT32_PARAM>  [blocked]
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+          following  [blocked, paging]
+          marker-index-param <UINT16_PARAM>  [blocked, paging]
+          xid-index-param <UINT16_PARAM>  [blocked, paging]
+          seq-no-index-param <UINT64_PARAM>  [blocked, paging]
+          last-seq-no-index-param <UINT64_PARAM>  [blocked, paging]
+          vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+          message-counter-param <UINT32_PARAM>  [blocked, paging]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

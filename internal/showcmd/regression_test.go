@@ -25,10 +25,10 @@ const (
 	goldenRequest   = "request[1]: POST /SEMP "
 )
 
-// aliasException is a getter whose golden request the engine does not reproduce byte for byte. rpc pins what the
-// engine sends instead (empty: the golden request), filter replaces vpn*|item* for the expansion (empty: no change).
+// aliasException is a getter whose golden request the engine does not reproduce byte for byte: rpc pins what the
+// engine sends instead.
 type aliasException struct {
-	filter, rpc, reason string
+	rpc, reason string
 }
 
 // Reasons for a difference from today's request. differsOnlyBy checks that an exception's rpc differs from the golden
@@ -38,7 +38,11 @@ const (
 		"asks for the whole reply in one page"
 	reasonSpelling = "same XML, other spelling: today's command string writes an empty element as <x></x> or the end " +
 		"tag as </show >; the token writer writes <x/> and </show>"
+	reasonVPNAsName = "legacy quirk: the getter puts the VPN filter into the client name; the golden harness passes " +
+		"item* as that filter, the alias keeps ${vpn} in name, so the engine sends <name>vpn*</name>"
 	pagingElements = "<count/><num-elements>7</num-elements>"
+	quirkGolden    = "<name>" + regressionItem + "</name>"
+	quirkEngine    = "<name>" + regressionVPN + "</name>"
 	showEndTyped   = "</show >"
 	showEnd        = "</show>"
 )
@@ -77,9 +81,8 @@ var aliasExceptions = map[string]aliasException{
 		rpc: "<rpc><show><message-spool><detail/><count/><num-elements>7</num-elements></message-spool></show></rpc>"},
 	"GetSpoolStatsSemp1.golden": {reason: reasonPaging,
 		rpc: "<rpc><show><message-spool><stats/><count/><num-elements>7</num-elements></message-spool></show></rpc>"},
-	"GetClientMessageSpoolStatsSemp1.golden": {filter: regressionItem + "|" + regressionItem,
-		reason: "legacy quirk: the getter puts the VPN filter into the client name, and the golden harness passes " +
-			"item* as that filter; the alias keeps ${vpn} in name, so it is expanded with item* in the VPN position"},
+	"GetClientMessageSpoolStatsSemp1.golden": {reason: reasonVPNAsName,
+		rpc: "<rpc><show><client><name>vpn*</name><message-spool-stats/><count/><num-elements>7</num-elements></client></show></rpc>"},
 }
 
 func TestLegacyAliasRegression(t *testing.T) {
@@ -112,11 +115,8 @@ func TestLegacyAliasRegression(t *testing.T) {
 		ex, isException := aliasExceptions[g.file]
 		used[g.file] = used[g.file] || isException
 		filter := regressionVPN + "|" + regressionItem
-		if ex.filter != "" {
-			filter = ex.filter
-		}
 		expect := want
-		if ex.rpc != "" {
+		if isException {
 			expect = ex.rpc
 		}
 		for _, p := range g.platforms {
@@ -138,10 +138,10 @@ func TestLegacyAliasRegression(t *testing.T) {
 			if string(rpc) != expect {
 				t.Errorf("%s on %s (%s, canonical %s):\n got %s\nwant %s", a.Name, p, g.file, req.Canonical(), rpc, expect)
 			}
-			if isException && ex.rpc != "" && string(rpc) == want {
+			if isException && string(rpc) == want {
 				t.Errorf("%s: the exception for %s is not needed: the engine sends the golden request", a.Name, g.file)
 			}
-			if ex.rpc != "" && !differsOnlyBy(want, ex.rpc, ex.reason) {
+			if isException && !differsOnlyBy(want, ex.rpc, ex.reason) {
 				t.Errorf("%s: the exception for %s differs from the golden request in more than: %s", a.Name, g.file,
 					ex.reason)
 			}
@@ -168,6 +168,9 @@ func differsOnlyBy(golden, got, reason string) bool {
 			}
 			return "<" + p[1] + "/>"
 		})
+	}
+	if strings.Contains(reason, reasonVPNAsName) {
+		golden = strings.Replace(golden, quirkGolden, quirkEngine, 1)
 	}
 	if strings.Contains(reason, reasonPaging) && !strings.Contains(golden, pagingElements) {
 		got = strings.Replace(got, pagingElements, "", 1)

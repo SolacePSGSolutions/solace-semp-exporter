@@ -127,8 +127,9 @@ func TestCanonicalEquality(t *testing.T) {
 		{"queue:stats", "queue:stats(name=*)"},
 		{"queue:stats(v|q)", "queue:stats(vpn-name=v|name=q)", "queue:stats(name=q|vpn-name=v)"},
 		{"client:stats(name=c|client-username=u)", "client:client-username:stats(username=u|name=c)",
-			"client:stats:client-username(name=c|username=u)"},
-		{"client:queues(name=c)", "client:stats:queues(name=c)"},
+			"client:stats(name=c|username=u)"},
+		{"typed(needs=x)", "typed:needs(required=x)", "typed(required=x)"},
+		{"rest:stats", "rest:stats(consumer=*)", "rest:stats(consumer-name=*)"},
 	}
 	for _, g := range groups {
 		var first, firstRPC string

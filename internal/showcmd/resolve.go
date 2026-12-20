@@ -12,8 +12,8 @@ import (
 
 // Resolver limits and names.
 const (
-	maxSearchSteps    = 200000 // partial matches the resolver may build for one show value
-	maxTies           = 4      // equally good matches kept per consumed set, to detect ambiguity
+	maxSearchSteps    = 200000              // partial matches the resolver may build for one show value
+	maxTies           = maxAlternatives + 1 // equal matches kept per consumed set: every listed tie, and one more
 	pagingCount       = "count"
 	pagingNumElements = "num-elements"
 	isHWBrokerSetting = "isHWBroker"
@@ -44,14 +44,20 @@ func (e *Engine) ResolveString(s string, p catalog.Platform) (*Request, error) {
 	return e.Resolve(v, p)
 }
 
-// Resolve checks a parsed show value against the catalog grammar of the broker platform (catalog.Software or
-// catalog.Appliance) and returns the request it denotes. It places every keyword and parameter in schema order, fills
-// in what the grammar requires (a keyword that a requested one needs, a parameter default from wildcards.txt), applies
-// the policy and the allow list to every element of the request, and checks every value against its type. Errors are
-// *Error values of kind ErrInvalid or ErrForbidden; nothing is built for a refused value.
+// Resolve checks a show value against the catalog grammar of the broker platform (catalog.Software or
+// catalog.Appliance) and returns the request it denotes. It first checks the value as Parse does (Value.validate), so
+// a Value built in code meets the same rules. The keywords must be written in schema order, every keyword of the
+// request among them; the named parameters may come in any order. Resolve places every parameter in schema order and
+// fills in values only: a parameter default from wildcards.txt, and a keyword that introduces a parameter (it is part
+// of that parameter). It applies the policy and the allow list to every element of the request and checks every
+// value against its type. Errors are *Error values of kind ErrInvalid or ErrForbidden; nothing is built for a refused
+// value.
 func (e *Engine) Resolve(v *Value, p catalog.Platform) (*Request, error) {
 	if p != catalog.Software && p != catalog.Appliance {
 		return nil, fmt.Errorf("show engine: platform %q: want software or appliance", p)
+	}
+	if err := v.validate(); err != nil {
+		return nil, err
 	}
 	cmd, err := e.command(v.Command, p)
 	if err != nil {
@@ -67,10 +73,14 @@ func (e *Engine) Resolve(v *Value, p catalog.Platform) (*Request, error) {
 	if err := ix.checkNames(cmd, p); err != nil {
 		return nil, err
 	}
-	best, err := ix.resolve(cmd.Name, len(items))
+	readings, err := ix.resolve(len(items))
 	if err != nil {
 		return nil, err
 	}
+	if len(readings) > 1 {
+		return nil, e.ambiguity(cmd, readings)
+	}
+	best := readings[0]
 	elems := freeze(best.elems)
 	if err := e.checkPolicy(cmd, elems); err != nil {
 		return nil, err
@@ -78,7 +88,7 @@ func (e *Engine) Resolve(v *Value, p catalog.Platform) (*Request, error) {
 	if len(best.missing) > 0 {
 		n := best.missing[0]
 		return nil, invalidf(cmd.Name, n.Name, "", "parameter %s is required in show %s; give %s=<value>", n.Name,
-			keywordForm(cmd.Name, elems), n.Name)
+			keywordPath(cmd.Name, elems), n.Name)
 	}
 	if err := checkValues(cmd.Name, elems); err != nil {
 		return nil, err
@@ -145,7 +155,7 @@ const (
 	valueItem                   // <name>=<value>, or a positional value placed in its slot
 )
 
-// item is one requested element.
+// item is one requested element. buildItems puts the keyword items first, in the order written.
 type item struct {
 	kind  itemKind
 	name  string
@@ -190,6 +200,8 @@ type element struct {
 	node       *catalog.GrammarNode
 	value      string               // Param: the value
 	introduces *catalog.GrammarNode // Keyword: the parameter it introduces (keyword=value form)
+	written    string               // the name the show value gave it under, when it took a requested item
+	filled     bool                 // Keyword: filled in by the engine while it explains a refused value
 	paging     bool                 // the engine's paging spot; node is the paging sequence
 	depth      int                  // paging: depth of the paging sequence
 	children   []*element           // Keyword: its content
@@ -198,7 +210,7 @@ type element struct {
 // match is one way to produce part of a grammar from the requested items.
 type match struct {
 	mask    uint64 // requested items consumed
-	cost    int    // elements the resolver filled in
+	cost    int    // elements the resolver filled in: defaults and missing parameters (keywords: see fillKeywords)
 	missing []*catalog.GrammarNode
 	elems   []*element
 }
@@ -218,6 +230,15 @@ func combine(a, b match) match {
 	return m
 }
 
+// searchMode relaxes the search. The engine resolves a show value with none of them set: keywords in the order
+// written, none filled in. It sets them only to explain why a value has no reading.
+type searchMode int
+
+const (
+	anyOrder     searchMode = 1 << iota // the keywords may be taken in any order
+	fillKeywords                        // a keyword the grammar needs is filled in when not written, at a cost
+)
+
 type memoKey struct {
 	n     *catalog.GrammarNode
 	i     int // child index for a sequence suffix; -1 for the node itself
@@ -229,12 +250,15 @@ type memoKey struct {
 type index struct {
 	root       *catalog.GrammarNode
 	items      []item
-	reach      map[*catalog.GrammarNode]uint64
+	reach      map[*catalog.GrammarNode]uint64   // items the node's subtree can consume
+	follow     map[*catalog.GrammarNode]uint64   // items the grammar can consume after the node's subtree
+	suffix     map[*catalog.GrammarNode][]uint64 // [i]: items children i.. of the node can consume
 	introduces map[*catalog.GrammarNode]*catalog.GrammarNode
 	paging     map[*catalog.GrammarNode]int // paging sequence -> depth
 	keywords   []string                     // keyword names in schema order
 	params     []string                     // parameter and introducing keyword names in schema order
 	kinds      map[string][]catalog.NodeKind
+	mode       searchMode
 	memo       map[memoKey][]match
 	steps      int // search steps taken so far
 	limit      int // search steps allowed
@@ -242,6 +266,7 @@ type index struct {
 
 func indexGrammar(root *catalog.GrammarNode, items []item) *index {
 	ix := &index{root: root, items: items, reach: map[*catalog.GrammarNode]uint64{},
+		follow: map[*catalog.GrammarNode]uint64{}, suffix: map[*catalog.GrammarNode][]uint64{},
 		introduces: map[*catalog.GrammarNode]*catalog.GrammarNode{}, paging: map[*catalog.GrammarNode]int{},
 		kinds: map[string][]catalog.NodeKind{}, memo: map[memoKey][]match{}, limit: maxSearchSteps}
 	seenKw, seenParam := map[string]bool{}, map[string]bool{}
@@ -282,7 +307,30 @@ func indexGrammar(root *catalog.GrammarNode, items []item) *index {
 		return mask
 	}
 	walk(root, 0)
+	ix.setFollow(root, 0)
 	return ix
+}
+
+// setFollow records, for n and every node below it, the items the grammar can consume after the node's subtree
+// (after, for n): the later children of every enclosing sequence or keyword. A choice's alternatives exclude each
+// other, so an alternative's follow set is the choice's. The search uses it to drop partial matches that leave an item
+// nothing later can consume.
+func (ix *index) setFollow(n *catalog.GrammarNode, after uint64) {
+	ix.follow[n] = after
+	if n.Kind == catalog.Choice {
+		for _, c := range n.Children {
+			ix.setFollow(c, after)
+		}
+		return
+	}
+	suffix := make([]uint64, len(n.Children)+1)
+	for i := len(n.Children) - 1; i >= 0; i-- {
+		suffix[i] = suffix[i+1] | ix.reach[n.Children[i]]
+	}
+	ix.suffix[n] = suffix
+	for i, c := range n.Children {
+		ix.setFollow(c, after|suffix[i+1])
+	}
 }
 
 // introducedParam returns the parameter that the keyword n.Children[i] introduces: a keyword without content followed
@@ -373,12 +421,23 @@ func otherPlatformHas(cmd *catalog.Command, p catalog.Platform, name string) boo
 	return found
 }
 
-// resolve searches the grammar for the best complete match of all n items.
-func (ix *index) resolve(command string, n int) (match, error) {
+// resolve searches the grammar for the best complete readings of all n items, the keywords taken in the order written
+// and none filled in: one per canonical form, so more than one is an ambiguity. Without a reading it explains why.
+func (ix *index) resolve(n int) ([]match, error) {
+	readings, err := ix.readings(0, n)
+	if err != nil || len(readings) > 0 {
+		return readings, err
+	}
+	return nil, ix.explain(n)
+}
+
+// readings searches in a mode for the best complete matches of all n items and keeps one per canonical form.
+func (ix *index) readings(mode searchMode, n int) ([]match, error) {
+	ix.mode, ix.memo = mode, map[memoKey][]match{}
 	all := uint64(1)<<n - 1
 	results, err := ix.seq(ix.root, 0, all)
 	if err != nil {
-		return match{}, err
+		return nil, err
 	}
 	var best []match
 	for _, m := range results {
@@ -390,29 +449,136 @@ func (ix *index) resolve(command string, n int) (match, error) {
 			best = append(best, m)
 		}
 	}
-	if len(best) == 0 {
-		return match{}, ix.conflict(command, n)
-	}
-	var forms []string
+	var readings []match
 	seen := map[string]bool{}
 	for _, m := range best {
-		if c := canonical(command, m.elems); !seen[c] {
+		if c := canonical(ix.root.Name, m.elems); !seen[c] {
 			seen[c] = true
-			forms = append(forms, c)
+			readings = append(readings, m)
 		}
 	}
-	if len(forms) > 1 {
-		return match{}, invalidf(command, "", "", "show value is ambiguous; name more keywords or parameters").
-			withValid(forms, commandDocs(command))
+	return readings, nil
+}
+
+// explain finds why the items have no reading: keywords out of schema order (a reading takes them in another order),
+// a keyword the grammar needs that was not written (a reading fills it in), or an item that no reading combines with
+// the ones before it. Every search counts against the same step budget.
+func (ix *index) explain(n int) error {
+	readings, err := ix.readings(anyOrder, n)
+	if err != nil {
+		return err
 	}
-	return best[0], nil
+	if len(readings) > 0 {
+		return ix.orderError(readings[0])
+	}
+	if readings, err = ix.readings(anyOrder|fillKeywords, n); err != nil {
+		return err
+	}
+	if len(readings) > 0 {
+		return ix.needsError(readings)
+	}
+	return ix.conflict(ix.root.Name, n)
+}
+
+// orderError reports keywords written out of schema order: the reading takes the same keywords in schema order.
+func (ix *index) orderError(m match) error {
+	command := ix.root.Name
+	var written, order []string
+	for _, it := range ix.items {
+		if it.kind == keywordItem {
+			written = append(written, it.name)
+		}
+	}
+	for _, e := range pathElements(m.elems) {
+		order = append(order, e.node.Name)
+	}
+	i := 0
+	for i < len(order)-1 && order[i] == written[i] {
+		i++
+	}
+	return invalidf(command, order[i], "", "keyword %s comes before %s; write the keywords in schema order: %s",
+		order[i], written[i], keywordPath(command, m.elems))
+}
+
+// needsError reports a keyword the grammar needs that was not written: the cheapest readings fill it in. It names the
+// keyword or parameter that needs it, or else the last written keyword (or the command) it must follow, and lists the
+// keywords valid at that point: the first one each cheapest reading fills in.
+func (ix *index) needsError(readings []match) error {
+	command := ix.root.Name
+	var next []string
+	for _, m := range readings {
+		for _, e := range pathElements(m.elems) {
+			if e.filled {
+				if !slices.Contains(next, e.node.Name) {
+					next = append(next, e.node.Name)
+				}
+				break
+			}
+		}
+	}
+	// The elements of the first reading that the show value gives or the engine filled in, in schema order.
+	var given []*element
+	walkElements(readings[0].elems, func(e *element) {
+		if e.written != "" || e.filled {
+			given = append(given, e)
+		}
+	})
+	first := 0
+	for first < len(given)-1 && !given[first].filled {
+		first++
+	}
+	end := first
+	var gap []string
+	for end < len(given) && given[end].filled {
+		gap = append(gap, given[end].node.Name)
+		end++
+	}
+	what, sep := strings.Join(gap, string(keywordSep)), ": "
+	if len(next) > 1 {
+		what, sep = "one of the listed keywords", ", as in "
+	}
+	form := keywordPath(command, readings[0].elems)
+	if end < len(given) {
+		name := given[end].written
+		return invalidf(command, name, "", "%s needs %s first%s%s", name, what, sep, form).
+			withValid(next, commandDocs(command))
+	}
+	before := command
+	for _, e := range given[:first] {
+		if e.node.Kind == catalog.Keyword {
+			before = e.written
+		}
+	}
+	return invalidf(command, before, "", "%s needs %s after it%s%s", before, what, sep, form).
+		withValid(next, commandDocs(command))
+}
+
+// ambiguity reports equally good readings of a show value, each in canonical form and marked with the class and
+// name of the first element the policy or the allow list refuses.
+func (e *Engine) ambiguity(cmd *catalog.Command, readings []match) error {
+	var forms []string
+	for _, m := range readings {
+		form := canonical(cmd.Name, m.elems)
+		if el := e.denied(cmd, m.elems); el != nil {
+			form += fmt.Sprintf(" [%s: %s]", el.node.Policy.Class, el.node.Name)
+		}
+		forms = append(forms, form)
+	}
+	err := invalidf(cmd.Name, "", "", "show value is ambiguous; name more keywords or parameters")
+	if len(forms) > maxAlternatives {
+		err.Reason += fmt.Sprintf(" (more than %d readings, the first ones follow; see %s)", maxAlternatives,
+			commandDocs(cmd.Name))
+		forms = forms[:maxAlternatives]
+	}
+	err.Valid = forms
+	return err
 }
 
 // conflict finds the first item that cannot be combined with the ones before it.
 func (ix *index) conflict(command string, n int) error {
 	for k := 1; k <= n; k++ {
 		sub := indexGrammar(ix.root, ix.items[:k])
-		sub.steps, sub.limit = ix.steps, ix.limit // one budget for the whole show value
+		sub.mode, sub.steps, sub.limit = ix.mode, ix.steps, ix.limit // one budget for the whole show value
 		results, err := sub.seq(sub.root, 0, uint64(1)<<k-1)
 		ix.steps = sub.steps
 		if err != nil {
@@ -442,14 +608,20 @@ func (ix *index) conflict(command string, n int) error {
 func (ix *index) step(n int) error {
 	ix.steps += n
 	if ix.steps > ix.limit {
-		return invalidf("", "", "", "the show value has too many possible readings; give fewer or more specific "+
-			"keywords and parameters")
+		command := ix.root.Name
+		return invalidf(command, "", "", "the show value has too many possible readings (the search stopped after "+
+			"%d steps); write the keywords of one form of the command in schema order, as listed in %s", ix.limit,
+			commandDocs(command))
 	}
 	return nil
 }
 
-// seq returns the ways to produce the children of n from index i on (a sequence, or a keyword's content).
+// seq returns the ways to produce the children of n from index i on (a sequence, or a keyword's content). It returns
+// only matches whose unconsumed items the grammar can still consume after n: any other match can never complete.
 func (ix *index) seq(n *catalog.GrammarNode, i int, avail uint64) ([]match, error) {
+	if avail&^(ix.suffix[n][i]|ix.follow[n]) != 0 {
+		return nil, nil
+	}
 	if i == len(n.Children) {
 		return []match{{}}, nil
 	}
@@ -484,7 +656,7 @@ func (ix *index) seq(n *catalog.GrammarNode, i int, avail uint64) ([]match, erro
 			if avail&bit == 0 || it.kind != valueItem || it.name != c.Name {
 				continue
 			}
-			pair := match{mask: bit, elems: []*element{{node: c, introduces: p}, {node: p, value: it.value}}}
+			pair := match{mask: bit, elems: []*element{{node: c, introduces: p}, {node: p, value: it.value, written: it.name}}}
 			rest, err := ix.seq(n, i+2, avail&^bit)
 			if err != nil {
 				return nil, err
@@ -493,8 +665,33 @@ func (ix *index) seq(n *catalog.GrammarNode, i int, avail uint64) ([]match, erro
 				out = append(out, combine(pair, r))
 			}
 		}
+		// A required introducing keyword is part of its parameter's value: it is sent with the parameter given by
+		// its own name, with its default, or reported missing.
+		if c.Min >= 1 {
+			values, err := ix.present(p, avail)
+			if err != nil {
+				return nil, err
+			}
+			for _, v := range values {
+				pair := match{mask: v.mask, cost: v.cost, missing: v.missing,
+					elems: append([]*element{{node: c, introduces: p}}, v.elems...)}
+				rest, err := ix.seq(n, i+2, avail&^v.mask)
+				if err != nil {
+					return nil, err
+				}
+				for _, r := range rest {
+					out = append(out, combine(pair, r))
+				}
+			}
+		}
 	}
-	out = prune(out)
+	live := out[:0]
+	for _, m := range out {
+		if avail&^m.mask&^ix.follow[n] == 0 {
+			live = append(live, m)
+		}
+	}
+	out = prune(live)
 	if err := ix.step(len(out)); err != nil {
 		return nil, err
 	}
@@ -532,7 +729,7 @@ func (ix *index) present(c *catalog.GrammarNode, avail uint64) ([]match, error) 
 	case catalog.Param:
 		for j, it := range ix.items {
 			if bit := uint64(1) << j; avail&bit != 0 && it.kind == valueItem && it.name == c.Name {
-				out = append(out, match{mask: bit, elems: []*element{{node: c, value: it.value}}})
+				out = append(out, match{mask: bit, elems: []*element{{node: c, value: it.value, written: it.name}}})
 			}
 		}
 		if c.Default != "" {
@@ -543,7 +740,9 @@ func (ix *index) present(c *catalog.GrammarNode, avail uint64) ([]match, error) 
 	case catalog.Keyword:
 		for j, it := range ix.items {
 			bit := uint64(1) << j
-			if avail&bit == 0 || it.kind != keywordItem || it.name != c.Name {
+			// The keyword items come first, in the order written: every earlier one must be placed already.
+			if avail&bit == 0 || it.kind != keywordItem || it.name != c.Name ||
+				ix.mode&anyOrder == 0 && avail&(bit-1) != 0 {
 				continue
 			}
 			content, err := ix.seq(c, 0, avail&^bit)
@@ -552,16 +751,18 @@ func (ix *index) present(c *catalog.GrammarNode, avail uint64) ([]match, error) 
 			}
 			for _, m := range content {
 				out = append(out, match{mask: m.mask | bit, cost: m.cost, missing: m.missing,
-					elems: []*element{{node: c, introduces: ix.introduces[c], children: m.elems}}})
+					elems: []*element{{node: c, introduces: ix.introduces[c], written: it.name, children: m.elems}}})
 			}
 		}
-		content, err := ix.seq(c, 0, avail)
-		if err != nil {
-			return nil, err
-		}
-		for _, m := range content {
-			out = append(out, match{mask: m.mask, cost: m.cost + 1, missing: m.missing,
-				elems: []*element{{node: c, introduces: ix.introduces[c], children: m.elems}}})
+		if ix.mode&fillKeywords != 0 {
+			content, err := ix.seq(c, 0, avail)
+			if err != nil {
+				return nil, err
+			}
+			for _, m := range content {
+				out = append(out, match{mask: m.mask, cost: m.cost + 1, missing: m.missing,
+					elems: []*element{{node: c, introduces: ix.introduces[c], filled: true, children: m.elems}}})
+			}
 		}
 	case catalog.Sequence:
 		r, err := ix.seq(c, 0, avail)
@@ -645,25 +846,37 @@ func freeze(elems []*element) []*element {
 }
 
 // checkPolicy applies the policy and the allow list to every element the request would contain, including those the
-// resolver filled in. A node's class is final: the catalog already raised it to that of the elements it is sent
-// with.
+// resolver filled in (introducing keywords, defaults). A node's class is final: the catalog already raised it to that
+// of the elements it is sent with.
 func (e *Engine) checkPolicy(cmd *catalog.Command, elems []*element) error {
-	var err error
+	el := e.denied(cmd, elems)
+	if el == nil {
+		return nil
+	}
+	p := el.node.Policy
+	switch p.Class {
+	case catalog.Blocked:
+		return forbiddenf(cmd.Name, el.node.Name, "%q is blocked: %s", el.node.Name, p.Reason)
+	case catalog.Gated:
+		return gatedError(cmd.Name, el.node.Name, p)
+	}
+	return forbiddenf(cmd.Name, el.node.Name, "%q has the unknown policy class %q", el.node.Name, p.Class)
+}
+
+// denied returns the first element of a request that the policy and the allow list refuse, or nil. The engine's own
+// paging spots are exempt; every class other than open, and gated unless the allow list opens it, is refused.
+func (e *Engine) denied(cmd *catalog.Command, elems []*element) *element {
+	var bad *element
 	walkElements(elems, func(el *element) {
-		if err != nil || el.paging {
+		if bad != nil || el.paging {
 			return
 		}
 		p := el.node.Policy
-		switch {
-		case p.Class == catalog.Blocked:
-			err = forbiddenf(cmd.Name, el.node.Name, "%q is blocked: %s", el.node.Name, p.Reason)
-		case p.Class == catalog.Gated && !e.allow.opens(cmd.Name, p):
-			err = gatedError(cmd.Name, el.node.Name, p)
-		case p.Class != catalog.Open && p.Class != catalog.Gated:
-			err = forbiddenf(cmd.Name, el.node.Name, "%q has the unknown policy class %q", el.node.Name, p.Class)
+		if p.Class != catalog.Open && (p.Class != catalog.Gated || !e.allow.opens(cmd.Name, p)) {
+			bad = el
 		}
 	})
-	return err
+	return bad
 }
 
 // checkValues checks every parameter value against its type.
@@ -682,17 +895,28 @@ func checkValues(command string, elems []*element) error {
 	return err
 }
 
-// keywordForm renders a command and the keywords of its elements, for messages about an incomplete request.
-func keywordForm(command string, elems []*element) string {
+// keywordPath renders a command and the keywords of a reading in schema order: those the show value names, and those
+// the engine filled in while explaining a refused value. An introducing keyword given as <keyword>=<value>, or sent
+// with its parameter's default, belongs to the parameter and is left out.
+func keywordPath(command string, elems []*element) string {
 	var b strings.Builder
 	b.WriteString(command)
+	for _, e := range pathElements(elems) {
+		b.WriteByte(keywordSep)
+		b.WriteString(e.node.Name)
+	}
+	return b.String()
+}
+
+// pathElements returns the keywords of a reading that the show value names or the engine filled in, in schema order.
+func pathElements(elems []*element) []*element {
+	var out []*element
 	walkElements(elems, func(e *element) {
-		if !e.paging && e.node.Kind == catalog.Keyword {
-			b.WriteByte(keywordSep)
-			b.WriteString(e.node.Name)
+		if e.node.Kind == catalog.Keyword && (e.written != "" || e.filled) {
+			out = append(out, e)
 		}
 	})
-	return b.String()
+	return out
 }
 
 func walkElements(es []*element, fn func(*element)) {
@@ -718,15 +942,24 @@ func similarFirst(name string, names []string) []string {
 }
 
 // similar returns the names within edit distance 2 of name or sharing a prefix of at least 3 bytes with it, sorted.
+// A name longer than maxNameBytes gets no suggestions, and the distance is computed only for names whose length is
+// within reach, so the cost stays small whatever the input.
 func similar(name string, names []string) []string {
 	const maxDistance, minPrefix = 2, 3
+	if len(name) > maxNameBytes {
+		return nil
+	}
 	var out []string
 	for _, n := range names {
 		prefix := 0
 		for prefix < len(n) && prefix < len(name) && n[prefix] == name[prefix] {
 			prefix++
 		}
-		if prefix >= minPrefix || editDistance(name, n) <= maxDistance {
+		near := prefix >= minPrefix
+		if !near && len(n) >= len(name)-maxDistance && len(n) <= len(name)+maxDistance {
+			near = editDistance(name, n) <= maxDistance
+		}
+		if near {
 			out = append(out, n)
 		}
 	}

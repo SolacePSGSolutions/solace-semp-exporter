@@ -27,11 +27,11 @@ redundancy
           virtual-ip
           virtual-ip-address <Cidr46WildcardParam_param>
           sequence?
-            following-virtual-ip  [blocked]
-            following-virtual-ip-address <Cidr46Address_param>  [blocked]
+            following-virtual-ip  [blocked, paging]
+            following-virtual-ip-address <Cidr46Address_param>  [blocked, paging]
         sequence?
-          count  [blocked]
-          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+          count  [blocked, paging]
+          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |
@@ -61,11 +61,11 @@ redundancy
           virtual-ip
           virtual-ip-address <Cidr46WildcardParam_param>
           sequence?
-            following-virtual-ip  [blocked]
-            following-virtual-ip-address <Cidr46Address_param>  [blocked]
+            following-virtual-ip  [blocked, paging]
+            following-virtual-ip-address <Cidr46Address_param>  [blocked, paging]
         sequence?
-          count  [blocked]
-          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+          count  [blocked, paging]
+          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

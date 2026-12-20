@@ -34,27 +34,27 @@ client-username
         sequence
           choice?
             sequence
-              following-username  [blocked]
-              vpn-id-index-param <UINT32_PARAM>  [blocked]
-              username-index-param <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked]
+              following-username  [blocked, paging]
+              vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+              username-index-param <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked, paging]
             sequence
-              following-attribute  [blocked]
-              attribute-name-param <auth_ClientUsernameAttributeName_param>  [blocked]
-              attribute-value-param <auth_ClientUsernameAttributeValue_param>  [blocked]
+              following-attribute  [blocked, paging]
+              attribute-name-param <auth_ClientUsernameAttributeName_param>  [blocked, paging]
+              attribute-value-param <auth_ClientUsernameAttributeValue_param>  [blocked, paging]
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         sequence
           choice?
             sequence
-              following-queue  [blocked]
-              queue-name-param <qendpt_NameQueue_param>  [blocked]
+              following-queue  [blocked, paging]
+              queue-name-param <qendpt_NameQueue_param>  [blocked, paging]
             sequence
-              following-topic-endpoint  [blocked]
-              topic-endpoint-name-param <QENDPT_TE_NAME_PARAM>  [blocked]
+              following-topic-endpoint  [blocked, paging]
+              topic-endpoint-name-param <QENDPT_TE_NAME_PARAM>  [blocked, paging]
           sequence?
-            count-qe  [blocked]
-            num-qe-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count-qe  [blocked, paging]
+            num-qe-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

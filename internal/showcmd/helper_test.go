@@ -2,6 +2,7 @@ package showcmd
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -45,14 +46,24 @@ func pol(class catalog.PolicyClass, target, reason string, n *catalog.GrammarNod
 	return n
 }
 
+// cursor marks n and every element below it as a paging element (policy.txt paging).
+func cursor(target, reason string, n *catalog.GrammarNode) *catalog.GrammarNode {
+	walkGrammar(n, func(c *catalog.GrammarNode) {
+		if c.Name != "" {
+			c.Policy = catalog.Policy{Class: catalog.Blocked, Target: target, Reason: reason, Paging: true}
+		}
+	})
+	return n
+}
+
 func withDefault(n *catalog.GrammarNode) *catalog.GrammarNode {
 	n.Default = "*"
 	return n
 }
 
 func paging() *catalog.GrammarNode {
-	return seq(0, pol(catalog.Blocked, "*:count", "paging token", kw("count", 1)),
-		pol(catalog.Blocked, "*:num-elements", "paging token", prm("num-elements", 1, numType)))
+	return seq(0, cursor("*:count", "paging token", kw("count", 1)),
+		cursor("*:num-elements", "paging token", prm("num-elements", 1, numType)))
 }
 
 func grammar(p catalog.Platform, vpn, item string, root *catalog.GrammarNode) *catalog.Grammar {
@@ -66,6 +77,16 @@ func command(name string, p catalog.Platform, policy catalog.Policy, gs ...*cata
 	return &catalog.Command{Name: name, Platform: p, Policy: policy, Grammars: gs}
 }
 
+// wideAlternatives returns more equally good readings of wide(x=v) than an error lists: x is the parameter of 18
+// introducing keywords.
+func wideAlternatives() []*catalog.GrammarNode {
+	var alts []*catalog.GrammarNode
+	for i := 0; i <= maxAlternatives+1; i++ {
+		alts = append(alts, seq(1, kw(fmt.Sprintf("w%02d", i), 1), prm("x", 1, nameType)))
+	}
+	return alts
+}
+
 // testCatalog builds a small catalog that exercises every construct the resolver handles.
 func testCatalog(t *testing.T) *catalog.Catalog {
 	t.Helper()
@@ -74,13 +95,21 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 	}
 	cmds := []*catalog.Command{
 		command("amb", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "", kw("amb", 1, seq(1,
-			choice(0, seq(1, kw("a", 1), kw("x", 1)), seq(1, kw("b", 1), kw("x", 1))),
+			choice(0, seq(1, kw("a", 1), kw("x", 1)), seq(1, kw("b", 1), kw("x", 1)),
+				pol(catalog.Gated, "*:messages", "lists messages", seq(1, kw("messages", 1), kw("x", 1))),
+				pol(catalog.Blocked, "*:clear-high-water-marks", "mutating flag",
+					seq(1, kw("clear-high-water-marks", 1), kw("x", 1)))),
 			seq(0, kw("replay-state", 1), choice(1, kw("initializing", 1), kw("active", 1))),
-			seq(0, kw("same", 1)), seq(0, kw("same", 1)))))),
+			seq(0, kw("same", 1)), seq(0, kw("same", 1)),
+			seq(0, kw("oauth", 1), choice(0,
+				seq(1, kw("client", 1), prm("claim", 1, nameType)),
+				seq(1, kw("resource-server", 1), prm("claim", 1, nameType)),
+				pol(catalog.Gated, "*:locked", "lists locked claims", seq(1, kw("locked", 1), prm("claim", 1, nameType))),
+				pol(catalog.Blocked, "*:purge", "mutating flag", seq(1, kw("purge", 1), prm("claim", 1, nameType))))))))),
 		command("cache", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "name", kw("cache", 1, seq(1,
 			prm("name", 1, nameType),
 			choice(0, kw("detail", 1),
-				seq(1, kw("topics", 1), seq(0, pol(catalog.Blocked, "*:num-elements", "paging token",
+				seq(1, kw("topics", 1), seq(0, cursor("*:num-elements", "paging token",
 					prm("num-elements", 1, numType))))),
 			paging())))),
 		command("client", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "vpn-name", "name", kw("client", 1, seq(1,
@@ -100,6 +129,8 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 			kw("client", 1, seq(1, kw("detail", 0), paging())),
 			kw("neighbor", 1, seq(1, kw("detail", 0))),
 			kw("ssl", 1)))))),
+		command("pick", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "", kw("pick", 1, seq(1,
+			choice(1, seq(1, kw("a", 1), kw("b", 1), kw("x", 1)), seq(1, kw("c", 1), kw("x", 1))))))),
 		command("queue", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "vpn-name", "name", kw("queue", 1, seq(1,
 			withDefault(prm("name", 1, nameType)),
 			seq(0, prm("vpn-name", 1, vpnType)),
@@ -112,9 +143,12 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 					seq(0, pol(catalog.Gated, "*:subscriptions", "lists subscriptions", prm("topic", 1, nameType)))),
 				seq(1, kw("sorted", 1), pol(catalog.Gated, "queue:held", "lists held messages", kw("held", 0)))),
 			pol(catalog.Blocked, "*:no-wildcard", "out of support scope", kw("no-wildcard", 0)),
-			seq(0, pol(catalog.Blocked, "*:following*", "paging cursor", kw("following", 1)),
-				pol(catalog.Blocked, "*:following*", "paging cursor", prm("idx", 1, numType))),
+			cursor("*:following*", "paging cursor", seq(0, kw("following", 1), prm("idx", 1, numType))),
+			pol(catalog.Blocked, "*:clear-high-water-marks", "mutating flag", kw("clear-high-water-marks", 0)),
 			paging())))),
+		command("rest", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "", kw("rest", 1, seq(1, choice(0,
+			seq(1, kw("consumer", 1), withDefault(prm("consumer-name", 1, nameType)), kw("stats", 1)),
+			seq(1, kw("rdp", 1), prm("rdp-name", 1, nameType), kw("queues", 1))))))),
 		command("secret", catalog.Both, catalog.Policy{Class: catalog.Blocked, Target: "secret", Reason: "never sent"},
 			grammar(catalog.Both, "", "", kw("secret", 1))),
 		command("system", catalog.Both, catalog.Policy{},
@@ -129,6 +163,8 @@ func testCatalog(t *testing.T) *catalog.Catalog {
 			seq(0, kw("opt", 1), prm("maybe", 0, nameType)),
 			seq(0, kw("needs", 1), prm("required", 1, nameType), kw("tail", 0)))))),
 		command("version", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "", kw("version", 1))),
+		command("wide", catalog.Both, catalog.Policy{}, grammar(catalog.Both, "", "", kw("wide", 1, seq(1,
+			choice(0, wideAlternatives()...))))),
 	}
 	c := &catalog.Catalog{Format: catalog.FormatVersion,
 		Types:    []*catalog.ValueType{levelType, modeType, nameType, numType, vpnType, wordType},

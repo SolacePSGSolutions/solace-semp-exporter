@@ -21,11 +21,11 @@ standard-domain-certificate-authority
           raw-content?  [gated]
         detail
       sequence?
-        following  [blocked]
-        following-ca-name <certAuth_NameAllowHash_param>  [blocked]
+        following  [blocked, paging]
+        following-ca-name <certAuth_NameAllowHash_param>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

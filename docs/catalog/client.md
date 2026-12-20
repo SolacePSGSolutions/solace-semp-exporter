@@ -36,15 +36,15 @@ client
               connections
               wide?
           sequence?
-            following-client  [blocked]
-            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked]
-            fc-client-name <CLIENT_NAME_PARAM>  [blocked]
-            fc-vpn-id <UINT32_PARAM>  [blocked]
+            following-client  [blocked, paging]
+            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked, paging]
+            fc-client-name <CLIENT_NAME_PARAM>  [blocked, paging]
+            fc-vpn-id <UINT32_PARAM>  [blocked, paging]
         sequence
           subscriptions  [gated]
           sequence?
-            following-seq-num  [blocked]
-            index <UINT64_PARAM>  [blocked]
+            following-seq-num  [blocked, paging]
+            index <UINT64_PARAM>  [blocked, paging]
           sequence?
             subscription-name <TOPIC_PARAM>  [gated]
         sequence
@@ -54,7 +54,7 @@ client
             sequence
               transaction-stats
               sequence?
-                fs-session-name <TRANSACTED_SESSION_NAME_ALLOW_ZERO_PARAM>  [blocked]
+                fs-session-name <TRANSACTED_SESSION_NAME_ALLOW_ZERO_PARAM>  [blocked, paging]
               sequence?
                 session-id <UINT32_PARAM>
           sequence?
@@ -63,27 +63,27 @@ client
               sequence
                 ingress
                 sequence?
-                  ff-ingress-client-id <UINT32_PARAM>  [blocked]
-                  ff-flow-name <qendpt_Name_param>  [blocked]
+                  ff-ingress-client-id <UINT32_PARAM>  [blocked, paging]
+                  ff-flow-name <qendpt_Name_param>  [blocked, paging]
               sequence
                 egress
                 sequence?
-                  ff-egress-client-id <UINT32_PARAM>  [blocked]
-                  ff-endpt-id <UINT32_PARAM>  [blocked]
-                  ff-flow-id <UINT32_PARAM>  [blocked]
+                  ff-egress-client-id <UINT32_PARAM>  [blocked, paging]
+                  ff-endpt-id <UINT32_PARAM>  [blocked, paging]
+                  ff-flow-id <UINT32_PARAM>  [blocked, paging]
             sequence?
               flow-id <WILDCARD_FLOW_ID_PARAM>
           sequence?
             choice
-              message-spool-following-client  [blocked]
-              at-client  [blocked]
-            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked]
-            fc-client-name <CLIENT_NAME_PARAM>  [blocked]
-            fc-vpn-id <UINT32_PARAM>  [blocked]
+              message-spool-following-client  [blocked, paging]
+              at-client  [blocked, paging]
+            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked, paging]
+            fc-client-name <CLIENT_NAME_PARAM>  [blocked, paging]
+            fc-vpn-id <UINT32_PARAM>  [blocked, paging]
         sequence
           transacted-session
           sequence?
-            following-session-name <TRANSACTED_SESSION_NAME_ALLOW_ZERO_PARAM>  [blocked]
+            following-session-name <TRANSACTED_SESSION_NAME_ALLOW_ZERO_PARAM>  [blocked, paging]
           sequence?
             session-name <TRANSACTED_SESSION_NAME_PARAM>
         sequence
@@ -96,14 +96,14 @@ client
         sequence
           web-transport
           sequence?
-            following-client  [blocked]
-            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked]
-            fc-client-name <CLIENT_NAME_PARAM>  [blocked]
-            fc-vpn-id <UINT32_PARAM>  [blocked]
+            following-client  [blocked, paging]
+            fc-vr-index <VIRTUAL_ROUTER_INDEX_PARAM>  [blocked, paging]
+            fc-client-name <CLIENT_NAME_PARAM>  [blocked, paging]
+            fc-vpn-id <UINT32_PARAM>  [blocked, paging]
       sempv2?  [blocked]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       detail?
       primary?
       backup?

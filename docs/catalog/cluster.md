@@ -49,28 +49,28 @@ cluster
               sequence?
                 source <auth_AttributeSource_param>
       sequence?
-        following  [blocked]
-        following-cluster-name <CLUSTER_NAME_WILDCARD_PARAM>  [blocked]
-        following-topology-issue-name <CLUSTER_TOPOLOGY_ISSUE_WILDCARD_PARAM>?  [blocked]
-        following-link-name <CLUSTER_LINK_NAME_WILDCARD_PARAM>?  [blocked]
-        following-vpn-name <msgSvc_NameAdmin_param>?  [blocked]
+        following  [blocked, paging]
+        following-cluster-name <CLUSTER_NAME_WILDCARD_PARAM>  [blocked, paging]
+        following-topology-issue-name <CLUSTER_TOPOLOGY_ISSUE_WILDCARD_PARAM>?  [blocked, paging]
+        following-link-name <CLUSTER_LINK_NAME_WILDCARD_PARAM>?  [blocked, paging]
+        following-vpn-name <msgSvc_NameAdmin_param>?  [blocked, paging]
         sequence?
-          following-rule  [blocked]
-          following-rule-name <auth_CertMatchingRuleName_param>  [blocked]
+          following-rule  [blocked, paging]
+          following-rule-name <auth_CertMatchingRuleName_param>  [blocked, paging]
         sequence?
-          following-attribute-filter  [blocked]
-          following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked]
+          following-attribute-filter  [blocked, paging]
+          following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked, paging]
         sequence?
-          following-condition  [blocked]
-          following-condition-source <auth_AttributeSource_param>  [blocked]
+          following-condition  [blocked, paging]
+          following-condition-source <auth_AttributeSource_param>  [blocked, paging]
         sequence?
-          following-attribute  [blocked]
-          following-attribute-name <auth_ClientUsernameAttributeName_param>  [blocked]
-          following-attribute-value <auth_ClientUsernameAttributeValue_param>  [blocked]
-        following-sync-router-name-name <RouterName_param>?  [blocked]
+          following-attribute  [blocked, paging]
+          following-attribute-name <auth_ClientUsernameAttributeName_param>  [blocked, paging]
+          following-attribute-value <auth_ClientUsernameAttributeValue_param>  [blocked, paging]
+        following-sync-router-name-name <RouterName_param>?  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

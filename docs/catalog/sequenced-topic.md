@@ -19,12 +19,12 @@ sequenced-topic
       sequence?
         vpn-name <msgSvc_Name_param>
       sequence?
-        following  [blocked]
-        topic-index-param <TOPIC_SMF_PARAM>  [blocked]
-        vpn-id-index-param <UINT32_PARAM>  [blocked]
+        following  [blocked, paging]
+        topic-index-param <TOPIC_SMF_PARAM>  [blocked, paging]
+        vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

@@ -41,6 +41,7 @@ func (e entry) where() string {
 type policyEntry struct {
 	entry
 	class   catalog.PolicyClass
+	paging  bool   // a paging entry: blocked, but the engine sets or follows it
 	target  string // as written
 	command string // command glob; "*" for an element in every command
 	element string // element glob; empty for a whole-command target
@@ -281,7 +282,7 @@ func wantFields(e entry, n int, form string) error {
 }
 
 func (o *overrides) parsePolicy(e entry) error {
-	const form = "blocked|gated <command> | *:<element> | <command>:<element> <reason...>"
+	const form = "blocked|gated|paging <command> | *:<element> | <command>:<element> <reason...>"
 	if len(e.fields) < 3 {
 		return fmt.Errorf("want %q, got %d field(s)", form, len(e.fields))
 	}
@@ -291,12 +292,18 @@ func (o *overrides) parsePolicy(e entry) error {
 		p.class = catalog.Blocked
 	case "gated":
 		p.class = catalog.Gated
+	case "paging":
+		p.class, p.paging = catalog.Blocked, true
 	default:
-		return fmt.Errorf("unknown policy %q; want blocked or gated", e.fields[0])
+		return fmt.Errorf("unknown policy %q; want blocked, gated or paging", e.fields[0])
 	}
 	cmd, elem, hasElem := strings.Cut(p.target, ":")
 	if cmd == "" || (hasElem && elem == "") {
 		return fmt.Errorf("malformed target %q; want <command>, *:<element> or <command>:<element>", p.target)
+	}
+	if p.paging && !hasElem {
+		return fmt.Errorf("paging target %q names a whole command; a paging entry names an element, "+
+			"*:<element> or <command>:<element>", p.target)
 	}
 	for _, glob := range []string{cmd, elem} {
 		if _, err := path.Match(glob, ""); err != nil {

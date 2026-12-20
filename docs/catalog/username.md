@@ -18,13 +18,13 @@ username
       detail?
       sempv2?  [blocked]
       sequence?
-        following  [blocked]
-        following-type <USERNAME_TYPE_PARAM>  [blocked]
-        following-username <CLI_USER_NAME_PARAM>  [blocked]
-        following-message-vpn-name <msgSvc_NameAdmin_param>?  [blocked]
+        following  [blocked, paging]
+        following-type <USERNAME_TYPE_PARAM>  [blocked, paging]
+        following-username <CLI_USER_NAME_PARAM>  [blocked, paging]
+        following-message-vpn-name <msgSvc_NameAdmin_param>?  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

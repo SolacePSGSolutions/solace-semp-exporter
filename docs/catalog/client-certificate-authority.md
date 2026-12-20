@@ -24,11 +24,11 @@ client-certificate-authority
           stats
           detail
         sequence?
-          following  [blocked]
-          following-ca-name <certAuth_Name_param>  [blocked]
+          following  [blocked, paging]
+          following-ca-name <certAuth_Name_param>  [blocked, paging]
         sequence?
-          count  [blocked]
-          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+          count  [blocked, paging]
+          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       stats
 ```
 

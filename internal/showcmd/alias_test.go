@@ -74,9 +74,14 @@ func TestAliasExpandErrors(t *testing.T) {
 		name, filter string
 		want         []string
 	}{
-		{"Queuestats", "*|*", []string{"unknown alias m.Queuestats", "valid: QueueDetail, QueueStats"}},
-		{"Nothing", "*|*", []string{"unknown alias m.Nothing; define it in the alias table"}},
-		{"QueueStats", "*", []string{`m.QueueStats="*" has 1 part(s); give <vpn filter>|<item filter>`}},
+		{"Queuestats", "*|*", []string{`unknown alias "Queuestats"`, "valid: QueueDetail, QueueStats"}},
+		{"Nothing", "*|*", []string{`unknown alias "Nothing"; define it in the alias table`}},
+		{"QueueStats", "*", []string{`alias "QueueStats": the filter "*" has 1 part(s); give <vpn filter>|<item filter>`}},
+		{"QueueStats", "a\nb", []string{`the filter "a\nb" has 1 part(s)`}},
+		{"QueueStats", strings.Repeat("x", 100), []string{`the filter "` + strings.Repeat("x", maxQuoted) + `"... (100 bytes)`}},
+		{strings.Repeat("Q", 1<<20), "*|*", []string{"alias name of 1048576 bytes", "at most 128"}},
+		{"Queue\nStats", "*|*", []string{`malformed alias name "Queue\nStats"`}},
+		{"Queue\x1b[0m", "*|*", []string{`malformed alias name "Queue\x1b[0m"`}},
 		{"QueueStats", "|*", []string{"a substituted value is empty"}},
 		{"QueueDetail", "*|a\x00", []string{"control or non-XML character"}},
 	}
@@ -86,6 +91,18 @@ func TestAliasExpandErrors(t *testing.T) {
 			t.Errorf("%s=%q: got a value with the error", tt.name, tt.filter)
 		}
 		wantErr(t, err, ErrInvalid, tt.want...)
+		if err != nil && strings.ContainsAny(err.Error(), "\n\x1b") {
+			t.Errorf("%q: the error carries a raw control character: %q", tt.name, err)
+		}
+	}
+	// The expansion does not share the template's keyword slice.
+	v, err := table.Expand("QueueStats", "*|*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	v.Keywords[0] = "detail"
+	if again, _ := table.Expand("QueueStats", "*|*"); again.Keywords[0] != "stats" {
+		t.Errorf("changing an expansion changed the template: %v", again.Keywords)
 	}
 }
 

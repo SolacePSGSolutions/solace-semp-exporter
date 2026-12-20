@@ -18,10 +18,10 @@ replay-log
       sequence?
         vpn-name <msgSvc_Name_param>
       sequence?
-        follow-replay-log-name <replayLog_Name_param>  [blocked]
-        follow-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+        follow-replay-log-name <replayLog_Name_param>  [blocked, paging]
+        follow-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
         sequence?
-          follow-subscription-name <topic_StringAllowNoExportBlockShared_param>  [blocked]
+          follow-subscription-name <topic_StringAllowNoExportBlockShared_param>  [blocked, paging]
       choice?
         sequence
           messages  [gated]
@@ -41,7 +41,7 @@ replay-log
           sequence?
             topic <topic_StringAllowNoExportBlockShared_param>
       sequence?
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

@@ -18,12 +18,12 @@ semp-session
       sequence?
         id-pattern <SESSION_ID_PARAM>
       sequence?
-        following  [blocked]
-        following-username <SESSION_USERNAME_PARAM>  [blocked]
-        following-id <SESSION_ID_PARAM>  [blocked]
+        following  [blocked, paging]
+        following-username <SESSION_USERNAME_PARAM>  [blocked, paging]
+        following-id <SESSION_ID_PARAM>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

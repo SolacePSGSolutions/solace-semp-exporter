@@ -21,20 +21,13 @@ const (
 type Request struct {
 	command   string
 	platform  catalog.Platform
+	root      *catalog.GrammarNode // the command's grammar, for more-cookie follow-ups
 	elems     []*element
 	canonical string
-	names     map[string]bool // element names of the command's grammar, for more-cookie follow-ups
 }
 
 func newRequest(cmd *catalog.Command, g *catalog.Grammar, p catalog.Platform, elems []*element) *Request {
-	r := &Request{command: cmd.Name, platform: p, elems: elems, canonical: canonical(cmd.Name, elems),
-		names: map[string]bool{}}
-	walkGrammar(g.Root, func(n *catalog.GrammarNode) {
-		if n != g.Root && n.Name != "" {
-			r.names[n.Name] = true
-		}
-	})
-	return r
+	return &Request{command: cmd.Name, platform: p, root: g.Root, elems: elems, canonical: canonical(cmd.Name, elems)}
 }
 
 // Command returns the show command.

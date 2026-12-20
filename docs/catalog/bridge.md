@@ -47,26 +47,26 @@ bridge
         ssl
         client-certificate
       sequence?
-        following-bridge  [blocked]
-        following-bridge-name <BRIDGE_NAME_FOLLOWING_PARAM>  [blocked]
-        local-service-id <UINT32_PARAM>  [blocked]
+        following-bridge  [blocked, paging]
+        following-bridge-name <BRIDGE_NAME_FOLLOWING_PARAM>  [blocked, paging]
+        local-service-id <UINT32_PARAM>  [blocked, paging]
         choice
-          following-primary  [blocked]
-          following-backup  [blocked]
-          following-auto  [blocked]
+          following-primary  [blocked, paging]
+          following-backup  [blocked, paging]
+          following-auto  [blocked, paging]
         choice?
           sequence
-            following-local-subscription  [blocked]
-            client-subscription-id <UINT64_PARAM>  [blocked]
+            following-local-subscription  [blocked, paging]
+            client-subscription-id <UINT64_PARAM>  [blocked, paging]
           sequence
-            following-remote-subscription  [blocked]
-            subscription-topic <TOPIC_SMF_PARAM>  [blocked]
+            following-remote-subscription  [blocked, paging]
+            subscription-topic <TOPIC_SMF_PARAM>  [blocked, paging]
       sequence?
         filter
         local
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

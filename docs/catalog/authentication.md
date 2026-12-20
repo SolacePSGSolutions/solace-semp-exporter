@@ -20,10 +20,10 @@ authentication
         sequence
           current-user
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked]
+            following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked, paging]
         sequence
           access-level
           choice?
@@ -37,12 +37,12 @@ authentication
             detail
             sequence?
               choice
-                following-default  [blocked]
-                following-ldap-group-name <LDAP_ATTRIBUTE_VALUE_PARAM>  [blocked]
-              following-message-vpn <msgSvc_NameAdmin_param>?  [blocked]
+                following-default  [blocked, paging]
+                following-ldap-group-name <LDAP_ATTRIBUTE_VALUE_PARAM>  [blocked, paging]
+              following-message-vpn <msgSvc_NameAdmin_param>?  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         required-access-level
 ```
 

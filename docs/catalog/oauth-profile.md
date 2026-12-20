@@ -47,21 +47,21 @@ oauth-profile
         client-certificate
         stats
       sequence?
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         sequence?
           choice
             sequence
-              following-profile-name <oauth_ProfileName_param>  [blocked]
+              following-profile-name <oauth_ProfileName_param>  [blocked, paging]
             sequence
-              following-group-name <oauth_ProfileGroupName_param>  [blocked]
+              following-group-name <oauth_ProfileGroupName_param>  [blocked, paging]
             sequence
-              following-vpn-name <msgSvc_NameConfigAllowInternal_param>  [blocked]
+              following-vpn-name <msgSvc_NameConfigAllowInternal_param>  [blocked, paging]
             sequence
-              following-allowed-host-name <oauth_ProfileAllowedHostName_param>  [blocked]
+              following-allowed-host-name <oauth_ProfileAllowedHostName_param>  [blocked, paging]
             sequence
-              following-authorization-parameter-name <oauth_ProfileAuthzParamName_param>  [blocked]
+              following-authorization-parameter-name <oauth_ProfileAuthzParamName_param>  [blocked, paging]
             sequence
-              following-required-claim-name <oauth_ClaimName_param>  [blocked]
+              following-required-claim-name <oauth_ClaimName_param>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

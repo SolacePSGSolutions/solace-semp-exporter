@@ -117,7 +117,8 @@ const sample = `{"format":1,
 {"d":0,"kind":"keyword","name":"queue"},
 {"d":1,"kind":"sequence"},
 {"d":2,"kind":"param","name":"name","type":"t","default":"a"},
-{"d":2,"kind":"keyword","name":"messages","min":0,"max":-1,"policy":{"class":"gated","reason":"lists","target":"*:messages"}}
+{"d":2,"kind":"keyword","name":"messages","min":0,"max":-1,"policy":{"class":"gated","reason":"lists","target":"*:messages"}},
+{"d":2,"kind":"keyword","name":"count","min":0,"policy":{"class":"blocked","reason":"paging","target":"*:count","paging":true}}
 ]}
 ],"replies":[
 {"platform":"software","nodes":[
@@ -174,6 +175,10 @@ func TestLookups(t *testing.T) {
 	messages := q.Grammar(Software).Root.Children[0].Children[1]
 	if messages.Min != 0 || messages.Max != Unbounded || messages.Policy.Class != Gated || messages.Policy.Target != "*:messages" {
 		t.Errorf("messages = %+v", messages)
+	}
+	if count := q.Grammar(Software).Root.Children[0].Children[2]; !count.Policy.Paging || count.Policy.Class != Blocked ||
+		messages.Policy.Paging {
+		t.Errorf("count = %+v, messages = %+v", count.Policy, messages.Policy)
 	}
 	if g := q.Grammar(Software); g.ItemSlot != "name" || g.VPNSlot != "" || g.Root.Children[0].Children[0].Default != "a" {
 		t.Errorf("slots %q/%q, default %q", g.VPNSlot, g.ItemSlot, g.Root.Children[0].Children[0].Default)
@@ -240,6 +245,8 @@ func TestParseErrors(t *testing.T) {
 			`element g has unknown kind "group"`},
 		{"unknown element policy", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","policy":{"class":"x"}}]}`, okReply),
 			`element k: unknown policy class "x"`},
+		{"paging on a gated element", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","policy":{"class":"gated","target":"*:k","paging":true}}]}`, okReply),
+			`element k: policy class "gated" marked paging (target "*:k"); only blocked can be`},
 		{"default on a keyword", cmd("both", `{"platform":"both","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"k","default":"*"}]}`, okReply),
 			`element k has a default but is a keyword, not a param`},
 		{"slot without a parameter", cmd("both", `{"platform":"both","vpnSlot":"vpn-name","nodes":[{"d":0,"kind":"keyword","name":"c"},{"d":1,"kind":"keyword","name":"vpn-name"}]}`, okReply),

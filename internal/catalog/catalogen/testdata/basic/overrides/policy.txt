@@ -1,8 +1,8 @@
 # Policy fixture for the catalogen tests.
 blocked debug                    "debug commands are never run"
 blocked *:clear-high-water-marks "mutating flag"
-blocked *:count                  "paging token"
-blocked *:num-elements           "paging token"
+paging  *:count                  "paging token"
+paging  *:num-elements           "paging token"
 gated   *:subscriptions          lists subscriptions   # an unquoted reason is joined
 gated   queue:messages           "lists messages"
 gated   q*:messages              "never applies: the first gated entry wins"

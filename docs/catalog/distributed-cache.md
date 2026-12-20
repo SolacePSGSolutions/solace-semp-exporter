@@ -23,11 +23,11 @@ distributed-cache
         summary
       config-api-only?
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       sequence?
-        following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked]
-        following-distributed-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked]
+        following-service-name <msgSvc_NameConfigAllowInternal_param>  [blocked, paging]
+        following-distributed-cache-name <SOL_CACHE_DISTRIB_NAME_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

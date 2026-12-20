@@ -17,11 +17,11 @@ proxy
       proxy-name <proxy_ProxyNameAllowWildcards_param>
       detail?
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       sequence?
-        following  [blocked]
-        following-proxy-name <proxy_ProxyName_param>  [blocked]
+        following  [blocked, paging]
+        following-proxy-name <proxy_ProxyName_param>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

@@ -66,16 +66,16 @@ queue
           failed
           all
       sequence?
-        following  [blocked]
-        queue-name-index-param <qendpt_NameQueue_param>  [blocked]
-        vpn-id-index-param <UINT32_PARAM>  [blocked]
-        flow-id-index-param <WILDCARD_FLOW_ID_PARAM>?  [blocked]
-        subscription-index-param <UINT64_PARAM>?  [blocked]
+        following  [blocked, paging]
+        queue-name-index-param <qendpt_NameQueue_param>  [blocked, paging]
+        vpn-id-index-param <UINT32_PARAM>  [blocked, paging]
+        flow-id-index-param <WILDCARD_FLOW_ID_PARAM>?  [blocked, paging]
+        subscription-index-param <UINT64_PARAM>?  [blocked, paging]
         sequence?
-          partition-index-param <qendpt_NameQueue_param>  [blocked]
+          partition-index-param <qendpt_NameQueue_param>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

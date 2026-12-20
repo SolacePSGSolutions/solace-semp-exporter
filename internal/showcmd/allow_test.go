@@ -64,7 +64,7 @@ func TestNewAllowListErrors(t *testing.T) {
 		{"stats", []string{"stats is open; it needs no allow entry"}},
 		{"queue:stats", []string{"stats is open"}},
 		{"client:held", []string{"held names no command or element in the catalog"}},
-		{"nosuch", []string{"nosuch names no command or element in the catalog", "valid: held, log, messages, subscriptions"}},
+		{"nosuch", []string{"nosuch names no command or element in the catalog", "valid: held, locked, log, messages, subscriptions"}},
 	}
 	for _, tt := range tests {
 		a, err := NewAllowList(cat, []string{tt.entry})

@@ -18,11 +18,11 @@ service
       sequence
         hostname-name <FQDN_PARAM_WITH_WILDCARD>
         sequence?
-          following  [blocked]
-          following-virtual-hostname <FqdnOrIpv4_param>  [blocked]
+          following  [blocked, paging]
+          following-virtual-hostname <FqdnOrIpv4_param>  [blocked, paging]
         sequence?
-          count  [blocked]
-          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+          count  [blocked, paging]
+          num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       semp
 ```
 

@@ -23,10 +23,10 @@ replicated-topic
           sync
           async
       sequence?
-        ft-topic-name <TOPIC_SMF_PARAM>  [blocked]
-        ft-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+        ft-topic-name <TOPIC_SMF_PARAM>  [blocked, paging]
+        ft-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
       sequence?
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

@@ -20,21 +20,21 @@ client-profile
       detail?
       config-api-only?
       sequence?
-        following  [blocked]
-        fp-name <FOLLOWING_CLIENT_PROFILE_NAME_PARAM>  [blocked]
-        fp-svc-id <SERVICE_ID_PARAM>  [blocked]
+        following  [blocked, paging]
+        fp-name <FOLLOWING_CLIENT_PROFILE_NAME_PARAM>  [blocked, paging]
+        fp-svc-id <SERVICE_ID_PARAM>  [blocked, paging]
         choice?
-          fp-client-username <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked]
+          fp-client-username <FOLLOWING_CLIENT_USERNAME_PARAM>  [blocked, paging]
           sequence
-            fp-unidirectional-bridge <FOLLOWING_CLIENT_PROFILE_BRIDGE_USER_TYPE_PARAM>  [blocked]
+            fp-unidirectional-bridge <FOLLOWING_CLIENT_PROFILE_BRIDGE_USER_TYPE_PARAM>  [blocked, paging]
             choice?
-              primary  [blocked]
-              backup  [blocked]
-          fp-replication-bridge  [blocked]
-          fp-authorization-group <FOLLOWING_AUTHORIZATION_GROUP_VALUE_PARAM>  [blocked]
+              primary  [blocked, paging]
+              backup  [blocked, paging]
+          fp-replication-bridge  [blocked, paging]
+          fp-authorization-group <FOLLOWING_AUTHORIZATION_GROUP_VALUE_PARAM>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

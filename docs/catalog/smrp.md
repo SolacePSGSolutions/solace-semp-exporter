@@ -40,21 +40,21 @@ smrp
               persistent
               non-persistent
             sequence?
-              following-route  [blocked]
-              following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+              following-route  [blocked, paging]
+              following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
               choice
-                following-destination-client  [blocked]
-                following-destination-queue  [blocked]
-                following-destination-topic-endpoint  [blocked]
-                following-destination-remote-router  [blocked]
-              following-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked]
+                following-destination-client  [blocked, paging]
+                following-destination-queue  [blocked, paging]
+                following-destination-topic-endpoint  [blocked, paging]
+                following-destination-remote-router  [blocked, paging]
+              following-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked, paging]
               choice
-                following-persistent  [blocked]
-                following-non-persistent  [blocked]
-              following-block-id <UINT32_PARAM>?  [blocked]
+                following-persistent  [blocked, paging]
+                following-non-persistent  [blocked, paging]
+              following-block-id <UINT32_PARAM>?  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       stats
         sequence
           sequence?
@@ -73,22 +73,22 @@ smrp
               non-persistent  [gated]
             detail?  [gated]
             sequence?
-              following-block  [blocked]
-              following-router-name <RouterName_param>  [blocked]
-              following-block-id <UINT32_PARAM>  [blocked]
+              following-block  [blocked, paging]
+              following-router-name <RouterName_param>  [blocked, paging]
+              following-block-id <UINT32_PARAM>  [blocked, paging]
               sequence?
-                starting-topic-index <UINT16_PARAM>  [blocked]
+                starting-topic-index <UINT16_PARAM>  [blocked, paging]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       subscriptions  [gated]
         sequence
           sequence
             sequence?
               vpn-name <msgSvc_Name_param>  [gated]
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
               destination-name <WILDCARD_DESTINATION_NAME_PARAM>  [gated]
             client?  [gated]
@@ -110,29 +110,29 @@ smrp
                   persistent  [gated]
                   non-persistent  [gated]
                 sequence?
-                  following-subscription  [blocked]
-                  following-subscription-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                  following-subscription  [blocked, paging]
+                  following-subscription-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
                   choice
-                    following-subscription-client  [blocked]
-                    following-subscription-queue  [blocked]
-                    following-subscription-topic-endpoint  [blocked]
-                    following-subscription-remote-router  [blocked]
-                  following-subscription-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked]
+                    following-subscription-client  [blocked, paging]
+                    following-subscription-queue  [blocked, paging]
+                    following-subscription-topic-endpoint  [blocked, paging]
+                    following-subscription-remote-router  [blocked, paging]
+                  following-subscription-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked, paging]
                   choice?
-                    following-subscription-persistent  [blocked]
-                    following-subscription-non-persistent  [blocked]
-                  following-subscription-sequence-id <UINT64_PARAM>  [blocked]
+                    following-subscription-persistent  [blocked, paging]
+                    following-subscription-non-persistent  [blocked, paging]
+                  following-subscription-sequence-id <UINT64_PARAM>  [blocked, paging]
               sequence
                 summary  [gated]
                 sequence?
-                  following-destination  [blocked]
-                  following-destination-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                  following-destination  [blocked, paging]
+                  following-destination-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
                   choice
-                    following-destination-client  [blocked]
-                    following-destination-queue  [blocked]
-                    following-destination-topic-endpoint  [blocked]
-                    following-destination-remote-router  [blocked]
-                  following-destination-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked]
+                    following-destination-client  [blocked, paging]
+                    following-destination-queue  [blocked, paging]
+                    following-destination-topic-endpoint  [blocked, paging]
+                    following-destination-remote-router  [blocked, paging]
+                  following-destination-destination-name <WILDCARD_DESTINATION_NAME_ALLOW_ZERO_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

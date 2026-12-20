@@ -56,10 +56,15 @@ const (
 // Policy is the policy class of a command or grammar element, with the reason and the policy.txt target that set it.
 // A keyword or parameter inside a sequence that requires a Blocked or Gated keyword carries at least that keyword's
 // policy: it can only be sent together with it.
+//
+// Paging (Blocked only) marks a paging token or cursor element, a policy.txt paging entry: a show value can never set
+// it, the engine sets count and num-elements itself, and a more-cookie follow-up may carry the broker's cursor
+// elements. Every other Blocked element is never sent at all.
 type Policy struct {
 	Class  PolicyClass
 	Reason string
 	Target string
+	Paging bool
 }
 
 // NodeKind is the kind of a request grammar node.
@@ -210,10 +215,11 @@ func (n *ReplyNode) Child(name string) *ReplyNode {
 // Grammar is a command's request grammar on Platform (Both when it is the same on both platforms).
 //
 // VPNSlot and ItemSlot name the parameters that take the two positional values of a show value (VPN filter, then
-// item), computed once by the generator: the VPN slot is the command-level parameter vpn-name, the item slot the
-// first mandatory command-level parameter other than vpn-name. A command-level parameter is one the command takes
-// without any keyword: it is reached from the root through sequences and choices only, and no enclosing sequence
-// requires a keyword. An empty slot means the command has no such parameter.
+// item), computed once by the generator: the VPN slot is the command-level parameter vpn-name, or vpn-name-pattern
+// when the command has no vpn-name (bridge); the item slot is the first mandatory command-level parameter that is not
+// a VPN slot candidate. A command-level parameter is one the command takes without any keyword: it is reached from
+// the root through sequences and choices only, and no enclosing sequence requires a keyword. An empty slot means the
+// command has no such parameter.
 type Grammar struct {
 	Platform Platform
 	Root     *GrammarNode

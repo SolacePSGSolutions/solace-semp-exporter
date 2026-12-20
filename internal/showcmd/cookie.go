@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"strings"
+
+	"solace_semp_exporter/internal/catalog"
 )
 
 // Limits of a more-cookie follow-up.
@@ -53,18 +55,19 @@ func (r *Request) NewPager(maxPages int) (*Pager, error) {
 }
 
 // Next returns the RPC that fetches the page after the one whose reply carried moreCookie (the <rpc> inside
-// more-cookie). It returns nil, nil when the cookie is empty, that reply being the last page, and a *PageLimitError
-// when the next page would exceed the cap.
+// more-cookie). It returns nil, nil when the cookie is empty, that reply being the last page. A cookie is checked
+// before the cap: a refused cookie is reported as such, and a valid one that would exceed the cap gives a
+// *PageLimitError.
 func (p *Pager) Next(moreCookie string) ([]byte, error) {
 	if strings.TrimSpace(moreCookie) == "" {
 		return nil, nil
 	}
-	if p.pages >= p.maxPages {
-		return nil, &PageLimitError{Command: p.req.command, MaxPages: p.maxPages}
-	}
 	rpc, err := p.req.FollowUp(moreCookie)
 	if err != nil {
 		return nil, err
+	}
+	if p.pages >= p.maxPages {
+		return nil, &PageLimitError{Command: p.req.command, MaxPages: p.maxPages}
 	}
 	p.pages++
 	return rpc, nil
@@ -79,17 +82,133 @@ type cookieNode struct {
 }
 
 // FollowUp turns the <rpc> a broker returned in more-cookie into the next request. The cookie must be
-// rpc/show/<the request's command>, with element names from the command's grammar, no attribute other than
-// semp-version on rpc, no mixed content, comments or processing instructions; it is re-serialized through the token
-// writer, so nothing of it is copied verbatim. Anything else is refused.
+// rpc/show/<the request's command>, with no attribute other than semp-version on rpc, no mixed content, comments or
+// processing instructions. Below the command it may differ from the request only by paging elements (policy.txt
+// paging: count, num-elements and the cursors): every other element, with its value, must be the request's own, in
+// the request's order, and every paging element must be one of the grammar at its position with a value of its type.
+// A blocked or gated element, a changed keyword or value, or a missing one is refused. The cookie is re-serialized
+// through the token writer, so nothing of it is copied verbatim.
 func (r *Request) FollowUp(moreCookie string) ([]byte, error) {
 	root, err := r.parseCookie(moreCookie)
+	if err == nil {
+		command := root.children[0].children[0]
+		err = r.checkCookie(r.root, r.elems, command.children)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("show %s: refused more-cookie: %w", r.command, err)
 	}
 	w := &tokenWriter{}
 	writeCookie(w, root)
 	return w.result()
+}
+
+// checkCookie compares the children of a cookie element with the request elements want of the same scope (the
+// command, or a keyword of the request). want is nil inside a paging keyword: then every child must be a paging
+// element.
+func (r *Request) checkCookie(scope *catalog.GrammarNode, want []*element, got []*cookieNode) error {
+	var expect []*element
+	for _, e := range want {
+		if !e.paging {
+			expect = append(expect, e)
+		}
+	}
+	allowed := scopeElements(scope)
+	j := 0
+	for _, c := range got {
+		if j < len(expect) && c.name == expect[j].node.Name {
+			if err := r.sameElement(expect[j], c); err != nil {
+				return err
+			}
+			j++
+			continue
+		}
+		if err := r.pagingElement(allowed[c.name], c); err != nil {
+			return err
+		}
+	}
+	if j < len(expect) {
+		return fmt.Errorf("the cookie leaves out <%s> of the request", expect[j].node.Name)
+	}
+	return nil
+}
+
+// sameElement checks that a cookie element repeats request element e: the same value, or the same keyword content.
+func (r *Request) sameElement(e *element, c *cookieNode) error {
+	if e.node.Kind == catalog.Param {
+		if len(c.children) > 0 || c.text.String() != e.value {
+			return fmt.Errorf("<%s> is %s in the cookie and %s in the request", c.name, quoteText(c.text.String()),
+				quoteText(e.value))
+		}
+		return nil
+	}
+	if err := keywordText(c); err != nil {
+		return err
+	}
+	return r.checkCookie(e.node, e.children, c.children)
+}
+
+// pagingElement accepts a cookie element that is not the request's only when every grammar node of that name at its
+// position is a paging element (policy.txt paging), with a value of the node's type.
+func (r *Request) pagingElement(nodes []*catalog.GrammarNode, c *cookieNode) error {
+	if len(nodes) == 0 {
+		return fmt.Errorf("element <%s> is not part of show %s here", c.name, r.command)
+	}
+	for _, n := range nodes {
+		p := n.Policy
+		switch {
+		case p.Class == catalog.Blocked && p.Paging:
+		case p.Class == catalog.Blocked:
+			return fmt.Errorf("element <%s> is blocked: %s", c.name, p.Reason)
+		case p.Class == catalog.Gated:
+			return fmt.Errorf("element <%s> is gated (%s) and not part of the request", c.name, p.Reason)
+		default:
+			return fmt.Errorf("element <%s> is not part of the request", c.name)
+		}
+	}
+	n := nodes[0]
+	if n.Kind == catalog.Keyword {
+		if err := keywordText(c); err != nil {
+			return err
+		}
+		return r.checkCookie(n, nil, c.children)
+	}
+	if len(c.children) > 0 {
+		return fmt.Errorf("paging element <%s> holds elements; it takes a value", c.name)
+	}
+	var cause error
+	for _, n := range nodes {
+		if cause = checkValue(n.Type, c.text.String()); cause == nil {
+			return nil
+		}
+	}
+	return fmt.Errorf("paging element <%s> = %s: %w", c.name, quoteText(c.text.String()), cause)
+}
+
+// keywordText requires a keyword element to hold no text; whitespace around its children is dropped.
+func keywordText(c *cookieNode) error {
+	if strings.TrimSpace(c.text.String()) != "" {
+		return fmt.Errorf("keyword <%s> holds text %s", c.name, quoteText(c.text.String()))
+	}
+	c.text.Reset()
+	return nil
+}
+
+// scopeElements maps the names of the elements a keyword's content can hold directly (through sequences and choices,
+// not inside other elements) to their grammar nodes.
+func scopeElements(scope *catalog.GrammarNode) map[string][]*catalog.GrammarNode {
+	out := map[string][]*catalog.GrammarNode{}
+	var walk func(n *catalog.GrammarNode)
+	walk = func(n *catalog.GrammarNode) {
+		for _, c := range n.Children {
+			if c.Name != "" {
+				out[c.Name] = append(out[c.Name], c)
+				continue
+			}
+			walk(c)
+		}
+	}
+	walk(scope)
+	return out
 }
 
 func writeCookie(w *tokenWriter, n *cookieNode) {
@@ -182,8 +301,6 @@ func (r *Request) cookieElement(t xml.StartElement, depth, elements int) (*cooki
 		return nil, fmt.Errorf("<%s> below rpc, want <%s>", name, showElement)
 	case depth == commandDepth && name != r.command:
 		return nil, fmt.Errorf("command <%s>, want <%s>", name, r.command)
-	case depth > commandDepth && !r.names[name]:
-		return nil, fmt.Errorf("element <%s> is not part of show %s", name, r.command)
 	}
 	n := &cookieNode{name: name}
 	for _, a := range t.Attr {

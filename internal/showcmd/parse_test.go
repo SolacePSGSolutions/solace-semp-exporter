@@ -82,6 +82,7 @@ func TestParseErrors(t *testing.T) {
 		{"q(a|b|c)", ErrInvalid, "3 positional values"},
 		{"q(name=x|a)", ErrInvalid, `positional value "a" after a named one`},
 		{"q(name=)", ErrInvalid, "part 1, name=, has an empty value"},
+		{"q(na me=)", ErrInvalid, `part 1, "na me"=, has an empty value`},
 		{"q(=x)", ErrInvalid, "empty parameter name"},
 		{"q(na me=x)", ErrInvalid, `malformed parameter name "na me"`},
 		{"q(a\\|b=x)", ErrInvalid, `malformed parameter name "a|b"`},
@@ -97,6 +98,24 @@ func TestParseErrors(t *testing.T) {
 			t.Errorf("Parse(%q) returned a value with the error", tt.in)
 		}
 		wantErr(t, err, tt.kind, tt.want)
+	}
+}
+
+func TestQuoteText(t *testing.T) {
+	tests := []struct{ in, want string }{
+		{"a\nb", `"a\nb"`},
+		{strings.Repeat("a", maxQuoted), `"` + strings.Repeat("a", maxQuoted) + `"`},
+		{strings.Repeat("a", maxQuoted+1), `"` + strings.Repeat("a", maxQuoted) + `"... (65 bytes)`},
+		// a cut inside a two-byte character moves back to its start
+		{strings.Repeat("a", maxQuoted-1) + "\u00e9x", `"` + strings.Repeat("a", maxQuoted-1) + `"... (66 bytes)`},
+	}
+	for _, tt := range tests {
+		if got := quoteText(tt.in); got != tt.want {
+			t.Errorf("quoteText(%q) = %s, want %s", tt.in, got, tt.want)
+		}
+	}
+	if quoteName("vpn-name") != "vpn-name" || quoteName("a b") != `"a b"` {
+		t.Error("quoteName")
 	}
 }
 

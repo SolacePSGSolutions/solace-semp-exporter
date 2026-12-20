@@ -23,18 +23,18 @@ message-spool
         sequence
           rates
           sequence?
-            rates-count <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            rates-count <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            rates-following-type <qendpt_TypeNumeric_param>  [blocked]
-            rates-following-name <qendpt_Name_param>  [blocked]
-            rates-rates <qendpt_CumulativeRates_param>  [blocked]
+            rates-following-type <qendpt_TypeNumeric_param>  [blocked, paging]
+            rates-following-name <qendpt_Name_param>  [blocked, paging]
+            rates-rates <qendpt_CumulativeRates_param>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
       sequence?
-        following-vpn-name <msgSvc_NameAllowZero_param>  [blocked]
+        following-vpn-name <msgSvc_NameAllowZero_param>  [blocked, paging]
         sequence?
-          following-vpn-rates <qendpt_CumulativeRates_param>  [blocked]
+          following-vpn-rates <qendpt_CumulativeRates_param>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

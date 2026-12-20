@@ -3,6 +3,7 @@ package showcmd
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -157,19 +158,23 @@ func (e *Engine) probeAlias(a *alias) error {
 	return nil
 }
 
-// Expand turns m.<name>=<filter> into a show value. filter is today's <vpn>|<item>: fewer than two |-separated parts
-// is an error, a third part (today's SEMP v2 metric filter) is ignored, and a placeholder the alias does not use is
-// ignored. Substituted values are checked like any show value text, and the result goes through Engine.Resolve.
+// Expand turns m.<name>=<filter> into a show value. name must be a plain name of at most maxNameBytes, checked
+// before the lookup. filter is today's <vpn>|<item>: fewer than two |-separated parts is an error, a third part
+// (today's SEMP v2 metric filter) is ignored, and a placeholder the alias does not use is ignored. Substituted values
+// are checked like any show value text, and the result goes through Engine.Resolve.
 func (t *AliasTable) Expand(name, filter string) (*Value, error) {
+	if err := checkName("alias", name, ""); err != nil {
+		return nil, err
+	}
 	a, ok := t.aliases[name]
 	if !ok {
-		return nil, invalidf("", name, "", "unknown alias m.%s; define it in the alias table of the config file", name).
+		return nil, invalidf("", name, "", "unknown alias %q; define it in the alias table of the config file", name).
 			withValid(similar(name, t.names), "the alias table")
 	}
-	parts := strings.Split(filter, string(partSep))
+	parts := strings.SplitN(filter, string(partSep), legacyFields+1)
 	if len(parts) < legacyFields {
-		return nil, invalidf("", name, filter, "m.%s=%q has %d part(s); give <vpn filter>|<item filter>", name, filter,
-			len(parts))
+		return nil, invalidf("", name, "", "alias %q: the filter %s has %d part(s); give <vpn filter>|<item filter>",
+			name, quoteText(filter), len(parts))
 	}
 	v, err := a.expand(parts[0], parts[1])
 	if err != nil {
@@ -180,7 +185,7 @@ func (t *AliasTable) Expand(name, filter string) (*Value, error) {
 
 // expand substitutes the placeholders in one pass, so a substituted value is never scanned for placeholders again.
 func (a *alias) expand(vpn, item string) (*Value, error) {
-	v := &Value{Command: a.value.Command, Keywords: a.value.Keywords}
+	v := &Value{Command: a.value.Command, Keywords: slices.Clone(a.value.Keywords)}
 	fill := func(segs []segment) (string, error) {
 		var b strings.Builder
 		for _, s := range segs {

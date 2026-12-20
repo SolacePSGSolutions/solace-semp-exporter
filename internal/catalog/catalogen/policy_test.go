@@ -24,13 +24,17 @@ func TestPropagatePolicy(t *testing.T) {
 	below := kw("below", 1, open)
 	strong := kw("strong", 1, blocked)
 	free := kw("free", 1, open)
+	cursor := catalog.Policy{Class: catalog.Blocked, Reason: "cursor", Target: "*:fc-*", Paging: true}
+	cursorKids := kw("fc-name", 1, open)
+	mutating := kw("clear", 0, blocked)
 	root := kw("c", 1, open,
 		seq(1, kw("following", 1, blocked), param),            // a required blocked keyword blocks its sequence
 		seq(1, optional, kw("unaffected", 1, open)),           // an optional one does not
 		seq(1, seq(1, kw("following2", 1, blocked)), nested),  // nor does a required nested sequence hide it
 		seq(1, kw("items", 1, gated, below, strong), sibling), // gated: descendants and siblings at least gated
 		&catalog.GrammarNode{Kind: catalog.Choice, Min: 1, Max: 1, // a choice passes nothing on
-			Children: []*catalog.GrammarNode{kw("blocked-alt", 1, blocked), free}})
+			Children: []*catalog.GrammarNode{kw("blocked-alt", 1, blocked), free}},
+		seq(0, kw("following-c", 1, cursor), cursorKids, mutating)) // paging passes on, plain blocked beats it
 	propagatePolicy(root, open)
 
 	tests := []struct {
@@ -46,6 +50,8 @@ func TestPropagatePolicy(t *testing.T) {
 		{strong, blocked},
 		{sibling, gated},
 		{free, open},
+		{cursorKids, cursor},
+		{mutating, blocked},
 	}
 	for _, tt := range tests {
 		if tt.n.Policy != tt.want {

@@ -119,7 +119,8 @@ func TestOverrideLineErrors(t *testing.T) {
 		file, line, want string
 	}{
 		{policyFile, "blocked debug", `want "blocked|gated`},
-		{policyFile, "allowed debug x", `unknown policy "allowed"; want blocked or gated`},
+		{policyFile, "allowed debug x", `unknown policy "allowed"; want blocked, gated or paging`},
+		{policyFile, "paging debug x", `paging target "debug" names a whole command`},
 		{policyFile, "gated :x why", `malformed target ":x"`},
 		{policyFile, "gated x: why", `malformed target "x:"`},
 		{policyFile, "gated *:[a why", `malformed glob in target "*:[a"`},

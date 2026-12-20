@@ -508,6 +508,7 @@ func TestBuildReportsUnusedOnlyWithoutOtherErrors(t *testing.T) {
 func TestStronger(t *testing.T) {
 	gated := policyEntry{class: catalog.Gated, target: "g", reason: "gated"}
 	blocked := policyEntry{class: catalog.Blocked, target: "b", reason: "blocked"}
+	paging := policyEntry{class: catalog.Blocked, paging: true, target: "p", reason: "cursor"}
 	open := catalog.Policy{Class: catalog.Open}
 	tests := []struct {
 		name string
@@ -521,9 +522,13 @@ func TestStronger(t *testing.T) {
 		{"gated then gated keeps the first", catalog.Policy{Class: catalog.Gated, Target: "g0"}, gated, "g0"},
 		{"blocked then gated", catalog.Policy{Class: catalog.Blocked, Target: "b0"}, gated, "b0"},
 		{"blocked then blocked keeps the first", catalog.Policy{Class: catalog.Blocked, Target: "b0"}, blocked, "b0"},
+		{"gated then paging", catalog.Policy{Class: catalog.Gated, Target: "g0"}, paging, "p"},
+		{"paging then blocked: blocked wins", catalog.Policy{Class: catalog.Blocked, Paging: true, Target: "p0"}, blocked, "b"},
+		{"blocked then paging", catalog.Policy{Class: catalog.Blocked, Target: "b0"}, paging, "b0"},
+		{"paging then paging keeps the first", catalog.Policy{Class: catalog.Blocked, Paging: true, Target: "p0"}, paging, "p0"},
 	}
 	for _, tt := range tests {
-		if got := stronger(tt.cur, tt.p); got.Target != tt.want {
+		if got := stronger(tt.cur, tt.p); got.Target != tt.want || got.Paging != (got.Target[0] == 'p') {
 			t.Errorf("%s: got %+v, want target %s", tt.name, got, tt.want)
 		}
 	}

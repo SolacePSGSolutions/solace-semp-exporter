@@ -28,33 +28,33 @@ message-vpn
                   service
                   stats?
               sequence?
-                following  [blocked]
-                following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                following  [blocked, paging]
+                following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
             sequence
               subscriptions  [gated]
               primary?  [gated]
               backup?  [gated]
               static?  [gated]
               sequence?
-                following-topic  [blocked]
-                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked]
-                topic-ptr <UINT64_PARAM>  [blocked]
-                block-ptr <UINT64_PARAM>  [blocked]
-                topic-index <UINT32_PARAM>  [blocked]
+                following-topic  [blocked, paging]
+                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked, paging]
+                topic-ptr <UINT64_PARAM>  [blocked, paging]
+                block-ptr <UINT64_PARAM>  [blocked, paging]
+                topic-index <UINT32_PARAM>  [blocked, paging]
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         sequence
           proxy
           proxy-name <proxy_ProxyNameAllowWildcards_param>
           detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-proxy-name <proxy_ProxyName_param>  [blocked]
-            following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+            following  [blocked, paging]
+            following-proxy-name <proxy_ProxyName_param>  [blocked, paging]
+            following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
         sequence
           replication
           choice?
@@ -82,16 +82,16 @@ message-vpn
                     header-name <rest_HeaderNameShow_param>
                     no-wildcard?  [blocked]
               sequence?
-                count  [blocked]
-                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+                count  [blocked, paging]
+                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
               detail?
               sequence?
-                following  [blocked]
-                following-rdp-name <rest_DeliveryPointNameAllowZero_param>  [blocked]
-                following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                following  [blocked, paging]
+                following-rdp-name <rest_DeliveryPointNameAllowZero_param>  [blocked, paging]
+                following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
                 sequence?
-                  following-q-name <qendpt_Name_param>  [blocked]
-                  following-header-name <rest_HeaderNameShow_param>?  [blocked]
+                  following-q-name <qendpt_Name_param>  [blocked, paging]
+                  following-header-name <rest_HeaderNameShow_param>?  [blocked, paging]
             sequence
               rest-consumer
               rest-consumer-name <rest_ConsumerName_param>  [default *]
@@ -117,16 +117,16 @@ message-vpn
                 ssl
                 detail
               sequence?
-                count  [blocked]
-                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+                count  [blocked, paging]
+                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
               sequence?
-                following  [blocked]
-                following-consumer <rest_ConsumerNameAllowZero_param>  [blocked]
-                following-rdp <rest_DeliveryPointNameAllowZero_param>  [blocked]
-                following-vpn <msgSvc_NameAllowZero_param>  [blocked]
+                following  [blocked, paging]
+                following-consumer <rest_ConsumerNameAllowZero_param>  [blocked, paging]
+                following-rdp <rest_DeliveryPointNameAllowZero_param>  [blocked, paging]
+                following-vpn <msgSvc_NameAllowZero_param>  [blocked, paging]
                 sequence?
-                  following-oauth-jwt-claim  [blocked]
-                  following-oauth-jwt-claim-name <oauth_JwtClaimNameNoMinLength_param>  [blocked]
+                  following-oauth-jwt-claim  [blocked, paging]
+                  following-oauth-jwt-claim-name <oauth_JwtClaimNameNoMinLength_param>  [blocked, paging]
         sequence
           authorization
           sequence?
@@ -135,12 +135,12 @@ message-vpn
             no-wildcard?  [blocked]
             detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-authorization-vpn-name <msgSvc_NameAllowZero_param>  [blocked]
-            following-authorization-group-name <AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM>  [blocked]
+            following  [blocked, paging]
+            following-authorization-vpn-name <msgSvc_NameAllowZero_param>  [blocked, paging]
+            following-authorization-group-name <AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM>  [blocked, paging]
         sequence
           kafka
           choice?
@@ -182,29 +182,29 @@ message-vpn
                   no-wildcard?  [blocked]
                   detail?
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
               choice
                 sequence
-                  following-sender-name <kafka_Name_param>  [blocked]
+                  following-sender-name <kafka_Name_param>  [blocked, paging]
                 sequence
-                  following-receiver-name <kafka_Name_param>  [blocked]
+                  following-receiver-name <kafka_Name_param>  [blocked, paging]
                 sequence
-                  following-encryption-type <kerberos_KeytabEncType_param>  [blocked]
-                  following-key-version-number <kerberos_KeytabKvno_param>  [blocked]
+                  following-encryption-type <kerberos_KeytabEncType_param>  [blocked, paging]
+                  following-key-version-number <kerberos_KeytabKvno_param>  [blocked, paging]
                 sequence
-                  following-broker-name <kafka_BrokerName_param>  [blocked]
+                  following-broker-name <kafka_BrokerName_param>  [blocked, paging]
                 sequence
-                  following-binding-name <kafka_BindingName_param>  [blocked]
+                  following-binding-name <kafka_BindingName_param>  [blocked, paging]
                 sequence
-                  following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                  following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
         sequence
           kerberos
           realm <kerberos_RealmNameWildcard_param>
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
-              following-realm-name <kerberos_RealmName_param>  [blocked]
+              following-realm-name <kerberos_RealmName_param>  [blocked, paging]
         sequence
           mqtt
           choice?
@@ -237,31 +237,31 @@ message-vpn
               cache-name <MQTT_RETAIN_CACHE_WILDCARD_PARAM>
               detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-client-id <MQTT_CLIENTID_PARAM>?  [blocked]
-            following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+            following  [blocked, paging]
+            following-client-id <MQTT_CLIENTID_PARAM>?  [blocked, paging]
+            following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
             choice?
-              following-primary  [blocked]
-              following-backup  [blocked]
-              following-auto  [blocked]
+              following-primary  [blocked, paging]
+              following-backup  [blocked, paging]
+              following-auto  [blocked, paging]
             sequence?
-              following-subscription  [blocked]
-              following-qos-value <MQTT_QOS_PARAM>  [blocked]
-              following-seq-num <UINT64_PARAM>  [blocked]
+              following-subscription  [blocked, paging]
+              following-qos-value <MQTT_QOS_PARAM>  [blocked, paging]
+              following-seq-num <UINT64_PARAM>  [blocked, paging]
         bridging
         sequence
           dynamic-message-routing
           sequence?
             remote-node-name-pattern <CLUSTER_LINK_NAME_WILDCARD_PARAM>
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
-              following  [blocked]
-              following-remote-node-name <cluster_LinkName_param>  [blocked]
+              following  [blocked, paging]
+              following-remote-node-name <cluster_LinkName_param>  [blocked, paging]
         host-platform
         sequence
           oauth
@@ -283,16 +283,16 @@ message-vpn
             detail
             stats?
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
               choice
                 sequence
-                  following-profile-name <oauth_ProfileName_param>  [blocked]
+                  following-profile-name <oauth_ProfileName_param>  [blocked, paging]
                 sequence
-                  following-required-claim-name <oauth_ClaimName_param>  [blocked]
+                  following-required-claim-name <oauth_ClaimName_param>  [blocked, paging]
                 sequence
-                  following-oauth-vpn <msgSvc_NameAdmin_param>  [blocked]
-                  following-oauth-provider <oauth_ProviderName_param>  [blocked]
+                  following-oauth-vpn <msgSvc_NameAdmin_param>  [blocked, paging]
+                  following-oauth-provider <oauth_ProviderName_param>  [blocked, paging]
         sequence
           telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>
           choice?
@@ -312,18 +312,18 @@ message-vpn
                   mqtt
                 no-wildcard?  [blocked]
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             choice?
               sequence
-                following-telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>  [blocked]
+                following-telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>  [blocked, paging]
               sequence
-                following-trace-filter-name <telemetry_TraceFilterName_param>  [blocked]
+                following-trace-filter-name <telemetry_TraceFilterName_param>  [blocked, paging]
               sequence
-                following-subscription-name <TOPIC_PARAM>  [blocked]
+                following-subscription-name <TOPIC_PARAM>  [blocked, paging]
                 sequence?
-                  following-subscription-syntax-name <telemetry_TraceFilterSubscriptionSyntax_param>  [blocked]
+                  following-subscription-syntax-name <telemetry_TraceFilterSubscriptionSyntax_param>  [blocked, paging]
               sequence
-                following-cidr-addr <Cidr46Address_param>  [blocked]
+                following-cidr-addr <Cidr46Address_param>  [blocked, paging]
         sequence
           certificate-matching-rule
           rule-name <auth_CertMatchingRuleName_param>
@@ -333,21 +333,21 @@ message-vpn
               attribute-filter
               attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>
               sequence?
-                following-attribute-filter  [blocked]
-                following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked]
+                following-attribute-filter  [blocked, paging]
+                following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked, paging]
             sequence
               condition
               sequence?
                 source <auth_AttributeSource_param>
               sequence?
-                following-condition  [blocked]
-                following-condition-source <auth_AttributeSource_param>  [blocked]
+                following-condition  [blocked, paging]
+                following-condition-source <auth_AttributeSource_param>  [blocked, paging]
             sequence
-              following-rule  [blocked]
-              following-rule-name <auth_CertMatchingRuleName_param>  [blocked]
+              following-rule  [blocked, paging]
+              following-rule-name <auth_CertMatchingRuleName_param>  [blocked, paging]
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |
@@ -469,33 +469,33 @@ message-vpn
                   service
                   stats?
               sequence?
-                following  [blocked]
-                following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                following  [blocked, paging]
+                following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
             sequence
               subscriptions  [gated]
               primary?  [gated]
               backup?  [gated]
               static?  [gated]
               sequence?
-                following-topic  [blocked]
-                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked]
-                topic-ptr <UINT64_PARAM>  [blocked]
-                block-ptr <UINT64_PARAM>  [blocked]
-                topic-index <UINT32_PARAM>  [blocked]
+                following-topic  [blocked, paging]
+                router-id <CONFIG_ROUTER_INDEX_PARAM>  [blocked, paging]
+                topic-ptr <UINT64_PARAM>  [blocked, paging]
+                block-ptr <UINT64_PARAM>  [blocked, paging]
+                topic-index <UINT32_PARAM>  [blocked, paging]
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
         sequence
           proxy
           proxy-name <proxy_ProxyNameAllowWildcards_param>
           detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-proxy-name <proxy_ProxyName_param>  [blocked]
-            following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+            following  [blocked, paging]
+            following-proxy-name <proxy_ProxyName_param>  [blocked, paging]
+            following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
         sequence
           replication
           choice?
@@ -523,16 +523,16 @@ message-vpn
                     header-name <rest_HeaderNameShow_param>
                     no-wildcard?  [blocked]
               sequence?
-                count  [blocked]
-                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+                count  [blocked, paging]
+                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
               detail?
               sequence?
-                following  [blocked]
-                following-rdp-name <rest_DeliveryPointNameAllowZero_param>  [blocked]
-                following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+                following  [blocked, paging]
+                following-rdp-name <rest_DeliveryPointNameAllowZero_param>  [blocked, paging]
+                following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
                 sequence?
-                  following-q-name <qendpt_Name_param>  [blocked]
-                  following-header-name <rest_HeaderNameShow_param>?  [blocked]
+                  following-q-name <qendpt_Name_param>  [blocked, paging]
+                  following-header-name <rest_HeaderNameShow_param>?  [blocked, paging]
             sequence
               rest-consumer
               rest-consumer-name <rest_ConsumerName_param>  [default *]
@@ -558,16 +558,16 @@ message-vpn
                 ssl
                 detail
               sequence?
-                count  [blocked]
-                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+                count  [blocked, paging]
+                num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
               sequence?
-                following  [blocked]
-                following-consumer <rest_ConsumerNameAllowZero_param>  [blocked]
-                following-rdp <rest_DeliveryPointNameAllowZero_param>  [blocked]
-                following-vpn <msgSvc_NameAllowZero_param>  [blocked]
+                following  [blocked, paging]
+                following-consumer <rest_ConsumerNameAllowZero_param>  [blocked, paging]
+                following-rdp <rest_DeliveryPointNameAllowZero_param>  [blocked, paging]
+                following-vpn <msgSvc_NameAllowZero_param>  [blocked, paging]
                 sequence?
-                  following-oauth-jwt-claim  [blocked]
-                  following-oauth-jwt-claim-name <oauth_JwtClaimNameNoMinLength_param>  [blocked]
+                  following-oauth-jwt-claim  [blocked, paging]
+                  following-oauth-jwt-claim-name <oauth_JwtClaimNameNoMinLength_param>  [blocked, paging]
         sequence
           authorization
           sequence?
@@ -576,12 +576,12 @@ message-vpn
             no-wildcard?  [blocked]
             detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-authorization-vpn-name <msgSvc_NameAllowZero_param>  [blocked]
-            following-authorization-group-name <AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM>  [blocked]
+            following  [blocked, paging]
+            following-authorization-vpn-name <msgSvc_NameAllowZero_param>  [blocked, paging]
+            following-authorization-group-name <AUTHORIZATION_GROUP_WILDCARD_ALLOW_ZERO_PARAM>  [blocked, paging]
         sequence
           mqtt
           choice?
@@ -614,31 +614,31 @@ message-vpn
               cache-name <MQTT_RETAIN_CACHE_WILDCARD_PARAM>
               detail?
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
           sequence?
-            following  [blocked]
-            following-client-id <MQTT_CLIENTID_PARAM>?  [blocked]
-            following-vpn-name <msgSvc_NameAdmin_param>  [blocked]
+            following  [blocked, paging]
+            following-client-id <MQTT_CLIENTID_PARAM>?  [blocked, paging]
+            following-vpn-name <msgSvc_NameAdmin_param>  [blocked, paging]
             choice?
-              following-primary  [blocked]
-              following-backup  [blocked]
-              following-auto  [blocked]
+              following-primary  [blocked, paging]
+              following-backup  [blocked, paging]
+              following-auto  [blocked, paging]
             sequence?
-              following-subscription  [blocked]
-              following-qos-value <MQTT_QOS_PARAM>  [blocked]
-              following-seq-num <UINT64_PARAM>  [blocked]
+              following-subscription  [blocked, paging]
+              following-qos-value <MQTT_QOS_PARAM>  [blocked, paging]
+              following-seq-num <UINT64_PARAM>  [blocked, paging]
         bridging
         sequence
           dynamic-message-routing
           sequence?
             remote-node-name-pattern <CLUSTER_LINK_NAME_WILDCARD_PARAM>
             sequence?
-              count  [blocked]
-              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+              count  [blocked, paging]
+              num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
-              following  [blocked]
-              following-remote-node-name <cluster_LinkName_param>  [blocked]
+              following  [blocked, paging]
+              following-remote-node-name <cluster_LinkName_param>  [blocked, paging]
         host-platform
         sequence
           oauth
@@ -660,16 +660,16 @@ message-vpn
             detail
             stats?
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             sequence?
               choice
                 sequence
-                  following-profile-name <oauth_ProfileName_param>  [blocked]
+                  following-profile-name <oauth_ProfileName_param>  [blocked, paging]
                 sequence
-                  following-required-claim-name <oauth_ClaimName_param>  [blocked]
+                  following-required-claim-name <oauth_ClaimName_param>  [blocked, paging]
                 sequence
-                  following-oauth-vpn <msgSvc_NameAdmin_param>  [blocked]
-                  following-oauth-provider <oauth_ProviderName_param>  [blocked]
+                  following-oauth-vpn <msgSvc_NameAdmin_param>  [blocked, paging]
+                  following-oauth-provider <oauth_ProviderName_param>  [blocked, paging]
         sequence
           telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>
           choice?
@@ -689,18 +689,18 @@ message-vpn
                   mqtt
                 no-wildcard?  [blocked]
           sequence?
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
             choice?
               sequence
-                following-telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>  [blocked]
+                following-telemetry-profile-name <telemetry_ProfileNameAllowWildcardsAllowInternal_param>  [blocked, paging]
               sequence
-                following-trace-filter-name <telemetry_TraceFilterName_param>  [blocked]
+                following-trace-filter-name <telemetry_TraceFilterName_param>  [blocked, paging]
               sequence
-                following-subscription-name <TOPIC_PARAM>  [blocked]
+                following-subscription-name <TOPIC_PARAM>  [blocked, paging]
                 sequence?
-                  following-subscription-syntax-name <telemetry_TraceFilterSubscriptionSyntax_param>  [blocked]
+                  following-subscription-syntax-name <telemetry_TraceFilterSubscriptionSyntax_param>  [blocked, paging]
               sequence
-                following-cidr-addr <Cidr46Address_param>  [blocked]
+                following-cidr-addr <Cidr46Address_param>  [blocked, paging]
         sequence
           certificate-matching-rule
           rule-name <auth_CertMatchingRuleName_param>
@@ -710,21 +710,21 @@ message-vpn
               attribute-filter
               attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>
               sequence?
-                following-attribute-filter  [blocked]
-                following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked]
+                following-attribute-filter  [blocked, paging]
+                following-attribute-filter-name <auth_CertMatchingRuleAttributeFilterWildcardedName_param>  [blocked, paging]
             sequence
               condition
               sequence?
                 source <auth_AttributeSource_param>
               sequence?
-                following-condition  [blocked]
-                following-condition-source <auth_AttributeSource_param>  [blocked]
+                following-condition  [blocked, paging]
+                following-condition-source <auth_AttributeSource_param>  [blocked, paging]
             sequence
-              following-rule  [blocked]
-              following-rule-name <auth_CertMatchingRuleName_param>  [blocked]
+              following-rule  [blocked, paging]
+              following-rule-name <auth_CertMatchingRuleName_param>  [blocked, paging]
           sequence?
-            count  [blocked]
-            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+            count  [blocked, paging]
+            num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |

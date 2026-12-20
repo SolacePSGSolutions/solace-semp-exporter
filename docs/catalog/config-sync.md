@@ -24,14 +24,14 @@ config-sync
         detail
         remote
       sequence?
-        following  [blocked]
+        following  [blocked, paging]
         choice
-          router-table  [blocked]
-          message-vpn-table  [blocked]
-        table-name <msgSvc_NameAdmin_param>  [blocked]
+          router-table  [blocked, paging]
+          message-vpn-table  [blocked, paging]
+        table-name <msgSvc_NameAdmin_param>  [blocked, paging]
       sequence?
-        count  [blocked]
-        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked]
+        count  [blocked, paging]
+        num-elements <MORE_COOKIE_COUNT_PARAM>  [blocked, paging]
 ```
 
 | Parameter | Type | Base | Constraints | Policy |
