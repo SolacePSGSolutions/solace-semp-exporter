@@ -158,8 +158,8 @@ func TestPager(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := req.NewPager(0); err == nil {
-		t.Error("maxPages 0 accepted")
+	if _, err := req.NewPager(-1); err == nil || !strings.Contains(err.Error(), "want 0 (no cap) or more") {
+		t.Errorf("negative maxPages: %v", err)
 	}
 	p, err := req.NewPager(2)
 	if err != nil {
@@ -180,9 +180,68 @@ func TestPager(t *testing.T) {
 		errors.As(err, &limit) || !strings.Contains(err.Error(), "refused more-cookie") {
 		t.Errorf("refused cookie at the cap: %v", err)
 	}
-	rpc, err := p.Next(brokerCookie)
+	rpc, err := p.Next(cookieAt(200))
 	if rpc != nil || !errors.As(err, &limit) || limit.Reason() != ReasonPageLimit || limit.MaxPages != 2 ||
-		!strings.Contains(err.Error(), "show queue: the broker has more than 2 pages") {
+		limit.Repeated || !strings.Contains(err.Error(), "show queue: the broker has more than 2 pages") {
 		t.Errorf("page 3: %s, %v; want the page limit", rpc, err)
 	}
+}
+
+func TestPagerNoCapAndRepeats(t *testing.T) {
+	e := testEngine(t)
+	req, err := e.ResolveString("queue:stats", catalog.Software)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		name     string
+		maxPages int
+		cookies  []int // cursor of each more-cookie, in order
+		fetched  int   // follow-ups handed out before the stop
+		repeated bool
+		limited  bool
+	}{
+		{"no cap, 50 distinct pages", 0, seq50(), 50, false, false},
+		{"no cap, same cookie twice", 0, []int{1, 1}, 1, true, true},
+		{"no cap, A-B-A cycle", 0, []int{1, 2, 1}, 2, true, true},
+		{"cap, same cookie twice", 5, []int{1, 1}, 1, true, true},
+		{"cap, A-B-A cycle", 5, []int{1, 2, 1}, 2, true, true},
+		{"cap reached", 3, []int{1, 2, 3}, 2, false, true},
+	}
+	for _, tt := range tests {
+		p, err := req.NewPager(tt.maxPages)
+		if err != nil {
+			t.Fatal(err)
+		}
+		fetched := 0
+		var stop error
+		for _, idx := range tt.cookies {
+			rpc, err := p.Next(cookieAt(idx))
+			if err != nil {
+				stop = err
+				break
+			}
+			if rpc == nil {
+				t.Fatalf("%s: nil RPC for a cookie", tt.name)
+			}
+			fetched++
+		}
+		var limit *PageLimitError
+		isLimit := errors.As(stop, &limit)
+		if fetched != tt.fetched || isLimit != tt.limited || (isLimit && limit.Repeated != tt.repeated) {
+			t.Errorf("%s: fetched %d, error %v; want %d fetched, limited=%v repeated=%v", tt.name, fetched, stop,
+				tt.fetched, tt.limited, tt.repeated)
+		}
+		if tt.repeated && !strings.Contains(stop.Error(), "the broker repeated a more-cookie") {
+			t.Errorf("%s: message %q", tt.name, stop)
+		}
+	}
+}
+
+func seq50() []int {
+	out := make([]int, 50)
+	for i := range out {
+		out[i] = i + 1
+	}
+	return out
 }

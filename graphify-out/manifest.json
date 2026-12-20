@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "internal/semp/helper_test.go": {
-    "mtime": 1797039118.673219,
-    "seen": 1797040061.0180945,
-    "ast_hash": "abca4b199539a139443663bdef9d27c1",
+    "mtime": 1797772760.2031655,
+    "seen": 1797773561.1119168,
+    "ast_hash": "428031fb0cb02dda8f07ee29f29bc070",
     "semantic_hash": ""
   },
   "internal/semp/http.go": {
@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797746730.2957795,
-    "seen": 1797746908.4021952,
-    "ast_hash": "c29afa3286972018b62cc033265aa69c",
+    "mtime": 1797773432.1742733,
+    "seen": 1797773561.1157985,
+    "ast_hash": "9adda14ef99e58a4b4d06795f59c5bc2",
     "semantic_hash": ""
   },
   "CODE_OF_CONDUCT.md": {
@@ -1488,21 +1488,21 @@
     "semantic_hash": ""
   },
   "internal/showcmd/cookie.go": {
-    "mtime": 1797731834.7475622,
-    "seen": 1797734742.173686,
-    "ast_hash": "d3c423d7a71da5c9515bb906f518fead",
+    "mtime": 1797768734.890016,
+    "seen": 1797771242.370656,
+    "ast_hash": "e2aad495e1718d78998e480de8373235",
     "semantic_hash": ""
   },
   "internal/showcmd/cookie_test.go": {
-    "mtime": 1797731834.747882,
-    "seen": 1797734742.1736877,
-    "ast_hash": "34b154ab1fa0996b61a00bbaa3b4b5f5",
+    "mtime": 1797768746.0885203,
+    "seen": 1797771242.3706903,
+    "ast_hash": "bdd5a7a7cdb1f490180f806bb4c25ed6",
     "semantic_hash": ""
   },
   "internal/showcmd/doc.go": {
-    "mtime": 1797734365.5259442,
-    "seen": 1797734742.1736898,
-    "ast_hash": "166cbaeb624ec1e9f34071129244b735",
+    "mtime": 1797773242.1512518,
+    "seen": 1797773561.1131341,
+    "ast_hash": "07647afc0794b0b147de61253996f49f",
     "semantic_hash": ""
   },
   "internal/showcmd/errors.go": {
@@ -1512,9 +1512,9 @@
     "semantic_hash": ""
   },
   "internal/showcmd/helper_test.go": {
-    "mtime": 1797734481.218399,
-    "seen": 1797734742.1737328,
-    "ast_hash": "e1f7d1888417b97ca8862ac9ff047fc0",
+    "mtime": 1797768746.088546,
+    "seen": 1797771242.3707547,
+    "ast_hash": "73b01cfcb3a19c590a8077632c705222",
     "semantic_hash": ""
   },
   "internal/showcmd/kinds.go": {
@@ -1701,6 +1701,234 @@
     "mtime": 1797742988.280629,
     "seen": 1797744430.2692177,
     "ast_hash": "ad279260ca683288528c9d22a19f5ce3",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/credentials.go": {
+    "mtime": 1797769278.1556778,
+    "seen": 1797771242.3620534,
+    "ast_hash": "67c5182c27686169fa121a47b5f5b034",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/credentials_test.go": {
+    "mtime": 1797773410.7182574,
+    "seen": 1797773561.1008837,
+    "ast_hash": "60b257ae93e6d543f97d05cfac3b4426",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/doc.go": {
+    "mtime": 1797772112.9190261,
+    "seen": 1797773561.1008873,
+    "ast_hash": "2b14177c3e3f5201de69d53324c20204",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/errors.go": {
+    "mtime": 1797773410.7173834,
+    "seen": 1797773561.1008897,
+    "ast_hash": "12b870d7615925b912469c73ecc4181b",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/helper_test.go": {
+    "mtime": 1797769525.7212763,
+    "seen": 1797771242.3620632,
+    "ast_hash": "ab3a651516861a30ce5aae1985810e68",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/store.go": {
+    "mtime": 1797772059.2001863,
+    "seen": 1797773561.1009514,
+    "ast_hash": "cac9b23fcc0cab1aade50e3781f76350",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/store_test.go": {
+    "mtime": 1797772050.5121593,
+    "seen": 1797773561.100954,
+    "ast_hash": "d5ca06d7a1914a9a4c9184f2a2cd2d09",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/tokens.go": {
+    "mtime": 1797772035.0739522,
+    "seen": 1797773561.1009567,
+    "ast_hash": "fc39248aeba8499a70a9a97c5de2b4e7",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/tokens_test.go": {
+    "mtime": 1797772088.252852,
+    "seen": 1797773561.100959,
+    "ast_hash": "88be12d568738dcb7b2fa0f92af499d4",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/transport.go": {
+    "mtime": 1797772088.2160988,
+    "seen": 1797773561.1009607,
+    "ast_hash": "e9bd9a337f1ccac21d1cf39c42107fce",
+    "semantic_hash": ""
+  },
+  "internal/brokerauth/transport_test.go": {
+    "mtime": 1797772088.251535,
+    "seen": 1797773561.100963,
+    "ast_hash": "76acb0b5fed300e6dbc7018755fb8960",
+    "semantic_hash": ""
+  },
+  "internal/collect/collect.go": {
+    "mtime": 1797772960.891526,
+    "seen": 1797773561.1030376,
+    "ast_hash": "6f1eac5f52b1acbfe5f990c2b07b7aad",
+    "semantic_hash": ""
+  },
+  "internal/collect/collect_test.go": {
+    "mtime": 1797773032.7249541,
+    "seen": 1797773561.1030402,
+    "ast_hash": "810a80f198a29f931e8f7276b27f632f",
+    "semantic_hash": ""
+  },
+  "internal/collect/doc.go": {
+    "mtime": 1797772990.4389865,
+    "seen": 1797773561.103043,
+    "ast_hash": "6fc6686d639e12ab10e0f6148bd69b39",
+    "semantic_hash": ""
+  },
+  "internal/collect/helper_test.go": {
+    "mtime": 1797772990.4393368,
+    "seen": 1797773561.1030452,
+    "ast_hash": "f119dcc70beb3cc2d0ce5a079ccfbde9",
+    "semantic_hash": ""
+  },
+  "internal/collect/metrics.go": {
+    "mtime": 1797771066.7653842,
+    "seen": 1797771242.3637342,
+    "ast_hash": "0b7687d9540584caaa0617dec24a9920",
+    "semantic_hash": ""
+  },
+  "internal/collect/metrics_test.go": {
+    "mtime": 1797770267.2692673,
+    "seen": 1797771242.3637362,
+    "ast_hash": "1cc3380541a068f7f25e8ecb9681364e",
+    "semantic_hash": ""
+  },
+  "internal/collect/plans.go": {
+    "mtime": 1797770259.555006,
+    "seen": 1797771242.3637376,
+    "ast_hash": "e34392da3a331294b086e6f3c6cfd9bb",
+    "semantic_hash": ""
+  },
+  "internal/collect/plans_test.go": {
+    "mtime": 1797770921.4049911,
+    "seen": 1797771242.3637388,
+    "ast_hash": "26d48d354210e94934a398437fb2d76e",
+    "semantic_hash": ""
+  },
+  "internal/collect/types.go": {
+    "mtime": 1797772960.8918674,
+    "seen": 1797773561.1032667,
+    "ast_hash": "c811674c27febbf78162521b2b39f3c3",
+    "semantic_hash": ""
+  },
+  "internal/promout/doc.go": {
+    "mtime": 1797773073.2693808,
+    "seen": 1797773561.105965,
+    "ast_hash": "4db25c9f3d7c0dccff158b1c00bddb97",
+    "semantic_hash": ""
+  },
+  "internal/promout/family.go": {
+    "mtime": 1797769672.2930386,
+    "seen": 1797771242.3656244,
+    "ast_hash": "707c6988333971d1eae7c62351068517",
+    "semantic_hash": ""
+  },
+  "internal/promout/family_test.go": {
+    "mtime": 1797770921.4052248,
+    "seen": 1797771242.3656282,
+    "ast_hash": "f9867e8eb124828e602592cbc66cb5d1",
+    "semantic_hash": ""
+  },
+  "internal/promout/helper_test.go": {
+    "mtime": 1797773130.6813548,
+    "seen": 1797773561.1060803,
+    "ast_hash": "fee5ae0d78d73f6ed27c5ffd7359674f",
+    "semantic_hash": ""
+  },
+  "internal/promout/legacy_test.go": {
+    "mtime": 1797773236.5632608,
+    "seen": 1797773561.1060827,
+    "ast_hash": "0778a6b10ebf14e1028483e6afd697f1",
+    "semantic_hash": ""
+  },
+  "internal/promout/names.go": {
+    "mtime": 1797769672.2910385,
+    "seen": 1797771242.365633,
+    "ast_hash": "f4bd943993bebc9e10b30c8ffc9886f2",
+    "semantic_hash": ""
+  },
+  "internal/promout/names_test.go": {
+    "mtime": 1797773130.6817465,
+    "seen": 1797773561.1061387,
+    "ast_hash": "0100ac494641436797fd1f7b2e5e8d5a",
+    "semantic_hash": ""
+  },
+  "internal/promout/render.go": {
+    "mtime": 1797773073.2684698,
+    "seen": 1797773561.1061406,
+    "ast_hash": "2cdcb8c2b319537fee7d7238829d978e",
+    "semantic_hash": ""
+  },
+  "internal/promout/snapshot_test.go": {
+    "mtime": 1797773164.293086,
+    "seen": 1797773561.106143,
+    "ast_hash": "05cf83ca11aec807d7388216efe7312e",
+    "semantic_hash": ""
+  },
+  "internal/promout/status.go": {
+    "mtime": 1797773073.250522,
+    "seen": 1797773561.1061463,
+    "ast_hash": "62ce0821453ecd86cb2a8dfe9a74af60",
+    "semantic_hash": ""
+  },
+  "internal/promout/stream.go": {
+    "mtime": 1797773073.2691338,
+    "seen": 1797773561.106149,
+    "ast_hash": "fe1e9e6c033b6357acfe2d884185efbc",
+    "semantic_hash": ""
+  },
+  "internal/promout/stream_test.go": {
+    "mtime": 1797773130.68204,
+    "seen": 1797773561.1061506,
+    "ast_hash": "24d2804d97bf5fea62054c776db4ea14",
+    "semantic_hash": ""
+  },
+  "internal/semp/broker.go": {
+    "mtime": 1797772650.1961987,
+    "seen": 1797773561.106321,
+    "ast_hash": "03e5e685cab694c6e42eaf5bc6dc0836",
+    "semantic_hash": ""
+  },
+  "internal/semp/broker_test.go": {
+    "mtime": 1797772923.4075897,
+    "seen": 1797773561.1063232,
+    "ast_hash": "908dba4248a8b6223ec4e16793dcfb36",
+    "semantic_hash": ""
+  },
+  "internal/semp/brokerclient.go": {
+    "mtime": 1797773410.7198918,
+    "seen": 1797773561.1063254,
+    "ast_hash": "48e59d47973da783f9d20aca7678a61b",
+    "semantic_hash": ""
+  },
+  "internal/semp/brokererror.go": {
+    "mtime": 1797773410.719238,
+    "seen": 1797773561.106328,
+    "ast_hash": "80b46802fe013748f96385646f9a5f1d",
+    "semantic_hash": ""
+  },
+  "internal/semp/brokerpages.go": {
+    "mtime": 1797772708.1954288,
+    "seen": 1797773561.1063304,
+    "ast_hash": "ba44dec76858ec5a8cf2aa7f1a8ac2ef",
+    "semantic_hash": ""
+  },
+  "internal/semp/brokerpages_test.go": {
+    "mtime": 1797769234.0496886,
+    "seen": 1797771242.3659153,
+    "ast_hash": "cc54d18c037594437e8c12c2258d1d8a",
     "semantic_hash": ""
   }
 }

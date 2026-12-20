@@ -224,3 +224,9 @@ func wantErr(t *testing.T, err error, kind error, want ...string) {
 		}
 	}
 }
+
+// cookieAt is a more-cookie for queue:stats with the cursor idx; different idx give different follow-ups.
+func cookieAt(idx int) string {
+	return fmt.Sprintf(`<rpc semp-version="soltr/10_26"><show><queue><name>*</name><stats/><following/>`+
+		`<idx>%d</idx><count/><num-elements>7</num-elements></queue></show></rpc>`, idx)
+}

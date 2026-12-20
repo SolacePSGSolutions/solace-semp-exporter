@@ -64,8 +64,10 @@
 // canonical form (Request.Canonical, used as the collector label) and more-cookie follow-ups (Request.FollowUp,
 // Pager). A more-cookie may differ from the request only by paging elements (policy.txt paging: count,
 // num-elements and the cursors), each checked against its type; any other change, and any blocked or gated element,
-// is refused. AliasTable expands today's m.<Name>=<vpn>|<item> lines into show values; Classify sorts a request's query
-// parameters into show= lines, m. lines or neither.
+// is refused. A Pager follows the cookies with no page cap by default (SEMP v1 has no page limit; NewPager(0)) or
+// up to a given maxPages, and in both modes stops with a *PageLimitError (reason page_limit) when the broker repeats
+// a more-cookie the command already followed. AliasTable expands today's m.<Name>=<vpn>|<item> lines into show
+// values; Classify sorts a request's query parameters into show= lines, m. lines or neither.
 //
 // Errors are *Error values whose kind is ErrInvalid (HTTP 400) or ErrForbidden (HTTP 403); test with errors.Is.
 package showcmd

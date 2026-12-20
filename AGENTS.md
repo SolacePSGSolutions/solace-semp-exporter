@@ -43,6 +43,12 @@ internal/semp/                    SEMP access layer
   http.go / helper.go / types/    HTTP verbs, filter escaping, shared XML types
   semp1fixture/                   Generator for the synthetic SEMP v1 replies of the golden tests
   testdata/                       Golden-test data: synthetic replies, realistic scenarios, golden files
+  broker*.go                      Transport for the rebuild: BrokerRegistry (one shared http.Transport and connection
+                                  limit per broker base URL, path included, bounded; an entry held by an open client is
+                                  never evicted), BrokerRegistry.Client / BrokerClient.Close (POST <base>/SEMP under a
+                                  per-request timeout, redirects not followed; Fetch pages through showcmd's Pager),
+                                  Latch (a broker-level failure stops the scrape's unsent requests), BrokerError reasons.
+                                  execute-result is read by internal/flatten, not here
 internal/version/                 Link-time build metadata + the solace_exporter_build_info collector
 internal/catalog/                 SEMP v1 catalog for the rebuild: types, Load(), embedded catalog.json (generated)
   catalogen/                      Generator: the four XSDs in sempv1/ + overrides/*.txt -> catalog.json and docs
@@ -51,6 +57,20 @@ internal/showcmd/                 show= grammar for the rebuild: parser, resolve
                                   policy + allow list, alias table, request kinds, canonical form, RPC builder, paging
 internal/flatten/                 Reply side of the rebuild: streams one SEMP v1 reply page into samples guided by the
                                   catalog (labels, values, info series, duplicates, series cap); golden test in testdata/
+internal/brokerauth/              Broker login for the rebuild: wraps the transport's RoundTripper per broker and login
+                                  (basic, session token, bearer, oauth2, token file); a process-wide Store reuses SEMP
+                                  session cookies per broker base URL (path included), user and keyed password digest,
+                                  one login per key; only a 2xx reply counts as a login; 401/529
+                                  -> reasons auth/no_session; credentials only to the broker's origin; Secret redacts
+internal/collect/                 One scrape against one broker for the rebuild: lines (resolved request, status label,
+                                  naming set) -> semp transport -> flatten -> one Result per command, 3 at a time; a
+                                  broker-level failure (no 2xx reply) fails the rest unsent with its reason, logged
+                                  once; plan cache; solace_exporter_*_total counters
+internal/promout/                 Prometheus text / OpenMetrics output of collect results: new names from the catalog,
+                                  LegacyMapper seam for legacy names, status series, a stream written as commands finish
+                                  (shared families held, deadline from the scrape-timeout header), SnapshotCollector;
+                                  legacy solace_up: one endpoint="global" series with today's text for a broker-level
+                                  failure
 internal/web/                     Index page handler/template + exporter Basic Auth wrapper
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
@@ -169,6 +189,21 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   regenerate them with `go generate ./internal/flatten/...` after a catalog change. A diff in a golden file is a
   behaviour change: regenerate with `go test ./internal/flatten -run TestFlattenGolden -update` and review it.
   `FuzzPage` runs its seeds in the gate; fuzz longer by hand with `go test ./internal/flatten -run '^$' -fuzz FuzzPage`.
+* **Transport:** `internal/semp/broker_test.go` and `brokerpages_test.go` run the new transport against an `httptest`
+  fake broker: paging (no cap by default, a cap, a repeated or cyclic more-cookie ends with `page_limit`), every
+  reason, broker-level failures and the Latch (one request per scrape with one connection), body closing, the
+  connection limit, registry eviction on an injected clock (never of an entry held by an open client), and no
+  credentials in errors, a malformed broker URL included.
+* **Broker login:** `internal/brokerauth` tests use an `httptest` fake broker that issues `Session` and `ProxySession`
+  cookies and counts logins, a fake OAuth2 token endpoint and an injected clock; waits on another request's login run
+  in `testing/synctest`. `TestNoSecretInLogsOrErrors` and `TestSecretRedaction` fail if a password, token or cookie
+  reaches a log line, an error text or any fmt/slog/JSON form.
+* **Collect and output:** `internal/collect` and `internal/promout` tests run end to end through an `httptest` fake
+  broker with the replies of `internal/flatten/testdata/synthetic/` and `test/data/semp1-*.txt`, and parse every reply
+  back with `expfmt` (text and OpenMetrics). A failed command has exactly one reason from `collect.Reasons`, delivers
+  no samples, and the HTTP status stays 200; changing the reason list changes the status series, so update
+  `collect.Reasons`, the docs and the tests together. Streaming tests block a command in the fake broker to prove that
+  a finished command's families are written first and a shared family is held.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and

@@ -1,6 +1,7 @@
 package showcmd
 
 import (
+	"crypto/sha256"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -19,16 +20,23 @@ const (
 	commandDepth      = 2 // rpc/show/<command>
 )
 
-// ReasonPageLimit is the status reason of a command stopped by the page cap (maxPages).
+// ReasonPageLimit is the status reason of a command stopped by the page cap (maxPages) or by a repeated more-cookie.
 const ReasonPageLimit = "page_limit"
 
-// PageLimitError reports that the broker had more pages than the cap allows; the command fails instead of looping.
+// PageLimitError reports that paging was stopped: the broker had more pages than the cap allows, or it repeated a
+// more-cookie (Repeated), which would loop forever. The command fails instead of looping.
 type PageLimitError struct {
 	Command  string
-	MaxPages int
+	MaxPages int  // the cap; 0 when there is none
+	Repeated bool // the broker sent a more-cookie that this command had already followed
+	Pages    int  // pages fetched when paging stopped
 }
 
 func (e *PageLimitError) Error() string {
+	if e.Repeated {
+		return fmt.Sprintf("show %s: the broker repeated a more-cookie after %d pages; stopped to avoid looping",
+			e.Command, e.Pages)
+	}
 	return fmt.Sprintf("show %s: the broker has more than %d pages; raise maxPages or narrow the show value",
 		e.Command, e.MaxPages)
 }
@@ -38,25 +46,29 @@ func (e *PageLimitError) Reason() string {
 	return ReasonPageLimit
 }
 
-// Pager follows the more-cookies of one request and enforces the page cap. The page built with Request.RPC counts
-// as the first one. A Pager serves one scrape and is not safe for concurrent use.
+// Pager follows the more-cookies of one request, enforces the page cap and stops on a repeated more-cookie. The page
+// built with Request.RPC counts as the first one. A Pager serves one scrape and is not safe for concurrent use.
 type Pager struct {
 	req      *Request
-	maxPages int
+	maxPages int // 0: no cap
 	pages    int
+	seen     map[[sha256.Size]byte]struct{} // digests of the follow-ups already handed out
 }
 
-// NewPager returns a pager for r that allows at most maxPages pages (>= 1).
+// NewPager returns a pager for r. maxPages is the most pages one command may read: 0 sets no cap (SEMP v1 has no
+// page limit, so the default follows the broker to the last page), a positive value caps it, a negative one is an
+// error. With or without a cap, a more-cookie the command has followed before ends paging with a *PageLimitError.
 func (r *Request) NewPager(maxPages int) (*Pager, error) {
-	if maxPages < 1 {
-		return nil, fmt.Errorf("show %s: maxPages %d: want at least 1", r.command, maxPages)
+	if maxPages < 0 {
+		return nil, fmt.Errorf("show %s: maxPages %d: want 0 (no cap) or more", r.command, maxPages)
 	}
-	return &Pager{req: r, maxPages: maxPages, pages: 1}, nil
+	return &Pager{req: r, maxPages: maxPages, pages: 1, seen: map[[sha256.Size]byte]struct{}{}}, nil
 }
 
 // Next returns the RPC that fetches the page after the one whose reply carried moreCookie (the <rpc> inside
 // more-cookie). It returns nil, nil when the cookie is empty, that reply being the last page. A cookie is checked
-// before the cap: a refused cookie is reported as such, and a valid one that would exceed the cap gives a
+// first: a refused cookie is reported as such. A valid one that the command followed before (compared by the digest
+// of its canonical follow-up, so a cycle of any length is caught) or that would exceed the cap gives a
 // *PageLimitError.
 func (p *Pager) Next(moreCookie string) ([]byte, error) {
 	if strings.TrimSpace(moreCookie) == "" {
@@ -66,9 +78,14 @@ func (p *Pager) Next(moreCookie string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if p.pages >= p.maxPages {
-		return nil, &PageLimitError{Command: p.req.command, MaxPages: p.maxPages}
+	digest := sha256.Sum256(rpc)
+	if _, dup := p.seen[digest]; dup {
+		return nil, &PageLimitError{Command: p.req.command, MaxPages: p.maxPages, Repeated: true, Pages: p.pages}
 	}
+	if p.maxPages > 0 && p.pages >= p.maxPages {
+		return nil, &PageLimitError{Command: p.req.command, MaxPages: p.maxPages, Pages: p.pages}
+	}
+	p.seen[digest] = struct{}{}
 	p.pages++
 	return rpc, nil
 }

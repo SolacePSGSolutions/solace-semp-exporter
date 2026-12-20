@@ -1,8 +1,19 @@
 package semp
 
 import (
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
+	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
+
+	"solace_semp_exporter/internal/catalog"
+	"solace_semp_exporter/internal/showcmd"
 )
 
 func equalUnordered(a, b []string) bool {
@@ -142,3 +153,167 @@ func TestMapItemsErrorListsValidItemsInStableOrder(t *testing.T) {
 		}
 	}
 }
+
+// --- broker transport test helpers ---
+
+// testShowRequest resolves client:stats against the real catalog and returns it with its first RPC.
+func testShowRequest(t *testing.T) (*showcmd.Request, string) {
+	t.Helper()
+	cat, err := catalog.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, err := showcmd.NewEngine(cat, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req, err := e.ResolveString("client:stats", catalog.Software)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rpc, err := req.RPC(testPageSize)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return req, string(rpc)
+}
+
+const testPageSize = 100
+
+// testCookie is the more-cookie of page n: the first RPC with a cursor that differs per n.
+func testCookie(firstRPC string, n int) string {
+	cursor := fmt.Sprintf("<following-client/><fc-vr-index>primary</fc-vr-index><fc-client-name>c%d</fc-client-name>"+
+		"<fc-vpn-id>1</fc-vpn-id>", n)
+	return strings.Replace(firstRPC, "<count/>", cursor+"<count/>", 1)
+}
+
+// pageReply is a reply page that carries cookie ("" for the last page).
+func pageReply(cookie string) string {
+	if cookie == "" {
+		return "<rpc-reply><execute-result code=\"ok\"/></rpc-reply>"
+	}
+	return "<rpc-reply><more-cookie>" + cookie + "</more-cookie><execute-result code=\"ok\"/></rpc-reply>"
+}
+
+// cookieOfReply returns the text of more-cookie in a reply page, or "".
+func cookieOfReply(reply string) string {
+	const open, closing = "<more-cookie>", "</more-cookie>"
+	i := strings.Index(reply, open)
+	if i < 0 {
+		return ""
+	}
+	return reply[i+len(open) : strings.Index(reply, closing)]
+}
+
+// readPage is a PageHandler that reads the whole body and returns its more-cookie.
+func readPage(body io.Reader) (string, error) {
+	b, err := io.ReadAll(body)
+	if err != nil {
+		return "", err
+	}
+	return cookieOfReply(string(b)), nil
+}
+
+// closeCounter wraps a RoundTripper and counts the reply bodies it opened and the ones that were closed.
+type closeCounter struct {
+	next           http.RoundTripper
+	header         string // an Authorization value to add, as brokerauth would
+	opened, closed atomic.Int64
+}
+
+func (c *closeCounter) RoundTrip(req *http.Request) (*http.Response, error) {
+	if c.header != "" {
+		req.Header.Set("Authorization", c.header)
+	}
+	resp, err := c.next.RoundTrip(req)
+	if err != nil {
+		return nil, err
+	}
+	c.opened.Add(1)
+	resp.Body = &countedBody{ReadCloser: resp.Body, c: c}
+	return resp, nil
+}
+
+type countedBody struct {
+	io.ReadCloser
+	c    *closeCounter
+	once sync.Once
+}
+
+func (b *countedBody) Close() error {
+	b.once.Do(func() { b.c.closed.Add(1) })
+	return b.ReadCloser.Close()
+}
+
+// failingRT is a RoundTripper that always fails with err.
+type failingRT struct{ err error }
+
+func (f failingRT) RoundTrip(*http.Request) (*http.Response, error) { return nil, f.err }
+
+// reasonErr is an error with a Reason(), like the ones brokerauth returns.
+type reasonErr struct{ reason string }
+
+func (e *reasonErr) Error() string  { return "login refused" }
+func (e *reasonErr) Reason() string { return e.reason }
+
+// testBroker starts a fake broker and returns a client for it whose bodies are counted.
+func testBroker(t *testing.T, opts BrokerRegistryOptions, h http.HandlerFunc) (*BrokerClient, *closeCounter) {
+	t.Helper()
+	srv := httptest.NewServer(h)
+	t.Cleanup(srv.Close)
+	reg := NewBrokerRegistry(opts)
+	t.Cleanup(reg.Close)
+	cc := &closeCounter{}
+	cl := mustClient(t, reg, srv.URL, ClientOptions{Wrap: func(b *Broker) (http.RoundTripper, error) {
+		cc.next = b.Base()
+		return cc, nil
+	}})
+	return cl, cc
+}
+
+// mustClient returns a client of reg for rawURL and closes it when the test ends.
+func mustClient(t *testing.T, reg *BrokerRegistry, rawURL string, opts ClientOptions) *BrokerClient {
+	t.Helper()
+	cl, err := reg.Client(rawURL, opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(cl.Close)
+	return cl
+}
+
+// wrapWith is a ClientOptions.Wrap that puts rt over nothing: rt answers every request itself.
+func wrapWith(rt http.RoundTripper) func(*Broker) (http.RoundTripper, error) {
+	return func(*Broker) (http.RoundTripper, error) { return rt, nil }
+}
+
+// brokerError returns err as a *BrokerError and fails the test when it is not one.
+func brokerError(t *testing.T, err error) *BrokerError {
+	t.Helper()
+	var be *BrokerError
+	if !errors.As(err, &be) {
+		t.Fatalf("error %v is not a *BrokerError", err)
+	}
+	return be
+}
+
+// wantReason fails unless err carries the given reason, and its text holds every want and no leaked secret.
+func wantReason(t *testing.T, err error, reason string, want ...string) {
+	t.Helper()
+	var r interface{ Reason() string }
+	if err == nil || !errors.As(err, &r) || r.Reason() != reason {
+		t.Fatalf("error %v: want reason %q", err, reason)
+	}
+	for _, w := range want {
+		if !strings.Contains(err.Error(), w) {
+			t.Errorf("error %q lacks %q", err, w)
+		}
+	}
+	for _, leak := range []string{testSecret, "Authorization", "Basic "} {
+		if strings.Contains(err.Error(), leak) {
+			t.Errorf("error %q leaks %q", err, leak)
+		}
+	}
+}
+
+const testSecret = "s3cretPassw0rd"
