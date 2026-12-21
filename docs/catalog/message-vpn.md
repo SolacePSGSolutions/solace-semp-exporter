@@ -2638,6 +2638,29 @@ message-vpn
 | `solace_message_vpn_dynamic_message_routing_dmr_bridge_oper_up` | `solace.message_vpn.dynamic_message_routing.dmr_bridge.oper_up` | `-` | gauge | `vpn_name` | `message-vpn/dynamic-message-routing/dmr-bridges/dmr-bridge/oper-up` |
 | `solace_message_vpn_dynamic_message_routing_dmr_bridge_oper_uptime_seconds` | `solace.message_vpn.dynamic_message_routing.dmr_bridge.oper_uptime` | `s` | gauge | `vpn_name` | `message-vpn/dynamic-message-routing/dmr-bridges/dmr-bridge/oper-uptime` |
 
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `message-vpn/vpn/rest-mode` | ``, `gateway`, `messaging` |
+| `message-vpn/vpn/authentication/client-cert-auth/revocation-check-mode` | `allow-unknown`, `allow-valid`, `allow-all` |
+| `message-vpn/vpn/event-configuration/publish-subscription-event-topic-format` | `v1`, `v2` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/queue/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `message-vpn/oauth/profiles/profile/inactive-reason` | `msg-vpn-disabled`, `oauth-disabled`, `profile-disabled`, `missing-issuer`, `duplicate-issuer`, `none` |
+| `message-vpn/oauth/profiles/profile/oauth-role` | `client`, `resource-server` |
+| `message-vpn/oauth/profiles/profile/authorization-groups-claim-string-format` | `single`, `space-delimited` |
+| `message-vpn/telemetry-profiles/telemetry-profile/trace/filters/trace-filter/subscriptions/subscription/syntax` | `SMF`, `MQTT` |
+| `message-vpn/replication/message-vpns/message-vpn/admin-state` | `enabled`, `shutdown`, `n/a` |
+| `message-vpn/replication/message-vpns/message-vpn/config-state` | `active`, `standby`, `n/a` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/connection-state` | `up`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/bridge-state` | `up`, `queue-unbound`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/queue-state` | `bound`, `unbound` |
+| `message-vpn/replication/message-vpns/message-vpn/remote-bridge/connection-state` | `up`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/queue/bind-state` | `bound`, `unbound` |
+
 ## Metrics (appliance)
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
@@ -4369,3 +4392,26 @@ message-vpn
 | `solace_message_vpn_dynamic_message_routing_message_vpn_dmr_bridge_up_count` | `solace.message_vpn.dynamic_message_routing.message_vpn.dmr_bridge_up_count` | `-` | gauge | `vpn_name` | `message-vpn/dynamic-message-routing/message-vpns/message-vpn/dmr-bridge-up-count` |
 | `solace_message_vpn_dynamic_message_routing_dmr_bridge_oper_up` | `solace.message_vpn.dynamic_message_routing.dmr_bridge.oper_up` | `-` | gauge | `vpn_name` | `message-vpn/dynamic-message-routing/dmr-bridges/dmr-bridge/oper-up` |
 | `solace_message_vpn_dynamic_message_routing_dmr_bridge_oper_uptime_seconds` | `solace.message_vpn.dynamic_message_routing.dmr_bridge.oper_uptime` | `s` | gauge | `vpn_name` | `message-vpn/dynamic-message-routing/dmr-bridges/dmr-bridge/oper-uptime` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `message-vpn/vpn/rest-mode` | ``, `gateway`, `messaging` |
+| `message-vpn/vpn/authentication/client-cert-auth/revocation-check-mode` | `allow-unknown`, `allow-valid`, `allow-all` |
+| `message-vpn/vpn/event-configuration/publish-subscription-event-topic-format` | `v1`, `v2` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-info/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/client-connections-info/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `message-vpn/mqtt/mqtt-sessions/mqtt-session/queue/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `message-vpn/oauth/profiles/profile/inactive-reason` | `msg-vpn-disabled`, `oauth-disabled`, `profile-disabled`, `missing-issuer`, `duplicate-issuer`, `none` |
+| `message-vpn/oauth/profiles/profile/oauth-role` | `client`, `resource-server` |
+| `message-vpn/oauth/profiles/profile/authorization-groups-claim-string-format` | `single`, `space-delimited` |
+| `message-vpn/telemetry-profiles/telemetry-profile/trace/filters/trace-filter/subscriptions/subscription/syntax` | `SMF`, `MQTT` |
+| `message-vpn/replication/message-vpns/message-vpn/admin-state` | `enabled`, `shutdown`, `n/a` |
+| `message-vpn/replication/message-vpns/message-vpn/config-state` | `active`, `standby`, `n/a` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/connection-state` | `up`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/bridge-state` | `up`, `queue-unbound`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/local-bridge/queue-state` | `bound`, `unbound` |
+| `message-vpn/replication/message-vpns/message-vpn/remote-bridge/connection-state` | `up`, `down` |
+| `message-vpn/replication/message-vpns/message-vpn/queue/bind-state` | `bound`, `unbound` |

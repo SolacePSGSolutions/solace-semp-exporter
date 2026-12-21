@@ -8,9 +8,9 @@ solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_loca
 solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
 solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
 solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
-skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
 skip unknown_state bridge/bridges/bridge/admin-state "13"
 skip unknown_state bridge/bridges/bridge/admin-state "25"
 skip unknown_state bridge/bridges/bridge/admin-state "25"
@@ -44,9 +44,9 @@ solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_loca
 solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
 solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
 solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
-skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
 skip unknown_state bridge/bridges/bridge/admin-state "13"
 skip unknown_state bridge/bridges/bridge/admin-state "25"
 skip unknown_state bridge/bridges/bridge/admin-state "25"

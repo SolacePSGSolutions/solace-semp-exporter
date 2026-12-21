@@ -20,3 +20,10 @@ environment
 |---|---|---|---|---|---|
 | `solace_environment_mainboard_sensor_status` | `solace.environment.mainboard.sensor.status` | `-` | gauge | `sensor_name` | `environment/mainboard/sensors/sensor/status` |
 | `solace_environment_slot_sensor_status` | `solace.environment.slot.sensor.status` | `-` | gauge | `slot_number`, `sensor_name` | `environment/slots/slot/sensors/sensor/status` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `environment/mainboard/sensors/sensor/type` | `Voltage`, `Temperature`, `Fan speed`, `Power system redundancy status`, `Power module 1`, `Power module 2`, `Utilization` |
+| `environment/slots/slot/sensors/sensor/type` | `Voltage`, `Temperature`, `Fan speed`, `Power system redundancy status`, `Power module 1`, `Power module 2`, `Utilization` |

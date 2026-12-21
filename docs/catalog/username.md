@@ -47,3 +47,12 @@ username
 |---|---|---|---|---|---|
 | `solace_username_user_info` | `solace.username.user.info` | `-` | info | `user_name`, `user_type`, `global_access_level`, `default_vpn_access_level`, `password_hash_algorithm` | `username/users/user` |
 | `solace_username_user_vpn_access_level_exception_info` | `solace.username.user.vpn_access_level_exception.info` | `-` | info | `user_name`, `vpn_name`, `access_level` | `username/users/user/vpn-access-level-exception` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `username/users/user/global-access-level` | ``, `read-only`, `read-write`, `admin`, `none` |
+| `username/users/user/default-vpn-access-level` | ``, `none`, `read-only`, `read-write` |
+| `username/users/user/password-hash-algorithm` | `invalid`, `value-not-configured`, `md5`, `sha512crypt`, `bcrypt` |
+| `username/users/user/vpn-access-level-exception/access-level` | ``, `none`, `read-only`, `read-write` |

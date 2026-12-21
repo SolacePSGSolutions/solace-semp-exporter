@@ -37,3 +37,10 @@ logging
 | `solace_logging_subscription_subscription_logging_enabled` | `solace.logging.subscription.subscription_logging_enabled` | `-` | gauge | - | `logging/subscription/subscription-logging-enabled` |
 | `solace_logging_config_millisecond_timestamp_enabled` | `solace.logging.config.millisecond_timestamp_enabled` | `-` | gauge | - | `logging/config/millisecond-timestamp-enabled` |
 | `solace_logging_config_max_json_message_size` | `solace.logging.config.max_json_message_size` | `-` | gauge | - | `logging/config/max-json-message-size` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `logging/config/event-facility-message-format` | `text`, `json` |
+| `logging/config/system-facility-message-format` | `text`, `json` |

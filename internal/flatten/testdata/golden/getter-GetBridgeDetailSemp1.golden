@@ -1,14 +1,14 @@
 ## reply 1: show bridge (software)
 result: "ok" more-cookie: no
-solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="1",vpn_name="",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
-solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="1",vpn_name="",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 12
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
+solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="1",vpn_name="2",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
+solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="1",vpn_name="2",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 12
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "15"
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "51"
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "51"
-skip duplicate bridge/bridges/bridge/authentication/client-certificate/using-server-certificate | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
-skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
+skip duplicate bridge/bridges/bridge/authentication/client-certificate/using-server-certificate | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
 skip unknown_state bridge/bridges/bridge/admin-state "41"
 skip unknown_state bridge/bridges/bridge/admin-state "41"
 skip unknown_state bridge/bridges/bridge/admin-state "5"
@@ -73,15 +73,15 @@ stats: pages=1 series=4 unknown_elements=0 duplicate_series=2 page_repeats=0 pag
 
 ## reply 1: show bridge (appliance)
 result: "ok" more-cookie: no
-solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="1",vpn_name="",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
-solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="1",vpn_name="",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 12
-solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
+solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="1",vpn_name="2",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
+solace.bridge.authentication.client_certificate.using_server_certificate - gauge | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="1",vpn_name="2",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 12
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "15"
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "51"
 skip bad_value bridge/bridges/bridge/authentication/basic/password-configured "51"
-skip duplicate bridge/bridges/bridge/authentication/client-certificate/using-server-certificate | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
-skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
+skip duplicate bridge/bridges/bridge/authentication/client-certificate/using-server-certificate | solace_bridge_authentication_client_certificate_using_server_certificate{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 0
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="37",vpn_name="38",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 48
 skip unknown_state bridge/bridges/bridge/admin-state "41"
 skip unknown_state bridge/bridges/bridge/admin-state "41"
 skip unknown_state bridge/bridges/bridge/admin-state "5"

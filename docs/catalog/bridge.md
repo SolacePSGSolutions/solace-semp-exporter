@@ -554,6 +554,15 @@ bridge
 | `solace_bridge_client_web_transport_web_remaining_timeout` | `solace.bridge.client.web_transport.web_remaining_timeout` | `-` | gauge | `bridge_name`, `vpn_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `bridge/bridges/bridge/client/web-transport/web-remaining-timeout` |
 | `solace_bridge_client_count` | `solace.bridge.client.count` | `-` | gauge | `bridge_name`, `vpn_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `bridge/bridges/bridge/client/count` |
 
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `bridge/bridges/bridge/redundancy` | `primary`, `backup`, `static`, `auto`, `none` |
+| `bridge/bridges/bridge/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `bridge/bridges/bridge/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `bridge/bridges/bridge/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+
 ## Metrics (appliance)
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
@@ -1009,3 +1018,12 @@ bridge
 | `solace_bridge_client_web_transport_web_inactive_timeout` | `solace.bridge.client.web_transport.web_inactive_timeout` | `-` | gauge | `bridge_name`, `vpn_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `bridge/bridges/bridge/client/web-transport/web-inactive-timeout` |
 | `solace_bridge_client_web_transport_web_remaining_timeout` | `solace.bridge.client.web_transport.web_remaining_timeout` | `-` | gauge | `bridge_name`, `vpn_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `bridge/bridges/bridge/client/web-transport/web-remaining-timeout` |
 | `solace_bridge_client_count` | `solace.bridge.client.count` | `-` | gauge | `bridge_name`, `vpn_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `bridge/bridges/bridge/client/count` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `bridge/bridges/bridge/redundancy` | `primary`, `backup`, `static`, `auto`, `none` |
+| `bridge/bridges/bridge/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
+| `bridge/bridges/bridge/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `bridge/bridges/bridge/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |

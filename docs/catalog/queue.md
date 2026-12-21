@@ -318,3 +318,9 @@ queue
 | `solace_queue_queues_total_rates_qendpt_data_rates_average_egress_rate_per_min` | `solace.queue.queues.total_rates.qendpt_data_rates.average_egress_rate` | `{message}/min` | gauge | - | `queue/queues/total-rates/qendpt-data-rates/average-egress-rate-per-minute` |
 | `solace_queue_queues_count` | `solace.queue.queues.count` | `-` | gauge | - | `queue/queues/count` |
 | `solace_queue_queues_total_count` | `solace.queue.queues.total_count` | `-` | gauge | - | `queue/queues/total-count` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `queue/queues/queue/spooled-messages/spooled-message/replicated` | `yes`, `no`, `pending`, `unknown` |

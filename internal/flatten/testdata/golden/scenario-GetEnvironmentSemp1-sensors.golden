@@ -1,6 +1,7 @@
 ## reply 1: show environment (software and appliance)
 result: "ok" more-cookie: no
 solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="BB +12.0V"} 2
+solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="BB +3.3V"} 3
 solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="Board Temp"} 1
 solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="CPU Fan"} 1
 solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboard_sensor_status{sensor_name="CPU1 Therm Margin"} 1
@@ -9,6 +10,5 @@ solace.environment.mainboard.sensor.status - gauge | solace_environment_mainboar
 solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="1",sensor_name="NPU Core Temp"} 1
 solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="1",sensor_name="Other Temp"} 1
 solace.environment.slot.sensor.status - gauge | solace_environment_slot_sensor_status{slot_number="2",sensor_name="NPU Core Temp"} 1
-skip unknown_state environment/mainboard/sensors/sensor/status "Unknown"
-stats: pages=1 series=9 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=1 bad_values=0 long_labels=0 replaced_chars=0
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
 

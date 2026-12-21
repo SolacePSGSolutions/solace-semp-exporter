@@ -239,16 +239,21 @@ func (b *metricBuilder) visit(n *catalog.ReplyNode, ctx walkCtx) error {
 func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 	p := n.Path()
 	singleton := b.singleton(p)
-	var key *catalog.Label
+	var keys []catalog.Label
 	heuristic := false
-	if e, ok := b.labelEntryFor(b.ov.keys, p); ok {
+	for _, e := range b.ov.keys {
+		if !matchPath(e.path, p) {
+			continue
+		}
+		b.ov.use(e.entry)
 		if err := b.checkSources(n, e); err != nil {
 			return err
 		}
-		key = &catalog.Label{Name: e.label, Role: catalog.KeyLabel, From: e.leaves}
-	} else if !singleton {
+		keys = append(keys, catalog.Label{Name: e.label, Role: catalog.KeyLabel, From: e.leaves})
+	}
+	if len(keys) == 0 && !singleton {
 		if src, name := heuristicKey(n); src != "" {
-			key, heuristic = &catalog.Label{Name: name, Role: catalog.KeyLabel, From: []string{src}}, true
+			keys, heuristic = []catalog.Label{{Name: name, Role: catalog.KeyLabel, From: []string{src}}}, true
 		}
 	}
 	var siblings []catalog.Label
@@ -259,17 +264,24 @@ func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 		}
 	}
 	hasVPN := slices.ContainsFunc(siblings, func(l catalog.Label) bool { return l.Name == vpnLabel })
+	hasKeyVPN := slices.ContainsFunc(keys, func(l catalog.Label) bool { return l.Name == vpnLabel })
 	var scope []string
-	if !slices.Contains(ctx.labels, vpnLabel) && (key == nil || key.Name != vpnLabel) && !hasVPN {
-		scope = scopeSources(n)
+	explicit := false
+	if !slices.Contains(ctx.labels, vpnLabel) && !hasKeyVPN && !hasVPN {
+		if e, ok := b.labelEntryFor(b.ov.scopes, p); ok {
+			if err := b.checkAllSources(n, e); err != nil {
+				return err
+			}
+			scope, explicit = e.leaves, true
+		} else {
+			scope = scopeSources(n)
+		}
 	}
-	if heuristic && len(scope) > 0 && key.From[0] == scope[0] {
-		key = nil // the row is a message VPN: vpn_name identifies it
+	if heuristic && !explicit && len(scope) > 0 && keys[0].From[0] == scope[0] {
+		keys = nil // the row is a message VPN: vpn_name identifies it
 	}
 	var labels []catalog.Label
-	if key != nil {
-		labels = append(labels, *key)
-	}
+	labels = append(labels, keys...)
 	labels = append(labels, siblings...)
 	if len(scope) > 0 {
 		labels = append(labels, catalog.Label{Name: vpnLabel, Role: catalog.ScopeLabel, From: scope})
@@ -284,7 +296,7 @@ func (b *metricBuilder) rowLabels(n *catalog.ReplyNode, ctx walkCtx) error {
 		}
 		labels = append(labels, catalog.Label{Name: e.label, Role: catalog.AttrLabel, From: e.leaves})
 	}
-	if key == nil && len(siblings) == 0 && len(scope) == 0 && !singleton && !ctx.info && b.hasMetricLeaf(n) {
+	if len(keys) == 0 && len(siblings) == 0 && len(scope) == 0 && !singleton && !ctx.info && b.hasMetricLeaf(n) {
 		return fmt.Errorf("reply row %s (%s) has no key label: add \"key %s <label> <leaf>\" or \"singleton %s\" to %s; its leaves: %s",
 			p, b.platform, p, p, labelsFile, strings.Join(leafNames(n), ", "))
 	}
@@ -310,14 +322,33 @@ func (b *metricBuilder) labelEntryFor(list []labelEntry, p string) (labelEntry, 
 }
 
 // checkSources fails when none of an entry's leaves exists below row n.
+// Every leaf found is recorded, so unused can report a candidate no matched row has.
 func (b *metricBuilder) checkSources(n *catalog.ReplyNode, e labelEntry) error {
+	found := false
 	for _, src := range e.leaves {
 		if lookup(n, src) != nil {
-			return nil
+			b.ov.found[e.where()+" "+src] = true
+			found = true
 		}
+	}
+	if found {
+		return nil
 	}
 	return fmt.Errorf("%s: %s %s: none of %s is a leaf of %s (%s); its leaves: %s", e.where(), e.fields[0], e.label,
 		strings.Join(e.leaves, ","), n.Path(), b.platform, strings.Join(leafNames(n), ", "))
+}
+
+// checkAllSources fails when a leaf of a scope entry is missing below row n: unlike a key or attr entry, whose first
+// present leaf wins, every candidate of a scope entry is read.
+func (b *metricBuilder) checkAllSources(n *catalog.ReplyNode, e labelEntry) error {
+	for _, src := range e.leaves {
+		if lookup(n, src) == nil {
+			return fmt.Errorf("%s: %s: %s is not a leaf of %s (%s); its leaves: %s", e.where(), e.fields[0], src,
+				n.Path(), b.platform, strings.Join(leafNames(n), ", "))
+		}
+		b.ov.found[e.where()+" "+src] = true
+	}
+	return nil
 }
 
 func (b *metricBuilder) singleton(p string) bool {

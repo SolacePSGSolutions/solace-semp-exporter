@@ -85,7 +85,10 @@ const staticReference = `
   ` + "`id`" + ` or ` + "`<word>-id`" + `/` + "`-number`" + `/` + "`-index`" + `; or the only other ` + "`-name`" + `
   leaf), and a ` + "`vpn_name`" + ` label from ` + "`vpn-name`" + `, ` + "`message-vpn`" + `, ` + "`msg-vpn-name`" + `
   or such a leaf one container deep. Nested rows inherit the labels above them. ` + "`overrides/labels.txt`" + ` sets
-  keys, attribute labels, singleton rows and constant labels.
+  keys (a row may have several), attribute labels, the candidates of the ` + "`vpn_name`" + ` scope, singleton rows
+  and constant labels.
+- **Enumerations**: a text leaf whose simple type (inline or named) lists values keeps them, in schema order, in
+  ` + "`enum`" + `; each command page lists them under its metrics. A yes/no enumeration is a boolean and keeps none.
 - **Positional values**: a show value ` + "`<command>(<vpn>|<item>)`" + ` puts its first positional value into the
   command-level parameter ` + "`vpn-name`" + ` (` + "`vpn-name-pattern`" + ` when the command has no ` + "`vpn-name`" + `)
   and its second into the first mandatory command-level parameter that is neither; each command page names both
@@ -110,7 +113,8 @@ const staticReference = `
 One JSON document laid out one object per line: ` + "`schemas`" + `, ` + "`types`" + ` (the value types of the
 parameters), ` + "`excluded`" + `, and ` + "`commands`" + ` with their ` + "`grammars`" + ` and ` + "`replies`" + `.
 Trees are stored in pre-order with each node's depth in ` + "`d`" + `; a reply node carries its labels, its leaf
-metric (` + "`metric`" + `) and its info metric (` + "`info`" + `). ` + "`catalog.Load`" + ` reads it.
+metric (` + "`metric`" + `), its info metric (` + "`info`" + `) and the enumeration values of a text leaf
+(` + "`enum`" + `). ` + "`catalog.Load`" + ` reads it.
 `
 
 // unitTable lists the unit inference rules with the number of distinct metric leaves each one matched.
@@ -231,8 +235,27 @@ func renderCommand(c *catalog.Command) string {
 			}
 			fmt.Fprintf(&b, "| `%s` | `%s` | `%s` | %s | %s | `%s` |\n", m.PromName, m.OTLPName, unit, kind, labels, m.Path)
 		}
+		renderEnums(&b, r.Root)
 	}
 	return b.String()
+}
+
+// renderEnums lists the text leaves of a reply tree that keep enumeration values, one row per leaf path.
+func renderEnums(b *strings.Builder, root *catalog.ReplyNode) {
+	var rows []string
+	var walk func(n *catalog.ReplyNode)
+	walk = func(n *catalog.ReplyNode) {
+		if len(n.Enum) > 0 {
+			rows = append(rows, fmt.Sprintf("| `%s` | %s |", n.Path(), cell("`"+strings.Join(n.Enum, "`, `")+"`")))
+		}
+		for _, c := range n.Children {
+			walk(c)
+		}
+	}
+	walk(root)
+	if len(rows) > 0 {
+		b.WriteString("\nEnumerated text leaves:\n\n| Element path | Values |\n|---|---|\n" + strings.Join(rows, "\n") + "\n")
+	}
 }
 
 // slotText describes where the two positional values of a show value go.

@@ -135,6 +135,71 @@ func TestCatalogPins(t *testing.T) {
 	}
 }
 
+// TestCatalogEnums pins the enumeration values the catalog keeps for reply leaves: a named type, an inline
+// enumeration, and the absence of any on a yes/no boolean.
+func TestCatalogEnums(t *testing.T) {
+	t.Parallel()
+
+	cat := load(t)
+	inline, named := 0, 0
+	for _, c := range cat.Commands {
+		for _, r := range c.Replies {
+			var visit func(n *catalog.ReplyNode)
+			visit = func(n *catalog.ReplyNode) {
+				switch {
+				case len(n.Enum) > 0 && n.Leaf != catalog.Text:
+					t.Errorf("%s: %s is a %s leaf with an enumeration", c.Name, n.Path(), n.Leaf)
+				case len(n.Enum) > 0 && n.XSDType == "xs:string":
+					inline++
+				case len(n.Enum) > 0:
+					named++
+				}
+				if n.Leaf == catalog.Boolean && n.Enum != nil {
+					t.Errorf("%s: boolean %s keeps an enumeration", c.Name, n.Path())
+				}
+				for _, ch := range n.Children {
+					visit(ch)
+				}
+			}
+			visit(r.Root)
+		}
+	}
+	if inline == 0 || named == 0 {
+		t.Errorf("enumerated leaves: %d inline, %d named; want both kinds", inline, named)
+	}
+	bridge, _ := cat.Command("bridge")
+	redundancy := bridge.Reply(catalog.Software).Root.Child("bridges").Child("bridge").Child("redundancy")
+	if want := []string{"primary", "backup", "static", "auto", "none"}; !slices.Equal(redundancy.Enum, want) {
+		t.Errorf("bridge redundancy (named type) enum = %v, want %v", redundancy.Enum, want)
+	}
+	if enumOfPath(t, cat, "message-spool/message-spool-info/synchronization-status") != nil {
+		t.Error("an undeclared enumeration must stay empty")
+	}
+}
+
+// enumOfPath returns the enumeration of the leaf at a path in the first reply that has it.
+func enumOfPath(t *testing.T, cat *catalog.Catalog, path string) []string {
+	t.Helper()
+	cmd, _, _ := strings.Cut(path, "/")
+	c, ok := cat.Command(cmd)
+	if !ok {
+		t.Fatalf("no command %s", cmd)
+	}
+	for _, r := range c.Replies {
+		n := r.Root
+		for _, seg := range strings.Split(path, "/")[1:] {
+			if n = n.Child(seg); n == nil {
+				break
+			}
+		}
+		if n != nil {
+			return n.Enum
+		}
+	}
+	t.Fatalf("no leaf %s", path)
+	return nil
+}
+
 // TestCatalogPolicyPropagation checks that no keyword or parameter is more open than an element it can only be sent
 // with: an ancestor element, or a required (minOccurs >= 1) element of an enclosing sequence.
 func TestCatalogPolicyPropagation(t *testing.T) {

@@ -295,8 +295,8 @@ func replyKey(n *catalog.ReplyNode) string {
 		return fmt.Sprintf("%s|%s|%s|%s|%v|%v|%v", m.OTLPName, m.PromName, m.Unit, m.Kind, m.Labels, m.Text, m.States)
 	}
 	walk = func(n *catalog.ReplyNode, d int) {
-		fmt.Fprintf(&b, "%d|%s|%s|%s|%v|%v|%s|%s\n", d, n.Name, n.Leaf, n.XSDType, n.Row, n.Labels, metric(n.Metric),
-			metric(n.Info))
+		fmt.Fprintf(&b, "%d|%s|%s|%s|%v|%v|%v|%s|%s\n", d, n.Name, n.Leaf, n.XSDType, n.Enum, n.Row, n.Labels,
+			metric(n.Metric), metric(n.Info))
 		for _, c := range n.Children {
 			walk(c, d+1)
 		}

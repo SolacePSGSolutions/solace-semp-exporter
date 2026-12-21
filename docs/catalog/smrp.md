@@ -278,3 +278,16 @@ smrp
 | `solace_smrp_subscription_block_num_subscriptions` | `solace.smrp.subscription_block.num_subscriptions` | `-` | gauge | `subscription_block_id`, `vpn_name` | `smrp/subscription-block/subscription-block/num-subscriptions` |
 | `solace_smrp_subscription_block_block_utilization_efficiency` | `solace.smrp.subscription_block.block_utilization_efficiency` | `-` | gauge | `subscription_block_id`, `vpn_name` | `smrp/subscription-block/subscription-block/block-utilization-efficiency` |
 | `solace_smrp_subscription_block_subscription_num_destinations` | `solace.smrp.subscription_block.subscription.num_destinations` | `-` | gauge | `subscription_block_id`, `vpn_name`, `topic` | `smrp/subscription-block/subscription-block/subscriptions/subscription/num-destinations` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `smrp/subscriptions/subscription/destination-type` | `remote-router`, `client`, `queue`, `topic-endpoint` |
+| `smrp/subscriptions/subscription/persistence` | `persistent`, `non-persistent` |
+| `smrp/subscriptions/subscription/redundancy` | `primary`, `backup`, `static`, `auto`, `none` |
+| `smrp/subscriptions/subscription/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `smrp/subscriptions/subscription-summary/destination-type` | `remote-router`, `client`, `queue`, `topic-endpoint` |
+| `smrp/subscriptions/subscription-summary/redundancy` | `primary`, `backup`, `static`, `auto`, `none` |
+| `smrp/subscription-block/subscription-block/persistence` | `persistent`, `non-persistent`, `invalid` |
+| `smrp/subscription-block/subscription-block/last-updated-by` | `primary`, `backup`, `-` |

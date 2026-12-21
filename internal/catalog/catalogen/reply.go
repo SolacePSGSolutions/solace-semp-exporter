@@ -13,6 +13,9 @@ const (
 	schemaVerAt  = "version"
 )
 
+// maxTypeDepth bounds the walk up a chain of restrictions of named simple types.
+const maxTypeDepth = 16
+
 const uptimeTotal = "total-secs" // the optional fifth child of uptime-type
 
 // uptimeParts are the children of uptime-type; an anonymous complex type with exactly these children (total-secs is
@@ -125,6 +128,7 @@ func (rs *replySchema) element(x *xnode, rep bool, path, types []string) (*catal
 		}
 		if ok {
 			n.Leaf, n.XSDType = kind, typ
+			n.Enum = rs.enumOf(kind, rs.doc.simple[typ])
 			break
 		}
 		ct, ok := rs.doc.complex[typ]
@@ -150,6 +154,7 @@ func (rs *replySchema) element(x *xnode, rep bool, path, types []string) (*catal
 		if n.Leaf, n.XSDType, err = rs.anonymousKind(x.child("simpleType")); err != nil {
 			return nil, fmt.Errorf("%s: %s: %w", rs.doc.where(x), strings.Join(path, "/"), err)
 		}
+		n.Enum = rs.enumOf(n.Leaf, x.child("simpleType"))
 	default:
 		n.Leaf, n.XSDType = catalog.Text, "xs:anyType"
 	}
@@ -201,6 +206,7 @@ func (rs *replySchema) content(x *xnode, n *catalog.ReplyNode, rep bool, path, t
 				return fmt.Errorf("%s: %s: simple content of unknown type %q", rs.doc.where(k), strings.Join(path, "/"), base)
 			}
 			n.Leaf, n.XSDType = kind, base
+			n.Enum = rs.enumOf(kind, rs.doc.simple[base])
 		case "complexContent":
 			ext := k.child("extension")
 			if ext == nil {
@@ -307,6 +313,30 @@ func (rs *replySchema) anonymousKind(st *xnode) (catalog.LeafKind, string, error
 		return kind, name, nil
 	}
 	return kind, base, nil
+}
+
+// enumOf returns the enumeration values of a text leaf's simple type in schema order, following a restriction of a
+// named type that has none of its own; nil for any other kind (a yes/no enumeration is a boolean) or a type without
+// enumerations. st is nil for a built-in type.
+func (rs *replySchema) enumOf(kind catalog.LeafKind, st *xnode) []string {
+	if kind != catalog.Text {
+		return nil
+	}
+	for depth := 0; st != nil && depth < maxTypeDepth; depth++ {
+		res := st.child("restriction")
+		if res == nil {
+			return nil
+		}
+		var vals []string
+		for _, e := range childTags(res, "enumeration") {
+			vals = append(vals, e.attr("value"))
+		}
+		if len(vals) > 0 {
+			return vals
+		}
+		st = rs.doc.simple[res.attr("base")]
+	}
+	return nil
 }
 
 // isUptimeShape reports whether a complex type has exactly the children of uptime-type, none of them repeated.

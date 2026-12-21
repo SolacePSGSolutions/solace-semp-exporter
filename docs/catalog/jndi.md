@@ -145,3 +145,15 @@ jndi
 | `solace_jndi_object_queue_property_info` | `solace.jndi.object.queue.property.info` | `-` | info | `queue_name`, `vpn_name`, `property_name`, `value` | `jndi/object/queue/properties/property` |
 | `solace_jndi_object_queue_property_list_info` | `solace.jndi.object.queue.property_list.info` | `-` | info | `queue_name`, `vpn_name`, `property_list_name` | `jndi/object/queue/property-lists/property-list` |
 | `solace_jndi_object_queue_property_list_property_info` | `solace.jndi.object.queue.property_list.property.info` | `-` | info | `queue_name`, `vpn_name`, `property_list_name`, `property_name`, `value` | `jndi/object/queue/property-lists/property-list/properties/property` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `jndi/summary/summaries/summary/client-access` | `Enabled`, `Disabled`, `Failed` |
+| `jndi/schema/connection-factory/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |
+| `jndi/schema/connection-factory/property-lists/property-list/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |
+| `jndi/schema/topic/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |
+| `jndi/schema/topic/property-lists/property-list/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |
+| `jndi/schema/queue/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |
+| `jndi/schema/queue/property-lists/property-list/properties/property/type` | `integer`, `string`, `enum`, `topic`, `queue`, `boolean` |

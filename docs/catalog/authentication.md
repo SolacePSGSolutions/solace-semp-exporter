@@ -66,3 +66,20 @@ authentication
 | `solace_authentication_authentications_brute_force_protection` | `solace.authentication.authentications.brute_force_protection` | `-` | gauge | - | `authentication/authentications/brute-force-protection` |
 | `solace_authentication_authentications_replace_duplicate_client_connections` | `solace.authentication.authentications.replace_duplicate_client_connections` | `-` | gauge | - | `authentication/authentications/replace-duplicate-client-connections` |
 | `solace_authentication_authentications_shell_user_direct_shell_login` | `solace.authentication.authentications.shell_user.direct_shell_login` | `-` | gauge | `shell_user_name` | `authentication/authentications/shell-users/shell-user/direct-shell-login` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `authentication/authentications/authentication/internal-password-hash-algorithm` | `default`, `sha512crypt`, `bcrypt` |
+| `authentication/authentications/authentication/default-access-level` | ``, `read-only`, `read-write`, `admin`, `none` |
+| `authentication/authentications/authentication/global-access-level` | ``, `read-only`, `read-write`, `admin`, `none` |
+| `authentication/authentications/authentication/current-user/global-access-level` | ``, `none`, `read-only`, `read-write`, `admin` |
+| `authentication/authentications/authentication/current-user/vpn-access-level/access-level` | ``, `none`, `read-only`, `read-write` |
+| `authentication/authentications/authentication/access-level-configuration/default/global-access-level` | ``, `none`, `read-only`, `read-write`, `admin` |
+| `authentication/authentications/authentication/access-level-configuration/default/default-vpn-access-level` | ``, `none`, `read-only`, `read-write` |
+| `authentication/authentications/authentication/access-level-configuration/default/vpn-access-level-exception/access-level` | ``, `none`, `read-only`, `read-write` |
+| `authentication/authentications/authentication/access-level-configuration/ldap/group/global-access-level` | ``, `none`, `read-only`, `read-write`, `admin` |
+| `authentication/authentications/authentication/access-level-configuration/ldap/group/default-vpn-access-level` | ``, `none`, `read-only`, `read-write` |
+| `authentication/authentications/authentication/access-level-configuration/ldap/group/vpn-access-level-exception/access-level` | ``, `none`, `read-only`, `read-write` |
+| `authentication/authentications/client-certificate-revocation-checking` | `none`, `ocsp`, `crl`, `ocsp-crl` |

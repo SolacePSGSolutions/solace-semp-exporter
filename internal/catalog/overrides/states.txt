@@ -43,8 +43,9 @@ config-sync/database/local/tables/table/sync-state Down=0 Up=1 Unknown=2 In-Sync
 config-sync/status/admin-status Shutdown=0 Enabled=1
 config-sync/status/oper-status Down=0 Up=1 "Shutting Down=2"
 # getEnvironmentSemp1.go
-environment/mainboard/sensors/sensor/status Fail=0 OK=1 Warning=2
-environment/slots/slot/sensors/sensor/status Fail=0 OK=1 Warning=2
+# "Unknown" is not in today's getter's list (today -1); it takes the next free number so the others stay unchanged.
+environment/mainboard/sensors/sensor/status Fail=0 OK=1 Warning=2 Unknown=3
+environment/slots/slot/sensors/sensor/status Fail=0 OK=1 Warning=2 Unknown=3
 # getHardwareSemp1.go
 hardware/fabric/slot/fibre-channel/operational-state Linkdown=0 Online=1
 hardware/fabric/slot/fibre-channel/state "Link Down=0" "Link Up - F_Port (fabric via point-to-point)=1" "Link Up - Loop (private loop)=2" "Link Up - N_Port to N_Port (direct nport connection)=3"
@@ -71,7 +72,8 @@ replication/config-sync/bridge/state down=0 up=1 n/a=2
 # getSpoolSemp1.go
 message-spool/message-spool-info/config-status Disabled=0 "Enabled (Primary)=1" "Enabled (Backup)=2"
 message-spool/message-spool-info/operational-status AD-Unknown=0 AD-NotReady=1 AD-Disabled=2 AD-Activating=3 AD-Active=4 AD-Standby=5
-message-spool/message-spool-info/synchronization-status Synced=0
+# "Unknown" is not in today's getter's list (today -1); it takes the next free number so the others stay unchanged.
+message-spool/message-spool-info/synchronization-status Synced=0 Unknown=1
 # getVpnReplicationSemp1.go
 message-vpn/replication/message-vpns/message-vpn/admin-state shutdown=0 enabled=1 n/a=2
 message-vpn/replication/message-vpns/message-vpn/config-state standby=0 active=1 n/a=2

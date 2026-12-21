@@ -19,3 +19,10 @@ telemetry
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
 | `solace_telemetry_trace_trace_demo_expiry_time` | `solace.telemetry.trace.trace_demo_expiry_time` | `-` | gauge | - | `telemetry/trace/trace-demo-expiry-time` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `telemetry/trace/trace-mode` | `demo`, `inactive-license-required`, `licensed` |
+| `telemetry/trace/trace-demo-state` | `active`, `inactive`, `inactive-restart-required`, `ready` |

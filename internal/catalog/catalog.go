@@ -186,6 +186,7 @@ type ReplyNode struct {
 	Name     string
 	Leaf     LeafKind // empty for elements with children
 	XSDType  string   // the declared type of a leaf
+	Enum     []string // a text leaf's enumeration values in schema order (inline or named simple type); nil for none
 	Row      bool     // the element may repeat within its parent
 	Labels   []Label  // labels added at this node, inherited by everything below it
 	Metric   *Metric  // the metric of a numeric, boolean, uptime or state-mapped leaf

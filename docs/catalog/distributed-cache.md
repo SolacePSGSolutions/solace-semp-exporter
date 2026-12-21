@@ -58,3 +58,11 @@ distributed-cache
 | `solace_distributed_cache_summary_total_distributed_caches` | `solace.distributed_cache.summary.total_distributed_caches` | `-` | gauge | - | `distributed-cache/summary/total-distributed-caches` |
 | `solace_distributed_cache_summary_total_cache_clusters` | `solace.distributed_cache.summary.total_cache_clusters` | `-` | gauge | - | `distributed-cache/summary/total-cache-clusters` |
 | `solace_distributed_cache_summary_total_cache_instances` | `solace.distributed_cache.summary.total_cache_instances` | `-` | gauge | - | `distributed-cache/summary/total-cache-instances` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `distributed-cache/distributed-caches/distributed-cache/cache-management/operating-state` | `Up`, `Down` |
+| `distributed-cache/distributed-caches/distributed-cache/cache-management/redundancy` | `primary`, `backup`, `static`, `auto`, `none` |
+| `distributed-cache/distributed-caches/distributed-cache/admin-status` | `Up`, `Down` |

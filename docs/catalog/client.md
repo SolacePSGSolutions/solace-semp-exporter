@@ -1808,3 +1808,12 @@ client
 | `solace_client_web_transport_web_remaining_timeout` | `solace.client.web_transport.web_remaining_timeout` | `-` | gauge | `virtual_router`, `client_name`, `vpn_name`, `client_username`, `client_profile`, `acl_profile` | `client/client/web-transport/web-remaining-timeout` |
 | `solace_client_count` | `solace.client.count` | `-` | gauge | `virtual_router`, `client_name`, `vpn_name`, `client_username`, `client_profile`, `acl_profile` | `client/client/count` |
 | `solace_client_client_count` | `solace.client.client_count` | `-` | gauge | - | `client/count` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `client/primary-virtual-router/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `client/backup-virtual-router/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `client/internal-virtual-router/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+| `client/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |

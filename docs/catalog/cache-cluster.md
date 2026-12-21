@@ -112,3 +112,9 @@ cache-cluster
 | `solace_cache_cluster_event_thresholds_response_rate_clear_value` | `solace.cache_cluster.event_thresholds.response_rate.clear_value` | `-` | gauge | `cache_cluster_name`, `vpn_name` | `cache-cluster/cache-clusters/cache-cluster/event-thresholds/response-rate/clear-value` |
 | `solace_cache_cluster_topics_num_topics_configured` | `solace.cache_cluster.topics.num_topics_configured` | `-` | gauge | `cache_cluster_name`, `vpn_name` | `cache-cluster/cache-clusters/cache-cluster/topics/num-topics-configured` |
 | `solace_cache_cluster_global_topic_prefixes_num_topic_prefixes_configured` | `solace.cache_cluster.global_topic_prefixes.num_topic_prefixes_configured` | `-` | gauge | `cache_cluster_name`, `vpn_name` | `cache-cluster/cache-clusters/cache-cluster/global-topic-prefixes/num-topic-prefixes-configured` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `cache-cluster/cache-clusters/cache-cluster/deliver-to-one-override` | `Enabled`, `Disabled` |

@@ -6,6 +6,9 @@
 #   attr      <rowpath> <label> <leaf>[,<leaf>...]   an extra label taken from a text leaf of the row
 #   sibling   <rowpath> <label> <leaf>               a label from the nearest <leaf> declared before the row in the
 #                                                    same parent (vpn-name, rows, vpn-name, rows, ...)
+#   scope     <rowpath> <leaf>[,<leaf>...]           the candidates of the row's vpn_name scope label, first present
+#                                                    wins; replaces the default detection below for that row, and
+#                                                    every leaf must exist in every row it matches
 #   singleton <rowpath>                              the row repeats in the schema but needs no key (first one wins)
 #   const     <path> <label>=<value>                 a fixed label for every metric at or below <path>; the last
 #                                                    element of <path> is dropped from those metric names
@@ -13,15 +16,18 @@
 # Paths are element paths below show joined with '/', exactly as the reply schema names them, e.g.
 # queue/queues/queue. A segment may be a glob (Go path.Match: '*' alone matches any one element,
 # *-rate-per-second matches a suffix); '**' matches any number of elements, also none.
-# Leaves are paths relative to the row, e.g. info/message-vpn. Label names match [a-zA-Z_][a-zA-Z0-9_]*. Every entry
-# must match at least one schema path on at least one platform, and a key or attr entry must name an existing leaf
-# of every row it matches.
+# A row may match several key entries (a queue and a topic endpoint can share a name): each adds a key label, in file
+# order. Leaves are paths relative to the row, e.g. info/message-vpn. Label names match [a-zA-Z_][a-zA-Z0-9_]*. Every
+# entry must match at least one schema path on at least one platform; a key or attr entry must name an existing leaf
+# of every row it matches, and none of its candidate leaves may be missing from all of those rows (a dead candidate:
+# narrow the path or drop the leaf).
 #
 # Without an entry, a row's key comes from these leaves, first match wins: name, <row>-name, <row>, <word>-name
 # (label <row>_name); index, number, id, <row>-id, <row>-number, <row>-index, <word>-id, <word>-number,
 # <word>-index (label <row>_<id word>); a bare word of the row name (label <word>). Any other row with metrics needs
-# an entry here. A repeated text leaf beside rows with metrics needs a sibling entry. The scope label vpn_name comes from vpn-name, message-vpn, msg-vpn-name or
-# message-vpn-name, directly in the row or one container deep. Nested rows inherit the labels above them.
+# an entry here. A repeated text leaf beside rows with metrics needs a sibling entry. The scope label vpn_name comes
+# from vpn-name, message-vpn, msg-vpn-name or message-vpn-name, directly in the row or one container deep, unless a
+# scope entry names the candidates. Nested rows inherit the labels above them.
 
 # The client command reports clients per virtual router; the branches share one set of metric names.
 const     client/primary-virtual-router            virtual_router=primary
@@ -48,7 +54,13 @@ singleton ip/vrf/route
 singleton ip/vrf/vrf-element/interfaces
 
 # Subscriptions identified by their topic.
-key       **/subscriptions/subscription            topic                 topic,subscription
+# Not a glob over **/subscriptions/subscription: a key entry matches every row it names, and a leaf that no row of the
+# entry has would be a dead candidate. The trace filter rows carry subscription; the others carry topic.
+key       message-vpn/mqtt/mqtt-sessions/mqtt-session/subscriptions/subscription  topic  topic
+key       message-vpn/telemetry-profiles/telemetry-profile/trace/filters/trace-filter/subscriptions/subscription  topic  subscription
+key       queue/queues/queue/subscriptions/subscription            topic                 topic
+key       smrp/subscriptions/subscription                          topic                 topic
+key       smrp/subscription-block/subscription-block/subscriptions/subscription  topic   topic
 key       bridge/bridges/bridge/remote-subscriptions/subscription  topic  topic
 
 # Rows identified by a leaf the heuristic does not know.
@@ -71,6 +83,9 @@ key       replication/mate/connect-via                             connect_via_a
 key       snmp/snmp-server/hosts/host                              host_address          ip-address
 key       ssl/certificate-files/certificate-file                   certificate_file_name filename
 key       clock/synchronization/ntp-source                         ntp_server_address    ntp-server-address
+
+# Bridge rows: the scope is the row's own local-vpn-name; client/message-vpn is the fallback when it is absent.
+scope     bridge/bridges/bridge                    local-vpn-name,client/message-vpn
 
 # Seeded from today's getters: labels taken from a text leaf of the row that the catalog does not key or scope on.
 # getClientStatsSemp1.go, getClientMessageSpoolStatsSemp1.go (client_username, client_profile, acl_profile)
@@ -114,7 +129,7 @@ attr      message-vpn/rest-consumer-info/stats-info  rdp_name            rdp-nam
 sibling message-spool/message-vpn/message-spool-rates        vpn_name    vpn-name
 sibling message-spool/message-vpn/total-message-spool-rates  vpn_name    vpn-name
 key     message-spool/message-vpn/message-spool-rates        qendpt_name qendpt-name
-attr    message-spool/message-vpn/message-spool-rates        qendpt_type qendpt-type
+key     message-spool/message-vpn/message-spool-rates        qendpt_type qendpt-type   # a queue and a topic endpoint can share a name
 
 # Rows whose key the heuristic does not find.
 key  cache-instance/cache-instances/cache-instance/remote/topics/topic-info  topic                   topic

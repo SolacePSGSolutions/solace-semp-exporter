@@ -256,3 +256,9 @@ topic-endpoint
 | `solace_topic_endpoint_topic_endpoints_total_rates_qendpt_data_rates_average_egress_rate_per_min` | `solace.topic_endpoint.topic_endpoints.total_rates.qendpt_data_rates.average_egress_rate` | `{message}/min` | gauge | - | `topic-endpoint/topic-endpoints/total-rates/qendpt-data-rates/average-egress-rate-per-minute` |
 | `solace_topic_endpoint_topic_endpoints_count` | `solace.topic_endpoint.topic_endpoints.count` | `-` | gauge | - | `topic-endpoint/topic-endpoints/count` |
 | `solace_topic_endpoint_topic_endpoints_total_count` | `solace.topic_endpoint.topic_endpoints.total_count` | `-` | gauge | - | `topic-endpoint/topic-endpoints/total-count` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `topic-endpoint/topic-endpoints/topic-endpoint/spooled-messages/spooled-message/replicated` | `yes`, `no`, `pending`, `unknown` |

@@ -170,3 +170,10 @@ cache-instance
 | `solace_cache_instance_remote_topics_topic_info_cumulative_message_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_message_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-message-count` |
 | `solace_cache_instance_remote_topics_topic_info_current_byte_count` | `solace.cache_instance.remote.topics.topic_info.current_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/current-byte-count` |
 | `solace_cache_instance_remote_topics_topic_info_cumulative_byte_count` | `solace.cache_instance.remote.topics.topic_info.cumulative_byte_count` | `-` | gauge | `cache_instance_name`, `vpn_name`, `topic`, `topic_type`, `home_cache_cluster_name` | `cache-instance/cache-instances/cache-instance/remote/topics/topic-info/cumulative-byte-count` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `cache-instance/cache-instances/cache-instance/admin-status` | `Up`, `Down` |
+| `cache-instance/cache-instances/cache-instance/remote/status/admin-status` | `Up`, `Down` |

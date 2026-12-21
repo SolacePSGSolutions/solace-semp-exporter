@@ -89,6 +89,7 @@ type overrides struct {
 	keys       []labelEntry
 	attrs      []labelEntry
 	siblings   []labelEntry
+	scopes     []labelEntry
 	singletons []pathEntry
 	consts     []constEntry
 	names      []valueEntry
@@ -98,6 +99,7 @@ type overrides struct {
 	volatile   []pathEntry
 	wildcards  []wildcardEntry
 	used       map[string]bool // entry.where() -> matched
+	found      map[string]bool // entry.where() + " " + leaf -> the leaf exists in a row the entry matched
 }
 
 func (o *overrides) use(e entry) {
@@ -110,7 +112,7 @@ func (o *overrides) unused() []string {
 	for _, e := range o.policy {
 		all = append(all, e.entry)
 	}
-	for _, list := range [][]labelEntry{o.keys, o.attrs, o.siblings} {
+	for _, list := range [][]labelEntry{o.keys, o.attrs, o.siblings, o.scopes} {
 		for _, e := range list {
 			all = append(all, e.entry)
 		}
@@ -141,13 +143,23 @@ func (o *overrides) unused() []string {
 				e.where(), strings.Join(e.fields, " ")))
 		}
 	}
+	for _, list := range [][]labelEntry{o.keys, o.attrs, o.scopes} {
+		for _, e := range list {
+			for _, leaf := range e.leaves {
+				if o.used[e.where()] && !o.found[e.where()+" "+leaf] {
+					out = append(out, fmt.Sprintf("%s: %q: candidate leaf %s exists in none of the rows the entry matches; "+
+						"remove it or narrow the entry's path", e.where(), strings.Join(e.fields, " "), leaf))
+				}
+			}
+		}
+	}
 	sort.Strings(out)
 	return out
 }
 
 // loadOverrides reads every override file in dir.
 func loadOverrides(dir string) (*overrides, error) {
-	o := &overrides{used: map[string]bool{}}
+	o := &overrides{used: map[string]bool{}, found: map[string]bool{}}
 	parsers := []struct {
 		file  string
 		parse func(entry) error
@@ -353,6 +365,20 @@ func (o *overrides) parseLabel(e entry) error {
 			return fmt.Errorf("sibling leaf %q must be one element name of the row's parent, without / or wildcards", l.leaves[0])
 		}
 		o.siblings = append(o.siblings, l)
+	case "scope":
+		if err := wantFields(e, 3, "scope <rowpath> <leaf>[,<leaf>...]"); err != nil {
+			return err
+		}
+		l := labelEntry{entry: e, path: e.fields[1], label: vpnLabel, leaves: strings.Split(e.fields[2], ",")}
+		if err := checkPath(l.path); err != nil {
+			return err
+		}
+		for _, leaf := range l.leaves {
+			if err := checkPath(leaf); err != nil {
+				return fmt.Errorf("leaf: %w", err)
+			}
+		}
+		o.scopes = append(o.scopes, l)
 	case "singleton":
 		return o.parsePathAt(e, 1, "singleton <rowpath>", &o.singletons)
 	case "const":
@@ -371,7 +397,7 @@ func (o *overrides) parseLabel(e entry) error {
 		}
 		o.consts = append(o.consts, constEntry{entry: e, path: e.fields[1], label: label, value: value})
 	default:
-		return fmt.Errorf("unknown directive %q; want key, attr, sibling, singleton or const", e.fields[0])
+		return fmt.Errorf("unknown directive %q; want key, attr, sibling, scope, singleton or const", e.fields[0])
 	}
 	return nil
 }

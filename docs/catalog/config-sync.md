@@ -71,6 +71,13 @@ config-sync
 | `solace_config_sync_database_remote_table_source_router_time_in_state_seconds` | `solace.config_sync.database.remote.table.source_router.time_in_state` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds` | `solace.config_sync.database.remote.table.source_router.time_last_msg_received` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-last-msg-received-seconds` |
 
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `config-sync/status/admin-status` | `Enabled`, `Shutdown` |
+| `config-sync/status/oper-status` | `Up`, `Shutting Down`, `Down` |
+
 ## Metrics (appliance)
 
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
@@ -95,3 +102,10 @@ config-sync
 | `solace_config_sync_database_local_table_time_in_state_seconds_total` | `solace.config_sync.database.local.table.time_in_state` | `s` | counter | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_in_state_seconds` | `solace.config_sync.database.remote.table.source_router.time_in_state` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-in-state-seconds` |
 | `solace_config_sync_database_remote_table_source_router_time_last_msg_received_seconds` | `solace.config_sync.database.remote.table.source_router.time_last_msg_received` | `s` | gauge | `table_name`, `source_router_name` | `config-sync/database/remote/tables/table/source-router/time-last-msg-received-seconds` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `config-sync/status/admin-status` | `Enabled`, `Shutdown` |
+| `config-sync/status/oper-status` | `Up`, `Shutting Down`, `Down` |

@@ -47,3 +47,9 @@ hardware
 | `solace_hardware_fabric_slot_power_module_time_fully_charged` | `solace.hardware.fabric.slot.power_module.time_fully_charged` | `-` | gauge | `fabric_number`, `slot_number` | `hardware/fabric/slot/power-module/time-fully-charged` |
 | `solace_hardware_fabric_slot_mate_link_crc_err_count_p1` | `solace.hardware.fabric.slot.mate_link.crc_err_count_p1` | `-` | gauge | `fabric_number`, `slot_number` | `hardware/fabric/slot/mate-link/crc-err-count-p1` |
 | `solace_hardware_fabric_slot_mate_link_crc_err_count_p2` | `solace.hardware.fabric.slot.mate_link.crc_err_count_p2` | `-` | gauge | `fabric_number`, `slot_number` | `hardware/fabric/slot/mate-link/crc-err-count-p2` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `hardware/fabric/slot/acl-topic-matching-mode` | `legacy`, `enforce-for-queues` |

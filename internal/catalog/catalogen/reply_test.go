@@ -1,6 +1,7 @@
 package catalogen
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -210,5 +211,53 @@ func TestBuildReplyStructureErrors(t *testing.T) {
 	for _, tt := range tests {
 		_, err := parseReply(t, tt.xsd)
 		wantError(t, err, tt.want)
+	}
+}
+
+// TestBuildReplyEnums covers the enumeration values kept for text leaves: inline, named, inherited through a
+// restriction chain and simple content; none for booleans, numbers, unions and unrestricted text.
+func TestBuildReplyEnums(t *testing.T) {
+	rs, err := parseReply(t, replyXSD(`
+<xs:simpleType name="color"><xs:restriction base="xs:string"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="shade"><xs:restriction base="color"/></xs:simpleType>
+<xs:simpleType name="plain"><xs:restriction base="xs:string"/></xs:simpleType>
+<xs:simpleType name="yn"><xs:restriction base="xs:string"><xs:enumeration value="yes"/><xs:enumeration value="no"/></xs:restriction></xs:simpleType>
+<xs:simpleType name="un"><xs:union memberTypes="xs:string"/></xs:simpleType>`, `
+<xs:element name="k"><xs:complexType><xs:sequence>
+  <xs:element name="named" type="color"/>
+  <xs:element name="derived" type="shade"/>
+  <xs:element name="plain" type="plain"/>
+  <xs:element name="builtin" type="xs:string"/>
+  <xs:element name="yn" type="yn"/>
+  <xs:element name="un" type="un"/>
+  <xs:element name="inline"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="b"/><xs:enumeration value="a"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="inline-yn"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="Yes"/><xs:enumeration value="No"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="inline-num"><xs:simpleType><xs:restriction base="xs:int"><xs:enumeration value="1"/></xs:restriction></xs:simpleType></xs:element>
+  <xs:element name="inline-union"><xs:simpleType><xs:union memberTypes="xs:int"/></xs:simpleType></xs:element>
+  <xs:element name="inline-derived"><xs:simpleType><xs:restriction base="color"/></xs:simpleType></xs:element>
+  <xs:element name="content"><xs:complexType><xs:simpleContent><xs:extension base="color"/></xs:simpleContent></xs:complexType></xs:element>
+</xs:sequence></xs:complexType></xs:element>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := rs.commands["k"]
+	rg := []string{"red", "green"}
+	tests := []struct {
+		path string
+		want []string
+	}{
+		{"named", rg}, {"derived", rg}, {"plain", nil}, {"builtin", nil}, {"yn", nil}, {"un", nil},
+		{"inline", []string{"b", "a"}}, {"inline-yn", nil}, {"inline-num", nil}, {"inline-union", nil},
+		{"inline-derived", rg}, {"content", rg},
+	}
+	for _, tt := range tests {
+		n := lookupAny(k, tt.path)
+		if n == nil {
+			t.Errorf("%s: missing", tt.path)
+			continue
+		}
+		if !slices.Equal(n.Enum, tt.want) {
+			t.Errorf("%s: enum %v, want %v", tt.path, n.Enum, tt.want)
+		}
 	}
 }

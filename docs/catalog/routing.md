@@ -21,3 +21,10 @@ routing
 | `solace_routing_dynamic_message_routing_cluster_count` | `solace.routing.dynamic_message_routing.cluster_count` | `-` | gauge | - | `routing/dynamic-message-routing/cluster-count` |
 | `solace_routing_routing_enabled` | `solace.routing.routing_enabled` | `-` | gauge | - | `routing/routing-enabled` |
 | `solace_routing_total_num_conflicting_destinations` | `solace.routing.total_num_conflicting_destinations` | `-` | gauge | - | `routing/total-num-conflicting-destinations` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `routing/mode` | `dynamic-message-routing`, `multi-node-routing` |
+| `routing/deferred-mode` | `dynamic-message-routing`, `multi-node-routing` |

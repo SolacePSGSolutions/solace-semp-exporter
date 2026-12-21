@@ -2,6 +2,7 @@ package catalog
 
 import (
 	"math"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -126,7 +127,7 @@ const sample = `{"format":1,
 {"d":1,"name":"queue","row":true,"labels":[{"name":"queue_name","role":"key","from":["name"]},{"name":"r","role":"const","value":""}]},
 {"d":2,"name":"name","leaf":"string","xsd":"xs:string"},
 {"d":2,"name":"spooled-msgs","leaf":"number","xsd":"xs:long","metric":{"otlp":"solace.queue.spooled_msgs","prom":"solace_queue_spooled_msgs_total","unit":"{message}","kind":"counter","labels":["queue_name","r"]}},
-{"d":2,"name":"status","leaf":"string","xsd":"xs:string","metric":{"otlp":"solace.queue.status","prom":"solace_queue_status","kind":"gauge","labels":["queue_name","r"],"states":[{"text":"Up","value":1}]}}
+{"d":2,"name":"status","leaf":"string","xsd":"xs:string","enum":["Up","Down"],"metric":{"otlp":"solace.queue.status","prom":"solace_queue_status","kind":"gauge","labels":["queue_name","r"],"states":[{"text":"Up","value":1}]}}
 ]},
 {"platform":"appliance","nodes":[
 {"d":0,"name":"queue","info":{"otlp":"solace.queue.info","prom":"solace_queue_info","kind":"gauge","labels":["v"],"text":[{"name":"v","role":"text","from":["v"]}]}},
@@ -147,6 +148,21 @@ func TestParseEncodeRoundTrip(t *testing.T) {
 	}
 	if string(got) != sample {
 		t.Errorf("Encode(Parse(sample)) differs:\n%s", got)
+	}
+}
+
+func TestParseKeepsEnum(t *testing.T) {
+	c, err := Parse([]byte(sample))
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, _ := c.Command("queue")
+	status := q.Reply(Software).Root.Child("queue").Child("status")
+	if !slices.Equal(status.Enum, []string{"Up", "Down"}) {
+		t.Errorf("status enum = %v, want [Up Down]", status.Enum)
+	}
+	if q.Reply(Software).Root.Child("queue").Child("name").Enum != nil {
+		t.Error("a leaf without enumeration has none")
 	}
 }
 

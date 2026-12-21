@@ -101,6 +101,7 @@ type wireReplyNode struct {
 	Name   string      `json:"name"`
 	Leaf   LeafKind    `json:"leaf,omitempty"`
 	XSD    string      `json:"xsd,omitempty"`
+	Enum   []string    `json:"enum,omitempty"`
 	Row    bool        `json:"row,omitempty"`
 	Labels []wireLabel `json:"labels,omitempty"`
 	Metric *wireMetric `json:"metric,omitempty"`
@@ -322,7 +323,7 @@ func replyLines(root *ReplyNode) []wireReplyNode {
 	var out []wireReplyNode
 	var walk func(n *ReplyNode, d int)
 	walk = func(n *ReplyNode, d int) {
-		out = append(out, wireReplyNode{D: d, Name: n.Name, Leaf: n.Leaf, XSD: n.XSDType, Row: n.Row,
+		out = append(out, wireReplyNode{D: d, Name: n.Name, Leaf: n.Leaf, XSD: n.XSDType, Enum: n.Enum, Row: n.Row,
 			Labels: toWireLabels(n.Labels), Metric: toWireMetric(n.Metric), Info: toWireMetric(n.Info)})
 		for _, c := range n.Children {
 			walk(c, d+1)
@@ -451,7 +452,7 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 				if err != nil {
 					return nil, fmt.Errorf("element %s: info: %w", w.Name, err)
 				}
-				return &ReplyNode{Name: w.Name, Leaf: w.Leaf, XSDType: w.XSD, Row: w.Row, Labels: labels, Metric: metric,
+				return &ReplyNode{Name: w.Name, Leaf: w.Leaf, XSDType: w.XSD, Enum: w.Enum, Row: w.Row, Labels: labels, Metric: metric,
 					Info: info}, nil
 			},
 			func(parent, child *ReplyNode) {

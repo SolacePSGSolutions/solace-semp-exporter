@@ -202,10 +202,10 @@ solace.message_spool.message_spool_info.operational_status - gauge | solace_mess
 solace.message_spool.message_spool_info.rfad_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_rfad_messages_currently_spooled 6000
 solace.message_spool.message_spool_info.spool_while_charging - gauge | solace_message_spool_message_spool_info_spool_while_charging 0
 solace.message_spool.message_spool_info.spool_without_flash - gauge | solace_message_spool_message_spool_info_spool_without_flash 0
+solace.message_spool.message_spool_info.synchronization_status - gauge | solace_message_spool_message_spool_info_synchronization_status 1
 solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 97704
 solace.message_spool.message_spool_info.using_internal_disk - gauge | solace_message_spool_message_spool_info_using_internal_disk 1
-skip unknown_state message-spool/message-spool-info/synchronization-status "Unknown"
-stats: pages=1 series=15 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=1 bad_values=0 long_labels=0 replaced_chars=0
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
 
 ## reply 5: show message-spool (appliance)
 result: "ok" more-cookie: no
@@ -222,14 +222,14 @@ solace.message_spool.message_spool_info.operational_status - gauge | solace_mess
 solace.message_spool.message_spool_info.rfad_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_rfad_messages_currently_spooled 6000
 solace.message_spool.message_spool_info.spool_while_charging - gauge | solace_message_spool_message_spool_info_spool_while_charging 0
 solace.message_spool.message_spool_info.spool_without_flash - gauge | solace_message_spool_message_spool_info_spool_without_flash 0
+solace.message_spool.message_spool_info.synchronization_status - gauge | solace_message_spool_message_spool_info_synchronization_status 1
 solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 97704
 solace.message_spool.message_spool_info.using_internal_disk - gauge | solace_message_spool_message_spool_info_using_internal_disk 1
 skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
 skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-reason"
 skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-time"
 skip unknown_element message-spool/message-spool-info/"spool-sync-status"
-skip unknown_state message-spool/message-spool-info/synchronization-status "Unknown"
-stats: pages=1 series=15 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=1 bad_values=0 long_labels=0 replaced_chars=0
+stats: pages=1 series=16 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
 
 ## reply 6: show system (software and appliance)
 result: "ok" more-cookie: no

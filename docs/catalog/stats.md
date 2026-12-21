@@ -579,3 +579,9 @@ stats
 | `solace_stats_ssl_outgoing_connection_failed` | `solace.stats.ssl.outgoing_connection_failed` | `-` | gauge | - | `stats/ssl/outgoing-connection-failed` |
 | `solace_stats_ssl_outgoing_connection_failed_peer_certificate_verification_failed` | `solace.stats.ssl.outgoing_connection_failed_peer_certificate_verification_failed` | `-` | gauge | - | `stats/ssl/outgoing-connection-failed-peer-certificate-verification-failed` |
 | `solace_stats_ssl_outgoing_connection_failed_other_failure` | `solace.stats.ssl.outgoing_connection_failed_other_failure` | `-` | gauge | - | `stats/ssl/outgoing-connection-failed-other-failure` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `stats/client/global/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |

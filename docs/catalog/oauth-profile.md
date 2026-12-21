@@ -174,3 +174,18 @@ oauth-profile
 | `solace_oauth_profile_stats_semp_introspection_missing_groups_count` | `solace.oauth_profile.stats.semp_introspection_missing_groups_count` | `-` | gauge | `oauth_profile_name` | `oauth-profile/oauth-profile/stats/semp-introspection-missing-groups-count` |
 | `solace_oauth_profile_stats_semp_introspection_missing_username_count` | `solace.oauth_profile.stats.semp_introspection_missing_username_count` | `-` | gauge | `oauth_profile_name` | `oauth-profile/oauth-profile/stats/semp-introspection-missing-username-count` |
 | `solace_oauth_profile_client_certificate_configuration_time_seconds` | `solace.oauth_profile.client_certificate.configuration_time` | `s` | gauge | `oauth_profile_name` | `oauth-profile/oauth-profile/client-certificate/configuration-time-seconds` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `oauth-profile/oauth-profile/inactive-reason` | `profile-disabled`, `missing-issuer`, `duplicate-issuer`, `none` |
+| `oauth-profile/oauth-profile/oauth-role` | `client`, `resource-server` |
+| `oauth-profile/oauth-profile/access-level-groups-claim-string-format` | `single`, `space-delimited` |
+| `oauth-profile/oauth-profile/endpoint-authentication/auth-scheme` | `basic`, `client-certificate` |
+| `oauth-profile/oauth-profile/access-level/default/global-access-level` | ``, `read-only`, `read-write`, `admin`, `none` |
+| `oauth-profile/oauth-profile/access-level/default/default-vpn-access-level` | ``, `none`, `read-only`, `read-write` |
+| `oauth-profile/oauth-profile/access-level/default/vpn-access-level-exceptions/vpn-access-level-exception/access-level` | ``, `none`, `read-only`, `read-write` |
+| `oauth-profile/oauth-profile/access-level/groups/group/global-access-level` | ``, `read-only`, `read-write`, `admin`, `none` |
+| `oauth-profile/oauth-profile/access-level/groups/group/default-vpn-access-level` | ``, `none`, `read-only`, `read-write` |
+| `oauth-profile/oauth-profile/access-level/groups/group/vpn-access-level-exceptions/vpn-access-level-exception/access-level` | ``, `none`, `read-only`, `read-write` |

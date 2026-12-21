@@ -90,3 +90,9 @@ replay-log
 | `solace_replay_log_spooled_message_message_sent` | `solace.replay_log.spooled_message.message_sent` | `-` | gauge | `replay_log_name`, `vpn_name`, `spooled_message_id` | `replay-log/replay-logs/replay-log/spooled-messages/spooled-message/message-sent` |
 | `solace_replay_log_spooled_message_redeliveries` | `solace.replay_log.spooled_message.redeliveries` | `-` | gauge | `replay_log_name`, `vpn_name`, `spooled_message_id` | `replay-log/replay-logs/replay-log/spooled-messages/spooled-message/redeliveries` |
 | `solace_replay_log_spooled_message_partition_key_hash` | `solace.replay_log.spooled_message.partition_key_hash` | `-` | gauge | `replay_log_name`, `vpn_name`, `spooled_message_id` | `replay-log/replay-logs/replay-log/spooled-messages/spooled-message/partition-key-hash` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `replay-log/replay-logs/replay-log/spooled-messages/spooled-message/replicated` | `yes`, `no`, `pending`, `unknown` |

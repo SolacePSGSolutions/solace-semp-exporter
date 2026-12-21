@@ -20,3 +20,12 @@ deferred-config
 |---|---|---|---|---|---|
 | `solace_deferred_config_router_name_current_value_mirroring_hostname` | `solace.deferred_config.router_name.current_value_mirroring_hostname` | `-` | gauge | - | `deferred-config/router-name/current-value-mirroring-hostname` |
 | `solace_deferred_config_router_name_deferred_value_mirroring_hostname` | `solace.deferred_config.router_name.deferred_value_mirroring_hostname` | `-` | gauge | - | `deferred-config/router-name/deferred-value-mirroring-hostname` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `deferred-config/subscription-exceptions/current-value` | `Enabled`, `Disabled` |
+| `deferred-config/subscription-exceptions/deferred-value` | `Enabled`, `Disabled` |
+| `deferred-config/dynamic-routing-mode/current-value` | `dynamic-message-routing`, `multi-node-routing` |
+| `deferred-config/dynamic-routing-mode/deferred-value` | `dynamic-message-routing`, `multi-node-routing` |

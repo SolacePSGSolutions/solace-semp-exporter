@@ -47,3 +47,9 @@ replicated-topic
 |---|---|---|---|---|---|
 | `solace_replicated_topic_message_vpn_info` | `solace.replicated_topic.message_vpn.info` | `-` | info | `vpn_name` | `replicated-topic/message-vpns/message-vpn` |
 | `solace_replicated_topic_message_vpn_replicated_topic_info` | `solace.replicated_topic.message_vpn.replicated_topic.info` | `-` | info | `vpn_name`, `topic`, `replication_mode` | `replicated-topic/message-vpns/message-vpn/replicated-topics/replicated-topic` |
+
+Enumerated text leaves:
+
+| Element path | Values |
+|---|---|
+| `replicated-topic/message-vpns/message-vpn/replicated-topics/replicated-topic/replication-mode` | `sync`, `async` |

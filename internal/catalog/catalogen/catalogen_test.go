@@ -291,6 +291,12 @@ func TestBuildLabelsAndInfo(t *testing.T) {
 	if !reflect.DeepEqual(state.States, wantStates) {
 		t.Errorf("states = %+v, want %+v", state.States, wantStates)
 	}
+	if got := row.Child("info").Child("mode").Enum; !reflect.DeepEqual(got, []string{"exclusive"}) {
+		t.Errorf("inline enumeration = %v, want [exclusive]", got)
+	}
+	if row.Child("info").Child("durable").Enum != nil || row.Child("info").Child("peer").Enum != nil {
+		t.Error("a yes/no boolean and a union keep no enumeration")
+	}
 	if row.Child("info").Child("peer").XSDType != "ip-or-name" || row.Child("info").Child("mode").XSDType != "xs:string" {
 		t.Error("text leaves keep their declared type")
 	}
@@ -319,6 +325,27 @@ func TestBuildLabelsAndInfo(t *testing.T) {
 	}
 	if version.Reply(catalog.Both).Root.Child("tags").Info != nil {
 		t.Error("a branch without text of its own must not get an info metric")
+	}
+}
+
+// TestBuildScopeAndKeyEntries covers a scope entry replacing the default vpn_name detection and several key entries
+// on one row.
+func TestBuildScopeAndKeyEntries(t *testing.T) {
+	labels := fixtureFile(t, "overrides/labels.txt", "singleton **/rates\n",
+		"singleton **/rates\nscope queue/queues/queue info/owner,info/message-vpn\n"+
+			"key queue/queues/queue/subscriptions/subscription topic_again topic\n")
+	cat := buildFixture(t, map[string]string{"overrides/labels.txt": labels})
+	queue, _ := cat.Command("queue")
+	qrow := queue.Reply(catalog.Software).Root.Child("queues").Child("queue")
+	wantScope := catalog.Label{Name: vpnLabel, Role: catalog.ScopeLabel, From: []string{"info/owner", "info/message-vpn"}}
+	if got := qrow.Labels[1]; !reflect.DeepEqual(got, wantScope) {
+		t.Errorf("queue scope label = %+v, want %+v", got, wantScope)
+	}
+	sub := qrow.Child("subscriptions").Child("subscription")
+	wantKeys := []catalog.Label{{Name: "topic", Role: catalog.KeyLabel, From: []string{"topic"}},
+		{Name: "topic_again", Role: catalog.KeyLabel, From: []string{"topic"}}}
+	if len(sub.Labels) < 2 || !reflect.DeepEqual(sub.Labels[:2], wantKeys) {
+		t.Errorf("subscription labels = %+v, want the keys %+v first", sub.Labels, wantKeys)
 	}
 }
 
@@ -370,6 +397,13 @@ func TestGenerateDocs(t *testing.T) {
 		if !strings.Contains(client, s) {
 			t.Errorf("client doc does not contain %q:\n%s", s, client)
 		}
+	}
+	if queue := string(files["docs/catalog/queue.md"]); !strings.Contains(queue,
+		"Enumerated text leaves:\n\n| Element path | Values |\n|---|---|\n| `queue/queues/queue/info/mode` | `exclusive` |\n") {
+		t.Errorf("queue doc lacks the enumerated leaf:\n%s", queue)
+	}
+	if strings.Contains(string(files["docs/catalog/client.md"]), "Enumerated text leaves") {
+		t.Error("a reply without enumerations lists none")
 	}
 	if !strings.Contains(string(files["docs/catalog/version.md"]), "Positional values `(<vpn>|<item>)`: VPN filter -> none (give `*`), item -> none (give `*`).") {
 		t.Errorf("version doc:\n%s", files["docs/catalog/version.md"])
@@ -446,6 +480,12 @@ func TestBuildFailures(t *testing.T) {
 		{"attr leaf missing",
 			map[string]string{"overrides/labels.txt": labels("attr queue/queues/queue/flow flow info\n")},
 			[]string{"labels.txt:8: attr flow: none of info is a leaf of queue/queues/queue/flow"}},
+		{"scope leaf missing",
+			map[string]string{"overrides/labels.txt": labels("scope queue/queues/queue info/message-vpn,info/nosuch\n")},
+			[]string{"labels.txt:8: scope: info/nosuch is not a leaf of queue/queues/queue (software); its leaves: name"}},
+		{"dead key candidate",
+			map[string]string{"overrides/labels.txt": labels("key queue/queues/queue/flow flow flow-id,nosuch\n")},
+			[]string{`labels.txt:8: "key queue/queues/queue/flow flow flow-id,nosuch": candidate leaf nosuch exists in none of the rows`}},
 		{"counter on a non-numeric leaf",
 			map[string]string{"overrides/counters.txt": "queue/queues/queue/info/durable\nclient/**/rx-msgs\n"},
 			[]string{"counters.txt:1: queue/queues/queue/info/durable is a boolean leaf; only numeric leaves can be counters"}},
@@ -456,13 +496,14 @@ func TestBuildFailures(t *testing.T) {
 				"overrides/states.txt":   "queue/queues/queue/info/oper-status Up=1\nqueue/queues/queue/info/durable yes=1\n",
 				"overrides/volatile.txt": "hostname/boot-time\n*/nosuch\n",
 				"overrides/names.txt":    "name nosuch/x solace.x\nunit nosuch/y By\nname hardware/fans/fan/speed-rpm solace.hardware.fan.speed\n",
-				"overrides/labels.txt":   labels("key a/b c d\nattr a/b c d\nconst a/b c=d\nsingleton a/b\n"),
+				"overrides/labels.txt":   labels("key a/b c d\nattr a/b c d\nconst a/b c=d\nsingleton a/b\nscope a/b x\n"),
 			},
 			[]string{`counters.txt:3: "nosuch/path" matches no schema path; fix the path or remove the entry`,
 				`policy.txt:2: "blocked nosuch-command x" matches no schema path`,
 				`states.txt:2: "queue/queues/queue/info/durable yes=1" matches no schema path`,
 				`volatile.txt:2: "*/nosuch" matches`, `names.txt:1: "name nosuch/x solace.x"`, `names.txt:2: "unit nosuch/y By"`,
-				`labels.txt:8: "key a/b c d"`, `labels.txt:9: "attr a/b c d"`, `labels.txt:10: "const a/b c=d"`, `labels.txt:11: "singleton a/b"`}},
+				`labels.txt:8: "key a/b c d"`, `labels.txt:9: "attr a/b c d"`, `labels.txt:10: "const a/b c=d"`, `labels.txt:11: "singleton a/b"`,
+				`labels.txt:12: "scope a/b x"`}},
 		{"malformed override line",
 			map[string]string{"overrides/labels.txt": labels("bogus x\n")},
 			[]string{`overrides: labels.txt:8: unknown directive "bogus"`}},

@@ -71,6 +71,8 @@ internal/promout/                 Prometheus text / OpenMetrics output of collec
                                   (shared families held, deadline from the scrape-timeout header), SnapshotCollector;
                                   legacy solace_up: one endpoint="global" series with today's text for a broker-level
                                   failure
+internal/parity/                  Test only, removed with the getters: runs today's 49 getters on the test replies and
+                                  drafts the legacy names (testdata/legacy.draft.txt, testdata/unplaced.txt)
 internal/web/                     Index page handler/template + exporter Basic Auth wrapper
 configs/                          Sample INI config (also baked into the Docker image)
 docs/CONFIG.md                    Full settings + scrape-target reference
@@ -204,6 +206,10 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   no samples, and the HTTP status stays 200; changing the reason list changes the status series, so update
   `collect.Reasons`, the docs and the tests together. Streaming tests block a command in the fake broker to prove that
   a finished command's families are written first and a shared family is held.
+* **Legacy parity:** `internal/parity` holds a table of today's targets (a test keeps it equal to `scrapeTargets.go`
+  and `internal/showcmd/testdata/aliases.ini`) and runs each getter on its synthetic reply, the scenarios and the
+  captured replies. `PARITY_DRAFT=1 go test ./internal/parity -run TestDraftLegacy` rewrites the draft mapping and
+  the list of what it could not place; the output is deterministic, so review its diff like a golden file.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and
