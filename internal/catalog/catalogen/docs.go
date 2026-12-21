@@ -3,6 +3,7 @@ package catalogen
 import (
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"solace_semp_exporter/internal/catalog"
@@ -107,6 +108,11 @@ const staticReference = `
   reply), every row gives one ` + "`_info`" + ` metric, value 1, with its text leaves as labels, except the volatile
   ones in ` + "`overrides/volatile.txt`" + `. Elsewhere text is emitted only when ` + "`overrides/states.txt`" + ` maps
   it to numbers or ` + "`labels.txt`" + ` makes it a label.
+- **Legacy targets**: ` + "`overrides/legacy.txt`" + ` defines today's scrape targets (` + "`m.<Name>`" + `) and the
+  metrics they emit under today's names: per target its show form, platform, label sets, filters and metrics, each
+  with a value expression (a leaf, an enumeration position, a derive function, a constant, a row count) over the
+  reply tree. The generator checks every path, leaf kind and the label rule against the schema, so a definition
+  that the flattener could not compile fails the generation. Each command page lists its targets.
 
 ## catalog.json
 
@@ -114,7 +120,8 @@ One JSON document laid out one object per line: ` + "`schemas`" + `, ` + "`types
 parameters), ` + "`excluded`" + `, and ` + "`commands`" + ` with their ` + "`grammars`" + ` and ` + "`replies`" + `.
 Trees are stored in pre-order with each node's depth in ` + "`d`" + `; a reply node carries its labels, its leaf
 metric (` + "`metric`" + `), its info metric (` + "`info`" + `) and the enumeration values of a text leaf
-(` + "`enum`" + `). ` + "`catalog.Load`" + ` reads it.
+(` + "`enum`" + `); a command with legacy targets has them in ` + "`legacy`" + `, one line per metric.
+` + "`catalog.Load`" + ` reads it.
 `
 
 // unitTable lists the unit inference rules with the number of distinct metric leaves each one matched.
@@ -237,7 +244,64 @@ func renderCommand(c *catalog.Command) string {
 		}
 		renderEnums(&b, r.Root)
 	}
+	renderLegacy(&b, c)
 	return b.String()
+}
+
+// renderLegacy lists the legacy targets of a command and the metric names each one emits under today's names.
+func renderLegacy(b *strings.Builder, c *catalog.Command) {
+	if len(c.Legacy) == 0 {
+		return
+	}
+	b.WriteString("\n## Legacy targets\n\nToday's scrape targets (`m.<Name>`) that read this command, from " +
+		"`overrides/legacy.txt`, with the metrics they emit under today's names.\n")
+	for _, t := range c.Legacy {
+		fmt.Fprintf(b, "\n### %s\n\nForm `%s`, platform %s.\n\n", t.Name, t.Form, platformText(t.Platform))
+		if len(t.Metrics) == 0 {
+			b.WriteString("No metrics yet.\n")
+			continue
+		}
+		b.WriteString("| Name | Kind | Labels | Value |\n|---|---|---|---|\n")
+		for _, m := range t.Metrics {
+			labels := "-"
+			if names := t.LabelNames(m); len(names) > 0 {
+				labels = "`" + strings.Join(names, "`, `") + "`"
+			}
+			fmt.Fprintf(b, "| `%s` | %s | %s | %s |\n", m.Name, m.Kind, labels, cell(legacyValueText(m)))
+		}
+	}
+}
+
+// legacyValueText renders a metric's value expression, filter and options in the legacy.txt notation.
+func legacyValueText(m *catalog.LegacyMetric) string {
+	v := m.Value
+	var s string
+	switch v.Kind {
+	case catalog.ValueConst:
+		s = "const(" + strconv.FormatFloat(v.Const, 'g', -1, 64) + ")"
+	case catalog.ValuePath:
+		s = v.Paths[0]
+	case catalog.ValueEnum:
+		s = "enum(" + v.Paths[0] + "," + v.EnumName + ")"
+	case catalog.ValueContains:
+		s = "contains(" + v.Paths[0] + "," + v.Text + ")"
+	case catalog.ValueDerive:
+		s = "derive(" + v.Func + "," + strings.Join(v.Paths, ",") + ")"
+	default:
+		s = string(v.Kind) + "(" + v.Paths[0] + ")"
+	}
+	s = "`" + s + "`"
+	for _, opt := range []struct {
+		on  bool
+		txt string
+	}{{m.Filter != "", "filter=" + m.Filter}, {m.Scale != 0, "scale=" + strconv.FormatFloat(m.Scale, 'g', -1, 64)},
+		{m.Div != 0, "div=" + strconv.FormatFloat(m.Div, 'g', -1, 64)}, {m.Round, "round"}, {m.BadZero, "bad=0"},
+		{m.Only != catalog.Both, "only=" + string(m.Only)}} {
+		if opt.on {
+			s += " `" + opt.txt + "`"
+		}
+	}
+	return s
 }
 
 // renderEnums lists the text leaves of a reply tree that keep enumeration values, one row per leaf path.

@@ -158,6 +158,13 @@ func assemble(opts Options) (*catalog.Catalog, error) {
 		cmd.Grammars, cmd.Replies = dedup(name, available)
 		cat.Commands = append(cat.Commands, cmd)
 	}
+	if ov.legacy != nil && len(errs) == 0 { // a command that failed above is not in the catalog: that is the error to fix first
+		cmds := make(map[string]*catalog.Command, len(cat.Commands))
+		for _, c := range cat.Commands {
+			cmds[c.Name] = c
+		}
+		errs = append(errs, legacyBuild(ov.legacy, cmds)...)
+	}
 	clashes := map[string]bool{}
 	for _, in := range inputs {
 		builders[in.platform].unitClashes(clashes)

@@ -16,7 +16,7 @@ import (
 // valueScales are the factors today's getters apply to a leaf: KB, MB and GB to bytes, million to units.
 var valueScales = []float64{1024, 1048576, 1073741824, 1000000, scaleDiv1e6}
 
-// scaleDiv1e6 marks a value divided by one million (microseconds to seconds); legacy.txt writes it scale=1e-06.
+// scaleDiv1e6 marks a value divided by one million (microseconds to seconds); legacy.txt writes it div=1000000.
 const scaleDiv1e6 = -1000000
 
 // valueSrc is where a series' value comes from in legacy.txt terms.

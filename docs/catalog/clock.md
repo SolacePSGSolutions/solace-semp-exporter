@@ -60,3 +60,16 @@ clock
 | `solace_clock_synchronization_ntp_source_admin_state` | `solace.clock.synchronization.ntp_source.admin_state` | `-` | gauge | `ntp_server_address` | `clock/synchronization/ntp-source/admin-state` |
 | `solace_clock_synchronization_ntp_source_nts` | `solace.clock.synchronization.ntp_source.nts` | `-` | gauge | `ntp_server_address` | `clock/synchronization/ntp-source/nts` |
 | `solace_clock_timezone_info` | `solace.clock.timezone.info` | `-` | info | `timezone` | `clock/timezones/timezone` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### ClockDetail
+
+Form `clock:detail`, platform appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_clock_detail_admin_state` | gauge | `clock_protocol` | `clock/detail/admin-state` |
+| `solace_system_clock_detail_ntp_server_reachable` | gauge | `clock_ntp_addr` | `clock/detail/ntp-server-reachable` |

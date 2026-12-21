@@ -617,3 +617,28 @@ type reasoned struct{ reason string }
 
 func (r *reasoned) Error() string  { return "failed: " + r.reason }
 func (r *reasoned) Reason() string { return r.reason }
+
+func TestRunLegacyLineWritesLegacySamples(t *testing.T) {
+	c, _, _ := testCollector(t)
+	memory := syntheticReply(t, "memory")
+	fb := newBroker(t, reply(memory))
+	l := legacyLine(t, "memory", "Memory")
+	got := runAll(t, c, fb.client, []Line{l, legacyLine(t, "queue", ""), line(t, "memory")}, Options{})
+	r := got[0]
+	if !r.OK() || len(r.Samples) == 0 {
+		t.Fatalf("result %+v", r)
+	}
+	for _, s := range r.Samples {
+		if s.Legacy == nil || s.Metric != nil || !strings.HasPrefix(s.Legacy.Name, "solace_system_") {
+			t.Fatalf("a sample under a new name on a legacy line: %+v", s)
+		}
+	}
+	// A line with new names gives the catalog's samples; a legacy line that no target fits (queue) gets a new-names
+	// plan, so the cache holds: memory legacy, memory new, queue new.
+	if s := got[2].Samples; len(s) == 0 || s[0].Metric == nil || s[0].Legacy != nil {
+		t.Errorf("new names: %+v", s)
+	}
+	if n := c.plans.Len(); n != 3 {
+		t.Errorf("%d plans, want 3", n)
+	}
+}

@@ -66,6 +66,16 @@ type frame struct {
 	over     bool     // the leaf text was longer than maxTextBytes
 	nested   bool     // the leaf has child elements
 	uptime   uptime
+	// Legacy plans: the slots of the frame, how many text slots are still empty, whether the element has ended, the
+	// definitions of the frame that have fired, those parked at it, the row's position in its parent and the
+	// counters of its row children.
+	lv    []lval
+	lopen int
+	ldone bool
+	fired []bool
+	lpend []*linst
+	idx   int
+	kids  []int
 }
 
 // longValue is a label value longer than maxTextBytes: the path of its source leaf and the start of the text.
@@ -92,13 +102,19 @@ type pageParser struct {
 	page       Page
 	done       bool // rpc-reply was closed
 	seen       struct{ rpc, show, command, cookie, result bool }
-	err        error // the first error raised while handing out samples
+	err        error  // the first error raised while handing out samples
+	lvals      []lval // legacy plans: scratch for the inputs of the definition being evaluated
+	lhave      []bool
 }
 
 func newPageParser(r *Run, body io.Reader, emit func(Sample)) *pageParser {
 	in := newPageReader(body, r.opts.MaxPageBytes)
-	return &pageParser{run: r, plan: r.plan, in: in, dec: xml.NewDecoder(in), emit: emit,
+	pp := &pageParser{run: r, plan: r.plan, in: in, dec: xml.NewDecoder(in), emit: emit,
 		frames: make([]frame, r.plan.depth+1)}
+	if r.plan.legacy != nil {
+		pp.lvals, pp.lhave = make([]lval, r.plan.legacy.maxIns), make([]bool, r.plan.legacy.maxIns)
+	}
+	return pp
 }
 
 func (pp *pageParser) errorf(cause error, format string, args ...any) *Error {
@@ -389,6 +405,7 @@ func (pp *pageParser) open(n *node) {
 	copy(f.textRank, n.textNone)
 	f.pending = f.pending[:0]
 	f.uptime.reset()
+	pp.openLegacy(f, n)
 }
 
 // settle marks the frame's label values final and finds an over-long one among them.
@@ -419,6 +436,9 @@ func (pp *pageParser) close(f *frame) {
 		pp.leafValue(f)
 	}
 	pp.finalize(f)
+	if n.leg.isOwner {
+		pp.closeLegacy(f)
+	}
 	if n.info != nil {
 		s := newSample(n.info, 1)
 		for _, l := range f.textLong {
@@ -437,6 +457,10 @@ func (pp *pageParser) close(f *frame) {
 // bad value, and absent for the labels.
 func (pp *pageParser) leafValue(f *frame) {
 	n := f.node
+	if n.leg.slot >= 0 {
+		pp.legacyLeaf(f)
+		return
+	}
 	if !n.keepText {
 		return
 	}

@@ -19,3 +19,13 @@ alarm
 | Prometheus name | OTLP name | Unit | Kind | Labels | Element path |
 |---|---|---|---|---|---|
 | `solace_alarm_info` | `solace.alarm.info` | `-` | info | `source`, `slot_number`, `message` | `alarm/alarms/alarm` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Alarm
+
+Form `alarm`, platform appliance.
+
+No metrics yet.

@@ -35,6 +35,7 @@ type node struct {
 	siblingSlot int
 	states      map[string]float64
 	textNone    []int // info text labels: the rank of "no value yet" per label
+	leg         legacyNode
 }
 
 // labelDef is one label declared at a node.
@@ -58,6 +59,9 @@ type compiler struct {
 	depth    int
 	metrics  map[*catalog.Metric]uint32
 	siblings int
+	legacy   bool                         // the plan writes legacy names: nodes carry no labels or metrics
+	nodes    map[*catalog.ReplyNode]*node // legacy: the compiled node of each catalog node
+	plan     *legacyPlan                  // legacy: the compiled definitions
 }
 
 // errNoElement marks a label source candidate the tree does not have.
@@ -80,6 +84,11 @@ func (c *compiler) compile(root *catalog.ReplyNode) (*node, error) {
 func (c *compiler) build(rn *catalog.ReplyNode, parent *node) (*node, error) {
 	n := &node{name: rn.Name, rn: rn, parent: parent, inRow: rn.Row, leaf: rn.Leaf, metric: rn.Metric, info: rn.Info,
 		siblingSlot: -1}
+	n.leg = newLegacyNode()
+	if c.legacy {
+		n.metric, n.info = nil, nil
+		c.nodes[rn] = n
+	}
 	n.path = rn.Name
 	if parent != nil {
 		n.path = parent.path + "/" + rn.Name
@@ -89,6 +98,9 @@ func (c *compiler) build(rn *catalog.ReplyNode, parent *node) (*node, error) {
 	}
 	c.depth = max(c.depth, n.depth)
 	for _, l := range rn.Labels {
+		if c.legacy {
+			break // legacy definitions carry their own labels
+		}
 		n.labels = append(n.labels, labelDef{role: l.Role, value: l.Value, siblingSlot: -1, none: len(l.From)})
 	}
 	if len(rn.Children) > 0 {

@@ -109,3 +109,38 @@ Enumerated text leaves:
 |---|---|
 | `config-sync/status/admin-status` | `Enabled`, `Shutdown` |
 | `config-sync/status/oper-status` | `Up`, `Shutting Down`, `Down` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### ConfigSync
+
+Form `config-sync`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_configsync_admin_state` | gauge | - | `enum(config-sync/status/admin-status,admin_status)` |
+| `solace_configsync_operational_state` | gauge | - | `enum(config-sync/status/oper-status,oper_status)` |
+
+### ConfigSyncRouter
+
+Form `config-sync:database:router`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_configsync_table_ownership` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/ownership,ownership)` |
+| `solace_configsync_table_syncstate` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/sync-state,sync_state)` |
+| `solace_configsync_table_timeinstateseconds` | counter | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
+| `solace_configsync_table_type` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/type,type)` |
+
+### ConfigSyncVpn
+
+Form `config-sync:database`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_configsync_table_ownership` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/ownership,ownership)` |
+| `solace_configsync_table_syncstate` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/sync-state,sync_state)` |
+| `solace_configsync_table_timeinstateseconds` | counter | `table_name` | `config-sync/database/local/tables/table/time-in-state-seconds` |
+| `solace_configsync_table_type` | gauge | `table_name` | `enum(config-sync/database/local/tables/table/type,type)` |

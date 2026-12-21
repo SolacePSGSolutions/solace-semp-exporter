@@ -89,7 +89,7 @@ func TestNewSampleAndHelp(t *testing.T) {
 }
 
 func TestStatusSamplesFormat(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "memory"), newLine(t, collect.NamesNew, "version")}
 	body := e.scrape(lines, collect.Options{}, http.Header{}).Body.String()
 	for _, want := range []string{

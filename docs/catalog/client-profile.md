@@ -186,3 +186,21 @@ client-profile
 | `solace_client_profile_profile_max_subscriptions_effective` | `solace.client_profile.profile.max_subscriptions_effective` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/max-subscriptions-effective` |
 | `solace_client_profile_profile_allow_bridge_connections` | `solace.client_profile.profile.allow_bridge_connections` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/allow-bridge-connections` |
 | `solace_client_profile_profile_allow_shared_subscriptions` | `solace.client_profile.profile.allow_shared_subscriptions` | `-` | gauge | `profile_name`, `vpn_name` | `client-profile/profiles/profile/allow-shared-subscriptions` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### ClientProfile
+
+Form `client-profile:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_clientprofile_max_connections_per_username` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/max-connections-per-client-username` |
+| `solace_clientprofile_max_egress_flows` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/maximum-egress-flows-effective` |
+| `solace_clientprofile_max_endpoints_per_username` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/maximum-endpoints-per-client-username-effective` |
+| `solace_clientprofile_max_ingress_flows` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/maximum-ingress-flows-effective` |
+| `solace_clientprofile_max_subscriptions` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/max-subscriptions-effective` |
+| `solace_clientprofile_max_transacted_sessions` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/maximum-transacted-sessions-effective` |
+| `solace_clientprofile_num_users` | gauge | `vpn_name`, `client_profile` | `client-profile/profiles/profile/num-users` |

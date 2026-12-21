@@ -241,3 +241,15 @@ cluster
 | `solace_cluster_link_queue_event_event_thresholds_clear_value_float` | `solace.cluster.link.queue.event.event_thresholds.clear_value_float` | `-` | gauge | `cluster_name`, `node_name`, `link_name`, `remote_cluster`, `event_thresholds_name` | `cluster/clusters/cluster/links/link/queue/event/event-thresholds/clear-value-float` |
 | `solace_cluster_link_queue_event_event_thresholds_set_percent` | `solace.cluster.link.queue.event.event_thresholds.set` | `%` | gauge | `cluster_name`, `node_name`, `link_name`, `remote_cluster`, `event_thresholds_name` | `cluster/clusters/cluster/links/link/queue/event/event-thresholds/set-percentage` |
 | `solace_cluster_link_queue_event_event_thresholds_clear_percent` | `solace.cluster.link.queue.event.event_thresholds.clear` | `%` | gauge | `cluster_name`, `node_name`, `link_name`, `remote_cluster`, `event_thresholds_name` | `cluster/clusters/cluster/links/link/queue/event/event-thresholds/clear-percentage` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### ClusterLinks
+
+Form `cluster`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_cluster_link_uptime` | gauge | `cluster`, `node_name`, `remote_cluster`, `remote_node_name` | `cluster/clusters/cluster/links/link/oper-uptime-seconds` |

@@ -24,7 +24,7 @@ func upOf(t *testing.T, p parsed, endpoint string) (float64, string, bool) {
 }
 
 func TestLegacyNamesAndLegacyStatus(t *testing.T) {
-	e := newEnv(t, memoryLegacy(t), ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	rec := e.scrape([]collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}, collect.Options{}, nil)
 	p := parseBody(t, rec.Header().Get("Content-Type"), rec.Body.String())
 	for name := range p {
@@ -32,18 +32,18 @@ func TestLegacyNamesAndLegacyStatus(t *testing.T) {
 			t.Errorf("new name %s in a reply with legacy names", name)
 		}
 	}
-	// The mapping's scale factor applied: 1024 times the value of the new name.
-	want := e.scrape([]collect.Line{newLine(t, collect.NamesNew, "memory")}, collect.Options{}, nil)
-	np := parseBody(t, "text/plain", want.Body.String())
-	newValue := np["solace_memory_physical_memory_memory_info_total_kibibytes"].samples[0].value
-	var found bool
-	for name, f := range p {
-		if strings.HasPrefix(name, "solace_legacy_memory_") && f.samples[0].value == newValue*1024 {
-			found = true
+	// Today's name, help and type from the definition, today's label, the value as the reply gave it.
+	f := p["solace_system_memory_physical_total_kb"]
+	if f == nil || f.typ != "gauge" || f.help != "Physical memory total in KB." || len(f.samples) != 2 {
+		t.Fatalf("%+v", f)
+	}
+	for _, s := range f.samples {
+		if want := map[string]float64{"type-1": 2, "type-7": 8}[s.labels["memory_type"]]; s.value != want || want == 0 {
+			t.Errorf("%v", s)
 		}
 	}
-	if !found {
-		t.Errorf("no legacy family with the scaled value %v", newValue*1024)
+	if f := p["solace_system_memory_physical_usage_percent"]; f == nil || f.samples[0].value != 41.5 {
+		t.Errorf("%+v", f)
 	}
 	up := p["solace_up"]
 	if up == nil || up.typ != "gauge" || up.help != "Was the last scrape of Solace broker successful." || len(up.samples) != 1 {
@@ -60,7 +60,6 @@ func TestLegacyNamesAndLegacyStatus(t *testing.T) {
 func TestLegacyStatusOfBrokerLevelFailures(t *testing.T) {
 	// Today any failure of postHTTP is up = -1: one solace_up{endpoint="global"} with postHTTP's error text, and no
 	// series for the remaining targets.
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}}, mapFn: memoryLegacy(t).mapFn}
 	redirect := func(w http.ResponseWriter, r *http.Request, _ string) {
 		http.Redirect(w, r, "/other", http.StatusFound)
 	}
@@ -86,14 +85,14 @@ func TestLegacyStatusOfBrokerLevelFailures(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			e := newEnv(t, legacy, tt.serve)
+			e := newEnv(t, tt.serve)
 			e.fb.withClient(t, tt.timeout, tt.wrap)
 			want := tt.want
 			if strings.HasPrefix(want, " ") {
 				want = `Post "` + e.fb.client.Broker().URL() + `/SEMP":` + want
 			}
-			lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "A", "memory"),
-				aliasLine(t, collect.NamesLegacy, "B", "memory"), aliasLine(t, collect.NamesLegacy, "C", "memory")}
+			lines := []collect.Line{labelledLine(t, collect.NamesLegacy, "A", "Memory", "memory"),
+				labelledLine(t, collect.NamesLegacy, "B", "Memory", "memory"), labelledLine(t, collect.NamesLegacy, "C", "Memory", "memory")}
 			body := e.scrape(lines, collect.Options{}, nil).Body.String()
 			p := parseBody(t, "text/plain", body)
 			if up := p["solace_up"]; up == nil || len(up.samples) != 1 {
@@ -115,7 +114,7 @@ func TestLegacyStatusInTodaysOrder(t *testing.T) {
 	memory := syntheticReply(t, "memory")
 	memoryDone := make(chan struct{})
 	var once sync.Once
-	e := newEnv(t, memoryLegacy(t), func(w http.ResponseWriter, _ *http.Request, body string) {
+	e := newEnv(t, func(w http.ResponseWriter, _ *http.Request, body string) {
 		if strings.Contains(body, "<memory/>") {
 			_, _ = io.WriteString(w, memory)
 			once.Do(func() { close(memoryDone) })
@@ -127,8 +126,6 @@ func TestLegacyStatusInTodaysOrder(t *testing.T) {
 		}
 		w.WriteHeader(http.StatusNotFound)
 	})
-	e.out.legacy = fakeLegacy{families: map[string][]string{"memory": memoryLegacy(t).families["memory"], "version": {"solace_legacy_version"}},
-		mapFn: memoryLegacy(t).mapFn}
 	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory"),
 		aliasLine(t, collect.NamesLegacy, "Version", "version")}
 	p := parseBody(t, "text/plain", e.scrape(lines, collect.Options{}, nil).Body.String())
@@ -144,9 +141,9 @@ func TestLegacyStatusInTodaysOrder(t *testing.T) {
 }
 
 func TestLegacyAndNewLinesOfOneBrokerLevelFailure(t *testing.T) {
-	e := newEnv(t, memoryLegacy(t), status(401, ""))
-	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "A", "memory"), newLine(t, collect.NamesNew, "memory"),
-		aliasLine(t, collect.NamesLegacy, "B", "memory"), newLine(t, collect.NamesNew, "version")}
+	e := newEnv(t, status(401, ""))
+	lines := []collect.Line{labelledLine(t, collect.NamesLegacy, "A", "Memory", "memory"), newLine(t, collect.NamesNew, "memory"),
+		labelledLine(t, collect.NamesLegacy, "B", "Memory", "memory"), newLine(t, collect.NamesNew, "version")}
 	body := e.scrape(lines, collect.Options{}, nil).Body.String()
 	p := parseBody(t, "text/plain", body)
 	if up := p["solace_up"]; up == nil || len(up.samples) != 1 {
@@ -164,10 +161,8 @@ func TestLegacyAndNewLinesOfOneBrokerLevelFailure(t *testing.T) {
 }
 
 func TestLegacyStatusOfFailuresAfterAReply(t *testing.T) {
-	client := aliasLine(t, collect.NamesLegacy, "Client", "client:stats")
+	client := aliasLine(t, collect.NamesLegacy, "ClientStats", "client:stats")
 	page := syntheticReply(t, "client")
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}, "client": {"solace_legacy_client"}},
-		mapFn: memoryLegacy(t).mapFn}
 	memory := syntheticReply(t, "memory")
 	tests := []struct {
 		name    string
@@ -198,13 +193,13 @@ func TestLegacyStatusOfFailuresAfterAReply(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			e := newEnv(t, legacy, tt.serve)
+			e := newEnv(t, tt.serve)
 			e.fb.withClient(t, tt.timeout, nil)
 			line := tt.line
 			if line.Request == nil {
 				line = aliasLine(t, collect.NamesLegacy, "Memory", "memory")
 			}
-			body := e.scrape([]collect.Line{line, aliasLine(t, collect.NamesLegacy, "Again", line.Request.Canonical())},
+			body := e.scrape([]collect.Line{line, labelledLine(t, collect.NamesLegacy, "Again", line.Alias, line.Request.Canonical())},
 				tt.opts, nil).Body.String()
 			p := parseBody(t, "text/plain", body)
 			// Not broker-level: each line has its own solace_up, the second command was sent too.
@@ -223,48 +218,46 @@ func TestLegacyStatusOfFailuresAfterAReply(t *testing.T) {
 	}
 }
 
-func TestStreamAMapperThatPanicsFailsItsLineOnly(t *testing.T) {
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}},
-		mapFn: func(flatten.Sample) []Sample { panic("mapper bug") }}
-	e := newEnv(t, legacy, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
-	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory"), newLine(t, collect.NamesNew, "version")}
-	body := e.scrape(lines, collect.Options{}, nil).Body.String()
-	p := parseBody(t, "text/plain", body)
-	if v, text, ok := upOf(t, p, "Memory"); !ok || v != 0 || text != "the reply could not be read; see the log" {
-		t.Errorf("Memory: %v %q %v", v, text, ok)
+func TestLegacyFlagWithoutLegacyTargetGivesNewNamesSilently(t *testing.T) {
+	// Three ways to have no target: a form no target has (queue), an m. alias that is no target, and a target of
+	// another form (m.Memory asked for with show memory:... is not possible, so ClientStats on client:connected).
+	tests := []struct {
+		name string
+		line func(testing.TB) collect.Line
+		show string
+	}{
+		{"form without a target", func(t testing.TB) collect.Line { return aliasLine(t, collect.NamesLegacy, "Queue", "queue") }, "queue"},
+		{"alias that is no target", func(t testing.TB) collect.Line { return aliasLine(t, collect.NamesLegacy, "Mine", "queue") }, "queue"},
+		{"target of another form", func(t testing.TB) collect.Line {
+			return aliasLine(t, collect.NamesLegacy, "ClientStats", "client:connected")
+		}, "client:connected"},
 	}
-	if s, _ := statusOf(t, p, "version"); s != 1 || !strings.Contains(body, "solace_version_") || p["solace_legacy_x"] != nil {
-		t.Errorf("the other line was not written, or the failed one was:\n%.600s", body)
-	}
-	if !strings.Contains(e.logs.String(), "mapper bug") || !strings.Contains(e.logs.String(), "this is a bug") {
-		t.Errorf("log: %s", e.logs.String())
-	}
-}
-
-func TestLegacyFlagWithoutLegacyNamesGivesNewNamesSilently(t *testing.T) {
-	for _, legacy := range []LegacyMapper{nil, NoLegacy{}, memoryLegacy(t)} {
-		e := newEnv(t, legacy, ok(syntheticReply(t, "version")))
-		rec := e.scrape([]collect.Line{aliasLine(t, collect.NamesLegacy, "Version", "version")}, collect.Options{}, nil)
-		p := parseBody(t, "text/plain", rec.Body.String())
-		if p["solace_up"] != nil {
-			t.Errorf("%T: legacy status for a command without legacy names", legacy)
-		}
-		if s, _ := statusOf(t, p, "Version"); s != 1 {
-			t.Errorf("%T: no new status series", legacy)
-		}
-		if !strings.Contains(rec.Body.String(), "solace_version_") {
-			t.Errorf("%T: no new names", legacy)
-		}
-		for _, level := range []string{"level=WARN", "level=ERROR"} {
-			if strings.Contains(e.logs.String(), level) {
-				t.Errorf("%T: not silent: %s", legacy, e.logs.String())
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			e := newEnv(t, ok(syntheticReply(t, strings.SplitN(tt.show, ":", 2)[0])))
+			line := tt.line(t)
+			rec := e.scrape([]collect.Line{line}, collect.Options{}, nil)
+			p := parseBody(t, "text/plain", rec.Body.String())
+			if p["solace_up"] != nil {
+				t.Error("legacy status for a command without legacy names")
 			}
-		}
+			if s, _ := statusOf(t, p, line.Label); s != 1 {
+				t.Error("no new status series")
+			}
+			if !strings.Contains(rec.Body.String(), "solace_"+strings.SplitN(tt.show, ":", 2)[0]+"_") {
+				t.Errorf("no new names:\n%.300s", rec.Body)
+			}
+			for _, level := range []string{"level=WARN", "level=ERROR"} {
+				if strings.Contains(e.logs.String(), level) {
+					t.Errorf("not silent: %s", e.logs.String())
+				}
+			}
+		})
 	}
 }
 
 func TestMixedNamingSetsEachLineKeepsItsOwn(t *testing.T) {
-	e := newEnv(t, memoryLegacy(t), byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
 	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory"), newLine(t, collect.NamesNew, "version")}
 	p := parseBody(t, "text/plain", e.scrape(lines, collect.Options{}, nil).Body.String())
 	if _, _, ok := upOf(t, p, "Memory"); !ok {
@@ -281,27 +274,17 @@ func TestMixedNamingSetsEachLineKeepsItsOwn(t *testing.T) {
 	}
 }
 
-func TestNoLegacyIsEmpty(t *testing.T) {
-	var l LegacyMapper = NoLegacy{}
-	if names, ok := l.LegacyFamilies("queue"); ok || names != nil {
-		t.Error("NoLegacy has families")
-	}
-	if l.MapLegacy(flatten.Sample{}) != nil {
-		t.Error("NoLegacy maps samples")
-	}
-}
-
 func TestLegacySamplesThatDoNotFitAreDroppedAndLogged(t *testing.T) {
-	// Two mapped samples that share a name but not label names: the second cannot join the family.
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}},
-		mapFn: func(s flatten.Sample) []Sample {
-			return []Sample{{Name: "solace_legacy_x", LabelNames: s.Metric.Labels, LabelValues: s.Labels, Value: 1}}
-		}}
-	e := newEnv(t, legacy, ok(syntheticReply(t, "memory")))
-	rec := e.scrape([]collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}, collect.Options{}, nil)
-	p := parseBody(t, "text/plain", rec.Body.String())
-	if p["solace_legacy_x"] == nil {
-		t.Fatal("the family is missing")
+	// Two samples that share a name but not label names: the second cannot join the family.
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
+	res := collect.Result{Line: line, Samples: []flatten.Sample{
+		legacySample("solace_legacy_x", "x", false, []string{"a"}, []string{"1"}, 1),
+		legacySample("solace_legacy_x", "x", false, nil, nil, 2),
+	}}
+	e := newEnv(t, ok(""))
+	p := parseBody(t, "text/plain", e.craftedScrape([]collect.Line{line}, []collect.Result{res}, nil).Body.String())
+	if f := p["solace_legacy_x"]; f == nil || len(f.samples) != 1 {
+		t.Fatalf("%+v", f)
 	}
 	if !strings.Contains(e.logs.String(), "does not fit its family") {
 		t.Errorf("no log: %s", e.logs.String())
@@ -309,19 +292,13 @@ func TestLegacySamplesThatDoNotFitAreDroppedAndLogged(t *testing.T) {
 }
 
 func TestInvalidLegacyLabelNameLeavesTheFamilyOutNotTheReply(t *testing.T) {
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_bad", "solace_legacy_good"}},
-		mapFn: func(s flatten.Sample) []Sample {
-			if s.Metric.Path != "memory/physical-memory-usage-percent" {
-				return nil
-			}
-			return []Sample{
-				{Name: "solace_legacy_bad", Help: "bad", LabelNames: []string{"__reserved"}, LabelValues: []string{"v"}, Value: 1},
-				{Name: "solace_legacy_good", Help: "good", Value: 2},
-			}
-		}}
-	e := newEnv(t, legacy, ok(syntheticReply(t, "memory")))
-	rec := e.scrape([]collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}, collect.Options{}, nil)
-	p := parseBody(t, "text/plain", rec.Body.String())
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
+	res := collect.Result{Line: line, Samples: []flatten.Sample{
+		legacySample("solace_legacy_bad", "bad", false, []string{"__reserved"}, []string{"v"}, 1),
+		legacySample("solace_legacy_good", "good", false, nil, nil, 2),
+	}}
+	e := newEnv(t, ok(""))
+	p := parseBody(t, "text/plain", e.craftedScrape([]collect.Line{line}, []collect.Result{res}, nil).Body.String())
 	if p["solace_legacy_bad"] != nil || p["solace_legacy_good"] == nil {
 		t.Errorf("families %v", p.names())
 	}
@@ -346,5 +323,40 @@ func TestLegacyErrorFallbacks(t *testing.T) {
 		if got, global := legacyError(tt.r); got != tt.want || global {
 			t.Errorf("%+v: %q %v, want %q", tt.r, got, global, tt.want)
 		}
+	}
+}
+
+func TestLegacyCountersAreWrittenAsTodaysClientGolangWritesThem(t *testing.T) {
+	// A counter whose name has no _total: text format keeps name and type; OpenMetrics has no such counter and
+	// writes it untyped. A counter with _total: the OpenMetrics family drops the suffix, its sample keeps it.
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
+	res := collect.Result{Line: line, Samples: []flatten.Sample{
+		legacySample("solace_bridges_max_num", "Max.", true, nil, nil, 5),
+		legacySample("solace_client_rx_bytes_total", "Rx.", true, []string{"a"}, []string{"1"}, 6),
+		legacySample("solace_g", "G.", false, nil, nil, 7),
+	}}
+	e := newEnv(t, ok(""))
+	text := e.craftedScrape([]collect.Line{line}, []collect.Result{res}, nil)
+	p := parseBody(t, text.Header().Get("Content-Type"), text.Body.String())
+	for name, typ := range map[string]string{"solace_bridges_max_num": "counter", "solace_client_rx_bytes_total": "counter", "solace_g": "gauge"} {
+		if f := p[name]; f == nil || f.typ != typ || len(f.samples) != 1 {
+			t.Errorf("text %s: %+v", name, f)
+		}
+	}
+	for _, want := range []string{"solace_bridges_max_num 5\n", `solace_client_rx_bytes_total{a="1"} 6` + "\n"} {
+		if !strings.Contains(text.Body.String(), want) {
+			t.Errorf("text lacks %q:\n%s", want, text.Body)
+		}
+	}
+	om := e.craftedScrape([]collect.Line{line}, []collect.Result{res}, accept(acceptOM))
+	p = parseBody(t, om.Header().Get("Content-Type"), om.Body.String())
+	if f := p["solace_bridges_max_num"]; f == nil || f.typ != "untyped" || f.samples[0].value != 5 {
+		t.Errorf("OpenMetrics, counter without _total: %+v", f)
+	}
+	if f := p["solace_client_rx_bytes_total"]; f == nil || f.typ != "counter" || f.samples[0].value != 6 {
+		t.Errorf("OpenMetrics, counter with _total: %v", p.names())
+	}
+	if !strings.Contains(om.Body.String(), `solace_client_rx_bytes_total{a="1"} 6`) {
+		t.Errorf("OpenMetrics sample:\n%s", om.Body)
 	}
 }

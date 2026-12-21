@@ -34,3 +34,17 @@ storage-element
 | `solace_storage_element_minimum_device_size` | `solace.storage_element.minimum_device_size` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/minimum-device-size` |
 | `solace_storage_element_storage_element_used` | `solace.storage_element.storage_element_used` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/storage-element-used` |
 | `solace_storage_element_storage_element_usage_threshold` | `solace.storage_element.storage_element_usage_threshold` | `-` | gauge | `storage_element_name`, `path`, `device_name` | `storage-element/storage-element/storage-element-usage-threshold` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### StorageElement
+
+Form `storage-element`, platform software.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_storage_avail_bytes` | gauge | `path`, `device_name`, `element_name` | `storage-element/storage-element/available-blocks` `scale=1024` |
+| `solace_system_storage_used_bytes` | gauge | `path`, `device_name`, `element_name` | `storage-element/storage-element/used-blocks` `scale=1024` |
+| `solace_system_storage_used_percent` | gauge | `path`, `device_name`, `element_name` | `storage-element/storage-element/used-percentage` |

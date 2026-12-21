@@ -13,6 +13,23 @@
 // as one candidate is a leaf: a glob entry of labels.txt lists the candidates of every row it matches. A nil body or
 // emit is a programming error and is not guarded.
 //
+// # Legacy plans
+//
+// Compile(cmd, p, flatten.WithLegacy(targets)) builds a plan that writes today's metrics instead of the catalog's:
+// the definitions of the given legacy targets (catalog.LegacyTarget, from overrides/legacy.txt) are compiled against
+// the same tree and run in the same single pass. A sample then carries Sample.Legacy, the name, help, kind and label
+// names that the output writes, and Sample.Metric is nil. A definition reads its inputs (leaf texts, occurrence
+// counts of an element, the position of a row) into slots of the frame of the nearest row above them. It is
+// evaluated when the frame of its own row holds what it reads: early when every leaf has a value and it needs no
+// count, else when the row ends; a definition that reads an enclosing row whose leaves are still missing waits at that
+// row with a copy of its inputs, so the buffering stays one row of each level. The first text of a repeated element
+// wins. An absent leaf emits nothing (a derive function over several leaves gets "" for the absent ones, and emits
+// nothing only when all are absent); an absent leaf reads "" in a label or a filter. A value goes through parse, scale,
+// div and round, in that order; a value that does not parse drops the sample and counts as a bad value, or reads 0
+// with the bad=0 option. Series are keyed by legacy name and labels, so the duplicate rule, the series cap, the skip
+// reports and the page repeats work as for new names; two targets that give a series the same name and labels keep
+// the first. A tree deeper than 63 elements is refused for a legacy plan.
+//
 // # Envelope
 //
 // A page must be rpc-reply/rpc/show/<the command>, followed by execute-result. A different command element, a second

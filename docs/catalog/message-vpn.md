@@ -4415,3 +4415,124 @@ Enumerated text leaves:
 | `message-vpn/replication/message-vpns/message-vpn/local-bridge/queue-state` | `bound`, `unbound` |
 | `message-vpn/replication/message-vpns/message-vpn/remote-bridge/connection-state` | `up`, `down` |
 | `message-vpn/replication/message-vpns/message-vpn/queue/bind-state` | `bound`, `unbound` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### MqttSession
+
+Form `message-vpn:mqtt`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_mqtt_session_subscriptions` | gauge | `vpn_name`, `client_id`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions` |
+| `solace_mqtt_session_uptime_seconds` | gauge | `vpn_name`, `client_id`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime` |
+
+### RdpInfo
+
+Form `message-vpn:rest`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_rdp_blocked_conns_percent` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent` |
+| `solace_rdp_consumer_out_connections_configured` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections` |
+| `solace_rdp_consumer_out_connections_up` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up` |
+| `solace_rdp_enabled` | gauge | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled` |
+| `solace_rdp_operating_status` | gauge | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status` |
+| `solace_rdp_queue_bindings_configured` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings` |
+| `solace_rdp_queue_bindings_up` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up` |
+| `solace_rdp_total_queue_bindings_configured` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-configured` |
+| `solace_rdp_total_queue_bindings_up` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-queue-bindings-up` |
+| `solace_rdp_total_rest_consumer_outgoing_connections_configured` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-configured` |
+| `solace_rdp_total_rest_consumer_outgoing_connections_up` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumer-outgoing-connections-up` |
+| `solace_rdp_total_rest_consumers_configured` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-configured` |
+| `solace_rdp_total_rest_consumers_up` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-consumers-up` |
+| `solace_rdp_total_rest_delivery_points_configured` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-configured` |
+| `solace_rdp_total_rest_delivery_points_up` | counter | - | `message-vpn/rest/rest-delivery-points/totals/total-rest-delivery-points-up` |
+
+### RdpStats
+
+Form `message-vpn:rest:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_rdp_stats_http_request_messages_sent_connection_closed_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent-connection-closed` |
+| `solace_rdp_stats_http_request_messages_sent_outstanding_total` | gauge | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent-outstanding` |
+| `solace_rdp_stats_http_request_messages_sent_timed_out_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent-timed-out` |
+| `solace_rdp_stats_http_request_messages_sent_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-messages-sent` |
+| `solace_rdp_stats_http_request_sent_bytes_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-request-bytes-sent` |
+| `solace_rdp_stats_http_response_messages_received_error_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received-error` |
+| `solace_rdp_stats_http_response_messages_received_successful_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received-successful` |
+| `solace_rdp_stats_http_response_messages_received_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-messages-received` |
+| `solace_rdp_stats_http_response_received_bytes_total` | counter | `vpn_name`, `rdp_name` | `message-vpn/rest/rest-delivery-points/rest-delivery-point/stats/http-post-response-bytes-received` |
+
+### RestConsumerStats
+
+Form `message-vpn:rest:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_rdp_http_request_messages_sent_connection_closed_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent-connection-closed` |
+| `solace_rdp_http_request_messages_sent_outstanding_total` | gauge | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent-outstanding` |
+| `solace_rdp_http_request_messages_sent_timed_out_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent-timed-out` |
+| `solace_rdp_http_request_messages_sent_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-request-messages-sent` |
+| `solace_rdp_http_request_sent_bytes_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-request-bytes-sent` |
+| `solace_rdp_http_response_messages_received_error_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received-error` |
+| `solace_rdp_http_response_messages_received_successful_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received-successful` |
+| `solace_rdp_http_response_messages_received_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-response-messages-received` |
+| `solace_rdp_http_response_received_bytes_total` | counter | `vpn_name`, `rdp_name`, `rest_consumer_name` | `message-vpn/rest-consumer-info/stats-info/http-post-response-bytes-received` |
+
+### Vpn
+
+Form `message-vpn:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_vpn_enabled` | gauge | `vpn_name` | `message-vpn/vpn/enabled` |
+| `solace_vpn_is_management_vpn` | gauge | `vpn_name` | `message-vpn/vpn/is-management-message-vpn` |
+| `solace_vpn_local_status` | gauge | `vpn_name` | `enum(message-vpn/vpn/local-status,connection_state)` |
+| `solace_vpn_locally_configured` | gauge | `vpn_name` | `message-vpn/vpn/locally-configured` |
+| `solace_vpn_max_subscriptions_effective` | gauge | `vpn_name` | `message-vpn/vpn/max-subscriptions-effective` |
+| `solace_vpn_operational` | gauge | `vpn_name` | `message-vpn/vpn/operational` |
+| `solace_vpn_total_local_unique_subscriptions` | gauge | `vpn_name` | `message-vpn/vpn/total-local-unique-subscriptions` |
+| `solace_vpn_total_remote_unique_subscriptions` | gauge | `vpn_name` | `message-vpn/vpn/total-remote-unique-subscriptions` |
+| `solace_vpn_total_unique_subscriptions` | gauge | `vpn_name` | `message-vpn/vpn/total-unique-subscriptions` |
+| `solace_vpn_unique_subscriptions` | gauge | `vpn_name` | `message-vpn/vpn/unique-subscriptions` |
+
+### VpnReplication
+
+Form `message-vpn:replication`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_vpn_replication_admin_state` | gauge | `vpn_name` | `enum(message-vpn/replication/message-vpns/message-vpn/admin-state,message_vpn_admin_state)` |
+| `solace_vpn_replication_config_state` | gauge | `vpn_name` | `enum(message-vpn/replication/message-vpns/message-vpn/config-state,config_state)` |
+| `solace_vpn_replication_transaction_replication_mode` | gauge | `vpn_name` | `enum(message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode,transaction_replication_mode)` |
+
+### VpnStats
+
+Form `message-vpn:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_vpn_connections` | gauge | `vpn_name` | `message-vpn/vpn/connections` |
+| `solace_vpn_connections_service_amqp` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-amqp` |
+| `solace_vpn_connections_service_mqtt` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-mqtt` |
+| `solace_vpn_connections_service_rest_in` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-rest-incoming` |
+| `solace_vpn_connections_service_rest_out` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-rest-outgoing` |
+| `solace_vpn_connections_service_smf` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-smf` |
+| `solace_vpn_connections_service_web` | gauge | `vpn_name` | `message-vpn/vpn/connections-service-web` |
+| `solace_vpn_quota_connections` | gauge | `vpn_name` | `message-vpn/vpn/max-connections` |
+| `solace_vpn_quota_connections_amqp` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-amqp` |
+| `solace_vpn_quota_connections_mqtt` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-mqtt` |
+| `solace_vpn_quota_connections_rest_in` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-rest-incoming` |
+| `solace_vpn_quota_connections_rest_out` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-rest-outgoing` |
+| `solace_vpn_quota_connections_smf` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-smf` |
+| `solace_vpn_quota_connections_web` | gauge | `vpn_name` | `message-vpn/vpn/max-connections-service-web` |
+| `solace_vpn_rx_bytes_total` | counter | `vpn_name` | `message-vpn/vpn/stats/client-data-bytes-received` |
+| `solace_vpn_rx_discarded_msgs_total` | counter | `vpn_name` | `message-vpn/vpn/stats/ingress-discards/total-ingress-discards` |
+| `solace_vpn_rx_msgs_total` | counter | `vpn_name` | `message-vpn/vpn/stats/client-data-messages-received` |
+| `solace_vpn_tx_bytes_total` | counter | `vpn_name` | `message-vpn/vpn/stats/client-data-bytes-sent` |
+| `solace_vpn_tx_discarded_msgs_total` | counter | `vpn_name` | `message-vpn/vpn/stats/egress-discards/total-egress-discards` |
+| `solace_vpn_tx_msgs_total` | counter | `vpn_name` | `message-vpn/vpn/stats/client-data-messages-sent` |

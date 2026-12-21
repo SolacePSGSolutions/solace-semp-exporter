@@ -163,12 +163,7 @@ func (st *streamState) finish(res collect.Result, enc expfmt.Encoder, flush func
 		st.producing[n]--
 	}
 	if res.OK() {
-		n, err := st.o.addResult(st.held, res, st.written)
-		switch {
-		case err != nil:
-			failed := st.o.failResult(res, err)
-			st.results[res.Index] = &failed
-		case n > 0:
+		if n := st.o.addResult(st.held, res, st.written); n > 0 {
 			command := res.Line.Request.Command()
 			st.o.metrics.CrossCommandDuplicate(command, n)
 			st.o.logger.Debug("series dropped: another command produced them first", "command", res.Line.Label,

@@ -48,7 +48,7 @@ func TestFamilySet(t *testing.T) {
 }
 
 func TestNewNeedsItsDependencies(t *testing.T) {
-	e := newEnv(t, nil, ok(""))
+	e := newEnv(t, ok(""))
 	for name, o := range map[string]Options{
 		"catalog": {Logger: e.out.logger, Metrics: e.metrics},
 		"logger":  {Catalog: e.out.cat, Metrics: e.metrics},
@@ -62,13 +62,10 @@ func TestNewNeedsItsDependencies(t *testing.T) {
 	if err != nil || out.margin != DefaultSafetyMargin {
 		t.Errorf("%v %v", out, err)
 	}
-	if _, ok := out.legacy.(NoLegacy); !ok {
-		t.Errorf("default mapper %T", out.legacy)
-	}
 }
 
 func TestFamiliesAreCachedPerCommandAndPlatform(t *testing.T) {
-	e := newEnv(t, nil, ok(""))
+	e := newEnv(t, ok(""))
 	l := newLine(t, collect.NamesNew, "memory")
 	a := e.out.families(l)
 	if len(a) == 0 || len(e.out.produces) != 1 {

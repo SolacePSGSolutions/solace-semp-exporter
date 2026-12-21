@@ -324,3 +324,55 @@ Enumerated text leaves:
 | Element path | Values |
 |---|---|
 | `queue/queues/queue/spooled-messages/spooled-message/replicated` | `yes`, `no`, `pending`, `unknown` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### QueueDetails
+
+Form `queue:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_queue_binds` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/info/bind-count` |
+| `solace_queue_spool_quota_bytes` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/info/quota` `scale=1.048576e+06` `round` |
+| `solace_queue_spool_usage_bytes` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/info/current-spool-usage-in-mb` `scale=1.048576e+06` `round` |
+| `solace_queue_spool_usage_msgs` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/info/num-messages-spooled` |
+| `solace_queue_subscriptions` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/info/topic-subscription-count` |
+
+### QueueRates
+
+Form `queue:rates`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_queue_rx_byte_rate` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/current-ingress-byte-rate-per-second` |
+| `solace_queue_rx_byte_rate_avg` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/average-ingress-byte-rate-per-minute` |
+| `solace_queue_rx_msg_rate` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/current-ingress-rate-per-second` |
+| `solace_queue_rx_msg_rate_avg` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/average-ingress-rate-per-minute` |
+| `solace_queue_tx_byte_rate` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/current-egress-byte-rate-per-second` |
+| `solace_queue_tx_byte_rate_avg` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/average-egress-byte-rate-per-minute` |
+| `solace_queue_tx_msg_rate` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/current-egress-rate-per-second` |
+| `solace_queue_tx_msg_rate_avg` | gauge | `vpn_name`, `queue_name` | `queue/queues/queue/rates/qendpt-data-rates/average-egress-rate-per-minute` |
+
+### QueueStats
+
+Form `queue:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_queue_byte_spooled` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-bytes-spooled` |
+| `solace_queue_msg_max_msg_size_exceeded` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/max-message-size-exceeded` |
+| `solace_queue_msg_max_redelivered_discarded` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-discard-messages` |
+| `solace_queue_msg_max_redelivered_dmq` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages` |
+| `solace_queue_msg_max_redelivered_dmq_failed` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures` |
+| `solace_queue_msg_redelivered` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/messages-redelivered` |
+| `solace_queue_msg_retransmitted` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/messages-transport-retransmit` |
+| `solace_queue_msg_shutdown_discarded` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/spool-shutdown-discard` |
+| `solace_queue_msg_spool_usage_exceeded` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/spool-usage-exceeded` |
+| `solace_queue_msg_spooled` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-messages-spooled` |
+| `solace_queue_msg_total_deleted` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-deleted-messages` |
+| `solace_queue_msg_ttl_discarded` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages` |
+| `solace_queue_msg_ttl_dmq` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages` |
+| `solace_queue_msg_ttl_dmq_failed` | counter | `vpn_name`, `queue_name` | `queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures` |

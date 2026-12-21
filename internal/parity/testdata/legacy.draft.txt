@@ -159,7 +159,7 @@ metric solace_connection_timed_retransmit counter client/primary-virtual-router/
 metric solace_connection_transmit_window gauge client/primary-virtual-router/client/connection/transmit-window-size labels=ClientConnections_1 "The send window size in bytes. See RFC 793 for further details."
 
 target ClientMessageSpoolEgress client:message-spool:egress:connected
-labels ClientMessageSpoolEgress_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address=client/primary-virtual-router/client/client-address client_id=client/primary-virtual-router/client/client-id client_username=client/primary-virtual-router/client/client-username original_client_username=client/primary-virtual-router/client/original-client-username user=client/primary-virtual-router/client/user description=client/primary-virtual-router/client/description software_version=client/primary-virtual-router/client/software-version platform=client/primary-virtual-router/client/platform bind_type=client/primary-virtual-router/client/message-spool/flows-to-client/flow/type bind_name=client/primary-virtual-router/client/message-spool/flows-to-client/flow/name bind_target=join(client/PrimaryVirtualRouter/client/message-spool/flows-to-client/flow/type,"=",client/PrimaryVirtualRouter/client/message-spool/flows-to-client/flow/name)
+labels ClientMessageSpoolEgress_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address=client/primary-virtual-router/client/client-address client_id=client/primary-virtual-router/client/client-id client_username=client/primary-virtual-router/client/client-username original_client_username=client/primary-virtual-router/client/original-client-username user=client/primary-virtual-router/client/user description=client/primary-virtual-router/client/description software_version=client/primary-virtual-router/client/software-version platform=client/primary-virtual-router/client/platform bind_type=client/primary-virtual-router/client/message-spool/flows-to-client/flow/type bind_name=client/primary-virtual-router/client/message-spool/flows-to-client/flow/name bind_target=join(client/primary-virtual-router/client/message-spool/flows-to-client/flow/type,"=",client/primary-virtual-router/client/message-spool/flows-to-client/flow/name)
 metric solace_client_endpoint_egress_bind_time_seconds gauge client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds labels=ClientMessageSpoolEgress_1 "Unix timestamp (seconds) when this client became bound to the queue or topic endpoint as a consumer. One series per (client, endpoint) binding."
 
 target ClientMessageSpoolStats client:message-spool-stats
@@ -275,18 +275,18 @@ target Hardware hardware:details appliance
 metric solace_operational_power_supplies gauge hardware/power-redundancy/operational-power-supplies "Number of operational power supplies"
 
 target Health system:health software
-metric solace_system_compute_latency_avg_seconds gauge system/health/compute-latency-average-value scale=1e-06 "Average compute latency."
-metric solace_system_compute_latency_cur_seconds gauge system/health/compute-latency-current-value scale=1e-06 "Current compute latency."
-metric solace_system_compute_latency_max_seconds gauge system/health/compute-latency-maximum-value scale=1e-06 "Maximum compute latency."
-metric solace_system_compute_latency_min_seconds gauge system/health/compute-latency-minimum-value scale=1e-06 "Minimum compute latency."
-metric solace_system_disk_latency_avg_seconds gauge system/health/disk-latency-average-value scale=1e-06 "Average disk latency."
-metric solace_system_disk_latency_cur_seconds gauge system/health/disk-latency-current-value scale=1e-06 "Current disk latency."
-metric solace_system_disk_latency_max_seconds gauge system/health/disk-latency-maximum-value scale=1e-06 "Maximum disk latency."
-metric solace_system_disk_latency_min_seconds gauge system/health/disk-latency-minimum-value scale=1e-06 "Minimum disk latency."
-metric solace_system_mate_link_latency_avg_seconds gauge system/health/mate-link-latency-average-value scale=1e-06 "Average mate link latency."
-metric solace_system_mate_link_latency_cur_seconds gauge system/health/mate-link-latency-current-value scale=1e-06 "Current mate link latency."
-metric solace_system_mate_link_latency_max_seconds gauge system/health/mate-link-latency-maximum-value scale=1e-06 "Maximum mate link latency."
-metric solace_system_mate_link_latency_min_seconds gauge system/health/mate-link-latency-minimum-value scale=1e-06 "Minimum mate link latency."
+metric solace_system_compute_latency_avg_seconds gauge system/health/compute-latency-average-value div=1000000 "Average compute latency."
+metric solace_system_compute_latency_cur_seconds gauge system/health/compute-latency-current-value div=1000000 "Current compute latency."
+metric solace_system_compute_latency_max_seconds gauge system/health/compute-latency-maximum-value div=1000000 "Maximum compute latency."
+metric solace_system_compute_latency_min_seconds gauge system/health/compute-latency-minimum-value div=1000000 "Minimum compute latency."
+metric solace_system_disk_latency_avg_seconds gauge system/health/disk-latency-average-value div=1000000 "Average disk latency."
+metric solace_system_disk_latency_cur_seconds gauge system/health/disk-latency-current-value div=1000000 "Current disk latency."
+metric solace_system_disk_latency_max_seconds gauge system/health/disk-latency-maximum-value div=1000000 "Maximum disk latency."
+metric solace_system_disk_latency_min_seconds gauge system/health/disk-latency-minimum-value div=1000000 "Minimum disk latency."
+metric solace_system_mate_link_latency_avg_seconds gauge system/health/mate-link-latency-average-value div=1000000 "Average mate link latency."
+metric solace_system_mate_link_latency_cur_seconds gauge system/health/mate-link-latency-current-value div=1000000 "Current mate link latency."
+metric solace_system_mate_link_latency_max_seconds gauge system/health/mate-link-latency-maximum-value div=1000000 "Maximum mate link latency."
+metric solace_system_mate_link_latency_min_seconds gauge system/health/mate-link-latency-minimum-value div=1000000 "Minimum mate link latency."
 
 target Interface interface
 labels Interface_1 interface_name=interface/interfaces/interface/phy-interface

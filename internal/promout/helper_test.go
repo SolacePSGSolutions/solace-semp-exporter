@@ -134,7 +134,13 @@ func newLine(t testing.TB, names collect.NameSet, show string) collect.Line {
 // aliasLine is a line labeled with an alias name, as an m. line is.
 func aliasLine(t testing.TB, names collect.NameSet, alias, show string) collect.Line {
 	t.Helper()
-	return collect.Line{Request: resolve(t, show), Label: alias, Names: names}
+	return collect.Line{Request: resolve(t, show), Label: alias, Names: names, Alias: alias}
+}
+
+// labelledLine is an m. line of the target alias whose status series is labeled label.
+func labelledLine(t testing.TB, names collect.NameSet, label, alias, show string) collect.Line {
+	t.Helper()
+	return collect.Line{Request: resolve(t, show), Label: label, Names: names, Alias: alias}
 }
 
 type syncBuffer struct {
@@ -304,7 +310,7 @@ type env struct {
 	logs    *syncBuffer
 }
 
-func newEnv(t *testing.T, legacy LegacyMapper, serve func(http.ResponseWriter, *http.Request, string)) *env {
+func newEnv(t *testing.T, serve func(http.ResponseWriter, *http.Request, string)) *env {
 	t.Helper()
 	logs := &syncBuffer{}
 	logger := slog.New(slog.NewTextHandler(logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
@@ -314,7 +320,7 @@ func newEnv(t *testing.T, legacy LegacyMapper, serve func(http.ResponseWriter, *
 	if err != nil {
 		t.Fatal(err)
 	}
-	out, err := New(Options{Catalog: cat, Logger: logger, Metrics: m, Legacy: legacy, SafetyMargin: time.Nanosecond})
+	out, err := New(Options{Catalog: cat, Logger: logger, Metrics: m, SafetyMargin: time.Nanosecond})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -386,6 +392,8 @@ func parseBody(t testing.TB, contentType, body string) parsed {
 					s.value = m.GetCounter().GetValue()
 				case m.Gauge != nil:
 					s.value = m.GetGauge().GetValue()
+				case m.Untyped != nil:
+					s.value = m.GetUntyped().GetValue()
 				}
 				f.samples = append(f.samples, s)
 			}
@@ -496,37 +504,34 @@ func noLeak(t *testing.T, what, text string) {
 	}
 }
 
-// fakeLegacy is a LegacyMapper over a table: the legacy family names of a command, and a mapping function.
-type fakeLegacy struct {
-	families map[string][]string
-	mapFn    func(flatten.Sample) []Sample
+// legacySample is a sample under a legacy name, as the flattener gives it.
+func legacySample(name, help string, counter bool, labelNames, labelValues []string, value float64) flatten.Sample {
+	return flatten.Sample{Legacy: &flatten.LegacyMetric{Name: name, Help: help, Counter: counter, Labels: labelNames,
+		Path: name}, Labels: labelValues, Value: value}
 }
 
-func (f fakeLegacy) LegacyFamilies(command string) ([]string, bool) {
-	names, ok := f.families[command]
-	return names, ok
+// craftedRun delivers the given results, as a collector would, for tests that need samples no reply gives.
+func craftedRun(results ...collect.Result) RunFunc {
+	return func(_ context.Context, deliver func(collect.Result)) error {
+		for _, r := range results {
+			deliver(r)
+		}
+		return nil
+	}
 }
 
-func (f fakeLegacy) MapLegacy(s flatten.Sample) []Sample { return f.mapFn(s) }
-
-// memoryLegacy gives the memory command legacy names: every sample becomes solace_legacy_memory_<n>_bytes with the
-// value times 1024, where n is the index of the metric in the tree.
-func memoryLegacy(t testing.TB) fakeLegacy {
-	t.Helper()
-	cmd, _ := loadCatalog(t).Command("memory")
-	index := map[string]string{} // by element path: the collector holds its own copy of the catalog
-	var names []string
-	for i, m := range cmd.Reply(catalog.Software).Metrics() {
-		index[m.Path] = "solace_legacy_memory_" + string(rune('a'+i%26)) + string(rune('a'+i/26)) + "_bytes"
-		names = append(names, index[m.Path])
+// craftedScrape streams crafted results of lines into a recorder.
+func (e *env) craftedScrape(lines []collect.Line, results []collect.Result, header http.Header) *httptest.ResponseRecorder {
+	e.t.Helper()
+	req := httptest.NewRequest(http.MethodGet, "/solace", nil)
+	for k, v := range header {
+		req.Header[k] = v
 	}
-	return fakeLegacy{
-		families: map[string][]string{"memory": names},
-		mapFn: func(s flatten.Sample) []Sample {
-			return []Sample{{Name: index[s.Metric.Path], Help: "Legacy memory.", LabelNames: s.Metric.Labels,
-				LabelValues: s.Labels, Value: s.Value * 1024}}
-		},
+	rec := httptest.NewRecorder()
+	if err := e.out.Stream(rec, req, lines, craftedRun(results...)); err != nil {
+		e.t.Fatal(err)
 	}
+	return rec
 }
 
 // gatherCrossDup returns the sum of the cross-command duplicate counters of the environment's self-metrics.

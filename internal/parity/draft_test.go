@@ -355,7 +355,7 @@ func (e *draftEnv) placeLabel(g *group, gk string, k int, line *srcLine, file st
 		return l, kindAmbiguous, "candidates " + fmt.Sprint(cands) + " (expression " + expr + ")"
 	}
 	if j, pa, pb, ok := splitJoin(idx, first); ok {
-		l.Expr, l.OK = fmt.Sprintf("join(%s,%s,%s)", pa, strconv.Quote(j.Sep), pb), true
+		l.Expr, l.OK = fmt.Sprintf("join(%s,%s,%s)", e.canon(pa), strconv.Quote(j.Sep), e.canon(pb)), true
 		return l, "", ""
 	}
 	values := make([]string, len(g.Series))
@@ -691,16 +691,11 @@ func renderTarget(d targetDraft, enums map[string]string) string {
 		if len(m.Labels) > 0 {
 			line += " labels=" + sets[labelSetKey(m)]
 		}
-		if m.ValueOK && m.Value.Scale != 0 && m.Value.Scale != 1 {
-			scale := m.Value.Scale
-			if scale < 0 {
-				scale = 1 / -scale
-			}
-			format := byte('f')
-			if scale < 1 {
-				format = 'g'
-			}
-			line += " scale=" + strconv.FormatFloat(scale, format, -1, 64)
+		if m.ValueOK && m.Value.Scale < 0 {
+			// today's getter divides (x/1e6): a multiplication by 1e-06 can differ in the last digit
+			line += " div=" + strconv.FormatFloat(-m.Value.Scale, 'f', -1, 64)
+		} else if m.ValueOK && m.Value.Scale != 0 && m.Value.Scale != 1 {
+			line += " scale=" + strconv.FormatFloat(m.Value.Scale, 'f', -1, 64)
 		}
 		if m.Round {
 			line += " round"

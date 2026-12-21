@@ -661,3 +661,183 @@ message-spool
 | `solace_message_spool_message_vpn_total_message_spool_rates_qendpt_data_rates_average_ingress_rate_per_min` | `solace.message_spool.message_vpn.total_message_spool_rates.qendpt_data_rates.average_ingress_rate` | `{message}/min` | gauge | `vpn_name` | `message-spool/message-vpn/total-message-spool-rates/qendpt-data-rates/average-ingress-rate-per-minute` |
 | `solace_message_spool_message_vpn_total_message_spool_rates_qendpt_data_rates_average_egress_byte_rate_bytes_per_min` | `solace.message_spool.message_vpn.total_message_spool_rates.qendpt_data_rates.average_egress_byte_rate` | `By/min` | gauge | `vpn_name` | `message-spool/message-vpn/total-message-spool-rates/qendpt-data-rates/average-egress-byte-rate-per-minute` |
 | `solace_message_spool_message_vpn_total_message_spool_rates_qendpt_data_rates_average_egress_rate_per_min` | `solace.message_spool.message_vpn.total_message_spool_rates.qendpt_data_rates.average_egress_rate` | `{message}/min` | gauge | `vpn_name` | `message-spool/message-vpn/total-message-spool-rates/qendpt-data-rates/average-egress-rate-per-minute` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Spool
+
+Form `message-spool:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_spool_config_status` | gauge | - | `enum(message-spool/message-spool-info/config-status,config_status)` |
+| `solace_system_spool_defrag_estimated_frag_percent` | gauge | - | `message-spool/message-spool-info/defrag-est-fragmentation-percentage` |
+| `solace_system_spool_defrag_estimated_recoverable_space` | gauge | - | `message-spool/message-spool-info/defrag-est-recoverable-space` |
+| `solace_system_spool_defrag_schedule_enabled` | gauge | - | `message-spool/message-spool-info/defrag-schedule-enabled` |
+| `solace_system_spool_defrag_threshold_enabled` | gauge | - | `message-spool/message-spool-info/defrag-threshold-enabled` |
+| `solace_system_spool_defrag_threshold_frag_percent` | gauge | - | `message-spool/message-spool-info/defrag-threshold-spool-fragmentation-percentage` |
+| `solace_system_spool_defrag_threshold_usage_percent` | gauge | - | `message-spool/message-spool-info/defrag-threshold-spool-usage-percentage` |
+| `solace_system_spool_disk_partition_available` | gauge | `partition` | `message-spool/message-spool-info/disk-infos/disk-info/available` |
+| `solace_system_spool_disk_partition_blocks` | gauge | `partition` | `message-spool/message-spool-info/disk-infos/disk-info/blocks` |
+| `solace_system_spool_disk_partition_usage_active_percent` | gauge | - | `number(message-spool/message-spool-info/active-disk-partition-usage)` `round` |
+| `solace_system_spool_disk_partition_usage_mate_percent` | gauge | - | `number(message-spool/message-spool-info/mate-disk-partition-usage)` `round` `only=software` |
+| `solace_system_spool_disk_partition_use_percent` | gauge | `partition` | `number(message-spool/message-spool-info/disk-infos/disk-info/use)` `round` |
+| `solace_system_spool_disk_partition_used` | gauge | `partition` | `message-spool/message-spool-info/disk-infos/disk-info/used` |
+| `solace_system_spool_egress_flows_active` | gauge | - | `message-spool/message-spool-info/active-flow-count` |
+| `solace_system_spool_egress_flows_browser` | gauge | - | `message-spool/message-spool-info/browser-flow-count` |
+| `solace_system_spool_egress_flows_inactive` | gauge | - | `message-spool/message-spool-info/inactive-flow-count` |
+| `solace_system_spool_egress_flows_quota` | gauge | - | `message-spool/message-spool-info/flows-allowed` |
+| `solace_system_spool_endpoints_dte` | gauge | - | `message-spool/message-spool-info/message-spool-entities-used-by-dte` |
+| `solace_system_spool_endpoints_queue` | gauge | - | `message-spool/message-spool-info/message-spool-entities-used-by-queue` |
+| `solace_system_spool_endpoints_quota` | gauge | - | `message-spool/message-spool-info/message-spool-entities-allowed-by-qendpt` |
+| `solace_system_spool_files_utilization_percent` | gauge | - | `number(message-spool/message-spool-info/spool-files-utilization-percentage)` `round` |
+| `solace_system_spool_ingress_flows_count` | gauge | - | `message-spool/message-spool-info/ingress-flow-count` |
+| `solace_system_spool_ingress_flows_quota` | gauge | - | `message-spool/message-spool-info/ingress-flows-allowed` |
+| `solace_system_spool_message_count_utilization_percent` | gauge | - | `number(message-spool/message-spool-info/message-count-utilization-percentage)` `round` |
+| `solace_system_spool_messages_currently_spooled_adb` | gauge | - | `message-spool/message-spool-info/rfad-messages-currently-spooled` |
+| `solace_system_spool_messages_currently_spooled_disk` | gauge | - | `message-spool/message-spool-info/disk-messages-currently-spooled` |
+| `solace_system_spool_messages_total_disk_usage_bytes` | gauge | - | `message-spool/message-spool-info/current-disk-usage` `scale=1.048576e+06` `round` |
+| `solace_system_spool_operational_status` | gauge | - | `enum(message-spool/message-spool-info/operational-status,operational_status)` |
+| `solace_system_spool_queue_topic_subscriptions_quota` | gauge | - | `message-spool/message-spool-info/max-queue-topic-subscriptions` |
+| `solace_system_spool_queue_topic_subscriptions_used` | gauge | - | `message-spool/message-spool-info/queue-topic-subscriptions-used` |
+| `solace_system_spool_quota_bytes` | gauge | - | `message-spool/message-spool-info/max-disk-usage` `scale=1.048576e+06` `round` |
+| `solace_system_spool_sync_status` | gauge | - | `enum(message-spool/message-spool-info/synchronization-status,synchronization_status)` |
+| `solace_system_spool_transacted_session_utilisation_pct` | gauge | - | `number(message-spool/message-spool-info/transacted-session-count-utilization-percentage)` `round` |
+| `solace_system_spool_transacted_sessions_quota` | gauge | - | `message-spool/message-spool-info/max-transacted-sessions` |
+| `solace_system_spool_transacted_sessions_used` | gauge | - | `message-spool/message-spool-info/transacted-sessions-used` |
+| `solace_system_spool_transactions_quota` | gauge | - | `message-spool/message-spool-info/max-transactions` |
+| `solace_system_spool_transactions_used` | gauge | - | `message-spool/message-spool-info/transactions-used` |
+| `solace_system_spool_usage_adb_bytes` | gauge | - | `message-spool/message-spool-info/current-rfad-usage` `scale=1.048576e+06` |
+| `solace_system_spool_usage_bytes` | gauge | - | `message-spool/message-spool-info/current-persist-usage` `scale=1.048576e+06` `round` |
+| `solace_system_spool_usage_msgs` | gauge | - | `message-spool/message-spool-info/total-messages-currently-spooled` |
+
+### SpoolStats
+
+Form `message-spool:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_spool_stats_average_bind_rate_per_minute` | gauge | - | `message-spool/message-spool-stats/average-bind-rate-per-minute` |
+| `solace_system_spool_stats_confirmed_delivered` | counter | - | `message-spool/message-spool-stats/confirmed-delivered` |
+| `solace_system_spool_stats_confirmed_delivered_cut_through` | counter | - | `message-spool/message-spool-stats/confirmed-delivered-cut-through` |
+| `solace_system_spool_stats_confirmed_delivered_from_replication_mate` | counter | - | `message-spool/message-spool-stats/confirmed-delivered-from-replication-mate` |
+| `solace_system_spool_stats_confirmed_delivered_store_and_forward` | counter | - | `message-spool/message-spool-stats/confirmed-delivered-store-and-forward` |
+| `solace_system_spool_stats_current_bind_rate_per_second` | gauge | - | `message-spool/message-spool-stats/current-bind-rate-per-second` |
+| `solace_system_spool_stats_destination_group_error` | counter | - | `message-spool/message-spool-stats/destination-group-error` |
+| `solace_system_spool_stats_discard_duplicate` | counter | - | `message-spool/message-spool-stats/discard-duplicate` |
+| `solace_system_spool_stats_discard_errored_message` | counter | - | `message-spool/message-spool-stats/discard-errored-message` |
+| `solace_system_spool_stats_discard_max_msg_size_exceeded` | counter | - | `message-spool/message-spool-stats/discard-max-msg-size-exceeded` |
+| `solace_system_spool_stats_discard_max_msg_usage_exceeded` | counter | - | `message-spool/message-spool-stats/discard-max-msg-usage-exceeded` |
+| `solace_system_spool_stats_discard_no_destination` | counter | - | `message-spool/message-spool-stats/discard-nodest` |
+| `solace_system_spool_stats_discard_other` | counter | - | `message-spool/message-spool-stats/discard-other` |
+| `solace_system_spool_stats_discard_out_of_order` | counter | - | `message-spool/message-spool-stats/discard-ooo` |
+| `solace_system_spool_stats_discard_publisher_not_found` | counter | - | `message-spool/message-spool-stats/discard-publisher-not-found` |
+| `solace_system_spool_stats_discard_queue_endpoint_over_quota` | counter | - | `message-spool/message-spool-stats/discard-qendpt-over-quota` |
+| `solace_system_spool_stats_discard_queue_not_found` | counter | - | `message-spool/message-spool-stats/discard-queue-not-found` |
+| `solace_system_spool_stats_discard_remote_router_spooling_not_supported` | counter | - | `message-spool/message-spool-stats/discard-remote-router-spooling-not-supported` |
+| `solace_system_spool_stats_discard_replay_log_over_quota` | counter | - | `message-spool/message-spool-stats/discard-replay-log-over-quota` |
+| `solace_system_spool_stats_discard_spool_file_limit_exceeded` | counter | - | `message-spool/message-spool-stats/discard-spool-file-limit-exceeded` |
+| `solace_system_spool_stats_discard_spool_over_quota` | counter | - | `message-spool/message-spool-stats/discard-spool-over-quota` |
+| `solace_system_spool_stats_discard_spool_to_adb_fail` | counter | - | `message-spool/message-spool-stats/discard-spool-to-adb-fail` |
+| `solace_system_spool_stats_discard_spool_to_disk_fail` | counter | - | `message-spool/message-spool-stats/discard-spool-to-disk-fail` |
+| `solace_system_spool_stats_discard_spooling_not_ready` | counter | - | `message-spool/message-spool-stats/discard-spooling-not-ready` |
+| `solace_system_spool_stats_egress_messages` | counter | - | `message-spool/message-spool-stats/egress-messages` |
+| `solace_system_spool_stats_egress_messages_redelivered` | counter | - | `message-spool/message-spool-stats/egress-messages-redelivered` |
+| `solace_system_spool_stats_egress_messages_transport_retransmit` | counter | - | `message-spool/message-spool-stats/egress-messages-transport-retransmit` |
+| `solace_system_spool_stats_ingress_messages` | counter | - | `message-spool/message-spool-stats/ingress-messages` |
+| `solace_system_spool_stats_ingress_messages_async_replicated` | counter | - | `message-spool/message-spool-stats/ingress-messages-async-replicated` |
+| `solace_system_spool_stats_ingress_messages_copied_to_replay_log` | counter | - | `message-spool/message-spool-stats/ingress-messages-copied-to-replay-log` |
+| `solace_system_spool_stats_ingress_messages_demoted` | counter | - | `message-spool/message-spool-stats/ingress-messages-demoted` |
+| `solace_system_spool_stats_ingress_messages_from_replication_mate` | counter | - | `message-spool/message-spool-stats/ingress-messages-from-replication-mate` |
+| `solace_system_spool_stats_ingress_messages_promoted` | counter | - | `message-spool/message-spool-stats/ingress-messages-promoted` |
+| `solace_system_spool_stats_ingress_messages_sync_replicated` | counter | - | `message-spool/message-spool-stats/ingress-messages-sync-replicated` |
+| `solace_system_spool_stats_low_priority_msg_congestion_discard` | counter | - | `message-spool/message-spool-stats/low-priority-msg-congestion-discard` |
+| `solace_system_spool_stats_max_redelivery_exceeded_discard_messages` | counter | - | `message-spool/message-spool-stats/max-redelivery-exceeded-discard-messages` |
+| `solace_system_spool_stats_max_redelivery_exceeded_to_dmq_failures` | counter | - | `message-spool/message-spool-stats/max-redelivery-exceeded-to-dmq-failures` |
+| `solace_system_spool_stats_max_redelivery_exceeded_to_dmq_messages` | counter | - | `message-spool/message-spool-stats/max-redelivery-exceeded-to-dmq-messages` |
+| `solace_system_spool_stats_max_transaction_resources_exceeded` | counter | - | `message-spool/message-spool-stats/max-transaction-resources-exceeded` |
+| `solace_system_spool_stats_max_transactions_exceeded` | counter | - | `message-spool/message-spool-stats/max-transactions-exceeded` |
+| `solace_system_spool_stats_no_local_delivery_discard` | counter | - | `message-spool/message-spool-stats/no-local-delivery-discard` |
+| `solace_system_spool_stats_not_compatible_with_forwarding_mode` | counter | - | `message-spool/message-spool-stats/not-compatible-with-forwarding-mode` |
+| `solace_system_spool_stats_open_session` | counter | - | `message-spool/message-spool-stats/open-session` |
+| `solace_system_spool_stats_open_session_max_sessions_exceeded` | counter | - | `message-spool/message-spool-stats/open-session-max-sessions-exceeded` |
+| `solace_system_spool_stats_open_session_other_failures` | counter | - | `message-spool/message-spool-stats/open-session-other-failures` |
+| `solace_system_spool_stats_open_session_success` | counter | - | `message-spool/message-spool-stats/open-session-success` |
+| `solace_system_spool_stats_promoted_messages_replicated` | counter | - | `message-spool/message-spool-stats/promoted-messages-replicated` |
+| `solace_system_spool_stats_publish_acl_denied` | counter | - | `message-spool/message-spool-stats/publish-acl-denied` |
+| `solace_system_spool_stats_replayed_messages_acked` | counter | - | `message-spool/message-spool-stats/replayed-messages-acked` |
+| `solace_system_spool_stats_replayed_messages_sent` | counter | - | `message-spool/message-spool-stats/replayed-messages-sent` |
+| `solace_system_spool_stats_replays_failed` | counter | - | `message-spool/message-spool-stats/replays-failed` |
+| `solace_system_spool_stats_replays_initiated` | counter | - | `message-spool/message-spool-stats/replays-initiated` |
+| `solace_system_spool_stats_replays_succeeded` | counter | - | `message-spool/message-spool-stats/replays-succeeded` |
+| `solace_system_spool_stats_replication_is_standby_discard` | counter | - | `message-spool/message-spool-stats/replication-is-standby-discard` |
+| `solace_system_spool_stats_request_for_redelivery` | counter | - | `message-spool/message-spool-stats/request-for-redelivery` |
+| `solace_system_spool_stats_retrieve_from_adb` | counter | - | `message-spool/message-spool-stats/retrieve-from-adb` |
+| `solace_system_spool_stats_retrieve_from_disk` | counter | - | `message-spool/message-spool-stats/retrieve-from-disk` |
+| `solace_system_spool_stats_seq_num_already_assigned` | counter | - | `message-spool/message-spool-stats/seq-num-already-assigned` |
+| `solace_system_spool_stats_seq_num_messages_discarded` | counter | - | `message-spool/message-spool-stats/seq-num-messages-discarded` |
+| `solace_system_spool_stats_seq_num_rollover` | counter | - | `message-spool/message-spool-stats/seq-num-rollover` |
+| `solace_system_spool_stats_sequenced_topic_matches` | counter | - | `message-spool/message-spool-stats/sequenced-topic-matches` |
+| `solace_system_spool_stats_smf_ttl_exceeded` | counter | - | `message-spool/message-spool-stats/smf-ttl-exceeded` |
+| `solace_system_spool_stats_spool_shutdown_discard` | counter | - | `message-spool/message-spool-stats/spool-shutdown-discard` |
+| `solace_system_spool_stats_spooled_to_adb` | counter | - | `message-spool/message-spool-stats/spooled-to-adb` |
+| `solace_system_spool_stats_spooled_to_disk` | counter | - | `message-spool/message-spool-stats/spooled-to-disk` |
+| `solace_system_spool_stats_sync_replication_ineligible_discard` | counter | - | `message-spool/message-spool-stats/sync-replication-ineligible-discard` |
+| `solace_system_spool_stats_total_deleted_messages` | counter | - | `message-spool/message-spool-stats/total-deleted-messages` |
+| `solace_system_spool_stats_total_discarded_egress_messages` | counter | - | `message-spool/message-spool-stats/total-discarded-egress-messages` |
+| `solace_system_spool_stats_total_discarded_messages` | counter | - | `message-spool/message-spool-stats/total-discarded-messages` |
+| `solace_system_spool_stats_total_egress_selector_match_messages` | counter | - | `message-spool/message-spool-stats/total-egress-selector-match-messages` |
+| `solace_system_spool_stats_total_egress_selector_mismatch_messages` | counter | - | `message-spool/message-spool-stats/total-egress-selector-mismatch-messages` |
+| `solace_system_spool_stats_total_guaranteed_message_cache_misses` | counter | - | `message-spool/message-spool-stats/total-guaranteed-message-cache-misses` |
+| `solace_system_spool_stats_total_ingress_selector_match_messages` | counter | - | `message-spool/message-spool-stats/total-ingress-selector-match-messages` |
+| `solace_system_spool_stats_total_ingress_selector_mismatch_messages` | counter | - | `message-spool/message-spool-stats/total-ingress-selector-mismatch-messages` |
+| `solace_system_spool_stats_total_ttl_exceeded_discard_messages` | counter | - | `message-spool/message-spool-stats/total-ttl-exceeded-discard-messages` |
+| `solace_system_spool_stats_total_ttl_expired_discard_messages` | counter | - | `message-spool/message-spool-stats/total-ttl-expired-discard-messages` |
+| `solace_system_spool_stats_total_ttl_expired_to_dmq_failures` | counter | - | `message-spool/message-spool-stats/total-ttl-expired-to-dmq-failures` |
+| `solace_system_spool_stats_total_ttl_expired_to_dmq_messages` | counter | - | `message-spool/message-spool-stats/total-ttl-expired-to-dmq-messages` |
+| `solace_system_spool_stats_transacted_messages_not_sequenced` | counter | - | `message-spool/message-spool-stats/transacted-messages-not-sequenced` |
+| `solace_system_spool_stats_transactions` | counter | - | `message-spool/message-spool-stats/transactions` |
+| `solace_system_spool_stats_transactions_commit` | counter | - | `message-spool/message-spool-stats/transactions-commit` |
+| `solace_system_spool_stats_transactions_fail` | counter | - | `message-spool/message-spool-stats/transactions-fail` |
+| `solace_system_spool_stats_transactions_msgs_consumed` | counter | - | `message-spool/message-spool-stats/transactions-msgs-consumed` |
+| `solace_system_spool_stats_transactions_msgs_published` | counter | - | `message-spool/message-spool-stats/transactions-msgs-published` |
+| `solace_system_spool_stats_transactions_msgs_retrieved_from_adb_or_disk` | counter | - | `message-spool/message-spool-stats/transactions-msgs-retrieved-from-adb-or-disk` |
+| `solace_system_spool_stats_transactions_msgs_spooled_to_adb` | counter | - | `message-spool/message-spool-stats/transactions-msgs-spooled-to-adb` |
+| `solace_system_spool_stats_transactions_rollback` | counter | - | `message-spool/message-spool-stats/transactions-rollback` |
+| `solace_system_spool_stats_transactions_success` | counter | - | `message-spool/message-spool-stats/transactions-success` |
+| `solace_system_spool_stats_user_profile_deny_guaranteed` | counter | - | `message-spool/message-spool-stats/user-profile-deny-guaranteed` |
+| `solace_system_spool_stats_xa_max_transaction_resources_exceeded` | counter | - | `message-spool/message-spool-stats/xa-max-transaction-resources-exceeded` |
+| `solace_system_spool_stats_xa_max_transactions_exceeded` | counter | - | `message-spool/message-spool-stats/xa-max-transactions-exceeded` |
+| `solace_system_spool_stats_xa_open_session` | counter | - | `message-spool/message-spool-stats/xa-open-session` |
+| `solace_system_spool_stats_xa_open_session_max_sessions_exceeded` | counter | - | `message-spool/message-spool-stats/xa-open-session-max-sessions-exceeded` |
+| `solace_system_spool_stats_xa_open_session_other_failures` | counter | - | `message-spool/message-spool-stats/xa-open-session-other-failures` |
+| `solace_system_spool_stats_xa_open_session_success` | counter | - | `message-spool/message-spool-stats/xa-open-session-success` |
+| `solace_system_spool_stats_xa_transaction_not_supported` | counter | - | `message-spool/message-spool-stats/xa-transaction-not-supported` |
+| `solace_system_spool_stats_xa_transactions` | counter | - | `message-spool/message-spool-stats/xa-transactions` |
+| `solace_system_spool_stats_xa_transactions_fail` | counter | - | `message-spool/message-spool-stats/xa-transactions-fail` |
+| `solace_system_spool_stats_xa_transactions_msgs_consumed` | counter | - | `message-spool/message-spool-stats/xa-transactions-msgs-consumed` |
+| `solace_system_spool_stats_xa_transactions_msgs_published` | counter | - | `message-spool/message-spool-stats/xa-transactions-msgs-published` |
+| `solace_system_spool_stats_xa_transactions_msgs_retrieved_from_adb_or_disk` | counter | - | `message-spool/message-spool-stats/xa-transactions-msgs-retrieved-from-adb-or-disk` |
+| `solace_system_spool_stats_xa_transactions_msgs_spooled_to_adb` | counter | - | `message-spool/message-spool-stats/xa-transactions-msgs-spooled-to-adb` |
+| `solace_system_spool_stats_xa_transactions_success` | counter | - | `message-spool/message-spool-stats/xa-transactions-success` |
+
+### VpnSpool
+
+Form `message-spool:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_vpn_spool_current_egress_flows` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-egress-flows` |
+| `solace_vpn_spool_current_endpoints` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-queues-and-topic-endpoints` |
+| `solace_vpn_spool_current_ingress_flows` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-ingress-flows` |
+| `solace_vpn_spool_current_transacted_msgs` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-number-of-transacted-messages` |
+| `solace_vpn_spool_current_transacted_sessions` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-transacted-sessions` |
+| `solace_vpn_spool_maximum_egress_flows` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-egress-flows` |
+| `solace_vpn_spool_maximum_endpoints` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-queues-and-topic-endpoints` |
+| `solace_vpn_spool_maximum_ingress_flows` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-ingress-flows` |
+| `solace_vpn_spool_maximum_transacted_sessions` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-transacted-sessions` |
+| `solace_vpn_spool_quota_bytes` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-spool-usage-mb` `scale=1.048576e+06` |
+| `solace_vpn_spool_usage_bytes` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-spool-usage-mb` `scale=1.048576e+06` |
+| `solace_vpn_spool_usage_msgs` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-messages-spooled` |

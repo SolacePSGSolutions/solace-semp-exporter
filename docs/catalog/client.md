@@ -1817,3 +1817,81 @@ Enumerated text leaves:
 | `client/backup-virtual-router/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
 | `client/internal-virtual-router/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
 | `client/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Client
+
+Form `client:connected`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_client_num_subscriptions` | gauge | `vpn_name`, `client_name`, `client_address` | `client/primary-virtual-router/client/num-subscriptions` |
+
+### ClientConnections
+
+Form `client:connections`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_connection_advertised_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/advertised-window-size` |
+| `solace_connection_congestion_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/congestion-window-size` |
+| `solace_connection_fast_retransmit` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/fast-retransmits` |
+| `solace_connection_is_ssl` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/is-ssl` |
+| `solace_connection_is_zip` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/is-zip` |
+| `solace_connection_maximum_segment_size` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/maximum-segment-size` |
+| `solace_connection_receive_queue_bytes` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/receive-queue-bytes` |
+| `solace_connection_receive_queue_segments` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/send-queue-bytes` |
+| `solace_connection_received_bytes` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/bytes-received-32bits` |
+| `solace_connection_received_outoforder` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/segments-received-out-of-order` |
+| `solace_connection_retransmit_milliseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/retransmit-time-ms` |
+| `solace_connection_roundtrip_min_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-minimum-us` |
+| `solace_connection_roundtrip_smth_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-smooth-us` |
+| `solace_connection_roundtrip_var_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-variance-us` |
+| `solace_connection_send_queue_bytes` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/receive-queue-segments` |
+| `solace_connection_send_queue_segments` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/send-queue-segments` |
+| `solace_connection_sent_bytes` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/bytes-sent-32bits` |
+| `solace_connection_slow_start_threshold` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/slow-start-threshold-size` |
+| `solace_connection_timed_retransmit` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/timed-retransmits` |
+| `solace_connection_transmit_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/transmit-window-size` |
+
+### ClientMessageSpoolEgress
+
+Form `client:message-spool:egress:connected`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_client_endpoint_egress_bind_time_seconds` | gauge | `vpn_name`, `client_name`, `client_address`, `client_id`, `client_username`, `original_client_username`, `user`, `description`, `software_version`, `platform`, `bind_type`, `bind_name`, `bind_target` | `client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds` |
+
+### ClientMessageSpoolStats
+
+Form `client:message-spool-stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_client_flows_egress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/primary-virtual-router/client/total-egress-flows` |
+| `solace_client_flows_ingress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/primary-virtual-router/client/total-ingress-flows` |
+
+### ClientSlowSubscriber
+
+Form `client:slow-subscriber`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `const(1)` |
+
+### ClientStats
+
+Form `client:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_client_rx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-bytes-received` |
+| `solace_client_rx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/ingress-discards/total-ingress-discards` |
+| `solace_client_rx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-messages-received` |
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `client/primary-virtual-router/client/slow-subscriber` |
+| `solace_client_tx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-bytes-sent` |
+| `solace_client_tx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/egress-discards/total-egress-discards` |
+| `solace_client_tx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-messages-sent` |

@@ -21,7 +21,6 @@ type Options struct {
 	Catalog *catalog.Catalog // required
 	Logger  *slog.Logger     // required
 	Metrics *collect.Metrics // required: the self-metrics the output adds to
-	Legacy  LegacyMapper     // nil means NoLegacy
 	// SafetyMargin is taken off the scrape timeout of the request to get the deadline of the reply, so that the reply
 	// is complete before Prometheus gives up; 0 means DefaultSafetyMargin.
 	SafetyMargin time.Duration
@@ -33,7 +32,6 @@ type Output struct {
 	cat     *catalog.Catalog
 	logger  *slog.Logger
 	metrics *collect.Metrics
-	legacy  LegacyMapper
 	margin  time.Duration
 
 	mu       sync.Mutex
@@ -53,34 +51,41 @@ func New(opts Options) (*Output, error) {
 	if opts.Catalog == nil || opts.Logger == nil || opts.Metrics == nil {
 		return nil, errors.New("promout: New needs the catalog, a logger and the self-metrics")
 	}
-	o := &Output{cat: opts.Catalog, logger: opts.Logger, metrics: opts.Metrics, legacy: opts.Legacy,
+	o := &Output{cat: opts.Catalog, logger: opts.Logger, metrics: opts.Metrics,
 		margin: opts.SafetyMargin, descs: map[descKey]*prometheus.Desc{}, produces: map[producesKey][]string{}}
-	if o.legacy == nil {
-		o.legacy = NoLegacy{}
-	}
 	if o.margin <= 0 {
 		o.margin = DefaultSafetyMargin
 	}
 	return o, nil
 }
 
-// useLegacy reports whether line is written with legacy names: it asks for them and its command has some.
-func (o *Output) useLegacy(l collect.Line) bool {
-	if l.Names != collect.NamesLegacy {
-		return false
-	}
-	_, ok := o.legacy.LegacyFamilies(l.Request.Command())
-	return ok
+// legacyTargets returns the legacy targets that write line's samples: none when the line has new names.
+func (o *Output) legacyTargets(l collect.Line) []*catalog.LegacyTarget {
+	return collect.LegacyTargets(o.cat, l)
 }
 
-// families returns the names of the families line can produce, from the catalog or the legacy mapping.
+// useLegacy reports whether line is written with legacy names: it asks for them and a legacy target fits its form
+// and platform.
+func (o *Output) useLegacy(l collect.Line) bool {
+	return len(o.legacyTargets(l)) > 0
+}
+
+// families returns the names of the families line can produce, from the legacy definitions of its targets or the
+// catalog's metrics.
 func (o *Output) families(l collect.Line) []string {
-	command := l.Request.Command()
-	if o.useLegacy(l) {
-		names, _ := o.legacy.LegacyFamilies(command)
+	command, platform := l.Request.Command(), l.Request.Platform()
+	if targets := o.legacyTargets(l); len(targets) > 0 {
+		var names []string
+		for _, t := range targets {
+			for _, m := range t.Metrics {
+				if m.Only.Includes(platform) {
+					names = append(names, m.Name)
+				}
+			}
+		}
 		return names
 	}
-	key := producesKey{command, l.Request.Platform()}
+	key := producesKey{command, platform}
 	o.mu.Lock()
 	defer o.mu.Unlock()
 	if names, ok := o.produces[key]; ok {
@@ -98,33 +103,13 @@ func (o *Output) families(l collect.Line) []string {
 	return names
 }
 
-// samples returns the samples of a successful result under its naming set. A panic of the legacy mapper is
-// recovered and returned as an error, and none of the result's samples is used.
-func (o *Output) samples(r collect.Result) (out []Sample, err error) {
-	defer func() {
-		if p := recover(); p != nil {
-			out, err = nil, fmt.Errorf("internal error mapping the samples: %v", p)
-		}
-	}()
-	out = make([]Sample, 0, len(r.Samples))
-	legacy := o.useLegacy(r.Line)
+// samples returns the samples of a successful result as the output writes them.
+func (o *Output) samples(r collect.Result) []Sample {
+	out := make([]Sample, 0, len(r.Samples))
 	for _, s := range r.Samples {
-		if legacy {
-			out = append(out, o.legacy.MapLegacy(s)...)
-		} else {
-			out = append(out, newSample(s))
-		}
+		out = append(out, newSample(s))
 	}
-	return out, nil
-}
-
-// failResult turns a successful result whose samples could not be written into a failed one (ReasonUnclassified)
-// and logs it.
-func (o *Output) failResult(r collect.Result, err error) collect.Result {
-	o.logger.Error("command failed: its samples could not be written; this is a bug", "command", r.Line.Label,
-		"reason", collect.ReasonUnclassified, "err", err)
-	r.Samples, r.Reason, r.Err = nil, collect.ReasonUnclassified, err
-	return r
+	return out
 }
 
 // desc returns the cached descriptor of a family.
@@ -189,8 +174,7 @@ func (s *SnapshotCollector) Describe(chan<- *prometheus.Desc) {}
 
 // Collect exposes the families of the last result set, then its status series. A series two commands both produced
 // is exposed once, the first one winning; it is not counted again, as the same set is served on every scrape. It
-// runs in a goroutine of Registry.Gather, so it never panics: a result whose samples cannot be mapped is exposed as
-// failed, and any other panic is logged and ends this exposition early.
+// runs in a goroutine of Registry.Gather, so it never panics: a panic is logged and ends this exposition early.
 func (s *SnapshotCollector) Collect(ch chan<- prometheus.Metric) {
 	defer func() {
 		if p := recover(); p != nil {
@@ -203,13 +187,11 @@ func (s *SnapshotCollector) Collect(ch chan<- prometheus.Metric) {
 	}
 	results := slices.Clone(*stored)
 	set := newFamilySet()
-	for i, r := range results {
+	for _, r := range results {
 		if !r.OK() {
 			continue
 		}
-		if _, err := s.o.addResult(set, r, nil); err != nil {
-			results[i] = s.o.failResult(r, err)
-		}
+		s.o.addResult(set, r, nil)
 	}
 	s.o.addStatus(set, results)
 	(&familyCollector{o: s.o, fams: set.all()}).Collect(ch)
@@ -217,14 +199,10 @@ func (s *SnapshotCollector) Collect(ch chan<- prometheus.Metric) {
 
 // addResult adds the samples of a successful result to set and returns how many it dropped: a series the set has
 // already (the first one wins), a sample that does not fit its family, or a sample of a family in written, the
-// families that already went out. When the samples cannot be mapped it adds none and returns the error.
-func (o *Output) addResult(set *familySet, r collect.Result, written map[string]struct{}) (int, error) {
-	samples, err := o.samples(r)
-	if err != nil {
-		return 0, err
-	}
+// families that already went out.
+func (o *Output) addResult(set *familySet, r collect.Result, written map[string]struct{}) int {
 	dropped := 0
-	for _, sm := range samples {
+	for _, sm := range o.samples(r) {
 		if _, done := written[sm.Name]; done {
 			dropped++
 			continue
@@ -237,7 +215,7 @@ func (o *Output) addResult(set *familySet, r collect.Result, written map[string]
 			o.logger.Warn("sample dropped: it does not fit its family", "command", r.Line.Label, "family", sm.Name)
 		}
 	}
-	return dropped, nil
+	return dropped
 }
 
 // addStatus adds the status series of results to set.

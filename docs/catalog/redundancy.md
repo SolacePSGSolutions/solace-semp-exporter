@@ -193,3 +193,20 @@ Enumerated text leaves:
 | Element path | Values |
 |---|---|
 | `redundancy/failover-criteria` | `any-fail`, `all-fail` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Redundancy
+
+Form `redundancy`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_redundancy_config` | gauge | `mate_name` | `enum(redundancy/config-status,redundancy_config_status)` |
+| `solace_system_redundancy_hw_adb_hello` | gauge | `mate_name` | `redundancy/oper-status/adb-hello-up` `only=appliance` |
+| `solace_system_redundancy_hw_adb_link` | gauge | `mate_name` | `redundancy/oper-status/adb-link-up` `only=appliance` |
+| `solace_system_redundancy_hw_mode` | gauge | `mate_name` | `enum(redundancy/redundancy-mode,redundancy_mode)` `only=appliance` |
+| `solace_system_redundancy_role` | gauge | `mate_name` | `enum(redundancy/active-standby-role,active_standby_role)` |
+| `solace_system_redundancy_up` | gauge | `mate_name` | `enum(redundancy/redundancy-status,connection_state)` |

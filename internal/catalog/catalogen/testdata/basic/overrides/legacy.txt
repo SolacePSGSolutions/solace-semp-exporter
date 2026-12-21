@@ -1,0 +1,22 @@
+# Legacy fixture for the catalogen tests.
+enum Status Down Up
+
+target Queue queue
+labels Q queue_name=queue/queues/queue/name vpn=queue/queues/queue/info/message-vpn
+labels F flow_id=index(queue/queues/queue/flow) queue_name=queue/queues/queue/name
+filter Up queue/queues/queue/info/oper-status = Up
+filter Up queue/queues/queue/info/durable != No
+filter Down queue/queues/queue/info/oper-status ~ Down
+metric solace_q_quota gauge queue/queues/queue/info/quota-in-mb labels=Q filter=Up scale=2 div=4 round "Quota."
+metric solace_q_status gauge enum(queue/queues/queue/info/oper-status,Status) labels=Q "Status."
+metric solace_q_quota gauge queue/queues/queue/info/quota-in-mb labels=Q filter=Down "Quota."
+metric solace_q_any gauge any(queue/queues/queue/subscriptions/subscription) labels=Q "Any."
+metric solace_q_subs counter count(queue/queues/queue/subscriptions/subscription) labels=Q "Subscriptions."
+metric solace_q_window gauge queue/queues/queue/flow/window labels=F "Window."
+
+target Hostname hostname software
+metric solace_h_has gauge contains(hostname/hostname,lab) "Has lab."
+metric solace_h_one gauge const(1) only=software "One."
+
+target Version version
+metric solace_v_one gauge const(1) "One."

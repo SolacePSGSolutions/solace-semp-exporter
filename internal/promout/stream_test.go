@@ -39,7 +39,7 @@ func statusOf(t *testing.T, p parsed, collector string) (success float64, reason
 }
 
 func TestStreamOneCommand(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	rec := e.scrape([]collect.Line{newLine(t, collect.NamesNew, "memory")}, collect.Options{}, nil)
 	if rec.Code != http.StatusOK || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/plain; version=0.0.4") {
 		t.Fatalf("%d %v", rec.Code, rec.Header())
@@ -73,7 +73,7 @@ func TestStreamOneCommand(t *testing.T) {
 }
 
 func TestStreamSeveralCommands(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{
+	e := newEnv(t, byCommand(map[string]string{
 		"<memory/>":       syntheticReply(t, "memory"),
 		"<version/>":      syntheticReply(t, "version"),
 		"<message-vpn>":   capturedReply(t, "semp1-vpn.txt", "message-vpn"),
@@ -127,7 +127,7 @@ func TestStreamFailuresAreOnlyInTheStatusSeries(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			e := newEnv(t, nil, tt.serve)
+			e := newEnv(t, tt.serve)
 			rec := e.scrape([]collect.Line{client}, tt.opts, nil)
 			if rec.Code != http.StatusOK {
 				t.Fatalf("HTTP %d", rec.Code)
@@ -148,7 +148,7 @@ func TestStreamFailuresAreOnlyInTheStatusSeries(t *testing.T) {
 }
 
 func TestStreamAFailedCommandDoesNotHideTheOthers(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "version"), newLine(t, collect.NamesNew, "memory")}
 	p := parseBody(t, "text/plain", e.scrape(lines, collect.Options{}, nil).Body.String())
 	if s, r := statusOf(t, p, "version"); s != 0 || r != "rejected" {
@@ -163,7 +163,7 @@ func TestStreamAFailedCommandDoesNotHideTheOthers(t *testing.T) {
 }
 
 func TestStreamUnreachableBrokerFailsTheRestWithoutCalling(t *testing.T) {
-	e := newEnv(t, nil, func(w http.ResponseWriter, _ *http.Request, _ string) {
+	e := newEnv(t, func(w http.ResponseWriter, _ *http.Request, _ string) {
 		conn, _, _ := w.(http.Hijacker).Hijack()
 		_ = conn.Close()
 	})
@@ -185,7 +185,7 @@ func TestStreamUnreachableBrokerFailsTheRestWithoutCalling(t *testing.T) {
 func TestStreamTimeoutFromTheScrapeDeadline(t *testing.T) {
 	g := newGate("<version/>")
 	t.Cleanup(g.release)
-	e := newEnv(t, nil, g.serve(byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")})))
+	e := newEnv(t, g.serve(byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")})))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "memory"), newLine(t, collect.NamesNew, "version")}
 	start := time.Now()
 	rec := e.scrape(lines, collect.Options{}, http.Header{ScrapeTimeoutHeader: {"0.4"}})
@@ -213,7 +213,7 @@ func TestStreamTimeoutFromTheScrapeDeadline(t *testing.T) {
 func TestStreamEndsWhenTheRequestContextEnds(t *testing.T) {
 	g := newGate("<version/>")
 	t.Cleanup(g.release)
-	e := newEnv(t, nil, g.serve(ok(syntheticReply(t, "memory"))))
+	e := newEnv(t, g.serve(ok(syntheticReply(t, "memory"))))
 	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
 	defer cancel()
 	req := httptest.NewRequest(http.MethodGet, "/solace", nil).WithContext(ctx)
@@ -231,7 +231,7 @@ func TestStreamEndsWhenTheRequestContextEnds(t *testing.T) {
 func TestStreamWritesAFinishedCommandAtOnce(t *testing.T) {
 	g := newGate("<version/>")
 	t.Cleanup(g.release)
-	e := newEnv(t, nil, g.serve(byCommand(map[string]string{
+	e := newEnv(t, g.serve(byCommand(map[string]string{
 		"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")})))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "version"), newLine(t, collect.NamesNew, "memory")}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -333,7 +333,7 @@ func TestStreamHoldsAFamilyAnotherCommandCanProduce(t *testing.T) {
 	t.Cleanup(g.release)
 	queueA := syntheticReply(t, "queue")
 	queueB := strings.ReplaceAll(queueA, "name-", "other-")
-	e := newEnv(t, nil, g.serve(func(w http.ResponseWriter, _ *http.Request, body string) {
+	e := newEnv(t, g.serve(func(w http.ResponseWriter, _ *http.Request, body string) {
 		switch {
 		case strings.Contains(body, "<memory/>"):
 			_, _ = io.WriteString(w, syntheticReply(t, "memory"))
@@ -394,7 +394,7 @@ func TestStreamHoldsAFamilyAnotherCommandCanProduce(t *testing.T) {
 func TestStreamReleasesAHeldFamilyWhenTheOtherCommandFails(t *testing.T) {
 	g := newGate("<name>slow")
 	t.Cleanup(g.release)
-	e := newEnv(t, nil, g.serve(func(w http.ResponseWriter, _ *http.Request, body string) {
+	e := newEnv(t, g.serve(func(w http.ResponseWriter, _ *http.Request, body string) {
 		if strings.Contains(body, "<name>slow") {
 			w.WriteHeader(500)
 			return
@@ -425,7 +425,7 @@ func TestStreamReleasesAHeldFamilyWhenTheOtherCommandFails(t *testing.T) {
 }
 
 func TestStreamSeriesTwoCommandsProduceAreWrittenOnce(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	// The same command twice: every series is produced twice.
 	lines := []collect.Line{aliasLine(t, collect.NamesNew, "first", "memory"), aliasLine(t, collect.NamesNew, "second", "memory")}
 	rec := e.scrape(lines, collect.Options{}, nil)
@@ -453,7 +453,7 @@ func TestStreamSeriesTwoCommandsProduceAreWrittenOnce(t *testing.T) {
 }
 
 func TestStreamTwoLinesWithOneLabelGiveOneStatusSeries(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	l := newLine(t, collect.NamesNew, "memory")
 	p := parseBody(t, "text/plain", e.scrape([]collect.Line{l, l}, collect.Options{}, nil).Body.String())
 	if n := len(p["solace_scrape_collector_success"].samples); n != 1 {
@@ -462,7 +462,7 @@ func TestStreamTwoLinesWithOneLabelGiveOneStatusSeries(t *testing.T) {
 }
 
 func TestStreamNoLines(t *testing.T) {
-	e := newEnv(t, nil, ok(""))
+	e := newEnv(t, ok(""))
 	rec := e.scrape(nil, collect.Options{}, nil)
 	if rec.Code != 200 || strings.TrimSpace(rec.Body.String()) != "" {
 		t.Errorf("%d %q", rec.Code, rec.Body)
@@ -474,7 +474,7 @@ func TestStreamNoLines(t *testing.T) {
 }
 
 func TestStreamInvalidOptionsAreReportedPerCommand(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "memory")}
 	req := httptest.NewRequest(http.MethodGet, "/solace", nil)
 	rec := httptest.NewRecorder()
@@ -492,7 +492,7 @@ func TestStreamInvalidOptionsAreReportedPerCommand(t *testing.T) {
 }
 
 func TestStreamIgnoresASecondResultOfOneLine(t *testing.T) {
-	e := newEnv(t, nil, ok(""))
+	e := newEnv(t, ok(""))
 	line := newLine(t, collect.NamesNew, "memory")
 	rec := httptest.NewRecorder()
 	other := newLine(t, collect.NamesNew, "version")
@@ -539,7 +539,7 @@ func replay(rs ...collect.Result) RunFunc {
 }
 
 func TestStreamStopsWhenTheClientIsGone(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<queue>": syntheticReply(t, "queue")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<queue>": syntheticReply(t, "queue")}))
 	memory, queue := newLine(t, collect.NamesNew, "memory"), newLine(t, collect.NamesNew, "queue")
 	rs := results(t, e, []collect.Line{memory, queue})
 	tests := []struct {
@@ -585,14 +585,14 @@ func TestStreamStopsWhenTheClientIsGone(t *testing.T) {
 	}
 }
 
-func TestStreamAMapperThatDoesNotDeclareItsFamiliesCannotWriteOneTwice(t *testing.T) {
-	legacy := fakeLegacy{families: map[string][]string{"memory": nil},
-		mapFn: func(s flatten.Sample) []Sample {
-			return []Sample{{Name: "solace_legacy_x", Help: "x", LabelNames: []string{"a"}, LabelValues: []string{s.Metric.Path}, Value: 1}}
-		}}
-	e := newEnv(t, legacy, ok(syntheticReply(t, "memory")))
-	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "A", "memory"), aliasLine(t, collect.NamesLegacy, "B", "memory")}
-	rec := e.scrape(lines, collect.Options{}, nil)
+func TestStreamASampleOfAnUndeclaredFamilyCannotWriteOneTwice(t *testing.T) {
+	// The families a line declares come from its targets; a sample under another name is written all the same, once.
+	e := newEnv(t, ok(""))
+	lines := []collect.Line{labelledLine(t, collect.NamesLegacy, "A", "Memory", "memory"),
+		labelledLine(t, collect.NamesLegacy, "B", "Memory", "memory")}
+	sample := legacySample("solace_legacy_x", "x", false, []string{"a"}, []string{"1"}, 1)
+	rec := e.craftedScrape(lines, []collect.Result{{Index: 0, Line: lines[0], Samples: []flatten.Sample{sample}},
+		{Index: 1, Line: lines[1], Samples: []flatten.Sample{sample}}}, nil)
 	body := rec.Body.String()
 	parseBody(t, "text/plain", body)
 	if n := strings.Count(body, "# TYPE solace_legacy_x "); n != 1 {
@@ -604,7 +604,7 @@ func TestStreamAMapperThatDoesNotDeclareItsFamiliesCannotWriteOneTwice(t *testin
 }
 
 func TestOutputDescribeIsEmpty(t *testing.T) {
-	e := newEnv(t, nil, ok(""))
+	e := newEnv(t, ok(""))
 	ch := make(chan *prometheus.Desc, 1)
 	e.out.NewSnapshotCollector().Describe(ch)
 	(&familyCollector{}).Describe(ch)
@@ -641,7 +641,7 @@ func TestScrapeDeadline(t *testing.T) {
 }
 
 func TestStreamNegotiation(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "memory")}
 	tests := []struct {
 		name   string
@@ -686,7 +686,7 @@ func TestStreamNegotiation(t *testing.T) {
 }
 
 func TestStreamOpenMetricsIsWellFormedWithCountersAndUnits(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "replication")))
+	e := newEnv(t, ok(syntheticReply(t, "replication")))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "replication")}
 	rec := e.scrape(lines, collect.Options{}, accept(acceptOM))
 	p := parseBody(t, rec.Header().Get("Content-Type"), rec.Body.String())
@@ -718,7 +718,7 @@ func TestStreamOpenMetricsIsWellFormedWithCountersAndUnits(t *testing.T) {
 }
 
 func TestStreamEveryReplyOfTheCapturedAndSyntheticDataParses(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{
+	e := newEnv(t, byCommand(map[string]string{
 		"<message-vpn>": capturedReply(t, "semp1-vpn.txt", "message-vpn"),
 		"<client>":      capturedReply(t, "semp1-client-details.txt", "client"),
 		"<version/>":    capturedReply(t, "semp1-version.txt", "version"),
@@ -748,7 +748,7 @@ func TestStreamAtMostThreeCommandsInFlight(t *testing.T) {
 	gate := make(chan struct{})
 	var in atomic.Int64
 	var once atomicOnce
-	e := newEnv(t, nil, func(w http.ResponseWriter, _ *http.Request, _ string) {
+	e := newEnv(t, func(w http.ResponseWriter, _ *http.Request, _ string) {
 		if in.Add(1) == collect.MaxParallel {
 			once.do(func() { close(gate) })
 		}

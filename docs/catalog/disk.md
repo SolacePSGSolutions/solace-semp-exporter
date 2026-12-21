@@ -30,3 +30,27 @@ disk
 | `solace_disk_disk_infos_internal_disks_raid_state` | `solace.disk.disk_infos.internal_disks.raid_state` | `-` | gauge | - | `disk/disk-infos/internal-disks/raid-state` |
 | `solace_disk_disk_infos_external_disk_configured` | `solace.disk.disk_infos.external_disk.configured` | `-` | gauge | - | `disk/disk-infos/external-disk/configured` |
 | `solace_disk_disk_infos_external_disk_partition_mounted` | `solace.disk.disk_infos.external_disk.partition.mounted` | `-` | gauge | `partition_number` | `disk/disk-infos/external-disk/partitions/partition/mounted` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Disk
+
+Form `disk:detail`, platform appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_disk_avail_bytes` | gauge | `path`, `device_name` | `disk/disk-infos/disk-info/available` `scale=1024` |
+| `solace_system_disk_used_bytes` | gauge | `path`, `device_name` | `disk/disk-infos/disk-info/used` `scale=1024` |
+| `solace_system_disk_used_percent` | gauge | `path`, `device_name` | `number(disk/disk-infos/disk-info/use)` `bad=0` |
+
+### Raid
+
+Form `disk`, platform appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_disk_AdministrativeStateEnabled` | gauge | `disk_number`, `device_model` | `disk/disk-infos/internal-disks/disk-info/administrative-state-enabled` |
+| `solace_system_disk_state` | gauge | `disk_number`, `device_model` | `enum(disk/disk-infos/internal-disks/disk-info/state,state)` |
+| `solace_system_raid_state` | gauge | - | `enum(disk/disk-infos/internal-disks/raid-state,raid_state)` |

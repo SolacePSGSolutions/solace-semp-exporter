@@ -98,6 +98,7 @@ type overrides struct {
 	states     []stateEntry
 	volatile   []pathEntry
 	wildcards  []wildcardEntry
+	legacy     *legacyDefs     // legacy.txt; nil without the file
 	used       map[string]bool // entry.where() -> matched
 	found      map[string]bool // entry.where() + " " + leaf -> the leaf exists in a row the entry matched
 }
@@ -181,6 +182,15 @@ func loadOverrides(dir string) (*overrides, error) {
 			if err := p.parse(e); err != nil {
 				return nil, fmt.Errorf("%s: %w", e.where(), err)
 			}
+		}
+	}
+	entries, err := readEntries(dir, legacyFile)
+	if err != nil {
+		return nil, err
+	}
+	if len(entries) > 0 {
+		if o.legacy, err = parseLegacy(entries); err != nil {
+			return nil, err
 		}
 	}
 	return o, nil

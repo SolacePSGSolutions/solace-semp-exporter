@@ -51,7 +51,7 @@ func results(t *testing.T, e *env, lines []collect.Line) []collect.Result {
 }
 
 func TestSnapshotCollectorServesAFinishedResultSet(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory")}))
 	lines := []collect.Line{newLine(t, collect.NamesNew, "memory"), newLine(t, collect.NamesNew, "version")}
 	sc := e.out.NewSnapshotCollector()
 	if got := gatherText(t, sc); got != "" {
@@ -87,7 +87,7 @@ func TestSnapshotCollectorServesAFinishedResultSet(t *testing.T) {
 }
 
 func TestSnapshotCollectorUpdateReplacesTheSet(t *testing.T) {
-	e := newEnv(t, nil, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
+	e := newEnv(t, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
 	sc := e.out.NewSnapshotCollector()
 	sc.Update(results(t, e, []collect.Line{newLine(t, collect.NamesNew, "memory")}))
 	first := gatherText(t, sc)
@@ -99,7 +99,7 @@ func TestSnapshotCollectorUpdateReplacesTheSet(t *testing.T) {
 }
 
 func TestSnapshotCollectorFirstSeriesWinsAndIsNotCounted(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	lines := []collect.Line{aliasLine(t, collect.NamesNew, "a", "memory"), aliasLine(t, collect.NamesNew, "b", "memory")}
 	sc := e.out.NewSnapshotCollector()
 	sc.Update(results(t, e, lines))
@@ -113,7 +113,7 @@ func TestSnapshotCollectorFirstSeriesWinsAndIsNotCounted(t *testing.T) {
 }
 
 func TestSnapshotCollectorLegacyStatusAndDescriptorCache(t *testing.T) {
-	e := newEnv(t, memoryLegacy(t), ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(syntheticReply(t, "memory")))
 	sc := e.out.NewSnapshotCollector()
 	sc.Update(results(t, e, []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}))
 	text := gatherText(t, sc)
@@ -132,13 +132,11 @@ func TestSnapshotCollectorLegacyStatusAndDescriptorCache(t *testing.T) {
 }
 
 func TestSnapshotCollectorInvalidSeriesBecomeCollectErrors(t *testing.T) {
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}},
-		mapFn: func(s flatten.Sample) []Sample {
-			return []Sample{{Name: "solace_legacy_x", LabelNames: []string{"__x"}, LabelValues: []string{"v"}, Value: float64(len(s.Labels))}}
-		}}
-	e := newEnv(t, legacy, ok(syntheticReply(t, "memory")))
+	e := newEnv(t, ok(""))
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
 	sc := e.out.NewSnapshotCollector()
-	sc.Update(results(t, e, []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}))
+	sc.Update([]collect.Result{{Line: line, Samples: []flatten.Sample{
+		legacySample("solace_legacy_x", "x", false, []string{"__x"}, []string{"v"}, 1)}}})
 	reg := prometheus.NewRegistry()
 	reg.MustRegister(sc)
 	if _, err := reg.Gather(); err == nil || !strings.Contains(err.Error(), "solace_legacy_x") {
@@ -147,10 +145,10 @@ func TestSnapshotCollectorInvalidSeriesBecomeCollectErrors(t *testing.T) {
 }
 
 func TestSnapshotStatusOfEveryReasonAndLegacyOrder(t *testing.T) {
-	e := newEnv(t, memoryLegacy(t), ok(""))
-	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "A", "memory"), aliasLine(t, collect.NamesLegacy, "B", "memory"),
-		aliasLine(t, collect.NamesLegacy, "C", "memory")}
-	down := results(t, newEnv(t, nil, status(http.StatusNotFound, "")), lines[1:2])[0] // a broker-level failure
+	e := newEnv(t, ok(""))
+	lines := []collect.Line{labelledLine(t, collect.NamesLegacy, "A", "Memory", "memory"),
+		labelledLine(t, collect.NamesLegacy, "B", "Memory", "memory"), labelledLine(t, collect.NamesLegacy, "C", "Memory", "memory")}
+	down := results(t, newEnv(t, status(http.StatusNotFound, "")), lines[1:2])[0] // a broker-level failure
 	down.Index = 1
 	rs := []collect.Result{
 		{Index: 0, Line: lines[0], Reason: collect.ReasonParse, Err: errors.New("first failure")},
@@ -166,54 +164,32 @@ func TestSnapshotStatusOfEveryReasonAndLegacyOrder(t *testing.T) {
 	}
 }
 
-func TestSnapshotAMapperThatPanicsFailsItsLineOnly(t *testing.T) {
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}},
-		mapFn: func(flatten.Sample) []Sample { panic("mapper bug") }}
-	e := newEnv(t, legacy, byCommand(map[string]string{"<memory/>": syntheticReply(t, "memory"), "<version/>": syntheticReply(t, "version")}))
-	sc := e.out.NewSnapshotCollector()
-	sc.Update(results(t, e, []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory"), newLine(t, collect.NamesNew, "version")}))
-	text := gatherText(t, sc)
-	if !strings.Contains(text, `solace_up{endpoint="Memory",error="the reply could not be read; see the log"}`) ||
-		!strings.Contains(text, "solace_version_") || strings.Contains(text, "solace_legacy_x") {
-		t.Errorf("%.600s", text)
-	}
-	if !strings.Contains(e.logs.String(), "mapper bug") || !strings.Contains(e.logs.String(), "this is a bug") {
-		t.Errorf("log: %s", e.logs.String())
-	}
-}
-
-// panickingFamilies is a LegacyMapper that panics when asked for its families.
-type panickingFamilies struct{ NoLegacy }
-
-func (panickingFamilies) LegacyFamilies(string) ([]string, bool) { panic("families bug") }
-
 func TestSnapshotCollectNeverPanics(t *testing.T) {
-	e := newEnv(t, nil, ok(syntheticReply(t, "memory")))
-	rs := results(t, e, []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")})
-	e.out.legacy = panickingFamilies{}
+	e := newEnv(t, ok(""))
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
+	line.Request = nil // a result that cannot be written: the exposition must end early, not panic
 	sc := e.out.NewSnapshotCollector()
-	sc.Update(rs)
+	sc.Update([]collect.Result{{Line: line, Samples: []flatten.Sample{
+		legacySample("solace_legacy_x", "x", false, nil, nil, 1)}}})
 	gatherText(t, sc) // a panic here would end the test binary
-	if !strings.Contains(e.logs.String(), "could not be exposed in full") || !strings.Contains(e.logs.String(), "families bug") {
+	if !strings.Contains(e.logs.String(), "could not be exposed in full") {
 		t.Errorf("log: %s", e.logs.String())
 	}
 }
 
 func TestLabelValuesAreEscapedByTheLibrary(t *testing.T) {
 	nasty := "quote\" backslash\\ newline\n tab\t brace} comma, \xff\xfe utf8: \u00e9\u4e2d"
-	legacy := fakeLegacy{families: map[string][]string{"memory": {"solace_legacy_x"}},
-		mapFn: func(s flatten.Sample) []Sample {
-			return []Sample{{Name: "solace_legacy_x", Help: "help with \"quotes\"\nand a newline \\", LabelNames: []string{"v"},
-				LabelValues: []string{nasty}, Value: 1}}
-		}}
-	e := newEnv(t, legacy, ok(syntheticReply(t, "memory")))
-	lines := []collect.Line{aliasLine(t, collect.NamesLegacy, "Memory", "memory")}
+	help := "help with \"quotes\"\nand a newline \\"
+	line := aliasLine(t, collect.NamesLegacy, "Memory", "memory")
+	res := collect.Result{Line: line, Samples: []flatten.Sample{legacySample("solace_legacy_x", help, false, []string{"v"},
+		[]string{nasty}, 1)}}
+	e := newEnv(t, ok(""))
 	for _, format := range []string{"", acceptOM} {
 		h := map[string][]string{}
 		if format != "" {
 			h["Accept"] = []string{format}
 		}
-		rec := e.scrape(lines, collect.Options{}, h)
+		rec := e.craftedScrape([]collect.Line{line}, []collect.Result{res}, h)
 		p := parseBody(t, rec.Header().Get("Content-Type"), rec.Body.String())
 		f := p["solace_legacy_x"]
 		if f == nil || len(f.samples) != 1 {
@@ -223,7 +199,7 @@ func TestLabelValuesAreEscapedByTheLibrary(t *testing.T) {
 		if got := f.samples[0].labels["v"]; got != want {
 			t.Errorf("%q: label %q, want %q", format, got, want)
 		}
-		if f.help != "help with \"quotes\"\nand a newline \\" {
+		if f.help != help {
 			t.Errorf("%q: help %q", format, f.help)
 		}
 		if strings.Contains(rec.Body.String(), "\xff") {

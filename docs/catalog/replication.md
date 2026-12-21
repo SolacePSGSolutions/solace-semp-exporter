@@ -61,3 +61,37 @@ replication
 | `solace_replication_stats_standby_stats_transaction_replication_transaction_requests_fail_prepare_total` | `solace.replication.stats.standby_stats.transaction_replication.transaction_requests_fail_prepare` | `-` | counter | - | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-prepare` |
 | `solace_replication_stats_standby_stats_transaction_replication_transaction_requests_fail_commit_total` | `solace.replication.stats.standby_stats.transaction_replication.transaction_requests_fail_commit` | `-` | counter | - | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-commit` |
 | `solace_replication_stats_standby_stats_transaction_replication_transaction_requests_fail_rollback_total` | `solace.replication.stats.standby_stats.transaction_replication.transaction_requests_fail_rollback` | `-` | counter | - | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-rollback` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### ReplicationStats
+
+Form `replication:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_replication_ack_prop_msgs_rx` | counter | `mate_name` | `replication/stats/standby-stats/ack-propagation/ack-prop-msgs-rx` |
+| `solace_system_replication_async_msgs_queued_to_standby` | counter | `mate_name` | `replication/stats/active-stats/message-processing/async-msgs-queued-to-standby` |
+| `solace_system_replication_bridge_admin_state` | gauge | `mate_name` | `enum(replication/config-sync/bridge/admin-state,config_sync_bridge_admin_state)` |
+| `solace_system_replication_bridge_state` | gauge | `mate_name` | `enum(replication/config-sync/bridge/state,bridge_state)` |
+| `solace_system_replication_msgs_rx_from_active` | counter | `mate_name` | `replication/stats/standby-stats/message-processing/msgs-rx-from-active` |
+| `solace_system_replication_msgs_tx_to_standby` | counter | `mate_name` | `replication/stats/active-stats/ack-propagation/msgs-tx-to-standby` |
+| `solace_system_replication_out_of_seq_rx` | counter | `mate_name` | `replication/stats/standby-stats/ack-propagation/out-of-seq-rx` |
+| `solace_system_replication_promoted_msgs_queued_to_standby` | counter | `mate_name` | `replication/stats/active-stats/message-processing/promoted-msgs-queued-to-standby` |
+| `solace_system_replication_pruned_locally_consumed_msgs` | counter | `mate_name` | `replication/stats/active-stats/message-processing/pruned-locally-consumed-msgs` |
+| `solace_system_replication_rec_req_from_standby` | counter | `mate_name` | `replication/stats/active-stats/ack-propagation/rec-req-from-standby` |
+| `solace_system_replication_recon_req_tx` | counter | `mate_name` | `replication/stats/standby-stats/ack-propagation/recon-req-tx` |
+| `solace_system_replication_sync_msgs_queued_to_standby` | counter | `mate_name` | `replication/stats/active-stats/message-processing/sync-msgs-queued-to-standby` |
+| `solace_system_replication_sync_msgs_queued_to_standby_as_async` | counter | `mate_name` | `replication/stats/active-stats/message-processing/sync-msgs-queued-to-standby-as-async` |
+| `solace_system_replication_transitions_to_ineligible` | counter | `mate_name` | `replication/stats/active-stats/sync-replication/transitions-to-ineligible` |
+| `solace_system_replication_xa_req` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests` |
+| `solace_system_replication_xa_req_fail` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail` |
+| `solace_system_replication_xa_req_fail_commit` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-commit` |
+| `solace_system_replication_xa_req_fail_prepare` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-prepare` |
+| `solace_system_replication_xa_req_fail_rollback` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-fail-rollback` |
+| `solace_system_replication_xa_req_success` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-success` |
+| `solace_system_replication_xa_req_success_commit` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-success-commit` |
+| `solace_system_replication_xa_req_success_prepare` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-success-prepare` |
+| `solace_system_replication_xa_req_success_rollback` | counter | `mate_name` | `replication/stats/standby-stats/transaction-replication/transaction-requests-success-rollback` |

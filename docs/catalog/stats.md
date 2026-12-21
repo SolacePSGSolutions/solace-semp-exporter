@@ -585,3 +585,60 @@ Enumerated text leaves:
 | Element path | Values |
 |---|---|
 | `stats/client/global/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### GlobalStats
+
+Form `stats:client`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_rx_bytes_total` | counter | - | `stats/client/global/stats/client-data-bytes-received` |
+| `solace_system_rx_msgs_total` | counter | - | `stats/client/global/stats/client-data-messages-received` |
+| `solace_system_total_clients_connected` | gauge | - | `stats/client/global/stats/total-clients-connected` |
+| `solace_system_total_rx_discards` | counter | - | `stats/client/global/stats/ingress-discards/total-ingress-discards` |
+| `solace_system_total_tx_discards` | counter | - | `stats/client/global/stats/egress-discards/total-egress-discards` |
+| `solace_system_tx_bytes_total` | counter | - | `stats/client/global/stats/client-data-bytes-sent` |
+| `solace_system_tx_msgs_total` | counter | - | `stats/client/global/stats/client-data-messages-sent` |
+
+### StatsClientDetail
+
+Form `stats:client:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_average_egress_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-egress-byte-rate-per-minute` |
+| `solace_system_average_egress_direct_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-egress-direct-byte-rate-per-minute` |
+| `solace_system_average_egress_direct_messages_per_minute` | gauge | - | `stats/client/global/stats/average-egress-direct-rate-per-minute` |
+| `solace_system_average_egress_messages_per_minute` | gauge | - | `stats/client/global/stats/average-egress-rate-per-minute` |
+| `solace_system_average_egress_nonpersistent_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-egress-nonpersistent-byte-rate-per-minute` |
+| `solace_system_average_egress_nonpersistent_messages_per_minute` | gauge | - | `stats/client/global/stats/average-egress-nonpersistent-rate-per-minute` |
+| `solace_system_average_egress_persistent_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-egress-persistent-byte-rate-per-minute` |
+| `solace_system_average_egress_persistent_messages_per_minute` | gauge | - | `stats/client/global/stats/average-egress-persistent-rate-per-minute` |
+| `solace_system_average_ingress_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-byte-rate-per-minute` |
+| `solace_system_average_ingress_direct_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-direct-byte-rate-per-minute` |
+| `solace_system_average_ingress_direct_messages_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-direct-rate-per-minute` |
+| `solace_system_average_ingress_messages_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-rate-per-minute` |
+| `solace_system_average_ingress_nonpersistent_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-nonpersistent-byte-rate-per-minute` |
+| `solace_system_average_ingress_nonpersistent_messages_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-nonpersistent-rate-per-minute` |
+| `solace_system_average_ingress_persistent_bytes_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-persistent-byte-rate-per-minute` |
+| `solace_system_average_ingress_persistent_messages_per_minute` | gauge | - | `stats/client/global/stats/average-ingress-persistent-rate-per-minute` |
+| `solace_system_current_egress_bytes_per_second` | gauge | - | `stats/client/global/stats/current-egress-byte-rate-per-second` |
+| `solace_system_current_egress_direct_bytes_per_second` | gauge | - | `stats/client/global/stats/current-egress-direct-byte-rate-per-second` |
+| `solace_system_current_egress_direct_messages_per_second` | gauge | - | `stats/client/global/stats/current-egress-direct-rate-per-second` |
+| `solace_system_current_egress_messages_per_second` | gauge | - | `stats/client/global/stats/current-egress-rate-per-second` |
+| `solace_system_current_egress_nonpersistent_bytes_per_second` | gauge | - | `stats/client/global/stats/current-egress-nonpersistent-byte-rate-per-second` |
+| `solace_system_current_egress_nonpersistent_messages_per_second` | gauge | - | `stats/client/global/stats/current-egress-nonpersistent-rate-per-second` |
+| `solace_system_current_egress_persistent_bytes_per_second` | gauge | - | `stats/client/global/stats/current-egress-persistent-byte-rate-per-second` |
+| `solace_system_current_egress_persistent_messages_per_second` | gauge | - | `stats/client/global/stats/current-egress-persistent-rate-per-second` |
+| `solace_system_current_ingress_bytes_per_second` | gauge | - | `stats/client/global/stats/current-ingress-byte-rate-per-second` |
+| `solace_system_current_ingress_direct_bytes_per_second` | gauge | - | `stats/client/global/stats/current-ingress-direct-byte-rate-per-second` |
+| `solace_system_current_ingress_direct_messages_per_second` | gauge | - | `stats/client/global/stats/current-ingress-direct-rate-per-second` |
+| `solace_system_current_ingress_messages_per_second` | gauge | - | `stats/client/global/stats/current-ingress-rate-per-second` |
+| `solace_system_current_ingress_nonpersistent_bytes_per_second` | gauge | - | `stats/client/global/stats/current-ingress-nonpersistent-byte-rate-per-second` |
+| `solace_system_current_ingress_nonpersistent_messages_per_second` | gauge | - | `stats/client/global/stats/current-ingress-nonpersistent-rate-per-second` |
+| `solace_system_current_ingress_persistent_bytes_per_second` | gauge | - | `stats/client/global/stats/current-ingress-persistent-byte-rate-per-second` |
+| `solace_system_current_ingress_persistent_messages_per_second` | gauge | - | `stats/client/global/stats/current-ingress-persistent-rate-per-second` |

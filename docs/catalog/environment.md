@@ -27,3 +27,13 @@ Enumerated text leaves:
 |---|---|
 | `environment/mainboard/sensors/sensor/type` | `Voltage`, `Temperature`, `Fan speed`, `Power system redundancy status`, `Power module 1`, `Power module 2`, `Utilization` |
 | `environment/slots/slot/sensors/sensor/type` | `Voltage`, `Temperature`, `Fan speed`, `Power system redundancy status`, `Power module 1`, `Power module 2`, `Utilization` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Environment
+
+Form `environment`, platform appliance.
+
+No metrics yet.

@@ -247,6 +247,7 @@ type Command struct {
 	Policy   Policy
 	Grammars []*Grammar
 	Replies  []*Reply
+	Legacy   []*LegacyTarget // today's scrape targets of this command, from overrides/legacy.txt; file order
 }
 
 // Grammar returns the request grammar for platform p (Software or Appliance), or nil if the command does not exist

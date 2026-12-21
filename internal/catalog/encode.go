@@ -62,8 +62,72 @@ type wireCommandHeader struct {
 
 type wireCommand struct {
 	wireCommandHeader
-	Grammars []wireGrammar `json:"grammars"`
-	Replies  []wireReply   `json:"replies"`
+	Grammars []wireGrammar      `json:"grammars"`
+	Replies  []wireReply        `json:"replies"`
+	Legacy   []wireLegacyTarget `json:"legacy,omitempty"`
+}
+
+// wireLegacyHeader is a legacy target without its metrics, written before the metric lines.
+type wireLegacyHeader struct {
+	Name     string             `json:"name"`
+	Form     string             `json:"form"`
+	Platform Platform           `json:"platform,omitempty"` // omitted for both
+	Sets     []wireLegacySet    `json:"sets,omitempty"`
+	Filters  []wireLegacyFilter `json:"filters,omitempty"`
+}
+
+type wireLegacyTarget struct {
+	wireLegacyHeader
+	Metrics []wireLegacyMetric `json:"metrics"`
+}
+
+type wireLegacySet struct {
+	Name   string            `json:"name"`
+	Labels []wireLegacyLabel `json:"labels"`
+}
+
+type wireLegacyLabel struct {
+	Name  string           `json:"name"`
+	Kind  LegacySourceKind `json:"kind"`
+	Paths []string         `json:"paths,omitempty"`
+	Text  string           `json:"text,omitempty"`
+	Seps  []string         `json:"seps,omitempty"`
+	Func  string           `json:"func,omitempty"`
+}
+
+type wireLegacyFilter struct {
+	Name  string           `json:"name"`
+	Conds []wireLegacyCond `json:"conds"`
+}
+
+type wireLegacyCond struct {
+	Path string   `json:"path"`
+	Op   LegacyOp `json:"op"`
+	Text string   `json:"text,omitempty"`
+}
+
+type wireLegacyValue struct {
+	Kind     LegacyValueKind `json:"kind"`
+	Paths    []string        `json:"paths,omitempty"`
+	Enum     []string        `json:"enum,omitempty"`
+	EnumName string          `json:"enumName,omitempty"`
+	Text     string          `json:"text,omitempty"`
+	Func     string          `json:"func,omitempty"`
+	Const    *float64        `json:"const,omitempty"`
+}
+
+type wireLegacyMetric struct {
+	Name    string          `json:"name"`
+	Kind    MetricKind      `json:"kind"`
+	Help    string          `json:"help"`
+	Value   wireLegacyValue `json:"value"`
+	Set     string          `json:"set,omitempty"`
+	Filter  string          `json:"filter,omitempty"`
+	Scale   float64         `json:"scale,omitempty"`
+	Div     float64         `json:"div,omitempty"`
+	Round   bool            `json:"round,omitempty"`
+	BadZero bool            `json:"bad0,omitempty"`
+	Only    Platform        `json:"only,omitempty"`
 }
 
 type wireGrammar struct {
@@ -172,7 +236,20 @@ func Encode(c *Catalog) ([]byte, error) {
 			w.raw("]}")
 			w.sep(j < len(cmd.Replies)-1)
 		}
-		w.raw("]}")
+		w.raw("]")
+		if len(cmd.Legacy) > 0 {
+			w.raw(",\"legacy\":[\n")
+			for j, t := range cmd.Legacy {
+				w.open(toWireLegacyHeader(t), "metrics")
+				for k, m := range t.Metrics {
+					w.line(toWireLegacyMetric(m), k < len(t.Metrics)-1)
+				}
+				w.raw("]}")
+				w.sep(j < len(cmd.Legacy)-1)
+			}
+			w.raw("]")
+		}
+		w.raw("}")
 		w.sep(i < len(c.Commands)-1)
 	}
 	w.raw("]}\n")
@@ -465,6 +542,13 @@ func parseCommand(wc wireCommand, types map[string]*ValueType) (*Command, error)
 		r := &Reply{Platform: wr.Platform, Root: root}
 		collectMetrics(root, &r.metrics)
 		cmd.Replies = append(cmd.Replies, r)
+	}
+	for _, wt := range wc.Legacy {
+		t, err := parseLegacyTarget(cmd, wt)
+		if err != nil {
+			return nil, fmt.Errorf("legacy target %s: %w", wt.Name, err)
+		}
+		cmd.Legacy = append(cmd.Legacy, t)
 	}
 	return cmd, nil
 }

@@ -554,3 +554,28 @@ func TestSimilar(t *testing.T) {
 		t.Errorf("similar(long) = %v", got)
 	}
 }
+
+func TestRequestForm(t *testing.T) {
+	e := testEngine(t)
+	tests := []struct{ show, form string }{
+		{"version", "version"},
+		{"queue:stats", "queue:stats"},
+		{"queue:stats(prod*|q1)", "queue:stats"},
+		{"queue:stats:priorities(name=q1)", "queue:stats:priorities"},
+		{"client:stats(name=x|username=u)", "client:stats"},
+		{"client:client-username(name=x|username=svc1)", "client"},
+		{"nest:client:detail", "nest:client:detail"},
+	}
+	for _, tt := range tests {
+		req, err := e.ResolveString(tt.show, catalog.Software)
+		if err != nil {
+			t.Fatalf("%s: %v", tt.show, err)
+		}
+		if got := req.Form(); got != tt.form {
+			t.Errorf("%s: form %q, want %q", tt.show, got, tt.form)
+		}
+		if !strings.HasPrefix(req.Canonical(), req.Form()) {
+			t.Errorf("%s: canonical %q does not start with the form %q", tt.show, req.Canonical(), req.Form())
+		}
+	}
+}

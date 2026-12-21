@@ -45,3 +45,20 @@ memory
 | `solace_memory_event_thresholds_clear_value_float` | `solace.memory.event_thresholds.clear_value_float` | `-` | gauge | `event_thresholds_name` | `memory/event-thresholds/clear-value-float` |
 | `solace_memory_event_thresholds_set_percent` | `solace.memory.event_thresholds.set` | `%` | gauge | `event_thresholds_name` | `memory/event-thresholds/set-percentage` |
 | `solace_memory_event_thresholds_clear_percent` | `solace.memory.event_thresholds.clear` | `%` | gauge | `event_thresholds_name` | `memory/event-thresholds/clear-percentage` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Memory
+
+Form `memory`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_memory_physical_free_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/free-in-kb` |
+| `solace_system_memory_physical_total_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/total-in-kb` |
+| `solace_system_memory_physical_usage_percent` | gauge | - | `memory/physical-memory-usage-percent` |
+| `solace_system_memory_physical_used_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/used-in-kb` |
+| `solace_system_memory_subscription_usage_percent` | gauge | - | `memory/subscription-memory-usage-percent` |
+| `solace_system_nab_buffer_load_factor` | gauge | - | `memory/slot-infos/slot-info/nab-buffer-load-factor` |

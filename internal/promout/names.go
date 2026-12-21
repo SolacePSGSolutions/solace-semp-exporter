@@ -19,27 +19,13 @@ type Sample struct {
 	Value       float64
 }
 
-// LegacyMapper gives the legacy names of today's getters. Phase 5 implements it from overrides/legacy.txt; it must
-// be safe for concurrent use.
-type LegacyMapper interface {
-	// LegacyFamilies returns the names of the families the command's legacy form can produce, and false when the
-	// command has no legacy names: it is then written with its new names.
-	LegacyFamilies(command string) (names []string, ok bool)
-	// MapLegacy turns one sample of a command with legacy names into its legacy samples: none, one or several.
-	MapLegacy(s flatten.Sample) []Sample
-}
-
-// NoLegacy is the LegacyMapper with no legacy names: every command is written with its new names.
-type NoLegacy struct{}
-
-// LegacyFamilies reports that no command has legacy names.
-func (NoLegacy) LegacyFamilies(string) ([]string, bool) { return nil, false }
-
-// MapLegacy returns nothing.
-func (NoLegacy) MapLegacy(flatten.Sample) []Sample { return nil }
-
-// newSample returns the sample under its new name, from the catalog definition.
+// newSample returns the sample as the output writes it: under today's name, help and type when the flattener gave it
+// a legacy definition, else under its new name, from the catalog definition.
 func newSample(s flatten.Sample) Sample {
+	if l := s.Legacy; l != nil {
+		return Sample{Name: l.Name, Help: l.Help, Counter: l.Counter, LabelNames: l.Labels, LabelValues: s.Labels,
+			Value: s.Value}
+	}
 	m := s.Metric
 	return Sample{Name: m.PromName, Help: helpOf(m), Unit: unitOf(m), Counter: m.Kind == catalog.Counter,
 		LabelNames: m.Labels, LabelValues: s.Labels, Value: s.Value}

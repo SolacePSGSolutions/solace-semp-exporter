@@ -52,22 +52,30 @@ internal/semp/                    SEMP access layer
 internal/version/                 Link-time build metadata + the solace_exporter_build_info collector
 internal/catalog/                 SEMP v1 catalog for the rebuild: types, Load(), embedded catalog.json (generated)
   catalogen/                      Generator: the four XSDs in sempv1/ + overrides/*.txt -> catalog.json and docs
-  overrides/                      Curated generator input: policy, labels, names, counters, states, volatile, wildcards
+  overrides/                      Curated generator input: policy, labels, names, counters, states, volatile, wildcards,
+                                  legacy (today's 49 targets and their metrics under today's names)
 internal/showcmd/                 show= grammar for the rebuild: parser, resolver, value validation (the input gate),
-                                  policy + allow list, alias table, request kinds, canonical form, RPC builder, paging
+                                  policy + allow list, alias table, request kinds, canonical form, Request.Form (command
+                                  and keywords, the key of a legacy target), RPC builder, paging
 internal/flatten/                 Reply side of the rebuild: streams one SEMP v1 reply page into samples guided by the
-                                  catalog (labels, values, info series, duplicates, series cap); golden test in testdata/
+                                  catalog (labels, values, info series, duplicates, series cap); golden test in testdata/;
+                                  legacy plans (Compile with WithLegacy): the same pass writes today's names from the
+                                  legacy targets (legacy.go); Sample.Legacy carries the name, help, type and label names
+internal/derive/                  Functions behind derive(...) of legacy.txt (cert dates and CN, version number, local
+                                  active, sum, percent), ported from the getters; no catalog or flatten import, no state
 internal/brokerauth/              Broker login for the rebuild: wraps the transport's RoundTripper per broker and login
                                   (basic, session token, bearer, oauth2, token file); a process-wide Store reuses SEMP
                                   session cookies per broker base URL (path included), user and keyed password digest,
                                   one login per key; only a 2xx reply counts as a login; 401/529
                                   -> reasons auth/no_session; credentials only to the broker's origin; Secret redacts
 internal/collect/                 One scrape against one broker for the rebuild: lines (resolved request, status label,
-                                  naming set) -> semp transport -> flatten -> one Result per command, 3 at a time; a
+                                  naming set, alias) -> semp transport -> flatten -> one Result per command, 3 at a
+                                  time; an m. line runs its legacy target, a show= line every target of its form and
+                                  platform (collect.LegacyTargets); plan cache keyed by command, platform, targets; a
                                   broker-level failure (no 2xx reply) fails the rest unsent with its reason, logged
                                   once; plan cache; solace_exporter_*_total counters
 internal/promout/                 Prometheus text / OpenMetrics output of collect results: new names from the catalog,
-                                  LegacyMapper seam for legacy names, status series, a stream written as commands finish
+                                  legacy names written from Sample.Legacy, status series, a stream written as commands finish
                                   (shared families held, deadline from the scrape-timeout header), SnapshotCollector;
                                   legacy solace_up: one endpoint="global" series with today's text for a broker-level
                                   failure
@@ -206,6 +214,16 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   no samples, and the HTTP status stays 200; changing the reason list changes the status series, so update
   `collect.Reasons`, the docs and the tests together. Streaming tests block a command in the fake broker to prove that
   a finished command's families are written first and a shared family is held.
+* **Legacy plans:** `internal/flatten/legacy_test.go` runs hand-written definitions over the `widget` fixture of
+  `helper_test.go`: every value form, option, filter operator and label source, rows whose inputs arrive in any order,
+  a definition parked at an enclosing row, absent elements, bad values, duplicates, the series cap and `Compile`
+  errors; `legacy_catalog_test.go` compiles every target of the catalog; `FuzzLegacyPage` fuzzes one legacy plan.
+  `internal/catalog/catalogen/legacy_test.go` checks the parse of `legacy.txt` and every validation error against the
+  fixture (`testdata/basic/overrides/legacy.txt`); `internal/catalog/legacy_test.go` the encode round trip, the parse
+  errors and the label rule (`Reply.Resolve`); `internal/derive` each function against the getter's semantics.
+  `internal/collect` tests which targets a line selects and the plan cache keys; `internal/promout` tests write
+  legacy samples (counters included) in both formats and parse them back. A change to `legacy.txt` needs
+  `CATALOG_UPDATE=1 ./scripts/dev.sh test`; the metric lines still missing are the ones in `unplaced.txt`.
 * **Legacy parity:** `internal/parity` holds a table of today's targets (a test keeps it equal to `scrapeTargets.go`
   and `internal/showcmd/testdata/aliases.ini`) and runs each getter on its synthetic reply, the scenarios and the
   captured replies. `PARITY_DRAFT=1 go test ./internal/parity -run TestDraftLegacy` rewrites the draft mapping and

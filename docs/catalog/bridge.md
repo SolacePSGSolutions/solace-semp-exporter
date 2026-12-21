@@ -1027,3 +1027,118 @@ Enumerated text leaves:
 | `bridge/bridges/bridge/virtual-router` | `primary`, `backup`, `static`, `auto`, `none` |
 | `bridge/bridges/bridge/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
 | `bridge/bridges/bridge/client/subscription-entry/dto-priority` | `INV`, `P1`, `P2`, `P3`, `P4`, `DA` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Bridge
+
+Form `bridge`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_bridge_admin_state` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/admin-state,admin_state)` |
+| `solace_bridge_connection_establisher` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/connection-establisher,connection_establisher)` |
+| `solace_bridge_connection_uptime_in_seconds` | gauge | `vpn_name`, `bridge_name` | `bridge/bridges/bridge/connection-uptime-in-seconds` |
+| `solace_bridge_inbound_operational_failure_reason` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/inbound-operational-failure-reason,inbound_operational_failure_reason)` |
+| `solace_bridge_inbound_operational_state` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/inbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_outbound_operational_state` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/outbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_queue_operational_state` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/queue-operational-state,queue_operational_state)` |
+| `solace_bridge_redundancy` | gauge | `vpn_name`, `bridge_name` | `enum(bridge/bridges/bridge/redundancy,redundancy)` |
+| `solace_bridges_max_num_local_bridges` | counter | - | `bridge/bridges/max-num-local-bridges` |
+| `solace_bridges_max_num_remote_bridges` | counter | - | `bridge/bridges/max-num-remote-bridges` |
+| `solace_bridges_max_num_total_bridges` | counter | - | `bridge/bridges/max-num-total-bridges` |
+| `solace_bridges_max_num_total_remote_bridge_subscriptions` | counter | - | `bridge/bridges/max-num-total-remote-bridge-subscriptions` |
+| `solace_bridges_num_local_bridges` | gauge | - | `bridge/bridges/num-local-bridges` |
+| `solace_bridges_num_remote_bridges` | gauge | - | `bridge/bridges/num-remote-bridges` |
+| `solace_bridges_num_total_bridges` | gauge | - | `bridge/bridges/num-total-bridges` |
+| `solace_bridges_num_total_remote_bridge_subscriptions` | gauge | - | `bridge/bridges/num-total-remote-bridge-subscriptions` |
+
+### BridgeClientCert
+
+Form `bridge:client-certificate`, platform software and appliance.
+
+No metrics yet.
+
+### BridgeDetail
+
+Form `bridge:detail`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_bridge_detail_admin_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/admin-state,bridge_admin_state)` |
+| `solace_bridge_detail_authentication_scheme` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `client_username`, `certificate_file` | `enum(bridge/bridges/bridge/authentication/auth-scheme,auth_scheme)` |
+| `solace_bridge_detail_connection_establisher` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/connection-establisher,connection_establisher)` |
+| `solace_bridge_detail_connection_uptime_in_seconds` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `bridge/bridges/bridge/connection-uptime-in-seconds` |
+| `solace_bridge_detail_inbound_operational_failure_reason` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/inbound-operational-failure-reason,inbound_operational_failure_reason)` |
+| `solace_bridge_detail_inbound_operational_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/inbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_detail_outbound_operational_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/outbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_detail_queue_operational_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/queue-operational-state,queue_operational_state)` |
+| `solace_bridge_detail_redundancy` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name` | `enum(bridge/bridges/bridge/redundancy,redundancy)` |
+| `solace_bridge_detail_remote_admin_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `remote_vpn_name`, `remote_router`, `compressed`, `ssl`, `remote_queue_name` | `enum(bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state,bridge_admin_state)` |
+| `solace_bridge_detail_remote_connection_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `remote_vpn_name`, `remote_router`, `compressed`, `ssl`, `remote_queue_name` | `enum(bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state,connection_state)` |
+| `solace_bridge_detail_remote_last_conn_failure_reason` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `remote_vpn_name`, `remote_router`, `compressed`, `ssl`, `remote_queue_name` | `enum(bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason,inbound_operational_failure_reason)` |
+| `solace_bridge_detail_remote_queue_bind_state` | gauge | `vpn_name`, `bridge_name`, `connected_remote_vpn_name`, `connected_remote_router`, `local_queue_name`, `remote_vpn_name`, `remote_router`, `compressed`, `ssl`, `remote_queue_name` | `enum(bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state,connection_state)` |
+
+### BridgeRemote
+
+Form `bridge`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_bridge_remote_admin_state` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/admin-state,bridge_admin_state)` |
+| `solace_bridge_remote_connection_establisher` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/connection-establisher,connection_establisher)` |
+| `solace_bridge_remote_connection_uptime_in_seconds` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `bridge/bridges/bridge/connection-uptime-in-seconds` |
+| `solace_bridge_remote_inbound_operational_failure_reason` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/inbound-operational-failure-reason,inbound_operational_failure_reason)` |
+| `solace_bridge_remote_inbound_operational_state` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/inbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_remote_outbound_operational_state` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/outbound-operational-state,inbound_operational_state)` |
+| `solace_bridge_remote_queue_operational_state` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/queue-operational-state,queue_operational_state)` |
+| `solace_bridge_remote_redundancy` | gauge | `vpn_name`, `bridge_name`, `remote_vpn_name`, `remote_router` | `enum(bridge/bridges/bridge/redundancy,redundancy)` |
+| `solace_bridges_max_num_local_bridges` | counter | - | `bridge/bridges/max-num-local-bridges` |
+| `solace_bridges_max_num_remote_bridges` | counter | - | `bridge/bridges/max-num-remote-bridges` |
+| `solace_bridges_max_num_total_bridges` | counter | - | `bridge/bridges/max-num-total-bridges` |
+| `solace_bridges_max_num_total_remote_bridge_subscriptions` | counter | - | `bridge/bridges/max-num-total-remote-bridge-subscriptions` |
+| `solace_bridges_num_local_bridges` | gauge | - | `bridge/bridges/num-local-bridges` |
+| `solace_bridges_num_remote_bridges` | gauge | - | `bridge/bridges/num-remote-bridges` |
+| `solace_bridges_num_total_bridges` | gauge | - | `bridge/bridges/num-total-bridges` |
+| `solace_bridges_num_total_remote_bridge_subscriptions` | gauge | - | `bridge/bridges/num-total-remote-bridge-subscriptions` |
+
+### BridgeStats
+
+Form `bridge:stats`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_bridge_client_data_bytes_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-data-bytes-received` |
+| `solace_bridge_client_data_bytes_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-data-bytes-sent` |
+| `solace_bridge_client_data_messages_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-data-messages-received` |
+| `solace_bridge_client_data_messages_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-data-messages-sent` |
+| `solace_bridge_client_direct_bytes_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-direct-bytes-received` |
+| `solace_bridge_client_direct_bytes_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-direct-bytes-sent` |
+| `solace_bridge_client_direct_messages_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-direct-messages-received` |
+| `solace_bridge_client_direct_messages_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-direct-messages-sent` |
+| `solace_bridge_client_large_messages_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/large-messages-received` |
+| `solace_bridge_client_nonpersistent_bytes_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-non-persistent-bytes-received` |
+| `solace_bridge_client_nonpersistent_bytes_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-non-persistent-bytes-sent` |
+| `solace_bridge_client_nonpersistent_messages_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-non-persistent-messages-received` |
+| `solace_bridge_client_nonpersistent_messages_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-non-persistent-messages-sent` |
+| `solace_bridge_client_num_subscriptions` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/num-subscriptions` |
+| `solace_bridge_client_persistent_bytes_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-persistent-bytes-received` |
+| `solace_bridge_client_persistent_bytes_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-persistent-bytes-sent` |
+| `solace_bridge_client_persistent_messages_received` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-persistent-messages-received` |
+| `solace_bridge_client_persistent_messages_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/client-persistent-messages-sent` |
+| `solace_bridge_client_slow_subscriber` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/slow-subscriber` |
+| `solace_bridge_current_egress_rate_per_second` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/current-egress-rate-per-second` |
+| `solace_bridge_current_ingress_rate_per_second` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/current-ingress-rate-per-second` |
+| `solace_bridge_denied_duplicate_clients` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/denied-duplicate-clients` |
+| `solace_bridge_max_exceeded_msgs_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/max-exceeded-msgs-sent` |
+| `solace_bridge_not_enough_space_msgs_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/not-enough-space-msgs-sent` |
+| `solace_bridge_not_found_msgs_sent` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/not-found-msgs-sent` |
+| `solace_bridge_subscribe_client_not_found` | gauge | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/subscribe-client-not-found` |
+| `solace_bridge_total_client_bytes_received` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/total-client-bytes-received` |
+| `solace_bridge_total_client_bytes_sent` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/total-client-bytes-sent` |
+| `solace_bridge_total_client_messages_received` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/total-client-messages-received` |
+| `solace_bridge_total_client_messages_sent` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/total-client-messages-sent` |
+| `solace_bridge_total_egress_discards` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/egress-discards/total-egress-discards` |
+| `solace_bridge_total_ingress_discards` | counter | `vpn_name`, `bridge_name`, `remote_router_name`, `remote_vpn_name` | `bridge/bridges/bridge/client/stats/ingress-discards/total-ingress-discards` |

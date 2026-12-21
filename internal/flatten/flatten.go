@@ -111,9 +111,30 @@ type Skip struct {
 // Sample is one value of one series. Labels holds the label values in the order of Metric.Labels; the slice belongs
 // to the receiver.
 type Sample struct {
+	// Metric is the catalog definition of a sample under a new name; nil for a legacy sample.
 	Metric *catalog.Metric
+	// Legacy is the definition of a sample under today's name; nil for a new name.
+	Legacy *LegacyMetric
 	Labels []string
 	Value  float64
+}
+
+// LegacyMetric is what a legacy sample is written with: today's name, help and type, and its label names, which
+// Sample.Labels follows. One definition is shared by all samples of a metric.
+type LegacyMetric struct {
+	Name    string
+	Help    string
+	Counter bool     // TYPE counter, otherwise gauge
+	Labels  []string // the label names, in today's order
+	Path    string   // the element path of the metric's value, for skip reports; the name for a constant
+}
+
+// path returns the element path of the sample's metric, for skip reports.
+func (s Sample) path() string {
+	if s.Legacy != nil {
+		return s.Legacy.Path
+	}
+	return s.Metric.Path
 }
 
 // Result is the reply's execute-result, as the broker sent it.
@@ -170,13 +191,29 @@ type Plan struct {
 	depth    int                        // depth of the deepest node below the command element
 	metrics  map[*catalog.Metric]uint32 // the index of every metric of the tree, for the series keys
 	siblings int                        // sibling sources of the tree
+	legacy   *legacyPlan                // the legacy definitions the plan writes; nil for new names
+}
+
+// Option changes what Compile builds.
+type Option func(*compileOptions)
+
+type compileOptions struct {
+	legacy  bool
+	targets []*catalog.LegacyTarget
+}
+
+// WithLegacy makes the plan write today's metric names: it compiles the legacy definitions of targets, and only
+// those, in place of the catalog's metrics. Every target must belong to the command and apply to the platform.
+func WithLegacy(targets []*catalog.LegacyTarget) Option {
+	return func(o *compileOptions) { o.legacy, o.targets = true, targets }
 }
 
 // Compile builds the plan of cmd on platform p (catalog.Software or catalog.Appliance). It fails when the command
 // does not exist on p or when the catalog is inconsistent (a label source that is not a leaf of the reply tree or
 // passes through a row, a sibling label below a row, or a metric whose label list differs from the labels of its node
-// chain): both are systemic and no reply could be flattened.
-func Compile(cmd *catalog.Command, p catalog.Platform) (*Plan, error) {
+// chain): both are systemic and no reply could be flattened. With WithLegacy the plan writes the legacy samples of
+// the given targets instead; a legacy definition that does not resolve against the reply tree fails the same way.
+func Compile(cmd *catalog.Command, p catalog.Platform, opts ...Option) (*Plan, error) {
 	if cmd == nil {
 		return nil, fmt.Errorf("flatten: no command given")
 	}
@@ -185,7 +222,24 @@ func Compile(cmd *catalog.Command, p catalog.Platform) (*Plan, error) {
 		return nil, fmt.Errorf("flatten: show %s has no reply on platform %q; check the broker kind (isHWBroker)",
 			cmd.Name, p)
 	}
+	var o compileOptions
+	for _, opt := range opts {
+		opt(&o)
+	}
 	c := &compiler{metrics: map[*catalog.Metric]uint32{}}
+	if o.legacy {
+		c.legacy, c.nodes = true, map[*catalog.ReplyNode]*node{}
+		root, err := c.build(reply.Root, nil)
+		if err == nil {
+			err = c.compileLegacy(cmd, reply, p, root, o.targets)
+		}
+		if err != nil {
+			return nil, fmt.Errorf("flatten: show %s (%s): legacy definitions inconsistent, regenerate the catalog and "+
+				"check overrides/legacy.txt: %w", cmd.Name, p, err)
+		}
+		return &Plan{command: cmd.Name, platform: p, root: root, depth: c.depth, metrics: c.metrics,
+			legacy: c.plan}, nil
+	}
 	root, err := c.compile(reply.Root)
 	if err != nil {
 		return nil, fmt.Errorf("flatten: show %s (%s): catalog inconsistent, regenerate it and check the overrides: %w",
@@ -308,12 +362,12 @@ func (r *Run) finish(s Sample, emit func(Sample)) error {
 		switch {
 		case prev.page == r.page:
 			r.stats.DuplicateSeries++
-			r.skip(Skip{Kind: SkipDuplicate, Path: s.Metric.Path, Sample: s})
+			r.skip(Skip{Kind: SkipDuplicate, Path: s.path(), Sample: s})
 		case sameValue(prev.value, s.Value):
 			r.stats.PageRepeats++
 		default:
 			r.stats.PageConflicts++
-			r.skip(Skip{Kind: SkipPageConflict, Path: s.Metric.Path, Text: formatValue(prev.value), Sample: s})
+			r.skip(Skip{Kind: SkipPageConflict, Path: s.path(), Text: formatValue(prev.value), Sample: s})
 		}
 		return nil
 	}
@@ -329,7 +383,11 @@ func (r *Run) finish(s Sample, emit func(Sample)) error {
 
 // seriesKeyOf hashes the index of the sample's metric and its label values, each ended by labelSeparator.
 func (r *Run) seriesKeyOf(s Sample) seriesKey {
-	b := binary.BigEndian.AppendUint32(r.key[:0], r.plan.metrics[s.Metric])
+	index := r.plan.metrics[s.Metric]
+	if s.Legacy != nil {
+		index = r.plan.legacy.names[s.Legacy.Name]
+	}
+	b := binary.BigEndian.AppendUint32(r.key[:0], index)
 	for _, v := range s.Labels {
 		b = append(b, v...)
 		b = append(b, labelSeparator)

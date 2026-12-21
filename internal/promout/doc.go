@@ -7,9 +7,12 @@
 //
 // A line carries a naming set (collect.Line.Names). New names come from the catalog: the Prometheus name derived from
 // the OTLP definition, TYPE gauge or counter, UNIT (OpenMetrics only) taken from the name's unit word, and a HELP
-// text built from the reply path, as the catalog holds no help text yet. Legacy names come from a LegacyMapper,
-// which phase 5 fills from overrides/legacy.txt; NoLegacy has none. A line that asks for legacy names but whose
-// command the mapper does not know gets its new names, silently, and its new status series.
+// text built from the reply path, as the catalog holds no help text yet. Legacy names come from the legacy targets of
+// the catalog (overrides/legacy.txt): the flattener gives such a sample its name, help, type and label names
+// (flatten.Sample.Legacy) and this package writes them as given. A legacy counter goes through the library as today:
+// the text format writes its name and TYPE counter as they are; OpenMetrics drops _total from the family and
+// writes the sample with it, and writes a counter whose name has no _total as untyped. A line that asks for legacy
+// names but that no target fits (collect.LegacyTargets) gets its new names, silently, and its new status series.
 //
 // # Status series
 //
@@ -24,17 +27,16 @@
 // short fixed text per reason otherwise; the reply body never reaches a label, the log has the full error. The
 // collector or endpoint label is the line's Label. A reply that mixes the sets carries each line's own.
 //
-// A panic of the LegacyMapper fails only the line it maps (ReasonUnclassified, logged); SnapshotCollector.Collect,
-// which runs in a goroutine of Registry.Gather, recovers any other panic and logs it.
+// SnapshotCollector.Collect runs in a goroutine of Registry.Gather, so it recovers a panic and logs it.
 //
 // # Streaming
 //
 // Stream negotiates the format from Accept (text by default, OpenMetrics 1.0 when asked), then writes and flushes
 // the families of each command as it finishes. A family that a still-running command can also produce (known from
-// the catalog or the legacy mapping before the commands run) is held until that command has finished, so that every
+// the catalog or the legacy targets before the commands run) is held until that command has finished, so that every
 // family appears once. A series that two commands produce is written once, the command that finishes first
-// winning, and counted (collect.Metrics.CrossCommandDuplicate; a legacy mapping that gives two samples one series is
-// counted the same way). The status series come last. The HTTP headers go out with the first write, so a reply whose
+// winning, and counted (collect.Metrics.CrossCommandDuplicate; two legacy targets that give a series the same name and labels
+// are counted the same way). The status series come last. The HTTP headers go out with the first write, so a reply whose
 // every family is held starts when the last command it waits for has finished.
 //
 // The reply ends at the deadline: X-Prometheus-Scrape-Timeout-Seconds minus a safety margin, or the end of the

@@ -452,7 +452,7 @@ func (ix *index) readings(mode searchMode, n int) ([]match, error) {
 	var readings []match
 	seen := map[string]bool{}
 	for _, m := range best {
-		if c := canonical(ix.root.Name, m.elems); !seen[c] {
+		if c, _ := canonical(ix.root.Name, m.elems); !seen[c] {
 			seen[c] = true
 			readings = append(readings, m)
 		}
@@ -558,7 +558,7 @@ func (ix *index) needsError(readings []match) error {
 func (e *Engine) ambiguity(cmd *catalog.Command, readings []match) error {
 	var forms []string
 	for _, m := range readings {
-		form := canonical(cmd.Name, m.elems)
+		form, _ := canonical(cmd.Name, m.elems)
 		if el := e.denied(cmd, m.elems); el != nil {
 			form += fmt.Sprintf(" [%s: %s]", el.node.Policy.Class, el.node.Name)
 		}

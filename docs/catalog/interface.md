@@ -247,3 +247,30 @@ interface
 | `solace_interface_tx_co_spi_stats_tx_abort_eops` | `solace.interface.tx_co_spi_stats.tx_abort_eops` | `-` | gauge | `interface_name` | `interface/interfaces/interface/tx-co-spi-stats/tx-abort-eops` |
 | `solace_interface_egress_rate_statistics_current_tx_rate_bytes_per_second` | `solace.interface.egress_rate_statistics.current_tx_rate` | `By/s` | gauge | `interface_name` | `interface/interfaces/interface/egress-rate-statistics/current-tx-rate-bytes-per-second` |
 | `solace_interface_egress_rate_statistics_average_1m_tx_rate_bytes_per_second` | `solace.interface.egress_rate_statistics.average_1m_tx_rate` | `By/s` | gauge | `interface_name` | `interface/interfaces/interface/egress-rate-statistics/average-1m-tx-rate-bytes-per-second` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Interface
+
+Form `interface`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_network_if_rx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
+| `solace_network_if_state` | gauge | `interface_name` | `enum(interface/interfaces/interface/oper-status,connection_state)` |
+| `solace_network_if_tx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
+
+### InterfaceHW
+
+Form `interface`, platform appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_network_ifhw_enabled` | gauge | `interface_name` | `enum(interface/interfaces/interface/enabled,enabled)` |
+| `solace_network_ifhw_rx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
+| `solace_network_ifhw_rx_packets` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
+| `solace_network_ifhw_state` | gauge | `interface_name` | `enum(interface/interfaces/interface/oper-status,connection_state)` |
+| `solace_network_ifhw_tx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
+| `solace_network_ifhw_tx_packets` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |

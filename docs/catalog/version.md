@@ -20,3 +20,15 @@ version
 |---|---|---|---|---|---|
 | `solace_version_load_is_solbase_present` | `solace.version.load.is_solbase_present` | `-` | gauge | `load_index` | `version/loads/load/is-solbase-present` |
 | `solace_version_uptime_seconds` | `solace.version.uptime` | `s` | gauge | - | `version/uptime` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Version
+
+Form `version`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_version_currentload` | gauge | - | `derive(version_number,version/current-load)` |

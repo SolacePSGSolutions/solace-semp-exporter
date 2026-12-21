@@ -102,7 +102,13 @@ func (c *Collector) runLine(ctx context.Context, client *semp.BrokerClient, i in
 
 	req := line.Request
 	command := req.Command()
-	plan, err := c.plans.Plan(command, req.Platform())
+	var plan *flatten.Plan
+	var err error
+	if targets := c.plans.LegacyTargets(line); len(targets) > 0 {
+		plan, err = c.plans.LegacyPlan(command, req.Platform(), targets)
+	} else {
+		plan, err = c.plans.Plan(command, req.Platform())
+	}
 	if err != nil {
 		return c.failed(i, line, reasonOf(err), err, time.Since(start))
 	}

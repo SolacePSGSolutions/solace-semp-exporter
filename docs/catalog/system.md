@@ -91,3 +91,38 @@ system
 | `solace_system_health_mate_link_latency_current_value_microseconds` | `solace.system.health.mate_link_latency_current_value` | `us` | gauge | - | `system/health/mate-link-latency-current-value` |
 | `solace_system_health_mate_link_latency_high_threshold` | `solace.system.health.mate_link_latency_high_threshold` | `-` | gauge | - | `system/health/mate-link-latency-high-threshold` |
 | `solace_system_health_mate_link_latency_suppressed_events` | `solace.system.health.mate_link_latency_suppressed_events` | `-` | gauge | - | `system/health/mate-link-latency-suppressed-events` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### GlobalSystemInfo
+
+Form `system`, platform software and appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_cpu_cores` | gauge | - | `system/cpu-cores` |
+| `solace_system_memory_bytes` | gauge | - | `system/system-memory` `scale=1.073741824e+09` |
+| `solace_system_message_spool_quota` | gauge | - | `system/max-queue-messages` `scale=1e+06` |
+| `solace_system_total_clients_quota` | counter | - | `system/max-connections` |
+| `solace_system_uptime_seconds` | counter | - | `system/system-uptime-seconds` |
+
+### Health
+
+Form `system:health`, platform software.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_compute_latency_avg_seconds` | gauge | - | `system/health/compute-latency-average-value` `div=1e+06` |
+| `solace_system_compute_latency_cur_seconds` | gauge | - | `system/health/compute-latency-current-value` `div=1e+06` |
+| `solace_system_compute_latency_max_seconds` | gauge | - | `system/health/compute-latency-maximum-value` `div=1e+06` |
+| `solace_system_compute_latency_min_seconds` | gauge | - | `system/health/compute-latency-minimum-value` `div=1e+06` |
+| `solace_system_disk_latency_avg_seconds` | gauge | - | `system/health/disk-latency-average-value` `div=1e+06` |
+| `solace_system_disk_latency_cur_seconds` | gauge | - | `system/health/disk-latency-current-value` `div=1e+06` |
+| `solace_system_disk_latency_max_seconds` | gauge | - | `system/health/disk-latency-maximum-value` `div=1e+06` |
+| `solace_system_disk_latency_min_seconds` | gauge | - | `system/health/disk-latency-minimum-value` `div=1e+06` |
+| `solace_system_mate_link_latency_avg_seconds` | gauge | - | `system/health/mate-link-latency-average-value` `div=1e+06` |
+| `solace_system_mate_link_latency_cur_seconds` | gauge | - | `system/health/mate-link-latency-current-value` `div=1e+06` |
+| `solace_system_mate_link_latency_max_seconds` | gauge | - | `system/health/mate-link-latency-maximum-value` `div=1e+06` |
+| `solace_system_mate_link_latency_min_seconds` | gauge | - | `system/health/mate-link-latency-minimum-value` `div=1e+06` |

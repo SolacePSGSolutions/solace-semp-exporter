@@ -53,3 +53,15 @@ Enumerated text leaves:
 | Element path | Values |
 |---|---|
 | `hardware/fabric/slot/acl-topic-matching-mode` | `legacy`, `enforce-for-queues` |
+
+## Legacy targets
+
+Today's scrape targets (`m.<Name>`) that read this command, from `overrides/legacy.txt`, with the metrics they emit under today's names.
+
+### Hardware
+
+Form `hardware:details`, platform appliance.
+
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_operational_power_supplies` | gauge | - | `number(hardware/power-redundancy/operational-power-supplies)` |

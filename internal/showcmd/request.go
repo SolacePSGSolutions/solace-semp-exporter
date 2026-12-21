@@ -24,10 +24,18 @@ type Request struct {
 	root      *catalog.GrammarNode // the command's grammar, for more-cookie follow-ups
 	elems     []*element
 	canonical string
+	form      string
 }
 
 func newRequest(cmd *catalog.Command, g *catalog.Grammar, p catalog.Platform, elems []*element) *Request {
-	return &Request{command: cmd.Name, platform: p, root: g.Root, elems: elems, canonical: canonical(cmd.Name, elems)}
+	canon, form := canonical(cmd.Name, elems)
+	return &Request{command: cmd.Name, platform: p, root: g.Root, elems: elems, canonical: canon, form: form}
+}
+
+// Form returns the request's command and keywords in schema order, joined with ':' (queue:stats): the canonical form
+// without its parameters. It is what a legacy target's form is matched against.
+func (r *Request) Form() string {
+	return r.form
 }
 
 // Command returns the show command.
@@ -55,8 +63,9 @@ func (r *Request) Paged() bool {
 	return paged
 }
 
-// canonical renders the canonical form of a command and its elements; paging spots are left out.
-func canonical(command string, elems []*element) string {
+// canonical renders the canonical form of a command and its elements, paging spots left out, and its form: the same
+// without the parameters.
+func canonical(command string, elems []*element) (canon, form string) {
 	var b strings.Builder
 	b.WriteString(command)
 	var parts []string
@@ -79,8 +88,9 @@ func canonical(command string, elems []*element) string {
 		}
 	}
 	walk(elems)
+	form = b.String()
 	writeParts(&b, parts)
-	return b.String()
+	return b.String(), form
 }
 
 // RPC builds the SEMP v1 request <rpc><show><command>...</command></show></rpc>. Where the resolved branch has a

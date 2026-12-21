@@ -6,6 +6,15 @@
 //	c, err := collect.New(logger, plans, metrics)      // once
 //	err = c.Run(ctx, client, lines, collect.Options{PageSize: 100}, func(r collect.Result) { ... })
 //
+// # Naming sets and legacy targets
+//
+// A line carries a naming set. A line with legacy names (Line.Names == NamesLegacy) runs the legacy targets that fit it
+// (LegacyTargets): an m.<Name> line (Line.Alias set) runs exactly the target of that name, or of the name without a
+// V1 suffix, when the target's form (Request.Form: the command and keywords, no parameters) and platform fit; a show=
+// line runs every target whose form and platform fit, in file order, in one plan. No fitting target means new names,
+// silently. The plan cache is keyed by command, platform and the joined target names; the targets are checked to be
+// the catalog's own, so request input never adds an entry: at most commands x platforms x the catalog's target sets.
+//
 // # Results
 //
 // Run delivers exactly one Result per line, each as soon as its command has finished, so an output can write early.

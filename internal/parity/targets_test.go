@@ -12,7 +12,9 @@ import (
 	"strings"
 	"testing"
 
+	"solace_semp_exporter/internal/catalog"
 	"solace_semp_exporter/internal/semp"
+	"solace_semp_exporter/internal/showcmd"
 )
 
 type metricChan = chan<- semp.PrometheusMetric
@@ -222,6 +224,59 @@ func TestTargetsMatchAliases(t *testing.T) {
 		}
 		if !inTable[name] {
 			t.Errorf("alias %s of aliases.ini is missing from the table of targets", name)
+		}
+	}
+}
+
+// TestTargetsMatchCatalogLegacyTargets checks that every target of the table is a legacy target of the catalog
+// (overrides/legacy.txt) with the form and the platform that its alias and broker kind give, and that the form is
+// the one the show engine resolves the alias to.
+func TestTargetsMatchCatalogLegacyTargets(t *testing.T) {
+	t.Parallel()
+	aliases, err := loadAliases("../showcmd/testdata/aliases.ini")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cat, err := catalog.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	engine, err := showcmd.NewEngine(cat, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	byName := map[string]*catalog.LegacyTarget{}
+	for _, cmd := range cat.Commands {
+		for _, lt := range cmd.Legacy {
+			byName[lt.Name] = lt
+		}
+	}
+	if len(byName) != len(targets) {
+		t.Errorf("the catalog has %d legacy targets, the table %d", len(byName), len(targets))
+	}
+	for _, tg := range targets {
+		lt, ok := byName[tg.Name]
+		if !ok {
+			t.Errorf("target %s has no legacy target in the catalog", tg.Name)
+			continue
+		}
+		if form := showForm(aliases[tg.Name]); lt.Form != form {
+			t.Errorf("target %s: form %q in the catalog, %q in aliases.ini", tg.Name, lt.Form, form)
+		}
+		if want := catalog.Platform(tg.platform()); want != lt.Platform && !(want == "" && lt.Platform == catalog.Both) {
+			t.Errorf("target %s: platform %q in the catalog, %q for its broker kind", tg.Name, lt.Platform, tg.platform())
+		}
+		p := catalog.Software
+		if lt.Platform == catalog.Appliance {
+			p = catalog.Appliance
+		}
+		req, err := engine.ResolveString(strings.NewReplacer("${vpn}", "v*", "${item}", "i*").Replace(aliases[tg.Name]), p)
+		if err != nil {
+			t.Errorf("target %s: %v", tg.Name, err)
+			continue
+		}
+		if req.Form() != lt.Form {
+			t.Errorf("target %s: the alias resolves to form %q, the catalog has %q", tg.Name, req.Form(), lt.Form)
 		}
 	}
 }

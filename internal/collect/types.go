@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	"solace_semp_exporter/internal/catalog"
 	"solace_semp_exporter/internal/flatten"
 	"solace_semp_exporter/internal/semp"
 	"solace_semp_exporter/internal/showcmd"
@@ -36,7 +37,7 @@ var Reasons = []string{ReasonUnreachable, ReasonTimeout, ReasonAuth, ReasonNoSes
 // NameSet is the set of metric names a command's samples are written with.
 type NameSet int
 
-// Naming sets: the names of the catalog, or today's names of the legacy getters.
+// Naming sets: the names of the catalog, or today's names of the legacy getters (legacy.txt).
 const (
 	NamesNew NameSet = iota
 	NamesLegacy
@@ -56,6 +57,23 @@ type Line struct {
 	// m. line.
 	Label string
 	Names NameSet
+	// Alias is the name of an m.<Name> line, empty for a show= line. With legacy names an m. line runs exactly the
+	// legacy target of that name; a show= line runs every legacy target of its form and platform.
+	Alias string
+}
+
+// LegacyTargets returns the legacy targets that write line's samples, or nil when the line has new names: it asks
+// for them but no target fits its form and platform, or its command is not in cat. The result is a subset of the
+// catalog's targets, so request input can never create one.
+func LegacyTargets(cat *catalog.Catalog, l Line) []*catalog.LegacyTarget {
+	if l.Names != NamesLegacy {
+		return nil
+	}
+	cmd, ok := cat.Command(l.Request.Command())
+	if !ok {
+		return nil
+	}
+	return cmd.LegacyTargetsFor(l.Alias, l.Request.Form(), l.Request.Platform())
 }
 
 // Options are the limits of a scrape.
