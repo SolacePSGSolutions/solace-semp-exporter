@@ -15,6 +15,9 @@
 //
 // # Legacy plans
 //
+// legacy_golden_test.go freezes every legacy target's samples and skips over the golden replies in
+// testdata/golden-legacy.
+//
 // Compile(cmd, p, flatten.WithLegacy(targets)) builds a plan that writes today's metrics instead of the catalog's:
 // the definitions of the given legacy targets (catalog.LegacyTarget, from overrides/legacy.txt) are compiled against
 // the same tree and run in the same single pass. A sample then carries Sample.Legacy, the name, help, kind and label

@@ -9,7 +9,7 @@ import (
 const (
 	lgVersionTarget = `{"name":"Version","form":"version","metrics":[`
 	lgVersionMetric = `{"name":"solace_system_version_currentload","kind":"gauge","help":"Solace Version as WWWXXXYYYZZZ","value":{"kind":"derive","paths":["version/current-load"],"func":"version_number"}}`
-	lgMemoryTarget  = `{"name":"Memory","form":"memory","sets":[{"name":"Memory_1","labels":[{"name":"memory_type","kind":"path","paths":["memory/physical-memory/memory-info/type"]}]}],"metrics":[`
+	lgMemoryTarget  = `{"name":"Disk","form":"disk:detail","platform":"appliance","sets":[{"name":"Disk_1","labels":[{"name":"path","kind":"path","paths":["disk/disk-infos/disk-info/mounted-on"]},{"name":"device_name","kind":"path","paths":["disk/disk-infos/disk-info/file-system"]}]}],"metrics":[`
 )
 
 func loadEncoded(t *testing.T) string {
@@ -86,7 +86,7 @@ func TestLegacyParseErrors(t *testing.T) {
 		{"unknown filter", lgVersionMetric, strings.Replace(lgVersionMetric, `"help"`, `"filter":"F","help"`, 1), `filter "F" is not defined`},
 		{"path that does not exist", lgVersionMetric, strings.Replace(lgVersionMetric, `version/current-load`, `version/nope`, 1), "no element nope"},
 		{"unknown source kind", lgMemoryTarget, strings.Replace(lgMemoryTarget, `"kind":"path"`, `"kind":"zzz"`, 1), `unknown source kind "zzz"`},
-		{"label set twice", lgMemoryTarget, strings.Replace(lgMemoryTarget, `}]}],"metrics"`, `}]},{"name":"Memory_1","labels":[]}],"metrics"`, 1), "label set Memory_1 is defined twice"},
+		{"label set twice", lgMemoryTarget, strings.Replace(lgMemoryTarget, `}]}],"metrics"`, `}]},{"name":"Disk_1","labels":[]}],"metrics"`, 1), "label set Disk_1 is defined twice"},
 		{"filter operator", lgMemoryTarget, strings.Replace(lgMemoryTarget, `"metrics"`, `"filters":[{"name":"F","conds":[{"path":"memory/x","op":"??"}]}],"metrics"`, 1), `unknown operator "??"`},
 		{"filter twice", lgMemoryTarget, strings.Replace(lgMemoryTarget, `"metrics"`, `"filters":[{"name":"F","conds":[]},{"name":"F","conds":[]}],"metrics"`, 1), "filter F is defined twice"},
 	}

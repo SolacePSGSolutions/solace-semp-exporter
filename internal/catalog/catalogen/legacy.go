@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -521,7 +522,6 @@ func legacyTargetBuild(lt *legacyTarget, cmd *catalog.Command, platforms []catal
 	byName := map[string]legacyMetric{}
 	for _, lm := range lt.metrics {
 		m := lm.metric
-		t.Metrics = append(t.Metrics, m)
 		if m.Set != "" {
 			usedSets[m.Set] = true
 			if t.Set(m.Set) == nil {
@@ -550,16 +550,26 @@ func legacyTargetBuild(lt *legacyTarget, cmd *catalog.Command, platforms []catal
 		for _, msg := range legacyCheckDerive(t, m) {
 			fail(lm.entry, "metric %s: %s", m.Name, msg)
 		}
-		for _, p := range platforms {
-			if !m.Only.Includes(p) {
-				continue
-			}
-			if _, err := cmd.Reply(p).Resolve(t, m); err != nil {
-				fail(lm.entry, "metric %s on %s: %v; fix the path (docs/catalog/%s.md lists the reply tree) or the "+
-					"sources", m.Name, p, err, cmd.Name)
+		concrete, err := legacyExpand(t, m, cmd, platforms)
+		if err != nil {
+			fail(lm.entry, "metric %s: %v", m.Name, err)
+			continue
+		}
+		t.Metrics = append(t.Metrics, concrete...)
+		for _, cm := range concrete {
+			for _, p := range platforms {
+				if !cm.Only.Includes(p) {
+					continue
+				}
+				if _, err := cmd.Reply(p).Resolve(t, cm); err != nil {
+					fail(lm.entry, "metric %s on %s: %v; fix the path (docs/catalog/%s.md lists the reply tree) or the "+
+						"sources", m.Name, p, err, cmd.Name)
+				}
 			}
 		}
 	}
+	t.Sets = slices.DeleteFunc(t.Sets, func(s *catalog.LegacySet) bool { return legacySetHasStar(s) })
+	t.Filters = slices.DeleteFunc(t.Filters, func(f *catalog.LegacyFilter) bool { return legacyFilterHasStar(f) })
 	for _, s := range lt.sets {
 		if !usedSets[s.set.Name] {
 			fail(s.entry, "label set %s is used by no metric; remove it or use it with labels=%s", s.set.Name, s.set.Name)
@@ -571,6 +581,141 @@ func legacyTargetBuild(lt *legacyTarget, cmd *catalog.Command, platforms []catal
 		}
 	}
 	return errs
+}
+
+// starSeg is the path segment that stands for each element that fits: legacy.txt writes
+// client/*/client/name for the client rows of every virtual router (primary, backup and internal), as today's
+// getters read them (xml:",any").
+const (
+	starSeg = "*"
+	elemSep = "/" // between the elements of a reply path
+)
+
+func hasStar(p string) bool { return slices.Contains(strings.Split(p, elemSep), starSeg) }
+
+func legacySetHasStar(s *catalog.LegacySet) bool {
+	for _, l := range s.Labels {
+		if slices.ContainsFunc(l.Paths, hasStar) {
+			return true
+		}
+	}
+	return false
+}
+
+func legacyFilterHasStar(f *catalog.LegacyFilter) bool {
+	return slices.ContainsFunc(f.Conds, func(c catalog.LegacyCond) bool { return hasStar(c.Path) })
+}
+
+// withStar returns the path with its * segment replaced by name.
+func withStar(p, name string) string {
+	segs := strings.Split(p, elemSep)
+	for i, s := range segs {
+		if s == starSeg {
+			segs[i] = name
+		}
+	}
+	return strings.Join(segs, elemSep)
+}
+
+// legacyExpand returns the metrics a line stands for: the line itself, or, when a path has a * segment, one copy per
+// element name at that position for which the copy resolves on every platform of the target. A copy reads the label
+// set and filter it names as the same set and filter with the star replaced (named <name>@<element>, added to the
+// target once). No element that fits is an error.
+func legacyExpand(t *catalog.LegacyTarget, m *catalog.LegacyMetric, cmd *catalog.Command, platforms []catalog.Platform) ([]*catalog.LegacyMetric, error) {
+	set, filter := t.Set(m.Set), t.FilterByName(m.Filter)
+	var paths []string
+	paths = append(paths, m.Value.Paths...)
+	if set != nil {
+		for _, l := range set.Labels {
+			paths = append(paths, l.Paths...)
+		}
+	}
+	if filter != nil {
+		for _, c := range filter.Conds {
+			paths = append(paths, c.Path)
+		}
+	}
+	var first string
+	for _, p := range paths {
+		if hasStar(p) {
+			first = p
+			break
+		}
+	}
+	if first == "" {
+		return []*catalog.LegacyMetric{m}, nil
+	}
+	prefix, _, _ := strings.Cut(first, elemSep+starSeg)
+	parent, err := cmd.Reply(platforms[0]).Find(prefix)
+	if err != nil {
+		return nil, fmt.Errorf("path %s: %w", first, err)
+	}
+	var out []*catalog.LegacyMetric
+	var firstErr error
+	for _, child := range parent.Node.Children {
+		cm := *m
+		cm.Value.Paths = make([]string, len(m.Value.Paths))
+		for i, p := range m.Value.Paths {
+			cm.Value.Paths[i] = withStar(p, child.Name)
+		}
+		addedSet, addedFilter := false, false
+		if set != nil && legacySetHasStar(set) {
+			cm.Set = set.Name + "@" + child.Name
+			if t.Set(cm.Set) == nil {
+				addedSet = true
+				cs := &catalog.LegacySet{Name: cm.Set}
+				for _, l := range set.Labels {
+					cl := l
+					cl.Paths = make([]string, len(l.Paths))
+					for i, p := range l.Paths {
+						cl.Paths[i] = withStar(p, child.Name)
+					}
+					cs.Labels = append(cs.Labels, cl)
+				}
+				t.Sets = append(t.Sets, cs)
+			}
+		}
+		if filter != nil && legacyFilterHasStar(filter) {
+			cm.Filter = filter.Name + "@" + child.Name
+			if t.FilterByName(cm.Filter) == nil {
+				addedFilter = true
+				cf := &catalog.LegacyFilter{Name: cm.Filter}
+				for _, c := range filter.Conds {
+					c.Path = withStar(c.Path, child.Name)
+					cf.Conds = append(cf.Conds, c)
+				}
+				t.Filters = append(t.Filters, cf)
+			}
+		}
+		ok := true
+		for _, p := range platforms {
+			if !cm.Only.Includes(p) {
+				continue
+			}
+			if _, err := cmd.Reply(p).Resolve(t, &cm); err != nil {
+				ok = false
+				if firstErr == nil {
+					firstErr = fmt.Errorf("%s: %w", child.Name, err)
+				}
+				break
+			}
+		}
+		if ok {
+			out = append(out, &cm)
+			continue
+		}
+		if addedSet { // a copy that does not resolve leaves nothing behind
+			t.Sets = t.Sets[:len(t.Sets)-1]
+		}
+		if addedFilter {
+			t.Filters = t.Filters[:len(t.Filters)-1]
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("no element at the * of %s fits the metric's paths (first problem: %v); a * stands for the "+
+			"children of %s that have the rest of the path", first, firstErr, prefix)
+	}
+	return out, nil
 }
 
 // legacyDuplicate explains why a second metric of the same name in one target is not allowed: only a branch of one

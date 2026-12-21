@@ -1,0 +1,33 @@
+## reply 1: show message-spool (software)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.active_flow_count - gauge | solace_message_spool_message_spool_info_active_flow_count 5
+solace.message_spool.message_spool_info.browser_flow_count - gauge | solace_message_spool_message_spool_info_browser_flow_count 7
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 1
+solace.message_spool.message_spool_info.current_persist_usage - gauge | solace_message_spool_message_spool_info_current_persist_usage 10.5
+solace.message_spool.message_spool_info.current_rfad_usage - gauge | solace_message_spool_message_spool_info_current_rfad_usage 2.25
+solace.message_spool.message_spool_info.flows_allowed - gauge | solace_message_spool_message_spool_info_flows_allowed 1000
+solace.message_spool.message_spool_info.inactive_flow_count - gauge | solace_message_spool_message_spool_info_inactive_flow_count 6
+solace.message_spool.message_spool_info.ingress_flow_count - gauge | solace_message_spool_message_spool_info_ingress_flow_count 4
+solace.message_spool.message_spool_info.ingress_flows_allowed - gauge | solace_message_spool_message_spool_info_ingress_flows_allowed 1000
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1000
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 4
+solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 77
+stats: pages=1 series=12 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool (appliance)
+result: "ok" more-cookie: no
+solace.message_spool.message_spool_info.active_flow_count - gauge | solace_message_spool_message_spool_info_active_flow_count 5
+solace.message_spool.message_spool_info.browser_flow_count - gauge | solace_message_spool_message_spool_info_browser_flow_count 7
+solace.message_spool.message_spool_info.config_status - gauge | solace_message_spool_message_spool_info_config_status 1
+solace.message_spool.message_spool_info.current_persist_usage - gauge | solace_message_spool_message_spool_info_current_persist_usage 10.5
+solace.message_spool.message_spool_info.current_rfad_usage - gauge | solace_message_spool_message_spool_info_current_rfad_usage 2.25
+solace.message_spool.message_spool_info.flows_allowed - gauge | solace_message_spool_message_spool_info_flows_allowed 1000
+solace.message_spool.message_spool_info.inactive_flow_count - gauge | solace_message_spool_message_spool_info_inactive_flow_count 6
+solace.message_spool.message_spool_info.ingress_flow_count - gauge | solace_message_spool_message_spool_info_ingress_flow_count 4
+solace.message_spool.message_spool_info.ingress_flows_allowed - gauge | solace_message_spool_message_spool_info_ingress_flows_allowed 1000
+solace.message_spool.message_spool_info.max_disk_usage - gauge | solace_message_spool_message_spool_info_max_disk_usage 1000
+solace.message_spool.message_spool_info.operational_status - gauge | solace_message_spool_message_spool_info_operational_status 4
+solace.message_spool.message_spool_info.total_messages_currently_spooled - gauge | solace_message_spool_message_spool_info_total_messages_currently_spooled 77
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=12 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

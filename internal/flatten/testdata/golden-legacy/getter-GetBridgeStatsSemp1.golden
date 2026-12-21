@@ -1,0 +1,292 @@
+## reply 1: show bridge, target Bridge (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_admin_state{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_admin_state{vpn_name="68",bridge_name="67"} -1
+gauge | solace_bridge_connection_establisher{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_connection_establisher{vpn_name="68",bridge_name="67"} -1
+gauge | solace_bridge_redundancy{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_redundancy{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{vpn_name="68",bridge_name="67"} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target Bridge (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_admin_state{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_admin_state{vpn_name="68",bridge_name="67"} -1
+gauge | solace_bridge_connection_establisher{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_connection_establisher{vpn_name="68",bridge_name="67"} -1
+gauge | solace_bridge_redundancy{vpn_name="2",bridge_name="1"} -1
+gauge | solace_bridge_redundancy{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{vpn_name="68",bridge_name="67"} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{vpn_name="68",bridge_name="67"} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="2",bridge_name="1",connected_remote_router="4",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="68",bridge_name="67",connected_remote_router="70",common_name=""} 0
+skip duplicate solace_bridge_client_cert_configured | solace_bridge_client_cert_configured{vpn_name="68",bridge_name="67",connected_remote_router="70",common_name=""} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="2",bridge_name="1",connected_remote_router="4",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="68",bridge_name="67",connected_remote_router="70",common_name=""} 0
+skip duplicate solace_bridge_client_cert_configured | solace_bridge_client_cert_configured{vpn_name="68",bridge_name="67",connected_remote_router="70",common_name=""} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_detail_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_admin_state{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+gauge | solace_bridge_detail_redundancy{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_redundancy{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_detail_admin_state{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_detail_connection_establisher{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_detail_redundancy{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_detail_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_admin_state{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+gauge | solace_bridge_detail_redundancy{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name=""} -1
+gauge | solace_bridge_detail_redundancy{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_detail_admin_state{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_detail_connection_establisher{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_detail_redundancy{vpn_name="68",bridge_name="67",connected_remote_vpn_name="69",connected_remote_router="70",local_queue_name=""} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_remote_admin_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_admin_state{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+gauge | solace_bridge_remote_redundancy{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_redundancy{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_remote_admin_state{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_remote_connection_establisher{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_remote_redundancy{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_remote_admin_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_admin_state{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+gauge | solace_bridge_remote_redundancy{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} -1
+gauge | solace_bridge_remote_redundancy{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_remote_admin_state{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_remote_connection_establisher{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_remote_redundancy{vpn_name="68",bridge_name="67",remote_vpn_name="69",remote_router="70"} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (software)
+result: "ok" more-cookie: no
+counter | solace_bridge_total_client_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 27
+counter | solace_bridge_total_client_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 93
+counter | solace_bridge_total_client_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 28
+counter | solace_bridge_total_client_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 94
+counter | solace_bridge_total_client_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 17
+counter | solace_bridge_total_client_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 83
+counter | solace_bridge_total_client_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 18
+counter | solace_bridge_total_client_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 84
+counter | solace_bridge_total_egress_discards{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 56
+counter | solace_bridge_total_egress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 122
+counter | solace_bridge_total_ingress_discards{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 45
+counter | solace_bridge_total_ingress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 111
+gauge | solace_bridge_client_data_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 29
+gauge | solace_bridge_client_data_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 95
+gauge | solace_bridge_client_data_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 30
+gauge | solace_bridge_client_data_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 96
+gauge | solace_bridge_client_data_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 19
+gauge | solace_bridge_client_data_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 85
+gauge | solace_bridge_client_data_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 20
+gauge | solace_bridge_client_data_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 86
+gauge | solace_bridge_client_direct_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 35
+gauge | solace_bridge_client_direct_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 101
+gauge | solace_bridge_client_direct_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 36
+gauge | solace_bridge_client_direct_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 102
+gauge | solace_bridge_client_direct_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 25
+gauge | solace_bridge_client_direct_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 91
+gauge | solace_bridge_client_direct_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 26
+gauge | solace_bridge_client_direct_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 92
+gauge | solace_bridge_client_large_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 37
+gauge | solace_bridge_client_large_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 103
+gauge | solace_bridge_client_nonpersistent_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 33
+gauge | solace_bridge_client_nonpersistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 99
+gauge | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 34
+gauge | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 100
+gauge | solace_bridge_client_nonpersistent_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 23
+gauge | solace_bridge_client_nonpersistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 89
+gauge | solace_bridge_client_nonpersistent_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 24
+gauge | solace_bridge_client_nonpersistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 90
+gauge | solace_bridge_client_num_subscriptions{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 12
+gauge | solace_bridge_client_num_subscriptions{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 78
+gauge | solace_bridge_client_persistent_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 31
+gauge | solace_bridge_client_persistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 97
+gauge | solace_bridge_client_persistent_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 32
+gauge | solace_bridge_client_persistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 98
+gauge | solace_bridge_client_persistent_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 21
+gauge | solace_bridge_client_persistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 87
+gauge | solace_bridge_client_persistent_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 22
+gauge | solace_bridge_client_persistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 88
+gauge | solace_bridge_client_slow_subscriber{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 0
+gauge | solace_bridge_client_slow_subscriber{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 0
+gauge | solace_bridge_current_egress_rate_per_second{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 44
+gauge | solace_bridge_current_egress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 110
+gauge | solace_bridge_current_ingress_rate_per_second{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 43
+gauge | solace_bridge_current_ingress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 109
+gauge | solace_bridge_denied_duplicate_clients{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 38
+gauge | solace_bridge_denied_duplicate_clients{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 104
+gauge | solace_bridge_max_exceeded_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 40
+gauge | solace_bridge_max_exceeded_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 106
+gauge | solace_bridge_not_enough_space_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 39
+gauge | solace_bridge_not_enough_space_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 105
+gauge | solace_bridge_not_found_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 42
+gauge | solace_bridge_not_found_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 108
+gauge | solace_bridge_subscribe_client_not_found{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 41
+gauge | solace_bridge_subscribe_client_not_found{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 107
+skip duplicate bridge/bridges/bridge/client/num-subscriptions | solace_bridge_client_num_subscriptions{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 78
+skip duplicate bridge/bridges/bridge/client/slow-subscriber | solace_bridge_client_slow_subscriber{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 0
+skip duplicate bridge/bridges/bridge/client/stats/client-data-bytes-received | solace_bridge_client_data_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 95
+skip duplicate bridge/bridges/bridge/client/stats/client-data-bytes-sent | solace_bridge_client_data_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 96
+skip duplicate bridge/bridges/bridge/client/stats/client-data-messages-received | solace_bridge_client_data_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 85
+skip duplicate bridge/bridges/bridge/client/stats/client-data-messages-sent | solace_bridge_client_data_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 86
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-bytes-received | solace_bridge_client_direct_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 101
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-bytes-sent | solace_bridge_client_direct_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 102
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-messages-received | solace_bridge_client_direct_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 91
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-messages-sent | solace_bridge_client_direct_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 92
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-bytes-received | solace_bridge_client_nonpersistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 99
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-bytes-sent | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 100
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-messages-received | solace_bridge_client_nonpersistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 89
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-messages-sent | solace_bridge_client_nonpersistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 90
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-bytes-received | solace_bridge_client_persistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 97
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-bytes-sent | solace_bridge_client_persistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 98
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-messages-received | solace_bridge_client_persistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 87
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-messages-sent | solace_bridge_client_persistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 88
+skip duplicate bridge/bridges/bridge/client/stats/current-egress-rate-per-second | solace_bridge_current_egress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 110
+skip duplicate bridge/bridges/bridge/client/stats/current-ingress-rate-per-second | solace_bridge_current_ingress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 109
+skip duplicate bridge/bridges/bridge/client/stats/denied-duplicate-clients | solace_bridge_denied_duplicate_clients{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 104
+skip duplicate bridge/bridges/bridge/client/stats/egress-discards/total-egress-discards | solace_bridge_total_egress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 122
+skip duplicate bridge/bridges/bridge/client/stats/ingress-discards/total-ingress-discards | solace_bridge_total_ingress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 111
+skip duplicate bridge/bridges/bridge/client/stats/large-messages-received | solace_bridge_client_large_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 103
+skip duplicate bridge/bridges/bridge/client/stats/max-exceeded-msgs-sent | solace_bridge_max_exceeded_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 106
+skip duplicate bridge/bridges/bridge/client/stats/not-enough-space-msgs-sent | solace_bridge_not_enough_space_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 105
+skip duplicate bridge/bridges/bridge/client/stats/not-found-msgs-sent | solace_bridge_not_found_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 108
+skip duplicate bridge/bridges/bridge/client/stats/subscribe-client-not-found | solace_bridge_subscribe_client_not_found{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 107
+skip duplicate bridge/bridges/bridge/client/stats/total-client-bytes-received | solace_bridge_total_client_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 93
+skip duplicate bridge/bridges/bridge/client/stats/total-client-bytes-sent | solace_bridge_total_client_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 94
+skip duplicate bridge/bridges/bridge/client/stats/total-client-messages-received | solace_bridge_total_client_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 83
+skip duplicate bridge/bridges/bridge/client/stats/total-client-messages-sent | solace_bridge_total_client_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 84
+stats: pages=1 series=64 unknown_elements=0 duplicate_series=32 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_bridge_total_client_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 27
+counter | solace_bridge_total_client_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 93
+counter | solace_bridge_total_client_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 28
+counter | solace_bridge_total_client_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 94
+counter | solace_bridge_total_client_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 17
+counter | solace_bridge_total_client_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 83
+counter | solace_bridge_total_client_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 18
+counter | solace_bridge_total_client_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 84
+counter | solace_bridge_total_egress_discards{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 56
+counter | solace_bridge_total_egress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 122
+counter | solace_bridge_total_ingress_discards{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 45
+counter | solace_bridge_total_ingress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 111
+gauge | solace_bridge_client_data_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 29
+gauge | solace_bridge_client_data_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 95
+gauge | solace_bridge_client_data_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 30
+gauge | solace_bridge_client_data_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 96
+gauge | solace_bridge_client_data_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 19
+gauge | solace_bridge_client_data_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 85
+gauge | solace_bridge_client_data_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 20
+gauge | solace_bridge_client_data_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 86
+gauge | solace_bridge_client_direct_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 35
+gauge | solace_bridge_client_direct_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 101
+gauge | solace_bridge_client_direct_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 36
+gauge | solace_bridge_client_direct_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 102
+gauge | solace_bridge_client_direct_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 25
+gauge | solace_bridge_client_direct_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 91
+gauge | solace_bridge_client_direct_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 26
+gauge | solace_bridge_client_direct_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 92
+gauge | solace_bridge_client_large_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 37
+gauge | solace_bridge_client_large_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 103
+gauge | solace_bridge_client_nonpersistent_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 33
+gauge | solace_bridge_client_nonpersistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 99
+gauge | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 34
+gauge | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 100
+gauge | solace_bridge_client_nonpersistent_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 23
+gauge | solace_bridge_client_nonpersistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 89
+gauge | solace_bridge_client_nonpersistent_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 24
+gauge | solace_bridge_client_nonpersistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 90
+gauge | solace_bridge_client_num_subscriptions{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 12
+gauge | solace_bridge_client_num_subscriptions{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 78
+gauge | solace_bridge_client_persistent_bytes_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 31
+gauge | solace_bridge_client_persistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 97
+gauge | solace_bridge_client_persistent_bytes_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 32
+gauge | solace_bridge_client_persistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 98
+gauge | solace_bridge_client_persistent_messages_received{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 21
+gauge | solace_bridge_client_persistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 87
+gauge | solace_bridge_client_persistent_messages_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 22
+gauge | solace_bridge_client_persistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 88
+gauge | solace_bridge_client_slow_subscriber{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 0
+gauge | solace_bridge_client_slow_subscriber{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 0
+gauge | solace_bridge_current_egress_rate_per_second{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 44
+gauge | solace_bridge_current_egress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 110
+gauge | solace_bridge_current_ingress_rate_per_second{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 43
+gauge | solace_bridge_current_ingress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 109
+gauge | solace_bridge_denied_duplicate_clients{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 38
+gauge | solace_bridge_denied_duplicate_clients{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 104
+gauge | solace_bridge_max_exceeded_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 40
+gauge | solace_bridge_max_exceeded_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 106
+gauge | solace_bridge_not_enough_space_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 39
+gauge | solace_bridge_not_enough_space_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 105
+gauge | solace_bridge_not_found_msgs_sent{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 42
+gauge | solace_bridge_not_found_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 108
+gauge | solace_bridge_subscribe_client_not_found{vpn_name="2",bridge_name="1",remote_router_name="4",remote_vpn_name="3"} 41
+gauge | solace_bridge_subscribe_client_not_found{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 107
+skip duplicate bridge/bridges/bridge/client/num-subscriptions | solace_bridge_client_num_subscriptions{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 78
+skip duplicate bridge/bridges/bridge/client/slow-subscriber | solace_bridge_client_slow_subscriber{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 0
+skip duplicate bridge/bridges/bridge/client/stats/client-data-bytes-received | solace_bridge_client_data_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 95
+skip duplicate bridge/bridges/bridge/client/stats/client-data-bytes-sent | solace_bridge_client_data_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 96
+skip duplicate bridge/bridges/bridge/client/stats/client-data-messages-received | solace_bridge_client_data_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 85
+skip duplicate bridge/bridges/bridge/client/stats/client-data-messages-sent | solace_bridge_client_data_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 86
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-bytes-received | solace_bridge_client_direct_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 101
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-bytes-sent | solace_bridge_client_direct_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 102
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-messages-received | solace_bridge_client_direct_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 91
+skip duplicate bridge/bridges/bridge/client/stats/client-direct-messages-sent | solace_bridge_client_direct_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 92
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-bytes-received | solace_bridge_client_nonpersistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 99
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-bytes-sent | solace_bridge_client_nonpersistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 100
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-messages-received | solace_bridge_client_nonpersistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 89
+skip duplicate bridge/bridges/bridge/client/stats/client-non-persistent-messages-sent | solace_bridge_client_nonpersistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 90
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-bytes-received | solace_bridge_client_persistent_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 97
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-bytes-sent | solace_bridge_client_persistent_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 98
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-messages-received | solace_bridge_client_persistent_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 87
+skip duplicate bridge/bridges/bridge/client/stats/client-persistent-messages-sent | solace_bridge_client_persistent_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 88
+skip duplicate bridge/bridges/bridge/client/stats/current-egress-rate-per-second | solace_bridge_current_egress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 110
+skip duplicate bridge/bridges/bridge/client/stats/current-ingress-rate-per-second | solace_bridge_current_ingress_rate_per_second{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 109
+skip duplicate bridge/bridges/bridge/client/stats/denied-duplicate-clients | solace_bridge_denied_duplicate_clients{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 104
+skip duplicate bridge/bridges/bridge/client/stats/egress-discards/total-egress-discards | solace_bridge_total_egress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 122
+skip duplicate bridge/bridges/bridge/client/stats/ingress-discards/total-ingress-discards | solace_bridge_total_ingress_discards{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 111
+skip duplicate bridge/bridges/bridge/client/stats/large-messages-received | solace_bridge_client_large_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 103
+skip duplicate bridge/bridges/bridge/client/stats/max-exceeded-msgs-sent | solace_bridge_max_exceeded_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 106
+skip duplicate bridge/bridges/bridge/client/stats/not-enough-space-msgs-sent | solace_bridge_not_enough_space_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 105
+skip duplicate bridge/bridges/bridge/client/stats/not-found-msgs-sent | solace_bridge_not_found_msgs_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 108
+skip duplicate bridge/bridges/bridge/client/stats/subscribe-client-not-found | solace_bridge_subscribe_client_not_found{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 107
+skip duplicate bridge/bridges/bridge/client/stats/total-client-bytes-received | solace_bridge_total_client_bytes_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 93
+skip duplicate bridge/bridges/bridge/client/stats/total-client-bytes-sent | solace_bridge_total_client_bytes_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 94
+skip duplicate bridge/bridges/bridge/client/stats/total-client-messages-received | solace_bridge_total_client_messages_received{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 83
+skip duplicate bridge/bridges/bridge/client/stats/total-client-messages-sent | solace_bridge_total_client_messages_sent{vpn_name="68",bridge_name="67",remote_router_name="70",remote_vpn_name="69"} 84
+stats: pages=1 series=64 unknown_elements=0 duplicate_series=32 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

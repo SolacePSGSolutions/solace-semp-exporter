@@ -1,0 +1,13 @@
+## reply 1: show hardware (appliance)
+result: "ok" more-cookie: no
+solace.hardware.fabric.slot.operational_state_up - gauge | solace_hardware_fabric_slot_operational_state_up{fabric_number="",slot_number="2"} 1
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "lINKDOWN"
+skip unknown_state hardware/fabric/slot/fibre-channel/operational-state "oNLINE"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "lINK dOWN"
+skip unknown_state hardware/fabric/slot/fibre-channel/state "lINK uP - n_pORT TO n_pORT (DIRECT NPORT CONNECTION)"
+skip unknown_state hardware/fabric/slot/flash-card-state "rEADY"
+skip unknown_state hardware/fabric/slot/mate-link-1-state "oK"
+skip unknown_state hardware/fabric/slot/mate-link-2-state "nO sfp mODULE"
+skip unknown_state hardware/fabric/slot/power-module-state "oK"
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=8 bad_values=0 long_labels=0 replaced_chars=0
+

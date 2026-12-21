@@ -1,0 +1,16 @@
+## reply 1: show client (software and appliance)
+result: "ok" more-cookie: no
+solace.client.client_id - gauge | solace_client_client_id{virtual_router="primary",client_name="1",vpn_name="4",client_username="5",client_profile="",acl_profile=""} 3
+solace.client.client_id - gauge | solace_client_client_id{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile=""} 19
+solace.client.message_spool.flows_to_client.flow.bind_time s gauge | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="1",vpn_name="4",client_username="5",client_profile="",acl_profile="",flow_name="11"} 13
+solace.client.message_spool.flows_to_client.flow.bind_time s gauge | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="1",vpn_name="4",client_username="5",client_profile="",acl_profile="",flow_name="14"} 16
+solace.client.message_spool.flows_to_client.flow.bind_time s gauge | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="27"} 29
+solace.client.message_spool.flows_to_client.flow.bind_time s gauge | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="30"} 32
+skip duplicate client/primary-virtual-router/client/client-id | solace_client_client_id{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile=""} 19
+skip duplicate client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="1",vpn_name="4",client_username="5",client_profile="",acl_profile="",flow_name="14"} 16
+skip duplicate client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="27"} 29
+skip duplicate client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="30"} 32
+skip duplicate client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="30"} 32
+skip duplicate client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds | solace_client_message_spool_flows_to_client_flow_bind_time_seconds{virtual_router="primary",client_name="17",vpn_name="20",client_username="21",client_profile="",acl_profile="",flow_name="30"} 32
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=6 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,22 @@
+## reply 1: show system, target GlobalSystemInfo (software)
+result: "ok" more-cookie: no
+counter | solace_system_total_clients_quota 2
+counter | solace_system_uptime_seconds 1
+gauge | solace_system_cpu_cores 4
+gauge | solace_system_memory_bytes 5.36870912e+09
+gauge | solace_system_message_spool_quota 3e+06
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show system, target GlobalSystemInfo (appliance)
+result: "ok" more-cookie: no
+counter | solace_system_total_clients_quota 2
+counter | solace_system_uptime_seconds 1
+gauge | solace_system_cpu_cores 4
+gauge | solace_system_memory_bytes 5.36870912e+09
+gauge | solace_system_message_spool_quota 3e+06
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show system, target Health (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

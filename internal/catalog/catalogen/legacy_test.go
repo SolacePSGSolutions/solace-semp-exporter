@@ -206,3 +206,60 @@ func TestLegacyValueAndSourceForms(t *testing.T) {
 		t.Errorf("const %+v", c)
 	}
 }
+
+// TestLegacyStarExpansion pins the * path segment: one metric per element at that position that fits, with a copy of
+// the label set and filter that name it.
+func TestLegacyStarExpansion(t *testing.T) {
+	cat, err := buildLegacy(t, "target Queue queue\n"+
+		"labels Q queue_name=queue/queues/queue/name leaf=queue/queues/queue/info/*\n"+
+		"filter Up queue/queues/queue/info/oper-status = Up\n"+
+		"filter Star queue/queues/queue/info/* != x\n"+
+		"metric solace_x gauge queue/queues/queue/info/* labels=Q filter=Star \"X.\"\n"+
+		"metric solace_y gauge queue/queues/queue/info/quota-in-mb filter=Up \"Y.\"\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, _ := cat.Command("queue")
+	tg := q.Legacy[0]
+	var xs []*catalog.LegacyMetric
+	for _, m := range tg.Metrics {
+		if m.Name == "solace_x" {
+			xs = append(xs, m)
+		}
+	}
+	if len(xs) < 2 {
+		t.Fatalf("the star gave %d metrics; want one per numeric leaf of info", len(xs))
+	}
+	for _, m := range xs {
+		leaf := strings.TrimPrefix(m.Value.Paths[0], "queue/queues/queue/info/")
+		if leaf == "message-vpn" || leaf == "owner" {
+			t.Errorf("the star expanded to the text leaf %s", leaf)
+		}
+		set, filter := tg.Set(m.Set), tg.FilterByName(m.Filter)
+		if m.Set != "Q@"+leaf || set == nil || set.Labels[1].Paths[0] != m.Value.Paths[0] ||
+			set.Labels[0].Paths[0] != "queue/queues/queue/name" {
+			t.Errorf("metric %s: set %q = %+v", leaf, m.Set, set)
+		}
+		if m.Filter != "Star@"+leaf || filter == nil || filter.Conds[0].Path != m.Value.Paths[0] {
+			t.Errorf("metric %s: filter %q = %+v", leaf, m.Filter, filter)
+		}
+	}
+	for _, s := range tg.Sets {
+		if s.Name == "Q" {
+			t.Errorf("the set with a star stays in the catalog: %+v", s)
+		}
+	}
+	for _, f := range tg.Filters {
+		if f.Name == "Star" {
+			t.Errorf("the filter with a star stays in the catalog: %+v", f)
+		}
+	}
+	if len(tg.Filters) != len(xs)+1 {
+		t.Errorf("filters: %d, want the %d copies and Up", len(tg.Filters), len(xs))
+	}
+
+	_, err = buildLegacy(t, "target Queue queue\nmetric solace_x gauge queue/queues/queue/info/mode/* \"X.\"\n")
+	wantError(t, err, "no element at the * of queue/queues/queue/info/mode/*")
+	_, err = buildLegacy(t, "target Queue queue\nmetric solace_x gauge queue/queues/nope/* \"X.\"\n")
+	wantError(t, err, "no element nope")
+}

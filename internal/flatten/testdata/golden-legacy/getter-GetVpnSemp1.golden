@@ -1,0 +1,122 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="14"} 1
+gauge | solace_vpn_enabled{vpn_name="2"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="14"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="2"} 0
+gauge | solace_vpn_local_status{vpn_name="14"} -1
+gauge | solace_vpn_local_status{vpn_name="2"} -1
+gauge | solace_vpn_locally_configured{vpn_name="14"} 1
+gauge | solace_vpn_locally_configured{vpn_name="2"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="14"} 24
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="2"} 12
+gauge | solace_vpn_operational{vpn_name="14"} 0
+gauge | solace_vpn_operational{vpn_name="2"} 0
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="2"} 9
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="2"} 10
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="14"} 23
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="2"} 11
+gauge | solace_vpn_unique_subscriptions{vpn_name="14"} 20
+gauge | solace_vpn_unique_subscriptions{vpn_name="2"} 8
+skip duplicate message-vpn/vpn/enabled | solace_vpn_enabled{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/is-management-message-vpn | solace_vpn_is_management_vpn{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/local-status | solace_vpn_local_status{vpn_name="14"} -1
+skip duplicate message-vpn/vpn/locally-configured | solace_vpn_locally_configured{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/max-subscriptions-effective | solace_vpn_max_subscriptions_effective{vpn_name="14"} 24
+skip duplicate message-vpn/vpn/operational | solace_vpn_operational{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/total-local-unique-subscriptions | solace_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+skip duplicate message-vpn/vpn/total-remote-unique-subscriptions | solace_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+skip duplicate message-vpn/vpn/total-unique-subscriptions | solace_vpn_total_unique_subscriptions{vpn_name="14"} 23
+skip duplicate message-vpn/vpn/unique-subscriptions | solace_vpn_unique_subscriptions{vpn_name="14"} 20
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=10 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="14"} 1
+gauge | solace_vpn_enabled{vpn_name="2"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="14"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="2"} 0
+gauge | solace_vpn_local_status{vpn_name="14"} -1
+gauge | solace_vpn_local_status{vpn_name="2"} -1
+gauge | solace_vpn_locally_configured{vpn_name="14"} 1
+gauge | solace_vpn_locally_configured{vpn_name="2"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="14"} 24
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="2"} 12
+gauge | solace_vpn_operational{vpn_name="14"} 0
+gauge | solace_vpn_operational{vpn_name="2"} 0
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="2"} 9
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="2"} 10
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="14"} 23
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="2"} 11
+gauge | solace_vpn_unique_subscriptions{vpn_name="14"} 20
+gauge | solace_vpn_unique_subscriptions{vpn_name="2"} 8
+skip duplicate message-vpn/vpn/enabled | solace_vpn_enabled{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/is-management-message-vpn | solace_vpn_is_management_vpn{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/local-status | solace_vpn_local_status{vpn_name="14"} -1
+skip duplicate message-vpn/vpn/locally-configured | solace_vpn_locally_configured{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/max-subscriptions-effective | solace_vpn_max_subscriptions_effective{vpn_name="14"} 24
+skip duplicate message-vpn/vpn/operational | solace_vpn_operational{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/total-local-unique-subscriptions | solace_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+skip duplicate message-vpn/vpn/total-remote-unique-subscriptions | solace_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+skip duplicate message-vpn/vpn/total-unique-subscriptions | solace_vpn_total_unique_subscriptions{vpn_name="14"} 23
+skip duplicate message-vpn/vpn/unique-subscriptions | solace_vpn_unique_subscriptions{vpn_name="14"} 20
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=10 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections{vpn_name="14"} 25
+gauge | solace_vpn_connections{vpn_name="2"} 13
+skip duplicate message-vpn/vpn/connections | solace_vpn_connections{vpn_name="14"} 25
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections{vpn_name="14"} 25
+gauge | solace_vpn_connections{vpn_name="2"} 13
+skip duplicate message-vpn/vpn/connections | solace_vpn_connections{vpn_name="14"} 25
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

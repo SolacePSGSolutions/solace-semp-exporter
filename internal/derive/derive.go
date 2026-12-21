@@ -1,7 +1,7 @@
 // Package derive holds the functions behind the derive(...) entries of overrides/legacy.txt: today's computed
 // values and labels that need more than a leaf's text, ported from the getters of internal/semp with their exact
 // semantics (a certificate's validity dates and common name, the numeric broker version, the local-active state of a
-// redundancy pair, sums and percentages).
+// redundancy pair, sums and percentages, a Go bool read as strconv.ParseBool does).
 //
 // A function reads leaf texts, the reply's text as written, and returns one number or one label value. A leaf that
 // the reply does not have is passed as "" (the flattener passes "" for an absent leaf, and emits the metric unless
@@ -52,7 +52,11 @@ func LookupValue(name string) (Value, bool) {
 	case "cert_expiry":
 		return Value{1, 1, certTime("Not After")}, true
 	case "cert_not_before":
-		return Value{1, 1, certTime("Not Before")}, true
+		return Value{1, 1, certNotBefore}, true
+	case "cert_configured":
+		return Value{1, 1, certConfigured}, true
+	case "parse_bool":
+		return Value{1, 1, parseBool}, true
 	case "version_number":
 		return Value{1, 1, versionNumber}, true
 	case "local_active":
@@ -75,7 +79,8 @@ func LookupLabel(name string) (Label, bool) {
 
 // ValueNames lists the value functions, for error messages.
 func ValueNames() []string {
-	return []string{"cert_expiry", "cert_not_before", "local_active", "percent", "sum", "version_number"}
+	return []string{"cert_configured", "cert_expiry", "cert_not_before", "local_active", "parse_bool", "percent", "sum",
+		"version_number"}
 }
 
 // LabelNames lists the label functions, for error messages.
@@ -109,6 +114,42 @@ func certTime(label string) ValueFunc {
 		}
 		return 0, fmt.Errorf("validity label %q not found in the certificate text", label)
 	}
+}
+
+// certNotBefore is the "Not Before" time of a certificate dump that also has a readable "Not After" time: the getter
+// emits the not-before gauge only for a certificate whose "Not After" parsed (getBridgeClientCertSemp1.go).
+func certNotBefore(in []string) (float64, error) {
+	if _, err := certTime("Not After")(in); err != nil {
+		return 0, err
+	}
+	return certTime("Not Before")(in)
+}
+
+// certConfigured is 1 when the certificate dump has a readable "Not After" time, else 0: the getter reports a
+// certificate it cannot read as not configured (getBridgeClientCertSemp1.go). It never fails.
+func certConfigured(in []string) (float64, error) {
+	if _, err := certTime("Not After")(in); err != nil {
+		return 0, nil
+	}
+	return 1, nil
+}
+
+// parseBool reads a leaf the way encoding/xml fills a Go bool: the text without surrounding spaces through
+// strconv.ParseBool (1 t T TRUE true True are 1; 0 f F FALSE false False are 0), and an empty text is false. Any
+// other text is an error: today's getter fails as a whole on it (getRaidSemp1.go reload-required).
+func parseBool(in []string) (float64, error) {
+	text := strings.TrimSpace(in[0])
+	if text == "" {
+		return 0, nil
+	}
+	b, err := strconv.ParseBool(text)
+	if err != nil {
+		return 0, fmt.Errorf("%q is not a boolean: %w", in[0], err)
+	}
+	if b {
+		return 1, nil
+	}
+	return 0, nil
 }
 
 // certCommonName returns the CN of the certificate's Subject block, or "" when there is none

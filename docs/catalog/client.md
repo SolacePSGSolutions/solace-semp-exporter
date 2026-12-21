@@ -1829,6 +1829,8 @@ Form `client:connected`, platform software and appliance.
 | Name | Kind | Labels | Value |
 |---|---|---|---|
 | `solace_client_num_subscriptions` | gauge | `vpn_name`, `client_name`, `client_address` | `client/primary-virtual-router/client/num-subscriptions` |
+| `solace_client_num_subscriptions` | gauge | `vpn_name`, `client_name`, `client_address` | `client/backup-virtual-router/client/num-subscriptions` |
+| `solace_client_num_subscriptions` | gauge | `vpn_name`, `client_name`, `client_address` | `client/internal-virtual-router/client/num-subscriptions` |
 
 ### ClientConnections
 
@@ -1836,26 +1838,66 @@ Form `client:connections`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
-| `solace_connection_advertised_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/advertised-window-size` |
-| `solace_connection_congestion_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/congestion-window-size` |
-| `solace_connection_fast_retransmit` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/fast-retransmits` |
-| `solace_connection_is_ssl` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/is-ssl` |
-| `solace_connection_is_zip` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/is-zip` |
-| `solace_connection_maximum_segment_size` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/maximum-segment-size` |
-| `solace_connection_receive_queue_bytes` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/receive-queue-bytes` |
-| `solace_connection_receive_queue_segments` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/send-queue-bytes` |
-| `solace_connection_received_bytes` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/bytes-received-32bits` |
-| `solace_connection_received_outoforder` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/segments-received-out-of-order` |
-| `solace_connection_retransmit_milliseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/retransmit-time-ms` |
-| `solace_connection_roundtrip_min_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-minimum-us` |
-| `solace_connection_roundtrip_smth_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-smooth-us` |
-| `solace_connection_roundtrip_var_microseconds` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/round-trip-time-variance-us` |
-| `solace_connection_send_queue_bytes` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/receive-queue-segments` |
-| `solace_connection_send_queue_segments` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/send-queue-segments` |
-| `solace_connection_sent_bytes` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/bytes-sent-32bits` |
-| `solace_connection_slow_start_threshold` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/slow-start-threshold-size` |
-| `solace_connection_timed_retransmit` | counter | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/timed-retransmits` |
-| `solace_connection_transmit_window` | gauge | `vpn_name`, `client_name` | `client/primary-virtual-router/client/connection/transmit-window-size` |
+| `solace_connection_advertised_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/advertised-window-size` |
+| `solace_connection_advertised_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/advertised-window-size` |
+| `solace_connection_advertised_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/advertised-window-size` |
+| `solace_connection_congestion_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/congestion-window-size` |
+| `solace_connection_congestion_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/congestion-window-size` |
+| `solace_connection_congestion_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/congestion-window-size` |
+| `solace_connection_fast_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/fast-retransmits` |
+| `solace_connection_fast_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/fast-retransmits` |
+| `solace_connection_fast_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/fast-retransmits` |
+| `solace_connection_is_ssl` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/is-ssl` |
+| `solace_connection_is_ssl` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/is-ssl` |
+| `solace_connection_is_ssl` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/is-ssl` |
+| `solace_connection_is_zip` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/is-zip` |
+| `solace_connection_is_zip` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/is-zip` |
+| `solace_connection_is_zip` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/is-zip` |
+| `solace_connection_maximum_segment_size` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/maximum-segment-size` |
+| `solace_connection_maximum_segment_size` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/maximum-segment-size` |
+| `solace_connection_maximum_segment_size` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/maximum-segment-size` |
+| `solace_connection_receive_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/receive-queue-bytes` |
+| `solace_connection_receive_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/receive-queue-bytes` |
+| `solace_connection_receive_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/receive-queue-bytes` |
+| `solace_connection_receive_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/send-queue-bytes` |
+| `solace_connection_receive_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/send-queue-bytes` |
+| `solace_connection_receive_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/send-queue-bytes` |
+| `solace_connection_received_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/bytes-received-32bits` |
+| `solace_connection_received_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/bytes-received-32bits` |
+| `solace_connection_received_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/bytes-received-32bits` |
+| `solace_connection_received_outoforder` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/segments-received-out-of-order` |
+| `solace_connection_received_outoforder` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/segments-received-out-of-order` |
+| `solace_connection_received_outoforder` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/segments-received-out-of-order` |
+| `solace_connection_retransmit_milliseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/retransmit-time-ms` |
+| `solace_connection_retransmit_milliseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/retransmit-time-ms` |
+| `solace_connection_retransmit_milliseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/retransmit-time-ms` |
+| `solace_connection_roundtrip_min_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/round-trip-time-minimum-us` |
+| `solace_connection_roundtrip_min_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/round-trip-time-minimum-us` |
+| `solace_connection_roundtrip_min_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/round-trip-time-minimum-us` |
+| `solace_connection_roundtrip_smth_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/round-trip-time-smooth-us` |
+| `solace_connection_roundtrip_smth_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/round-trip-time-smooth-us` |
+| `solace_connection_roundtrip_smth_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/round-trip-time-smooth-us` |
+| `solace_connection_roundtrip_var_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/round-trip-time-variance-us` |
+| `solace_connection_roundtrip_var_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/round-trip-time-variance-us` |
+| `solace_connection_roundtrip_var_microseconds` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/round-trip-time-variance-us` |
+| `solace_connection_send_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/receive-queue-segments` |
+| `solace_connection_send_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/receive-queue-segments` |
+| `solace_connection_send_queue_bytes` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/receive-queue-segments` |
+| `solace_connection_send_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/send-queue-segments` |
+| `solace_connection_send_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/send-queue-segments` |
+| `solace_connection_send_queue_segments` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/send-queue-segments` |
+| `solace_connection_sent_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/bytes-sent-32bits` |
+| `solace_connection_sent_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/bytes-sent-32bits` |
+| `solace_connection_sent_bytes` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/bytes-sent-32bits` |
+| `solace_connection_slow_start_threshold` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/slow-start-threshold-size` |
+| `solace_connection_slow_start_threshold` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/slow-start-threshold-size` |
+| `solace_connection_slow_start_threshold` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/slow-start-threshold-size` |
+| `solace_connection_timed_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/timed-retransmits` |
+| `solace_connection_timed_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/timed-retransmits` |
+| `solace_connection_timed_retransmit` | counter | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/timed-retransmits` |
+| `solace_connection_transmit_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/primary-virtual-router/client/connection/transmit-window-size` |
+| `solace_connection_transmit_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/backup-virtual-router/client/connection/transmit-window-size` |
+| `solace_connection_transmit_window` | gauge | `vpn_name`, `client_name`, `foreign_address` | `client/internal-virtual-router/client/connection/transmit-window-size` |
 
 ### ClientMessageSpoolEgress
 
@@ -1864,6 +1906,8 @@ Form `client:message-spool:egress:connected`, platform software and appliance.
 | Name | Kind | Labels | Value |
 |---|---|---|---|
 | `solace_client_endpoint_egress_bind_time_seconds` | gauge | `vpn_name`, `client_name`, `client_address`, `client_id`, `client_username`, `original_client_username`, `user`, `description`, `software_version`, `platform`, `bind_type`, `bind_name`, `bind_target` | `client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds` |
+| `solace_client_endpoint_egress_bind_time_seconds` | gauge | `vpn_name`, `client_name`, `client_address`, `client_id`, `client_username`, `original_client_username`, `user`, `description`, `software_version`, `platform`, `bind_type`, `bind_name`, `bind_target` | `client/backup-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds` |
+| `solace_client_endpoint_egress_bind_time_seconds` | gauge | `vpn_name`, `client_name`, `client_address`, `client_id`, `client_username`, `original_client_username`, `user`, `description`, `software_version`, `platform`, `bind_type`, `bind_name`, `bind_target` | `client/internal-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds` |
 
 ### ClientMessageSpoolStats
 
@@ -1871,8 +1915,78 @@ Form `client:message-spool-stats`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_client_egress_confirmed_delivered_cut_through` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-cut-through` |
+| `solace_client_egress_confirmed_delivered_cut_through` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-cut-through` |
+| `solace_client_egress_confirmed_delivered_cut_through` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-cut-through` |
+| `solace_client_egress_confirmed_delivered_store_and_forward` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-store-and-forward` |
+| `solace_client_egress_confirmed_delivered_store_and_forward` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-store-and-forward` |
+| `solace_client_egress_confirmed_delivered_store_and_forward` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-store-and-forward` |
+| `solace_client_egress_message_confirmed_delivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-confirmed-delivered` |
+| `solace_client_egress_message_confirmed_delivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-confirmed-delivered` |
+| `solace_client_egress_message_confirmed_delivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-confirmed-delivered` |
+| `solace_client_egress_message_redelivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-redelivered` |
+| `solace_client_egress_message_redelivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-redelivered` |
+| `solace_client_egress_message_redelivered` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-redelivered` |
+| `solace_client_egress_message_transport_retransmit` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-transport-retransmit` |
+| `solace_client_egress_message_transport_retransmit` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-transport-retransmit` |
+| `solace_client_egress_message_transport_retransmit` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-transport-retransmit` |
+| `solace_client_egress_unacked_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/unacked-messages` |
+| `solace_client_egress_unacked_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/unacked-messages` |
+| `solace_client_egress_unacked_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/unacked-messages` |
+| `solace_client_egress_used_window` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/used-window` |
+| `solace_client_egress_used_window` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/used-window` |
+| `solace_client_egress_used_window` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/used-window` |
+| `solace_client_egress_window_closed` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-closed` |
+| `solace_client_egress_window_closed` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-closed` |
+| `solace_client_egress_window_closed` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-closed` |
+| `solace_client_egress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-size` |
+| `solace_client_egress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-size` |
+| `solace_client_egress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-size` |
 | `solace_client_flows_egress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/primary-virtual-router/client/total-egress-flows` |
+| `solace_client_flows_egress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/backup-virtual-router/client/total-egress-flows` |
+| `solace_client_flows_egress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/internal-virtual-router/client/total-egress-flows` |
 | `solace_client_flows_ingress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/primary-virtual-router/client/total-ingress-flows` |
+| `solace_client_flows_ingress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/backup-virtual-router/client/total-ingress-flows` |
+| `solace_client_flows_ingress` | gauge | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile` | `client/internal-virtual-router/client/total-ingress-flows` |
+| `solace_client_ingress__no_local_delivery` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-local-delivery` |
+| `solace_client_ingress__no_local_delivery` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-local-delivery` |
+| `solace_client_ingress__no_local_delivery` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-local-delivery` |
+| `solace_client_ingress_destination_group_error` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/destination-group-error` |
+| `solace_client_ingress_destination_group_error` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/destination-group-error` |
+| `solace_client_ingress_destination_group_error` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/destination-group-error` |
+| `solace_client_ingress_duplicate_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/duplicate-messages-received` |
+| `solace_client_ingress_duplicate_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/duplicate-messages-received` |
+| `solace_client_ingress_duplicate_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/duplicate-messages-received` |
+| `solace_client_ingress_guaranteed_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/guaranteed-messages` |
+| `solace_client_ingress_guaranteed_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/guaranteed-messages` |
+| `solace_client_ingress_guaranteed_messages` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/guaranteed-messages` |
+| `solace_client_ingress_no_eligible_destinations` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-eligible-destinations` |
+| `solace_client_ingress_no_eligible_destinations` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-eligible-destinations` |
+| `solace_client_ingress_no_eligible_destinations` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-eligible-destinations` |
+| `solace_client_ingress_out_of_order_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/out-of-order-messages-received` |
+| `solace_client_ingress_out_of_order_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/out-of-order-messages-received` |
+| `solace_client_ingress_out_of_order_messages_received` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/out-of-order-messages-received` |
+| `solace_client_ingress_publish_acl_denied` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/publish-acl-denied` |
+| `solace_client_ingress_publish_acl_denied` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/publish-acl-denied` |
+| `solace_client_ingress_publish_acl_denied` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/publish-acl-denied` |
+| `solace_client_ingress_seq_num_messages_discarded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-messages-discarded` |
+| `solace_client_ingress_seq_num_messages_discarded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-messages-discarded` |
+| `solace_client_ingress_seq_num_messages_discarded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-messages-discarded` |
+| `solace_client_ingress_seq_num_rollover` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-rollover` |
+| `solace_client_ingress_seq_num_rollover` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-rollover` |
+| `solace_client_ingress_seq_num_rollover` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-rollover` |
+| `solace_client_ingress_smf_ttl_exceeded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/smf-ttl-exceeded` |
+| `solace_client_ingress_smf_ttl_exceeded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/smf-ttl-exceeded` |
+| `solace_client_ingress_smf_ttl_exceeded` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/smf-ttl-exceeded` |
+| `solace_client_ingress_spooling_not_ready` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/spooling-not-ready` |
+| `solace_client_ingress_spooling_not_ready` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/spooling-not-ready` |
+| `solace_client_ingress_spooling_not_ready` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/spooling-not-ready` |
+| `solace_client_ingress_transacted_messages_not_sequenced` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/transacted-messages-not-sequenced` |
+| `solace_client_ingress_transacted_messages_not_sequenced` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/transacted-messages-not-sequenced` |
+| `solace_client_ingress_transacted_messages_not_sequenced` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/transacted-messages-not-sequenced` |
+| `solace_client_ingress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/primary-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/window-size` |
+| `solace_client_ingress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/backup-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/window-size` |
+| `solace_client_ingress_window_size` | counter | `vpn_name`, `client_name`, `client_username`, `client_profile`, `acl_profile`, `flow_id` | `client/internal-virtual-router/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/window-size` |
 
 ### ClientSlowSubscriber
 
@@ -1880,6 +1994,8 @@ Form `client:slow-subscriber`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `const(1)` |
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `const(1)` |
 | `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `const(1)` |
 
 ### ClientStats
@@ -1889,9 +2005,23 @@ Form `client:stats`, platform software and appliance.
 | Name | Kind | Labels | Value |
 |---|---|---|---|
 | `solace_client_rx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-bytes-received` |
+| `solace_client_rx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/client-data-bytes-received` |
+| `solace_client_rx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/client-data-bytes-received` |
 | `solace_client_rx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/ingress-discards/total-ingress-discards` |
+| `solace_client_rx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/ingress-discards/total-ingress-discards` |
+| `solace_client_rx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/ingress-discards/total-ingress-discards` |
 | `solace_client_rx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-messages-received` |
+| `solace_client_rx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/client-data-messages-received` |
+| `solace_client_rx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/client-data-messages-received` |
 | `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `client/primary-virtual-router/client/slow-subscriber` |
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `client/backup-virtual-router/client/slow-subscriber` |
+| `solace_client_slow_subscriber` | gauge | `vpn_name`, `client_name`, `client_address`, `client_username` | `client/internal-virtual-router/client/slow-subscriber` |
 | `solace_client_tx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-bytes-sent` |
+| `solace_client_tx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/client-data-bytes-sent` |
+| `solace_client_tx_bytes_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/client-data-bytes-sent` |
 | `solace_client_tx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/egress-discards/total-egress-discards` |
+| `solace_client_tx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/egress-discards/total-egress-discards` |
+| `solace_client_tx_discarded_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/egress-discards/total-egress-discards` |
 | `solace_client_tx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/primary-virtual-router/client/stats/client-data-messages-sent` |
+| `solace_client_tx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/backup-virtual-router/client/stats/client-data-messages-sent` |
+| `solace_client_tx_msgs_total` | counter | `vpn_name`, `client_name`, `client_username` | `client/internal-virtual-router/client/stats/client-data-messages-sent` |

@@ -1,0 +1,60 @@
+## reply 1: show client, target Client (software)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="3",client_name="2",client_address="1"} 4
+gauge | solace_client_num_subscriptions{vpn_name="7",client_name="6",client_address="5"} 8
+skip duplicate client/primary-virtual-router/client/num-subscriptions | solace_client_num_subscriptions{vpn_name="7",client_name="6",client_address="5"} 8
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target Client (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="3",client_name="2",client_address="1"} 4
+gauge | solace_client_num_subscriptions{vpn_name="7",client_name="6",client_address="5"} 8
+skip duplicate client/primary-virtual-router/client/num-subscriptions | solace_client_num_subscriptions{vpn_name="7",client_name="6",client_address="5"} 8
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="3",client_name="2",client_address="1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="7",client_name="6",client_address="5",client_username=""} 1
+skip duplicate solace_client_slow_subscriber | solace_client_slow_subscriber{vpn_name="7",client_name="6",client_address="5",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="3",client_name="2",client_address="1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="7",client_name="6",client_address="5",client_username=""} 1
+skip duplicate solace_client_slow_subscriber | solace_client_slow_subscriber{vpn_name="7",client_name="6",client_address="5",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

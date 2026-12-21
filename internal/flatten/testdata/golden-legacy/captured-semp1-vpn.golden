@@ -1,0 +1,424 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 8
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 8
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 8
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 8
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 8
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 8
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="#config-sync"} 500000
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="default"} 500000
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 6
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="#config-sync"} 500000
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="default"} 500000
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 6
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections_service_amqp{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_amqp{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_smf{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections_service_smf{vpn_name="default"} 1
+gauge | solace_vpn_connections_service_web{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_web{vpn_name="default"} 0
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+gauge | solace_vpn_quota_connections_amqp{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_amqp{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="default"} 1000
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_connections_service_amqp{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_amqp{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_smf{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections_service_smf{vpn_name="default"} 1
+gauge | solace_vpn_connections_service_web{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_web{vpn_name="default"} 0
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+gauge | solace_vpn_quota_connections_amqp{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_amqp{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="default"} 1000
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="#config-sync"} 500000
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="default"} 500000
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 6
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="#config-sync"} 1
+gauge | solace_vpn_enabled{vpn_name="default"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="#config-sync"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="default"} 0
+gauge | solace_vpn_local_status{vpn_name="#config-sync"} 1
+gauge | solace_vpn_local_status{vpn_name="default"} 1
+gauge | solace_vpn_locally_configured{vpn_name="#config-sync"} 1
+gauge | solace_vpn_locally_configured{vpn_name="default"} 1
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="#config-sync"} 500000
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="default"} 500000
+gauge | solace_vpn_operational{vpn_name="#config-sync"} 1
+gauge | solace_vpn_operational{vpn_name="default"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="#config-sync"} 0
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="default"} 0
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="default"} 6
+gauge | solace_vpn_unique_subscriptions{vpn_name="#config-sync"} 21
+gauge | solace_vpn_unique_subscriptions{vpn_name="default"} 6
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+counter | solace_vpn_rx_bytes_total{vpn_name="#config-sync"} 65849
+counter | solace_vpn_rx_bytes_total{vpn_name="default"} 1.75e+06
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="#config-sync"} 0
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="default"} 0
+counter | solace_vpn_rx_msgs_total{vpn_name="#config-sync"} 298
+counter | solace_vpn_rx_msgs_total{vpn_name="default"} 50000
+counter | solace_vpn_tx_bytes_total{vpn_name="#config-sync"} 70617
+counter | solace_vpn_tx_bytes_total{vpn_name="default"} 8.75e+08
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="#config-sync"} 0
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="default"} 0
+counter | solace_vpn_tx_msgs_total{vpn_name="#config-sync"} 298
+counter | solace_vpn_tx_msgs_total{vpn_name="default"} 2.5e+07
+gauge | solace_vpn_connections_service_amqp{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_amqp{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_smf{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections_service_smf{vpn_name="default"} 1
+gauge | solace_vpn_connections_service_web{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_web{vpn_name="default"} 0
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+gauge | solace_vpn_quota_connections_amqp{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_amqp{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="default"} 1000
+stats: pages=1 series=40 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_vpn_rx_bytes_total{vpn_name="#config-sync"} 65849
+counter | solace_vpn_rx_bytes_total{vpn_name="default"} 1.75e+06
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="#config-sync"} 0
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="default"} 0
+counter | solace_vpn_rx_msgs_total{vpn_name="#config-sync"} 298
+counter | solace_vpn_rx_msgs_total{vpn_name="default"} 50000
+counter | solace_vpn_tx_bytes_total{vpn_name="#config-sync"} 70617
+counter | solace_vpn_tx_bytes_total{vpn_name="default"} 8.75e+08
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="#config-sync"} 0
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="default"} 0
+counter | solace_vpn_tx_msgs_total{vpn_name="#config-sync"} 298
+counter | solace_vpn_tx_msgs_total{vpn_name="default"} 2.5e+07
+gauge | solace_vpn_connections_service_amqp{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_amqp{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_mqtt{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_in{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_rest_out{vpn_name="default"} 0
+gauge | solace_vpn_connections_service_smf{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections_service_smf{vpn_name="default"} 1
+gauge | solace_vpn_connections_service_web{vpn_name="#config-sync"} 0
+gauge | solace_vpn_connections_service_web{vpn_name="default"} 0
+gauge | solace_vpn_connections{vpn_name="#config-sync"} 3
+gauge | solace_vpn_connections{vpn_name="default"} 1
+gauge | solace_vpn_quota_connections_amqp{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_amqp{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_smf{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections_web{vpn_name="default"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="#config-sync"} 1000
+gauge | solace_vpn_quota_connections{vpn_name="default"} 1000
+stats: pages=1 series=40 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -155,9 +155,10 @@ func dedupe(raw []series) []series {
 
 // todayRun is the outcome of one getter run.
 type todayRun struct {
-	Raw []series // in emission order, before the dedupe
-	Up  float64
-	Err error
+	Raw     []series            // in emission order, before the dedupe
+	Metrics []prometheus.Metric // the metrics of Raw, for rendering today's exposition
+	Up      float64
+	Err     error
 }
 
 // runToday runs one target's getter against the broker's current reply.
@@ -177,6 +178,7 @@ func runToday(b *broker, tg target, isHW bool) (run todayRun) {
 			return run
 		}
 		run.Raw = append(run.Raw, s)
+		run.Metrics = append(run.Metrics, pm.AsPrometheusMetric())
 	}
 	return run
 }

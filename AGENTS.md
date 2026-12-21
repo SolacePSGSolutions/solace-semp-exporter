@@ -223,11 +223,26 @@ To add a new named endpoint, no code change is needed — add an `[endpoint.<nam
   errors and the label rule (`Reply.Resolve`); `internal/derive` each function against the getter's semantics.
   `internal/collect` tests which targets a line selects and the plan cache keys; `internal/promout` tests write
   legacy samples (counters included) in both formats and parse them back. A change to `legacy.txt` needs
-  `CATALOG_UPDATE=1 ./scripts/dev.sh test`; the metric lines still missing are the ones in `unplaced.txt`.
+  `CATALOG_UPDATE=1 ./scripts/dev.sh test`. A `*` path segment in `legacy.txt` expands to every child element that
+  resolves (the client targets use `client/*/client/...`); `legacy_test.go` of catalogen tests the expansion.
 * **Legacy parity:** `internal/parity` holds a table of today's targets (a test keeps it equal to `scrapeTargets.go`
   and `internal/showcmd/testdata/aliases.ini`) and runs each getter on its synthetic reply, the scenarios and the
   captured replies. `PARITY_DRAFT=1 go test ./internal/parity -run TestDraftLegacy` rewrites the draft mapping and
   the list of what it could not place; the output is deterministic, so review its diff like a golden file.
+  `compare_test.go` is the parity comparison: for every target on every reply of its platform (synthetic, scenarios,
+  catalog-generated, captured) it runs the new side (alias -> showcmd -> catalog legacy targets -> legacy plan ->
+  promout, text and OpenMetrics) and today's getter with today's dedupe, parses both (text with `expfmt`,
+  OpenMetrics with a small parser that `TestOpenMetricsParserAgreesWithExpfmt` holds to `expfmt`, which is too slow
+  under `-race`) and compares families (name, help, type) and series (labels, value). Every difference must match one entry of the exception
+  table in that file, with its reason: a getter bug fix (getter file:line), an element absent from the reply, or a
+  difference the human decided (`decided by the human:`); a new kind of difference is the human's to decide. The test fails on a difference no entry covers and on an entry that no
+  longer occurs; it also fails when a family of a target is never proven equal on some reply. A completeness test
+  checks that every family of `internal/semp/testdata/golden/metric_descriptions.golden` (but QueueStatsV2 and
+  `solace_up`) has a metric line in `legacy.txt`. The scenarios in `internal/semp/testdata/semp1-scenarios/` carry the
+  branches (`<Getter>-enums-exact|case|unlisted`, `-lag`, `-flows`, `-primary-vr`/`-backup-vr`, ...).
+* **Frozen legacy goldens:** `internal/flatten/legacy_golden_test.go` (`TestFlattenGoldenLegacy`, the same `-update`
+  flag) runs every legacy target on the replies of the golden sources and compares each legacy sample, skip and the
+  stats with `internal/flatten/testdata/golden-legacy/`; a diff is a change of today's names: review it.
 * **Where test data lives:** `test/data/` holds payloads captured from real brokers (with the `curl` command that
   produced them) and is shared by hand-written unit tests and docs. `internal/<package>/testdata/` holds data
   generated for or by tests of that package (Go convention; ignored by `go build`): synthetic replies, scenarios and

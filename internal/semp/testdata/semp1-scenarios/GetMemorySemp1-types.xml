@@ -1,0 +1,9 @@
+<rpc-reply semp-version="soltr/10_0"><rpc><show><memory>
+<physical-memory>
+<memory-info><type>Memory</type><total-in-kb>16384000</total-in-kb><used-in-kb>8192000</used-in-kb><free-in-kb>8192000</free-in-kb><buffers-in-kb>204800</buffers-in-kb><cached-in-kb>1024000</cached-in-kb></memory-info>
+<memory-info><type>Swap</type><total-in-kb>2097152</total-in-kb><used-in-kb>1024</used-in-kb><free-in-kb>2096128</free-in-kb><buffers-in-kb>7</buffers-in-kb><cached-in-kb>9</cached-in-kb></memory-info>
+</physical-memory>
+<physical-memory-usage-percent>50</physical-memory-usage-percent>
+<subscription-memory-usage-percent>3</subscription-memory-usage-percent>
+<slot-infos><slot-info><nab-buffer-load-factor>12</nab-buffer-load-factor></slot-info></slot-infos>
+</memory></show></rpc><execute-result code="ok"/></rpc-reply>

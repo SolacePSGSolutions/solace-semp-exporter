@@ -1,0 +1,10 @@
+## reply 1: show disk (appliance)
+result: "ok" more-cookie: no
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="/dev/sda",path="/usr/sw"} 750
+solace.disk.disk_info.available - gauge | solace_disk_disk_info_available{file_system="/dev/sdb",path="/var"} 500
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="/dev/sda",path="/usr/sw"} 1000
+solace.disk.disk_info.blocks - gauge | solace_disk_disk_info_blocks{file_system="/dev/sdb",path="/var"} 1000
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="/dev/sda",path="/usr/sw"} 250
+solace.disk.disk_info.used - gauge | solace_disk_disk_info_used{file_system="/dev/sdb",path="/var"} 500
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

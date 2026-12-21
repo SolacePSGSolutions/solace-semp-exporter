@@ -1,0 +1,7 @@
+## reply 1: show client (software and appliance)
+result: "ok" more-cookie: no
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="primary",client_name="2",vpn_name="3",client_username="",client_profile="",acl_profile=""} 4
+solace.client.num_subscriptions - gauge | solace_client_num_subscriptions{virtual_router="primary",client_name="6",vpn_name="7",client_username="",client_profile="",acl_profile=""} 8
+skip duplicate client/primary-virtual-router/client/num-subscriptions | solace_client_num_subscriptions{virtual_router="primary",client_name="6",vpn_name="7",client_username="",client_profile="",acl_profile=""} 8
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

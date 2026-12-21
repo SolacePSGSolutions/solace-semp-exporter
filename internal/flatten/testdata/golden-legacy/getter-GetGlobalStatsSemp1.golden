@@ -1,0 +1,38 @@
+## reply 1: show stats, target GlobalStats (software)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 4
+counter | solace_system_rx_msgs_total 2
+counter | solace_system_total_rx_discards 10
+counter | solace_system_total_tx_discards 11
+counter | solace_system_tx_bytes_total 5
+counter | solace_system_tx_msgs_total 3
+gauge | solace_system_total_clients_connected 1
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target GlobalStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 4
+counter | solace_system_rx_msgs_total 2
+counter | solace_system_total_rx_discards 10
+counter | solace_system_total_tx_discards 11
+counter | solace_system_tx_bytes_total 5
+counter | solace_system_tx_msgs_total 3
+gauge | solace_system_total_clients_connected 1
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target StatsClientDetail (software)
+result: "ok" more-cookie: no
+gauge | solace_system_current_egress_bytes_per_second 9
+gauge | solace_system_current_egress_messages_per_second 7
+gauge | solace_system_current_ingress_bytes_per_second 8
+gauge | solace_system_current_ingress_messages_per_second 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target StatsClientDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_current_egress_bytes_per_second 9
+gauge | solace_system_current_egress_messages_per_second 7
+gauge | solace_system_current_ingress_bytes_per_second 8
+gauge | solace_system_current_ingress_messages_per_second 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

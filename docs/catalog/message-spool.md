@@ -687,6 +687,7 @@ Form `message-spool:detail`, platform software and appliance.
 | `solace_system_spool_disk_partition_used` | gauge | `partition` | `message-spool/message-spool-info/disk-infos/disk-info/used` |
 | `solace_system_spool_egress_flows_active` | gauge | - | `message-spool/message-spool-info/active-flow-count` |
 | `solace_system_spool_egress_flows_browser` | gauge | - | `message-spool/message-spool-info/browser-flow-count` |
+| `solace_system_spool_egress_flows_count` | gauge | - | `derive(sum,message-spool/message-spool-info/active-flow-count,message-spool/message-spool-info/inactive-flow-count,message-spool/message-spool-info/browser-flow-count)` |
 | `solace_system_spool_egress_flows_inactive` | gauge | - | `message-spool/message-spool-info/inactive-flow-count` |
 | `solace_system_spool_egress_flows_quota` | gauge | - | `message-spool/message-spool-info/flows-allowed` |
 | `solace_system_spool_endpoints_dte` | gauge | - | `message-spool/message-spool-info/message-spool-entities-used-by-dte` |
@@ -703,6 +704,7 @@ Form `message-spool:detail`, platform software and appliance.
 | `solace_system_spool_queue_topic_subscriptions_quota` | gauge | - | `message-spool/message-spool-info/max-queue-topic-subscriptions` |
 | `solace_system_spool_queue_topic_subscriptions_used` | gauge | - | `message-spool/message-spool-info/queue-topic-subscriptions-used` |
 | `solace_system_spool_quota_bytes` | gauge | - | `message-spool/message-spool-info/max-disk-usage` `scale=1.048576e+06` `round` |
+| `solace_system_spool_quota_msgs` | gauge | - | `trimlast(message-spool/message-spool-info/max-message-count)` `scale=1e+06` |
 | `solace_system_spool_sync_status` | gauge | - | `enum(message-spool/message-spool-info/synchronization-status,synchronization_status)` |
 | `solace_system_spool_transacted_session_utilisation_pct` | gauge | - | `number(message-spool/message-spool-info/transacted-session-count-utilization-percentage)` `round` |
 | `solace_system_spool_transacted_sessions_quota` | gauge | - | `message-spool/message-spool-info/max-transacted-sessions` |
@@ -841,3 +843,4 @@ Form `message-spool:detail`, platform software and appliance.
 | `solace_vpn_spool_quota_bytes` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/maximum-spool-usage-mb` `scale=1.048576e+06` |
 | `solace_vpn_spool_usage_bytes` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-spool-usage-mb` `scale=1.048576e+06` |
 | `solace_vpn_spool_usage_msgs` | gauge | `vpn_name` | `message-spool/message-vpn/vpn/current-messages-spooled` |
+| `solace_vpn_spool_usage_pct` | gauge | `vpn_name` | `derive(percent,message-spool/message-vpn/vpn/current-spool-usage-mb,message-spool/message-vpn/vpn/maximum-spool-usage-mb)` `round` |

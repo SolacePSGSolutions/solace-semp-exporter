@@ -1,0 +1,12 @@
+## reply 1: show version, target Version (software)
+result: "ok" more-cookie: no
+gauge | solace_system_version_currentload 0
+gauge | solace_system_version_uptime_totalsecs 2.336523e+06
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show version, target Version (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_version_currentload 0
+gauge | solace_system_version_uptime_totalsecs 2.336523e+06
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

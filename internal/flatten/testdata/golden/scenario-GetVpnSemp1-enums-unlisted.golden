@@ -1,0 +1,74 @@
+## reply 1: show message-vpn (software)
+result: "ok" more-cookie: no
+solace.message_vpn.vpn.connections - gauge | solace_message_vpn_vpn_connections{vpn_name="14"} 25
+solace.message_vpn.vpn.connections - gauge | solace_message_vpn_vpn_connections{vpn_name="2"} 13
+solace.message_vpn.vpn.enabled - gauge | solace_message_vpn_vpn_enabled{vpn_name="14"} 1
+solace.message_vpn.vpn.enabled - gauge | solace_message_vpn_vpn_enabled{vpn_name="2"} 1
+solace.message_vpn.vpn.is_management_message_vpn - gauge | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="14"} 0
+solace.message_vpn.vpn.is_management_message_vpn - gauge | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="2"} 0
+solace.message_vpn.vpn.locally_configured - gauge | solace_message_vpn_vpn_locally_configured{vpn_name="14"} 1
+solace.message_vpn.vpn.locally_configured - gauge | solace_message_vpn_vpn_locally_configured{vpn_name="2"} 1
+solace.message_vpn.vpn.max_subscriptions_effective - gauge | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="14"} 24
+solace.message_vpn.vpn.max_subscriptions_effective - gauge | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="2"} 12
+solace.message_vpn.vpn.operational - gauge | solace_message_vpn_vpn_operational{vpn_name="14"} 0
+solace.message_vpn.vpn.operational - gauge | solace_message_vpn_vpn_operational{vpn_name="2"} 0
+solace.message_vpn.vpn.total_local_unique_subscriptions - gauge | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+solace.message_vpn.vpn.total_local_unique_subscriptions - gauge | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="2"} 9
+solace.message_vpn.vpn.total_remote_unique_subscriptions - gauge | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+solace.message_vpn.vpn.total_remote_unique_subscriptions - gauge | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="2"} 10
+solace.message_vpn.vpn.total_unique_subscriptions - gauge | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="14"} 23
+solace.message_vpn.vpn.total_unique_subscriptions - gauge | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="2"} 11
+solace.message_vpn.vpn.unique_subscriptions - gauge | solace_message_vpn_vpn_unique_subscriptions{vpn_name="14"} 20
+solace.message_vpn.vpn.unique_subscriptions - gauge | solace_message_vpn_vpn_unique_subscriptions{vpn_name="2"} 8
+skip duplicate message-vpn/vpn/connections | solace_message_vpn_vpn_connections{vpn_name="14"} 25
+skip duplicate message-vpn/vpn/enabled | solace_message_vpn_vpn_enabled{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/is-management-message-vpn | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/locally-configured | solace_message_vpn_vpn_locally_configured{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/max-subscriptions-effective | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="14"} 24
+skip duplicate message-vpn/vpn/operational | solace_message_vpn_vpn_operational{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/total-local-unique-subscriptions | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+skip duplicate message-vpn/vpn/total-remote-unique-subscriptions | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+skip duplicate message-vpn/vpn/total-unique-subscriptions | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="14"} 23
+skip duplicate message-vpn/vpn/unique-subscriptions | solace_message_vpn_vpn_unique_subscriptions{vpn_name="14"} 20
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 0"
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 1"
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 1"
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=10 page_repeats=0 page_conflicts=0 unknown_states=3 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn (appliance)
+result: "ok" more-cookie: no
+solace.message_vpn.vpn.connections - gauge | solace_message_vpn_vpn_connections{vpn_name="14"} 25
+solace.message_vpn.vpn.connections - gauge | solace_message_vpn_vpn_connections{vpn_name="2"} 13
+solace.message_vpn.vpn.enabled - gauge | solace_message_vpn_vpn_enabled{vpn_name="14"} 1
+solace.message_vpn.vpn.enabled - gauge | solace_message_vpn_vpn_enabled{vpn_name="2"} 1
+solace.message_vpn.vpn.is_management_message_vpn - gauge | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="14"} 0
+solace.message_vpn.vpn.is_management_message_vpn - gauge | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="2"} 0
+solace.message_vpn.vpn.locally_configured - gauge | solace_message_vpn_vpn_locally_configured{vpn_name="14"} 1
+solace.message_vpn.vpn.locally_configured - gauge | solace_message_vpn_vpn_locally_configured{vpn_name="2"} 1
+solace.message_vpn.vpn.max_subscriptions_effective - gauge | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="14"} 24
+solace.message_vpn.vpn.max_subscriptions_effective - gauge | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="2"} 12
+solace.message_vpn.vpn.operational - gauge | solace_message_vpn_vpn_operational{vpn_name="14"} 0
+solace.message_vpn.vpn.operational - gauge | solace_message_vpn_vpn_operational{vpn_name="2"} 0
+solace.message_vpn.vpn.total_local_unique_subscriptions - gauge | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+solace.message_vpn.vpn.total_local_unique_subscriptions - gauge | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="2"} 9
+solace.message_vpn.vpn.total_remote_unique_subscriptions - gauge | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+solace.message_vpn.vpn.total_remote_unique_subscriptions - gauge | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="2"} 10
+solace.message_vpn.vpn.total_unique_subscriptions - gauge | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="14"} 23
+solace.message_vpn.vpn.total_unique_subscriptions - gauge | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="2"} 11
+solace.message_vpn.vpn.unique_subscriptions - gauge | solace_message_vpn_vpn_unique_subscriptions{vpn_name="14"} 20
+solace.message_vpn.vpn.unique_subscriptions - gauge | solace_message_vpn_vpn_unique_subscriptions{vpn_name="2"} 8
+skip duplicate message-vpn/vpn/connections | solace_message_vpn_vpn_connections{vpn_name="14"} 25
+skip duplicate message-vpn/vpn/enabled | solace_message_vpn_vpn_enabled{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/is-management-message-vpn | solace_message_vpn_vpn_is_management_message_vpn{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/locally-configured | solace_message_vpn_vpn_locally_configured{vpn_name="14"} 1
+skip duplicate message-vpn/vpn/max-subscriptions-effective | solace_message_vpn_vpn_max_subscriptions_effective{vpn_name="14"} 24
+skip duplicate message-vpn/vpn/operational | solace_message_vpn_vpn_operational{vpn_name="14"} 0
+skip duplicate message-vpn/vpn/total-local-unique-subscriptions | solace_message_vpn_vpn_total_local_unique_subscriptions{vpn_name="14"} 21
+skip duplicate message-vpn/vpn/total-remote-unique-subscriptions | solace_message_vpn_vpn_total_remote_unique_subscriptions{vpn_name="14"} 22
+skip duplicate message-vpn/vpn/total-unique-subscriptions | solace_message_vpn_vpn_total_unique_subscriptions{vpn_name="14"} 23
+skip duplicate message-vpn/vpn/unique-subscriptions | solace_message_vpn_vpn_unique_subscriptions{vpn_name="14"} 20
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 0"
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 1"
+skip unknown_state message-vpn/vpn/local-status "Unlisted text 1"
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=10 page_repeats=0 page_conflicts=0 unknown_states=3 bad_values=0 long_labels=0 replaced_chars=0
+

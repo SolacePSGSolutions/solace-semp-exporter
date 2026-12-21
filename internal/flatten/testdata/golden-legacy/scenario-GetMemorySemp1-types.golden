@@ -1,0 +1,30 @@
+## reply 1: show memory, target Memory (software)
+result: "ok" more-cookie: no
+gauge | solace_system_memory_physical_buffers_kb{memory_type="Memory"} 204800
+gauge | solace_system_memory_physical_cached_kb{memory_type="Memory"} 1.024e+06
+gauge | solace_system_memory_physical_free_kb{memory_type="Memory"} 8.192e+06
+gauge | solace_system_memory_physical_free_kb{memory_type="Swap"} 2.096128e+06
+gauge | solace_system_memory_physical_total_kb{memory_type="Memory"} 1.6384e+07
+gauge | solace_system_memory_physical_total_kb{memory_type="Swap"} 2.097152e+06
+gauge | solace_system_memory_physical_usage_percent 50
+gauge | solace_system_memory_physical_used_kb{memory_type="Memory"} 8.192e+06
+gauge | solace_system_memory_physical_used_kb{memory_type="Swap"} 1024
+gauge | solace_system_memory_subscription_usage_percent 3
+gauge | solace_system_nab_buffer_load_factor 12
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show memory, target Memory (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_memory_physical_buffers_kb{memory_type="Memory"} 204800
+gauge | solace_system_memory_physical_cached_kb{memory_type="Memory"} 1.024e+06
+gauge | solace_system_memory_physical_free_kb{memory_type="Memory"} 8.192e+06
+gauge | solace_system_memory_physical_free_kb{memory_type="Swap"} 2.096128e+06
+gauge | solace_system_memory_physical_total_kb{memory_type="Memory"} 1.6384e+07
+gauge | solace_system_memory_physical_total_kb{memory_type="Swap"} 2.097152e+06
+gauge | solace_system_memory_physical_usage_percent 50
+gauge | solace_system_memory_physical_used_kb{memory_type="Memory"} 8.192e+06
+gauge | solace_system_memory_physical_used_kb{memory_type="Swap"} 1024
+gauge | solace_system_memory_subscription_usage_percent 3
+gauge | solace_system_nab_buffer_load_factor 12
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

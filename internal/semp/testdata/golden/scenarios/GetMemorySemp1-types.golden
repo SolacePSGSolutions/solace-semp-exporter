@@ -1,0 +1,30 @@
+## software-broker
+request[1]: POST /SEMP <rpc><show><memory/></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_memory_physical_buffers_kb{memory_type="Memory"} gauge 204800
+metric: solace_system_memory_physical_cached_kb{memory_type="Memory"} gauge 1.024e+06
+metric: solace_system_memory_physical_free_kb{memory_type="Memory"} gauge 8.192e+06
+metric: solace_system_memory_physical_free_kb{memory_type="Swap"} gauge 2.096128e+06
+metric: solace_system_memory_physical_total_kb{memory_type="Memory"} gauge 1.6384e+07
+metric: solace_system_memory_physical_total_kb{memory_type="Swap"} gauge 2.097152e+06
+metric: solace_system_memory_physical_usage_percent gauge 50
+metric: solace_system_memory_physical_used_kb{memory_type="Memory"} gauge 8.192e+06
+metric: solace_system_memory_physical_used_kb{memory_type="Swap"} gauge 1024
+metric: solace_system_memory_subscription_usage_percent gauge 0
+metric: solace_system_nab_buffer_load_factor gauge 12
+## hardware-broker
+request[1]: POST /SEMP <rpc><show><memory/></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_memory_physical_buffers_kb{memory_type="Memory"} gauge 204800
+metric: solace_system_memory_physical_cached_kb{memory_type="Memory"} gauge 1.024e+06
+metric: solace_system_memory_physical_free_kb{memory_type="Memory"} gauge 8.192e+06
+metric: solace_system_memory_physical_free_kb{memory_type="Swap"} gauge 2.096128e+06
+metric: solace_system_memory_physical_total_kb{memory_type="Memory"} gauge 1.6384e+07
+metric: solace_system_memory_physical_total_kb{memory_type="Swap"} gauge 2.097152e+06
+metric: solace_system_memory_physical_usage_percent gauge 50
+metric: solace_system_memory_physical_used_kb{memory_type="Memory"} gauge 8.192e+06
+metric: solace_system_memory_physical_used_kb{memory_type="Swap"} gauge 1024
+metric: solace_system_memory_subscription_usage_percent gauge 0
+metric: solace_system_nab_buffer_load_factor gauge 12

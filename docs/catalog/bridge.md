@@ -1059,7 +1059,12 @@ Form `bridge`, platform software and appliance.
 
 Form `bridge:client-certificate`, platform software and appliance.
 
-No metrics yet.
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_bridge_client_cert_configured` | gauge | `vpn_name`, `bridge_name`, `connected_remote_router`, `common_name` | `const(0)` `filter=no_cert` |
+| `solace_bridge_client_cert_configured` | gauge | `vpn_name`, `bridge_name`, `connected_remote_router`, `common_name` | `derive(cert_configured,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content)` `filter=has_cert` |
+| `solace_bridge_client_cert_expiry_timestamp_seconds` | gauge | `vpn_name`, `bridge_name`, `connected_remote_router`, `common_name` | `derive(cert_expiry,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content)` |
+| `solace_bridge_client_cert_not_before_timestamp_seconds` | gauge | `vpn_name`, `bridge_name`, `connected_remote_router`, `common_name` | `derive(cert_not_before,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content)` |
 
 ### BridgeDetail
 

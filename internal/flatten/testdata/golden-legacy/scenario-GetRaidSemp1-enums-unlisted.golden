@@ -1,0 +1,16 @@
+## reply 1: show disk, target Disk (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show disk, target Raid (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_disk_AdministrativeStateEnabled{disk_number="1",device_model="4"} 1
+gauge | solace_system_disk_AdministrativeStateEnabled{disk_number="6",device_model="9"} 0
+gauge | solace_system_disk_state{disk_number="1",device_model="4"} -1
+gauge | solace_system_disk_state{disk_number="6",device_model="9"} -1
+gauge | solace_system_raid_state -1
+gauge | solace_system_reload_required 1
+skip duplicate disk/disk-infos/internal-disks/disk-info/administrative-state-enabled | solace_system_disk_AdministrativeStateEnabled{disk_number="6",device_model="9"} 0
+skip duplicate disk/disk-infos/internal-disks/disk-info/state | solace_system_disk_state{disk_number="6",device_model="9"} -1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=2 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

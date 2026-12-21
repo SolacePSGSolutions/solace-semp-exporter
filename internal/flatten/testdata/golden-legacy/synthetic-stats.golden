@@ -1,0 +1,94 @@
+## reply 1: show stats, target GlobalStats (software)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 118
+counter | solace_system_rx_msgs_total 55
+counter | solace_system_total_rx_discards 184
+counter | solace_system_total_tx_discards 195
+counter | solace_system_tx_bytes_total 119
+counter | solace_system_tx_msgs_total 56
+gauge | solace_system_total_clients_connected 45
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target GlobalStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 118
+counter | solace_system_rx_msgs_total 55
+counter | solace_system_total_rx_discards 184
+counter | solace_system_total_tx_discards 195
+counter | solace_system_tx_bytes_total 119
+counter | solace_system_tx_msgs_total 56
+gauge | solace_system_total_clients_connected 45
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target StatsClientDetail (software)
+result: "ok" more-cookie: no
+gauge | solace_system_average_egress_bytes_per_minute 154
+gauge | solace_system_average_egress_direct_bytes_per_minute 157
+gauge | solace_system_average_egress_direct_messages_per_minute 145
+gauge | solace_system_average_egress_messages_per_minute 142
+gauge | solace_system_average_egress_nonpersistent_bytes_per_minute 156
+gauge | solace_system_average_egress_nonpersistent_messages_per_minute 144
+gauge | solace_system_average_egress_persistent_bytes_per_minute 155
+gauge | solace_system_average_egress_persistent_messages_per_minute 143
+gauge | solace_system_average_ingress_bytes_per_minute 150
+gauge | solace_system_average_ingress_direct_bytes_per_minute 153
+gauge | solace_system_average_ingress_direct_messages_per_minute 141
+gauge | solace_system_average_ingress_messages_per_minute 138
+gauge | solace_system_average_ingress_nonpersistent_bytes_per_minute 152
+gauge | solace_system_average_ingress_nonpersistent_messages_per_minute 140
+gauge | solace_system_average_ingress_persistent_bytes_per_minute 151
+gauge | solace_system_average_ingress_persistent_messages_per_minute 139
+gauge | solace_system_current_egress_bytes_per_second 146
+gauge | solace_system_current_egress_direct_bytes_per_second 149
+gauge | solace_system_current_egress_direct_messages_per_second 137
+gauge | solace_system_current_egress_messages_per_second 134
+gauge | solace_system_current_egress_nonpersistent_bytes_per_second 148
+gauge | solace_system_current_egress_nonpersistent_messages_per_second 136
+gauge | solace_system_current_egress_persistent_bytes_per_second 147
+gauge | solace_system_current_egress_persistent_messages_per_second 135
+gauge | solace_system_current_ingress_bytes_per_second 158
+gauge | solace_system_current_ingress_direct_bytes_per_second 161
+gauge | solace_system_current_ingress_direct_messages_per_second 133
+gauge | solace_system_current_ingress_messages_per_second 130
+gauge | solace_system_current_ingress_nonpersistent_bytes_per_second 160
+gauge | solace_system_current_ingress_nonpersistent_messages_per_second 132
+gauge | solace_system_current_ingress_persistent_bytes_per_second 159
+gauge | solace_system_current_ingress_persistent_messages_per_second 131
+stats: pages=1 series=32 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show stats, target StatsClientDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_average_egress_bytes_per_minute 154
+gauge | solace_system_average_egress_direct_bytes_per_minute 157
+gauge | solace_system_average_egress_direct_messages_per_minute 145
+gauge | solace_system_average_egress_messages_per_minute 142
+gauge | solace_system_average_egress_nonpersistent_bytes_per_minute 156
+gauge | solace_system_average_egress_nonpersistent_messages_per_minute 144
+gauge | solace_system_average_egress_persistent_bytes_per_minute 155
+gauge | solace_system_average_egress_persistent_messages_per_minute 143
+gauge | solace_system_average_ingress_bytes_per_minute 150
+gauge | solace_system_average_ingress_direct_bytes_per_minute 153
+gauge | solace_system_average_ingress_direct_messages_per_minute 141
+gauge | solace_system_average_ingress_messages_per_minute 138
+gauge | solace_system_average_ingress_nonpersistent_bytes_per_minute 152
+gauge | solace_system_average_ingress_nonpersistent_messages_per_minute 140
+gauge | solace_system_average_ingress_persistent_bytes_per_minute 151
+gauge | solace_system_average_ingress_persistent_messages_per_minute 139
+gauge | solace_system_current_egress_bytes_per_second 146
+gauge | solace_system_current_egress_direct_bytes_per_second 149
+gauge | solace_system_current_egress_direct_messages_per_second 137
+gauge | solace_system_current_egress_messages_per_second 134
+gauge | solace_system_current_egress_nonpersistent_bytes_per_second 148
+gauge | solace_system_current_egress_nonpersistent_messages_per_second 136
+gauge | solace_system_current_egress_persistent_bytes_per_second 147
+gauge | solace_system_current_egress_persistent_messages_per_second 135
+gauge | solace_system_current_ingress_bytes_per_second 158
+gauge | solace_system_current_ingress_direct_bytes_per_second 161
+gauge | solace_system_current_ingress_direct_messages_per_second 133
+gauge | solace_system_current_ingress_messages_per_second 130
+gauge | solace_system_current_ingress_nonpersistent_bytes_per_second 160
+gauge | solace_system_current_ingress_nonpersistent_messages_per_second 132
+gauge | solace_system_current_ingress_persistent_bytes_per_second 159
+gauge | solace_system_current_ingress_persistent_messages_per_second 131
+stats: pages=1 series=32 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

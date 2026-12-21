@@ -1,0 +1,20 @@
+## reply 1: show disk, target Disk (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_disk_avail_bytes{path="mounted-on-14",device_name="file-system-8"} 12288
+gauge | solace_system_disk_avail_bytes{path="mounted-on-7",device_name="file-system-1"} 5120
+gauge | solace_system_disk_used_bytes{path="mounted-on-14",device_name="file-system-8"} 11264
+gauge | solace_system_disk_used_bytes{path="mounted-on-7",device_name="file-system-1"} 4096
+gauge | solace_system_disk_used_percent{path="mounted-on-14",device_name="file-system-8"} 0
+gauge | solace_system_disk_used_percent{path="mounted-on-7",device_name="file-system-1"} 0
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show disk, target Raid (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_disk_AdministrativeStateEnabled{disk_number="34",device_model="device-model-37"} 1
+gauge | solace_system_disk_AdministrativeStateEnabled{disk_number="39",device_model="device-model-42"} 0
+gauge | solace_system_disk_state{disk_number="34",device_model="device-model-37"} 0
+gauge | solace_system_disk_state{disk_number="39",device_model="device-model-42"} 1
+gauge | solace_system_raid_state 0
+skip bad_value disk/disk-infos/internal-disks/reload-required "\"reload-required-45\" is not a boolean: strconv.ParseBool: parsing \"reload-required-45\": invalid syntax"
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=1 long_labels=0 replaced_chars=0
+

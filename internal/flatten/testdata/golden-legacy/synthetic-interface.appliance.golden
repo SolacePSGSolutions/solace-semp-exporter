@@ -1,0 +1,32 @@
+## reply 1: show interface, target Interface (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="phy-interface-1"} 9
+counter | solace_network_if_rx_bytes{interface_name="phy-interface-128"} 136
+counter | solace_network_if_tx_bytes{interface_name="phy-interface-1"} 11
+counter | solace_network_if_tx_bytes{interface_name="phy-interface-128"} 138
+gauge | solace_network_if_state{interface_name="phy-interface-1"} 0
+gauge | solace_network_if_state{interface_name="phy-interface-128"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface, target InterfaceHW (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_ifhw_rx_bytes{interface_name="phy-interface-1"} 9
+counter | solace_network_ifhw_rx_bytes{interface_name="phy-interface-128"} 136
+counter | solace_network_ifhw_rx_packets{interface_name="phy-interface-1"} 8
+counter | solace_network_ifhw_rx_packets{interface_name="phy-interface-128"} 135
+counter | solace_network_ifhw_tx_bytes{interface_name="phy-interface-1"} 11
+counter | solace_network_ifhw_tx_bytes{interface_name="phy-interface-128"} 138
+counter | solace_network_ifhw_tx_packets{interface_name="phy-interface-1"} 10
+counter | solace_network_ifhw_tx_packets{interface_name="phy-interface-128"} 137
+gauge | solace_network_ifhw_enabled{interface_name="phy-interface-1"} 0
+gauge | solace_network_ifhw_enabled{interface_name="phy-interface-128"} 1
+gauge | solace_network_ifhw_state{interface_name="phy-interface-1"} 0
+gauge | solace_network_ifhw_state{interface_name="phy-interface-128"} 1
+gauge | solace_network_lag_available_members{interface_name="phy-interface-1"} 2
+gauge | solace_network_lag_available_members{interface_name="phy-interface-128"} 2
+gauge | solace_network_lag_configured_members{interface_name="phy-interface-1"} 2
+gauge | solace_network_lag_configured_members{interface_name="phy-interface-128"} 2
+gauge | solace_network_lag_operational_members{interface_name="phy-interface-1"} 2
+gauge | solace_network_lag_operational_members{interface_name="phy-interface-128"} 2
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

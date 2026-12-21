@@ -64,4 +64,12 @@ Form `hardware:details`, platform appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_adb_flash_card_state` | gauge | - | `enum(hardware/fabric/slot/flash-card-state,adb_flash_card_state)` `filter=adb` |
+| `solace_adb_mate_link_port1_state` | gauge | - | `enum(hardware/fabric/slot/mate-link-1-state,adb_mate_link_state)` `filter=adb` |
+| `solace_adb_mate_link_port2_state` | gauge | - | `enum(hardware/fabric/slot/mate-link-2-state,adb_mate_link_state)` `filter=adb` |
+| `solace_adb_operational_state` | gauge | - | `hardware/fabric/slot/operational-state-up` `filter=adb` |
+| `solace_adb_power_module_state` | gauge | - | `enum(hardware/fabric/slot/power-module-state,adb_power_module_state)` `filter=adb` |
+| `solace_external_disk_lun_state` | gauge | `lun_number` | `contains(hardware/fabric/slot/external-disk-lun/state,Ready)` `filter=hba` |
+| `solace_fibre_channel_operational_state` | gauge | `channel_number` | `enum(hardware/fabric/slot/fibre-channel/operational-state,fibre_operational_state)` `filter=hba` |
+| `solace_fibre_channel_state` | gauge | `channel_number` | `enum(hardware/fabric/slot/fibre-channel/state,fibre_state)` `filter=hba` |
 | `solace_operational_power_supplies` | gauge | - | `number(hardware/power-redundancy/operational-power-supplies)` |

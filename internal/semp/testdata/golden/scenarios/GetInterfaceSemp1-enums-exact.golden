@@ -1,0 +1,26 @@
+## software-broker
+request[1]: POST /SEMP <rpc><show><interface><phy-interface>item*</phy-interface></interface></show></rpc>
+up: 1
+err: <nil>
+metric: solace_network_if_rx_bytes{interface_name="1"} counter 4
+metric: solace_network_if_rx_bytes{interface_name="6"} counter 9
+metric: solace_network_if_rx_bytes{interface_name="6"} counter 9
+metric: solace_network_if_state{interface_name="1"} gauge 0
+metric: solace_network_if_state{interface_name="6"} gauge 1
+metric: solace_network_if_state{interface_name="6"} gauge 1
+metric: solace_network_if_tx_bytes{interface_name="1"} counter 5
+metric: solace_network_if_tx_bytes{interface_name="6"} counter 10
+metric: solace_network_if_tx_bytes{interface_name="6"} counter 10
+## hardware-broker
+request[1]: POST /SEMP <rpc><show><interface><phy-interface>item*</phy-interface></interface></show></rpc>
+up: 1
+err: <nil>
+metric: solace_network_if_rx_bytes{interface_name="1"} counter 4
+metric: solace_network_if_rx_bytes{interface_name="6"} counter 9
+metric: solace_network_if_rx_bytes{interface_name="6"} counter 9
+metric: solace_network_if_state{interface_name="1"} gauge 0
+metric: solace_network_if_state{interface_name="6"} gauge 1
+metric: solace_network_if_state{interface_name="6"} gauge 1
+metric: solace_network_if_tx_bytes{interface_name="1"} counter 5
+metric: solace_network_if_tx_bytes{interface_name="6"} counter 10
+metric: solace_network_if_tx_bytes{interface_name="6"} counter 10

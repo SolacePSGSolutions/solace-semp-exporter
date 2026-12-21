@@ -1,0 +1,6 @@
+## reply 1: show clock, target ClockDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_clock_detail_admin_state{clock_protocol="protocol-5"} 1
+gauge | solace_system_clock_detail_ntp_server_reachable{clock_ntp_addr="ntp-server-address-8"} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

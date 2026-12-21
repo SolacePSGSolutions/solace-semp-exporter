@@ -203,7 +203,13 @@ func flattenGolden(t *testing.T, cmd *catalog.Command, p catalog.Platform, reply
 
 func compareGolden(t *testing.T, name, got string) {
 	t.Helper()
-	path := filepath.Join("testdata", "golden", name+".golden")
+	compareGoldenIn(t, "golden", name, got)
+}
+
+// compareGoldenIn compares got with testdata/<dir>/<name>.golden, or rewrites the file with -update.
+func compareGoldenIn(t *testing.T, dir, name, got string) {
+	t.Helper()
+	path := filepath.Join("testdata", dir, name+".golden")
 	if *updateGolden {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 			t.Fatal(err)

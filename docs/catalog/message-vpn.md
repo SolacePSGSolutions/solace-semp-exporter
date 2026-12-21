@@ -4426,6 +4426,7 @@ Form `message-vpn:mqtt`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_mqtt_session_info` | gauge | `vpn_name`, `client_id`, `owner`, `clean`, `durable`, `enabled` | `const(1)` |
 | `solace_mqtt_session_subscriptions` | gauge | `vpn_name`, `client_id`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions` |
 | `solace_mqtt_session_uptime_seconds` | gauge | `vpn_name`, `client_id`, `owner` | `message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime` |
 

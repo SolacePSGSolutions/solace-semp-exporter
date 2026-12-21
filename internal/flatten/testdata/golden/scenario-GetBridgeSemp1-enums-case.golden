@@ -1,0 +1,72 @@
+## reply 1: show bridge (software)
+result: "ok" more-cookie: no
+solace.bridge.bridges.max_num_local_bridges - counter | solace_bridge_bridges_max_num_local_bridges_total 4
+solace.bridge.bridges.max_num_remote_bridges - counter | solace_bridge_bridges_max_num_remote_bridges_total 6
+solace.bridge.bridges.max_num_total_bridges - counter | solace_bridge_bridges_max_num_bridges_total 2
+solace.bridge.bridges.max_num_total_remote_bridge_subscriptions - counter | solace_bridge_bridges_max_num_remote_bridge_subscriptions_total 8
+solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_local_bridges 3
+solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
+solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
+solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+skip unknown_state bridge/bridges/bridge/admin-state "dISABLED"
+skip unknown_state bridge/bridges/bridge/admin-state "dISABLED"
+skip unknown_state bridge/bridges/bridge/admin-state "eNABLED"
+skip unknown_state bridge/bridges/bridge/connection-establisher "lOCAL"
+skip unknown_state bridge/bridges/bridge/connection-establisher "lOCAL"
+skip unknown_state bridge/bridges/bridge/connection-establisher "nOTaPPLICABLE"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "bRIDGE DISABLED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "nO REMOTE MESSAGE-VPNS CONFIGURED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "nO REMOTE MESSAGE-VPNS CONFIGURED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "iNIT"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "iNIT"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "bOUND"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "bOUND"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "nOTaPPLICABLE"
+skip unknown_state bridge/bridges/bridge/redundancy "AUTO"
+skip unknown_state bridge/bridges/bridge/redundancy "AUTO"
+skip unknown_state bridge/bridges/bridge/redundancy "nOTaPPLICABLE"
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=21 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge (appliance)
+result: "ok" more-cookie: no
+solace.bridge.bridges.max_num_local_bridges - counter | solace_bridge_bridges_max_num_local_bridges_total 4
+solace.bridge.bridges.max_num_remote_bridges - counter | solace_bridge_bridges_max_num_remote_bridges_total 6
+solace.bridge.bridges.max_num_total_bridges - counter | solace_bridge_bridges_max_num_bridges_total 2
+solace.bridge.bridges.max_num_total_remote_bridge_subscriptions - counter | solace_bridge_bridges_max_num_remote_bridge_subscriptions_total 8
+solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_local_bridges 3
+solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
+solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
+solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+skip unknown_state bridge/bridges/bridge/admin-state "dISABLED"
+skip unknown_state bridge/bridges/bridge/admin-state "dISABLED"
+skip unknown_state bridge/bridges/bridge/admin-state "eNABLED"
+skip unknown_state bridge/bridges/bridge/connection-establisher "lOCAL"
+skip unknown_state bridge/bridges/bridge/connection-establisher "lOCAL"
+skip unknown_state bridge/bridges/bridge/connection-establisher "nOTaPPLICABLE"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "bRIDGE DISABLED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "nO REMOTE MESSAGE-VPNS CONFIGURED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-failure-reason "nO REMOTE MESSAGE-VPNS CONFIGURED"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "iNIT"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/inbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "iNIT"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/outbound-operational-state "sHUTDOWN"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "bOUND"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "bOUND"
+skip unknown_state bridge/bridges/bridge/queue-operational-state "nOTaPPLICABLE"
+skip unknown_state bridge/bridges/bridge/redundancy "AUTO"
+skip unknown_state bridge/bridges/bridge/redundancy "AUTO"
+skip unknown_state bridge/bridges/bridge/redundancy "nOTaPPLICABLE"
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=21 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,456 @@
+## reply 1: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 502632
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 506040
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 4654
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 4662
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 502632
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 506040
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 4654
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 4662
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 515052
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 518575
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_quota_bytes{vpn_name="default",queue_name="a"} 1.572864e+09
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 4769
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 4777
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=30 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 515052
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 518575
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2.097152e+08
+gauge | solace_queue_spool_quota_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_quota_bytes{vpn_name="default",queue_name="a"} 1.572864e+09
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 4769
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 4777
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=30 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 10
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 10
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 11
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 59
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 59
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 10
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 10
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 11
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 59
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 59
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=48 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 10
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 10
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 11
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_byte_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 59
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 59
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_byte_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_msg_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_rx_msg_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 10
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 10
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 11
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_byte_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 59
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 59
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_byte_rate{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_msg_rate_avg{vpn_name="default",queue_name="a"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_tx_msg_rate{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=48 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 63
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 126
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11880
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 13297
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_byte_spooled{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_redelivered{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 110
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 113
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_spooled{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=78 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 63
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 126
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 11880
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 13297
+counter | solace_queue_byte_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_byte_spooled{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_redelivered{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_redelivered{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_shutdown_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 110
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 113
+counter | solace_queue_msg_spooled{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_spooled{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_total_deleted{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_discarded{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="default",queue_name="a"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_msg_ttl_dmq{vpn_name="default",queue_name="a"} 0
+stats: pages=1 series=78 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

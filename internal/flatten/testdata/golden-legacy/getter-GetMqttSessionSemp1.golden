@@ -1,0 +1,74 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+gauge | solace_mqtt_session_info{vpn_name="14",client_id="12",owner="13",clean="17",durable="18",enabled="16"} 1
+gauge | solace_mqtt_session_info{vpn_name="3",client_id="1",owner="2",clean="6",durable="7",enabled="5"} 1
+gauge | solace_mqtt_session_subscriptions{vpn_name="14",client_id="12",owner="13"} 15
+gauge | solace_mqtt_session_subscriptions{vpn_name="3",client_id="1",owner="2"} 4
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="14",client_id="12",owner="13"} 1.714882e+06
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="3",client_id="1",owner="2"} 724211
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions | solace_mqtt_session_subscriptions{vpn_name="14",client_id="12",owner="13"} 15
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime | solace_mqtt_session_uptime_seconds{vpn_name="14",client_id="12",owner="13"} 1.714882e+06
+skip duplicate solace_mqtt_session_info | solace_mqtt_session_info{vpn_name="14",client_id="12",owner="13",clean="17",durable="18",enabled="16"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+gauge | solace_mqtt_session_info{vpn_name="14",client_id="12",owner="13",clean="17",durable="18",enabled="16"} 1
+gauge | solace_mqtt_session_info{vpn_name="3",client_id="1",owner="2",clean="6",durable="7",enabled="5"} 1
+gauge | solace_mqtt_session_subscriptions{vpn_name="14",client_id="12",owner="13"} 15
+gauge | solace_mqtt_session_subscriptions{vpn_name="3",client_id="1",owner="2"} 4
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="14",client_id="12",owner="13"} 1.714882e+06
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="3",client_id="1",owner="2"} 724211
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions | solace_mqtt_session_subscriptions{vpn_name="14",client_id="12",owner="13"} 15
+skip duplicate message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime | solace_mqtt_session_uptime_seconds{vpn_name="14",client_id="12",owner="13"} 1.714882e+06
+skip duplicate solace_mqtt_session_info | solace_mqtt_session_info{vpn_name="14",client_id="12",owner="13",clean="17",durable="18",enabled="16"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

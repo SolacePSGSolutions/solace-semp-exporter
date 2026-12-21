@@ -1,0 +1,172 @@
+## reply 1: show client, target Client (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target Client (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 327
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 127
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 227
+counter | solace_connection_received_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 315
+counter | solace_connection_received_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 115
+counter | solace_connection_received_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 215
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 326
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 126
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 226
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 314
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 114
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 214
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 328
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 128
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 228
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 321
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 121
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 221
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 324
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 124
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 224
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 0
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 0
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 0
+gauge | solace_connection_is_zip{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 1
+gauge | solace_connection_is_zip{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 1
+gauge | solace_connection_is_zip{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 1
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 313
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 113
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 213
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 306
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 106
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 206
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 308
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 108
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 208
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 316
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 116
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 216
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 319
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 119
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 219
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 317
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 117
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 217
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 320
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 120
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 220
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 307
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 107
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 207
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 309
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 109
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 209
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 325
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 125
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 225
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 322
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 122
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 222
+stats: pages=1 series=60 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 327
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 127
+counter | solace_connection_fast_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 227
+counter | solace_connection_received_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 315
+counter | solace_connection_received_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 115
+counter | solace_connection_received_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 215
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 326
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 126
+counter | solace_connection_received_outoforder{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 226
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 314
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 114
+counter | solace_connection_sent_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 214
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 328
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 128
+counter | solace_connection_timed_retransmit{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 228
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 321
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 121
+gauge | solace_connection_advertised_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 221
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 324
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 124
+gauge | solace_connection_congestion_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 224
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 0
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 0
+gauge | solace_connection_is_ssl{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 0
+gauge | solace_connection_is_zip{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 1
+gauge | solace_connection_is_zip{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 1
+gauge | solace_connection_is_zip{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 1
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 313
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 113
+gauge | solace_connection_maximum_segment_size{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 213
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 306
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 106
+gauge | solace_connection_receive_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 206
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 308
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 108
+gauge | solace_connection_receive_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 208
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 316
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 116
+gauge | solace_connection_retransmit_milliseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 216
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 319
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 119
+gauge | solace_connection_roundtrip_min_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 219
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 317
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 117
+gauge | solace_connection_roundtrip_smth_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 217
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 320
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 120
+gauge | solace_connection_roundtrip_var_microseconds{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 220
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 307
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 107
+gauge | solace_connection_send_queue_bytes{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 207
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 309
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 109
+gauge | solace_connection_send_queue_segments{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 209
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 325
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 125
+gauge | solace_connection_slow_start_threshold{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 225
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="app-client-2",foreign_address="198.51.100.9:40000"} 322
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51000"} 122
+gauge | solace_connection_transmit_window{vpn_name="default",client_name="web-client-1",foreign_address="198.51.100.7:51001"} 222
+stats: pages=1 series=60 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="app-client-2",client_address="",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="web-client-1",client_address="",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="app-client-2",client_address="",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="web-client-1",client_address="",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

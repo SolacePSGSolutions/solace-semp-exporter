@@ -1,0 +1,292 @@
+## reply 1: show redundancy, target Redundancy (software)
+result: "ok" more-cookie: no
+gauge | solace_system_redundancy_config{mate_name="solace2"} 1
+gauge | solace_system_redundancy_local_active{mate_name="solace2"} 1
+gauge | solace_system_redundancy_role{mate_name="solace2"} 1
+gauge | solace_system_redundancy_up{mate_name="solace2"} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show redundancy, target Redundancy (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_redundancy_config{mate_name="solace2"} 1
+gauge | solace_system_redundancy_hw_adb_hello{mate_name="solace2"} 1
+gauge | solace_system_redundancy_hw_adb_link{mate_name="solace2"} 1
+gauge | solace_system_redundancy_hw_mode{mate_name="solace2"} 1
+gauge | solace_system_redundancy_local_active{mate_name="solace2"} 1
+gauge | solace_system_redundancy_role{mate_name="solace2"} 1
+gauge | solace_system_redundancy_up{mate_name="solace2"} 1
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show stats, target GlobalStats (software)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 388745
+counter | solace_system_rx_msgs_total 1758
+counter | solace_system_total_rx_discards 0
+counter | solace_system_total_tx_discards 0
+counter | solace_system_tx_bytes_total 416873
+counter | solace_system_tx_msgs_total 1758
+gauge | solace_system_total_clients_connected 4
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show stats, target GlobalStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_system_rx_bytes_total 388745
+counter | solace_system_rx_msgs_total 1758
+counter | solace_system_total_rx_discards 0
+counter | solace_system_total_tx_discards 0
+counter | solace_system_tx_bytes_total 416873
+counter | solace_system_tx_msgs_total 1758
+gauge | solace_system_total_clients_connected 4
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show stats, target StatsClientDetail (software)
+result: "ok" more-cookie: no
+gauge | solace_system_average_egress_bytes_per_minute 89
+gauge | solace_system_average_egress_messages_per_minute 0
+gauge | solace_system_average_ingress_bytes_per_minute 83
+gauge | solace_system_average_ingress_messages_per_minute 0
+gauge | solace_system_current_egress_bytes_per_second 0
+gauge | solace_system_current_egress_messages_per_second 0
+gauge | solace_system_current_ingress_bytes_per_second 0
+gauge | solace_system_current_ingress_messages_per_second 0
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show stats, target StatsClientDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_average_egress_bytes_per_minute 89
+gauge | solace_system_average_egress_messages_per_minute 0
+gauge | solace_system_average_ingress_bytes_per_minute 83
+gauge | solace_system_average_ingress_messages_per_minute 0
+gauge | solace_system_current_egress_bytes_per_second 0
+gauge | solace_system_current_egress_messages_per_second 0
+gauge | solace_system_current_ingress_bytes_per_second 0
+gauge | solace_system_current_ingress_messages_per_second 0
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="my/queue"} 1
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+counter | solace_queue_spool_usage_bytes{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 1
+gauge | solace_queue_binds{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_binds{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_spool_usage_msgs{vpn_name="default",queue_name="my/queue"} 0
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace1/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/RTR/site/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNER/solace2/VPN/default/CFG"} 2
+gauge | solace_queue_subscriptions{vpn_name="#config-sync",queue_name="#CFGSYNC/OWNERS/solace1_solace2/LOCK"} 0
+gauge | solace_queue_subscriptions{vpn_name="default",queue_name="my/queue"} 1
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target Client (software)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1"} 6
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101"} 1
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target Client (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1"} 6
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101"} 1
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 4: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target Spool (software)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status 2
+gauge | solace_system_spool_messages_currently_spooled_adb 6000
+gauge | solace_system_spool_messages_currently_spooled_disk 91704
+gauge | solace_system_spool_messages_total_disk_usage_bytes 1.467262e+06
+gauge | solace_system_spool_operational_status 5
+gauge | solace_system_spool_quota_bytes 1.572864e+09
+gauge | solace_system_spool_quota_msgs 1e+08
+gauge | solace_system_spool_sync_status -1
+gauge | solace_system_spool_usage_adb_bytes 6.0000043008e+06
+gauge | solace_system_spool_usage_bytes 7.467266e+06
+gauge | solace_system_spool_usage_msgs 97704
+skip bad_value message-spool/message-spool-info/active-disk-partition-usage "-"
+skip bad_value message-spool/message-spool-info/mate-disk-partition-usage "-"
+skip bad_value message-spool/message-spool-info/message-count-utilization-percentage "-"
+skip bad_value message-spool/message-spool-info/spool-files-utilization-percentage "-"
+skip bad_value message-spool/message-spool-info/transacted-session-count-utilization-percentage "-"
+stats: pages=1 series=11 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=5 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target Spool (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status 2
+gauge | solace_system_spool_messages_currently_spooled_adb 6000
+gauge | solace_system_spool_messages_currently_spooled_disk 91704
+gauge | solace_system_spool_messages_total_disk_usage_bytes 1.467262e+06
+gauge | solace_system_spool_operational_status 5
+gauge | solace_system_spool_quota_bytes 1.572864e+09
+gauge | solace_system_spool_quota_msgs 1e+08
+gauge | solace_system_spool_sync_status -1
+gauge | solace_system_spool_usage_adb_bytes 6.0000043008e+06
+gauge | solace_system_spool_usage_bytes 7.467266e+06
+gauge | solace_system_spool_usage_msgs 97704
+skip bad_value message-spool/message-spool-info/active-disk-partition-usage "-"
+skip bad_value message-spool/message-spool-info/message-count-utilization-percentage "-"
+skip bad_value message-spool/message-spool-info/spool-files-utilization-percentage "-"
+skip bad_value message-spool/message-spool-info/transacted-session-count-utilization-percentage "-"
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-reason"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-time"
+skip unknown_element message-spool/message-spool-info/"spool-sync-status"
+stats: pages=1 series=11 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=4 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target SpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target SpoolStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-reason"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-time"
+skip unknown_element message-spool/message-spool-info/"spool-sync-status"
+stats: pages=1 series=0 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target VpnSpool (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 5: show message-spool, target VpnSpool (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-reason"
+skip unknown_element message-spool/message-spool-info/"spool-sync-last-failure-time"
+skip unknown_element message-spool/message-spool-info/"spool-sync-status"
+stats: pages=1 series=0 unknown_elements=4 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 6: show system, target GlobalSystemInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 6: show system, target GlobalSystemInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 6: show system, target Health (software)
+result: "ok" more-cookie: no
+gauge | solace_system_compute_latency_avg_seconds 0.001577
+gauge | solace_system_compute_latency_cur_seconds 0.001213
+gauge | solace_system_compute_latency_max_seconds 0.215156
+gauge | solace_system_compute_latency_min_seconds 0.0009
+gauge | solace_system_disk_latency_avg_seconds 0.000762
+gauge | solace_system_disk_latency_cur_seconds 0.000207
+gauge | solace_system_disk_latency_max_seconds 1.146195
+gauge | solace_system_disk_latency_min_seconds 4.7e-05
+gauge | solace_system_mate_link_latency_avg_seconds 0.000764
+gauge | solace_system_mate_link_latency_cur_seconds 0.000189
+gauge | solace_system_mate_link_latency_max_seconds 0.065509
+gauge | solace_system_mate_link_latency_min_seconds 0.000109
+stats: pages=1 series=12 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,20 @@
+## software-broker
+request[1]: POST /SEMP <rpc><show><disk><detail/></disk></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_disk_avail_bytes{path="/usr/sw",device_name="/dev/sda"} gauge 768000
+metric: solace_system_disk_avail_bytes{path="/var",device_name="/dev/sdb"} gauge 512000
+metric: solace_system_disk_used_bytes{path="/usr/sw",device_name="/dev/sda"} gauge 256000
+metric: solace_system_disk_used_bytes{path="/var",device_name="/dev/sdb"} gauge 512000
+metric: solace_system_disk_used_percent{path="/usr/sw",device_name="/dev/sda"} gauge 25
+metric: solace_system_disk_used_percent{path="/var",device_name="/dev/sdb"} gauge 50
+## hardware-broker
+request[1]: POST /SEMP <rpc><show><disk><detail/></disk></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_disk_avail_bytes{path="/usr/sw",device_name="/dev/sda"} gauge 768000
+metric: solace_system_disk_avail_bytes{path="/var",device_name="/dev/sdb"} gauge 512000
+metric: solace_system_disk_used_bytes{path="/usr/sw",device_name="/dev/sda"} gauge 256000
+metric: solace_system_disk_used_bytes{path="/var",device_name="/dev/sdb"} gauge 512000
+metric: solace_system_disk_used_percent{path="/usr/sw",device_name="/dev/sda"} gauge 25
+metric: solace_system_disk_used_percent{path="/var",device_name="/dev/sdb"} gauge 50

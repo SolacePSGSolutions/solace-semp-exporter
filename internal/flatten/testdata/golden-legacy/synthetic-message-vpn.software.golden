@@ -1,0 +1,158 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+gauge | solace_mqtt_session_info{vpn_name="message-vpn-1285",client_id="client-id-1284",owner="owner-1287",clean="No",durable="true",enabled="Yes"} 1
+gauge | solace_mqtt_session_info{vpn_name="message-vpn-2656",client_id="client-id-2655",owner="owner-2658",clean="yes",durable="false",enabled="No"} 1
+gauge | solace_mqtt_session_subscriptions{vpn_name="message-vpn-1285",client_id="client-id-1284",owner="owner-1287"} 1292
+gauge | solace_mqtt_session_subscriptions{vpn_name="message-vpn-2656",client_id="client-id-2655",owner="owner-2658"} 2663
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="message-vpn-1285",client_id="client-id-1284",owner="owner-1287"} 1.11546123e+08
+gauge | solace_mqtt_session_uptime_seconds{vpn_name="message-vpn-2656",client_id="client-id-2655",owner="owner-2658"} 2.30000523e+08
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+counter | solace_rdp_blocked_conns_percent{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4884
+counter | solace_rdp_blocked_conns_percent{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4939
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4881
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4936
+counter | solace_rdp_consumer_out_connections_up{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4880
+counter | solace_rdp_consumer_out_connections_up{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4935
+counter | solace_rdp_queue_bindings_configured{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4883
+counter | solace_rdp_queue_bindings_configured{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4938
+counter | solace_rdp_queue_bindings_up{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4882
+counter | solace_rdp_queue_bindings_up{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4937
+counter | solace_rdp_total_queue_bindings_configured 4866
+counter | solace_rdp_total_queue_bindings_up 4865
+counter | solace_rdp_total_rest_consumer_outgoing_connections_configured 4864
+counter | solace_rdp_total_rest_consumer_outgoing_connections_up 4863
+counter | solace_rdp_total_rest_consumers_configured 4862
+counter | solace_rdp_total_rest_consumers_up 4861
+counter | solace_rdp_total_rest_delivery_points_configured 4860
+counter | solace_rdp_total_rest_delivery_points_up 4859
+gauge | solace_rdp_enabled{vpn_name="message-vpn-4868",rdp_name="name-4867"} 1
+gauge | solace_rdp_enabled{vpn_name="message-vpn-4923",rdp_name="name-4922"} 1
+gauge | solace_rdp_operating_status{vpn_name="message-vpn-4868",rdp_name="name-4867"} 0
+gauge | solace_rdp_operating_status{vpn_name="message-vpn-4923",rdp_name="name-4922"} 0
+stats: pages=1 series=22 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+counter | solace_rdp_stats_http_request_messages_sent_connection_closed_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4915
+counter | solace_rdp_stats_http_request_messages_sent_connection_closed_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4970
+counter | solace_rdp_stats_http_request_messages_sent_timed_out_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4916
+counter | solace_rdp_stats_http_request_messages_sent_timed_out_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4971
+counter | solace_rdp_stats_http_request_messages_sent_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4913
+counter | solace_rdp_stats_http_request_messages_sent_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4968
+counter | solace_rdp_stats_http_request_sent_bytes_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4920
+counter | solace_rdp_stats_http_request_sent_bytes_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4975
+counter | solace_rdp_stats_http_response_messages_received_error_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4919
+counter | solace_rdp_stats_http_response_messages_received_error_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4974
+counter | solace_rdp_stats_http_response_messages_received_successful_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4918
+counter | solace_rdp_stats_http_response_messages_received_successful_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4973
+counter | solace_rdp_stats_http_response_messages_received_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4917
+counter | solace_rdp_stats_http_response_messages_received_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4972
+counter | solace_rdp_stats_http_response_received_bytes_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4921
+counter | solace_rdp_stats_http_response_received_bytes_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4976
+gauge | solace_rdp_stats_http_request_messages_sent_outstanding_total{vpn_name="message-vpn-4868",rdp_name="name-4867"} 4914
+gauge | solace_rdp_stats_http_request_messages_sent_outstanding_total{vpn_name="message-vpn-4923",rdp_name="name-4922"} 4969
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+counter | solace_rdp_http_request_messages_sent_connection_closed_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5288
+counter | solace_rdp_http_request_messages_sent_connection_closed_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5300
+counter | solace_rdp_http_request_messages_sent_timed_out_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5289
+counter | solace_rdp_http_request_messages_sent_timed_out_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5301
+counter | solace_rdp_http_request_messages_sent_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5286
+counter | solace_rdp_http_request_messages_sent_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5298
+counter | solace_rdp_http_request_sent_bytes_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5293
+counter | solace_rdp_http_request_sent_bytes_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5305
+counter | solace_rdp_http_response_messages_received_error_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5292
+counter | solace_rdp_http_response_messages_received_error_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5304
+counter | solace_rdp_http_response_messages_received_successful_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5291
+counter | solace_rdp_http_response_messages_received_successful_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5303
+counter | solace_rdp_http_response_messages_received_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5290
+counter | solace_rdp_http_response_messages_received_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5302
+counter | solace_rdp_http_response_received_bytes_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5294
+counter | solace_rdp_http_response_received_bytes_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5306
+gauge | solace_rdp_http_request_messages_sent_outstanding_total{vpn_name="vpn-name-5285",rdp_name="rdp-name-5284",rest_consumer_name="name-5283"} 5287
+gauge | solace_rdp_http_request_messages_sent_outstanding_total{vpn_name="vpn-name-5297",rdp_name="rdp-name-5296",rest_consumer_name="name-5295"} 5299
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_enabled{vpn_name="name-2"} 0
+gauge | solace_vpn_enabled{vpn_name="name-396"} 0
+gauge | solace_vpn_is_management_vpn{vpn_name="name-2"} 1
+gauge | solace_vpn_is_management_vpn{vpn_name="name-396"} 1
+gauge | solace_vpn_local_status{vpn_name="name-2"} 0
+gauge | solace_vpn_local_status{vpn_name="name-396"} 1
+gauge | solace_vpn_locally_configured{vpn_name="name-2"} 0
+gauge | solace_vpn_locally_configured{vpn_name="name-396"} 0
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="name-2"} 17
+gauge | solace_vpn_max_subscriptions_effective{vpn_name="name-396"} 411
+gauge | solace_vpn_operational{vpn_name="name-2"} 1
+gauge | solace_vpn_operational{vpn_name="name-396"} 1
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="name-2"} 13
+gauge | solace_vpn_total_local_unique_subscriptions{vpn_name="name-396"} 407
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="name-2"} 14
+gauge | solace_vpn_total_remote_unique_subscriptions{vpn_name="name-396"} 408
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="name-2"} 15
+gauge | solace_vpn_total_unique_subscriptions{vpn_name="name-396"} 409
+gauge | solace_vpn_unique_subscriptions{vpn_name="name-2"} 12
+gauge | solace_vpn_unique_subscriptions{vpn_name="name-396"} 406
+stats: pages=1 series=20 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_replication_admin_state{vpn_name="vpn-name-4481"} 0
+gauge | solace_vpn_replication_admin_state{vpn_name="vpn-name-4546"} 1
+gauge | solace_vpn_replication_config_state{vpn_name="vpn-name-4481"} 0
+gauge | solace_vpn_replication_config_state{vpn_name="vpn-name-4546"} 1
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="vpn-name-4481"} 0
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="vpn-name-4546"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+counter | solace_vpn_rx_bytes_total{vpn_name="name-2"} 200
+counter | solace_vpn_rx_bytes_total{vpn_name="name-396"} 594
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="name-2"} 266
+counter | solace_vpn_rx_discarded_msgs_total{vpn_name="name-396"} 660
+counter | solace_vpn_rx_msgs_total{vpn_name="name-2"} 137
+counter | solace_vpn_rx_msgs_total{vpn_name="name-396"} 531
+counter | solace_vpn_tx_bytes_total{vpn_name="name-2"} 201
+counter | solace_vpn_tx_bytes_total{vpn_name="name-396"} 595
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="name-2"} 277
+counter | solace_vpn_tx_discarded_msgs_total{vpn_name="name-396"} 671
+counter | solace_vpn_tx_msgs_total{vpn_name="name-2"} 138
+counter | solace_vpn_tx_msgs_total{vpn_name="name-396"} 532
+gauge | solace_vpn_connections_service_amqp{vpn_name="name-2"} 22
+gauge | solace_vpn_connections_service_amqp{vpn_name="name-396"} 416
+gauge | solace_vpn_connections_service_mqtt{vpn_name="name-2"} 21
+gauge | solace_vpn_connections_service_mqtt{vpn_name="name-396"} 415
+gauge | solace_vpn_connections_service_rest_in{vpn_name="name-2"} 23
+gauge | solace_vpn_connections_service_rest_in{vpn_name="name-396"} 417
+gauge | solace_vpn_connections_service_rest_out{vpn_name="name-2"} 24
+gauge | solace_vpn_connections_service_rest_out{vpn_name="name-396"} 418
+gauge | solace_vpn_connections_service_smf{vpn_name="name-2"} 19
+gauge | solace_vpn_connections_service_smf{vpn_name="name-396"} 413
+gauge | solace_vpn_connections_service_web{vpn_name="name-2"} 20
+gauge | solace_vpn_connections_service_web{vpn_name="name-396"} 414
+gauge | solace_vpn_connections{vpn_name="name-2"} 18
+gauge | solace_vpn_connections{vpn_name="name-396"} 412
+gauge | solace_vpn_quota_connections_amqp{vpn_name="name-2"} 29
+gauge | solace_vpn_quota_connections_amqp{vpn_name="name-396"} 423
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="name-2"} 28
+gauge | solace_vpn_quota_connections_mqtt{vpn_name="name-396"} 422
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="name-2"} 30
+gauge | solace_vpn_quota_connections_rest_in{vpn_name="name-396"} 424
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="name-2"} 31
+gauge | solace_vpn_quota_connections_rest_out{vpn_name="name-396"} 425
+gauge | solace_vpn_quota_connections_smf{vpn_name="name-2"} 26
+gauge | solace_vpn_quota_connections_smf{vpn_name="name-396"} 420
+gauge | solace_vpn_quota_connections_web{vpn_name="name-2"} 27
+gauge | solace_vpn_quota_connections_web{vpn_name="name-396"} 421
+gauge | solace_vpn_quota_connections{vpn_name="name-2"} 25
+gauge | solace_vpn_quota_connections{vpn_name="name-396"} 419
+stats: pages=1 series=40 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

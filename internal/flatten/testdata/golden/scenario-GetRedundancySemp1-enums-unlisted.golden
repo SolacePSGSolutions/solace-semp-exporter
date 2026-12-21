@@ -1,0 +1,20 @@
+## reply 1: show redundancy (software)
+result: "ok" more-cookie: no
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 0
+skip unknown_state redundancy/active-standby-role "Unlisted text 0"
+skip unknown_state redundancy/config-status "Unlisted text 0"
+skip unknown_state redundancy/redundancy-mode "Unlisted text 0"
+skip unknown_state redundancy/redundancy-status "Unlisted text 0"
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=4 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show redundancy (appliance)
+result: "ok" more-cookie: no
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 0
+skip unknown_state redundancy/active-standby-role "Unlisted text 0"
+skip unknown_state redundancy/config-status "Unlisted text 0"
+skip unknown_state redundancy/redundancy-mode "Unlisted text 0"
+skip unknown_state redundancy/redundancy-status "Unlisted text 0"
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=4 bad_values=0 long_labels=0 replaced_chars=0
+

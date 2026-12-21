@@ -1,0 +1,26 @@
+## reply 1: show message-vpn (software)
+result: "ok" more-cookie: no
+solace.message_vpn.replication.message_vpn.admin_state - gauge | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.admin_state - gauge | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="5"} 1
+solace.message_vpn.replication.message_vpn.config_state - gauge | solace_message_vpn_replication_message_vpn_config_state{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.config_state - gauge | solace_message_vpn_replication_message_vpn_config_state{vpn_name="5"} 1
+solace.message_vpn.replication.message_vpn.transaction_replication_mode - gauge | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.transaction_replication_mode - gauge | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/admin-state | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/config-state | solace_message_vpn_replication_message_vpn_config_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="5"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn (appliance)
+result: "ok" more-cookie: no
+solace.message_vpn.replication.message_vpn.admin_state - gauge | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.admin_state - gauge | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="5"} 1
+solace.message_vpn.replication.message_vpn.config_state - gauge | solace_message_vpn_replication_message_vpn_config_state{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.config_state - gauge | solace_message_vpn_replication_message_vpn_config_state{vpn_name="5"} 1
+solace.message_vpn.replication.message_vpn.transaction_replication_mode - gauge | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="1"} 0
+solace.message_vpn.replication.message_vpn.transaction_replication_mode - gauge | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/admin-state | solace_message_vpn_replication_message_vpn_admin_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/config-state | solace_message_vpn_replication_message_vpn_config_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode | solace_message_vpn_replication_message_vpn_transaction_replication_mode{vpn_name="5"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

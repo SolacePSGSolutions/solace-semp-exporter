@@ -1,0 +1,32 @@
+## reply 1: show interface (software)
+result: "ok" more-cookie: no
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 4
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="6"} 9
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 5
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="6"} 10
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="6"} 9
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="6"} 10
+skip unknown_state interface/interfaces/interface/enabled "2"
+skip unknown_state interface/interfaces/interface/enabled "7"
+skip unknown_state interface/interfaces/interface/enabled "7"
+skip unknown_state interface/interfaces/interface/oper-status "dOWN"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=2 page_repeats=0 page_conflicts=0 unknown_states=6 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface (appliance)
+result: "ok" more-cookie: no
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 4
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="6"} 9
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 5
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="6"} 10
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="6"} 9
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="6"} 10
+skip unknown_state interface/interfaces/interface/enabled "2"
+skip unknown_state interface/interfaces/interface/enabled "7"
+skip unknown_state interface/interfaces/interface/enabled "7"
+skip unknown_state interface/interfaces/interface/oper-status "dOWN"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=2 page_repeats=0 page_conflicts=0 unknown_states=6 bad_values=0 long_labels=0 replaced_chars=0
+

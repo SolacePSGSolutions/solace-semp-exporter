@@ -1,0 +1,240 @@
+## reply 1: show client, target Client (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target Client (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 106
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 206
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 306
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 506
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 107
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 207
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 307
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 507
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 108
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 208
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 308
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 508
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 104
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 204
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 304
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 504
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 105
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 205
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 305
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 505
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 102
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 202
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 302
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 502
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 101
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 201
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 301
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 501
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 103
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 203
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 303
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 503
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 100
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 200
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 300
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 500
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 105
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 205
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 305
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 505
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 109
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 209
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 309
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 509
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 102
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 202
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 302
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 502
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 104
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 204
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 304
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 504
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 103
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 203
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 303
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 503
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 101
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 201
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 301
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 501
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 111
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 211
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 311
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 511
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 107
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 207
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 307
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 507
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 106
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 206
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 306
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 506
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 110
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 210
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 310
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 510
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 100
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 200
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 300
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 500
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 108
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 208
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 308
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 508
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 112
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 212
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 312
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 512
+gauge | solace_client_flows_egress{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default"} 3
+gauge | solace_client_flows_egress{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default"} 1
+gauge | solace_client_flows_ingress{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default"} 3
+gauge | solace_client_flows_ingress{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default"} 1
+stats: pages=1 series=92 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 106
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 206
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 306
+counter | solace_client_egress_confirmed_delivered_cut_through{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 506
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 107
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 207
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 307
+counter | solace_client_egress_confirmed_delivered_store_and_forward{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 507
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 108
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 208
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 308
+counter | solace_client_egress_message_confirmed_delivered{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 508
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 104
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 204
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 304
+counter | solace_client_egress_message_redelivered{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 504
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 105
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 205
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 305
+counter | solace_client_egress_message_transport_retransmit{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 505
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 102
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 202
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 302
+counter | solace_client_egress_unacked_messages{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 502
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 101
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 201
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 301
+counter | solace_client_egress_used_window{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 501
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 103
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 203
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 303
+counter | solace_client_egress_window_closed{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 503
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 100
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 200
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 300
+counter | solace_client_egress_window_size{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 500
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 105
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 205
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 305
+counter | solace_client_ingress__no_local_delivery{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 505
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 109
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 209
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 309
+counter | solace_client_ingress_destination_group_error{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 509
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 102
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 202
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 302
+counter | solace_client_ingress_duplicate_messages_received{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 502
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 104
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 204
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 304
+counter | solace_client_ingress_guaranteed_messages{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 504
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 103
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 203
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 303
+counter | solace_client_ingress_no_eligible_destinations{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 503
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 101
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 201
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 301
+counter | solace_client_ingress_out_of_order_messages_received{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 501
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 111
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 211
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 311
+counter | solace_client_ingress_publish_acl_denied{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 511
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 107
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 207
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 307
+counter | solace_client_ingress_seq_num_messages_discarded{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 507
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 106
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 206
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 306
+counter | solace_client_ingress_seq_num_rollover{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 506
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 110
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 210
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 310
+counter | solace_client_ingress_smf_ttl_exceeded{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 510
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 100
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 200
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 300
+counter | solace_client_ingress_spooling_not_ready{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 500
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 108
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 208
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 308
+counter | solace_client_ingress_transacted_messages_not_sequenced{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 508
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="0"} 112
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="1"} 212
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default",flow_id="2"} 312
+counter | solace_client_ingress_window_size{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default",flow_id="0"} 512
+gauge | solace_client_flows_egress{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default"} 3
+gauge | solace_client_flows_egress{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default"} 1
+gauge | solace_client_flows_ingress{vpn_name="vpn-a",client_name="c1",client_username="u-c1",client_profile="default",acl_profile="default"} 3
+gauge | solace_client_flows_ingress{vpn_name="vpn-a",client_name="c2",client_username="u-c2",client_profile="default",acl_profile="default"} 1
+stats: pages=1 series=92 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c1",client_address="",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c2",client_address="",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c1",client_address="",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c2",client_address="",client_username=""} 1
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c1",client_address="",client_username="u-c1"} 0
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c2",client_address="",client_username="u-c2"} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c1",client_address="",client_username="u-c1"} 0
+gauge | solace_client_slow_subscriber{vpn_name="vpn-a",client_name="c2",client_address="",client_username="u-c2"} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

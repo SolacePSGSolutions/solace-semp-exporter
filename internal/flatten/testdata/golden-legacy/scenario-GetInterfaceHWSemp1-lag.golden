@@ -1,0 +1,78 @@
+## reply 1: show interface, target Interface (software)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan1"} 1500
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan3"} 500
+counter | solace_network_if_rx_bytes{interface_name="lag1"} 150000
+counter | solace_network_if_rx_bytes{interface_name="lag2"} 200
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan1"} 1200
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan3"} 400
+counter | solace_network_if_tx_bytes{interface_name="lag1"} 120000
+counter | solace_network_if_tx_bytes{interface_name="lag2"} 200
+gauge | solace_network_if_state{interface_name="1/1/lan1"} 1
+gauge | solace_network_if_state{interface_name="1/1/lan2"} 0
+gauge | solace_network_if_state{interface_name="1/1/lan3"} 1
+gauge | solace_network_if_state{interface_name="lag1"} 1
+gauge | solace_network_if_state{interface_name="lag2"} 0
+stats: pages=1 series=15 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface, target Interface (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan1"} 1500
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_if_rx_bytes{interface_name="1/1/lan3"} 500
+counter | solace_network_if_rx_bytes{interface_name="lag1"} 150000
+counter | solace_network_if_rx_bytes{interface_name="lag2"} 200
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan1"} 1200
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_if_tx_bytes{interface_name="1/1/lan3"} 400
+counter | solace_network_if_tx_bytes{interface_name="lag1"} 120000
+counter | solace_network_if_tx_bytes{interface_name="lag2"} 200
+gauge | solace_network_if_state{interface_name="1/1/lan1"} 1
+gauge | solace_network_if_state{interface_name="1/1/lan2"} 0
+gauge | solace_network_if_state{interface_name="1/1/lan3"} 1
+gauge | solace_network_if_state{interface_name="lag1"} 1
+gauge | solace_network_if_state{interface_name="lag2"} 0
+stats: pages=1 series=15 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface, target InterfaceHW (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_ifhw_rx_bytes{interface_name="1/1/lan1"} 1500
+counter | solace_network_ifhw_rx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_ifhw_rx_bytes{interface_name="1/1/lan3"} 500
+counter | solace_network_ifhw_rx_bytes{interface_name="lag1"} 150000
+counter | solace_network_ifhw_rx_bytes{interface_name="lag2"} 200
+counter | solace_network_ifhw_rx_packets{interface_name="1/1/lan1"} 10
+counter | solace_network_ifhw_rx_packets{interface_name="1/1/lan2"} 0
+counter | solace_network_ifhw_rx_packets{interface_name="1/1/lan3"} 5
+counter | solace_network_ifhw_rx_packets{interface_name="lag1"} 1000
+counter | solace_network_ifhw_rx_packets{interface_name="lag2"} 2
+counter | solace_network_ifhw_tx_bytes{interface_name="1/1/lan1"} 1200
+counter | solace_network_ifhw_tx_bytes{interface_name="1/1/lan2"} 0
+counter | solace_network_ifhw_tx_bytes{interface_name="1/1/lan3"} 400
+counter | solace_network_ifhw_tx_bytes{interface_name="lag1"} 120000
+counter | solace_network_ifhw_tx_bytes{interface_name="lag2"} 200
+counter | solace_network_ifhw_tx_packets{interface_name="1/1/lan1"} 9
+counter | solace_network_ifhw_tx_packets{interface_name="1/1/lan2"} 0
+counter | solace_network_ifhw_tx_packets{interface_name="1/1/lan3"} 4
+counter | solace_network_ifhw_tx_packets{interface_name="lag1"} 900
+counter | solace_network_ifhw_tx_packets{interface_name="lag2"} 2
+gauge | solace_network_ifhw_enabled{interface_name="1/1/lan1"} 1
+gauge | solace_network_ifhw_enabled{interface_name="1/1/lan2"} 0
+gauge | solace_network_ifhw_enabled{interface_name="1/1/lan3"} 1
+gauge | solace_network_ifhw_enabled{interface_name="lag1"} 1
+gauge | solace_network_ifhw_enabled{interface_name="lag2"} 1
+gauge | solace_network_ifhw_link_detected{interface_name="1/1/lan1"} 1
+gauge | solace_network_ifhw_link_detected{interface_name="1/1/lan2"} 0
+gauge | solace_network_ifhw_link_detected{interface_name="lag2"} 1
+gauge | solace_network_ifhw_state{interface_name="1/1/lan1"} 1
+gauge | solace_network_ifhw_state{interface_name="1/1/lan2"} 0
+gauge | solace_network_ifhw_state{interface_name="1/1/lan3"} 1
+gauge | solace_network_ifhw_state{interface_name="lag1"} 1
+gauge | solace_network_ifhw_state{interface_name="lag2"} 0
+gauge | solace_network_lag_available_members{interface_name="lag1"} 2
+gauge | solace_network_lag_configured_members{interface_name="lag1"} 3
+gauge | solace_network_lag_operational_members{interface_name="lag1"} 1
+stats: pages=1 series=36 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

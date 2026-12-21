@@ -34,8 +34,8 @@
 #   trimlast(<path>)          a text leaf without its last character, read as a number: spool quota "1.5M"
 #   derive(<func>,<path>[,<path>...])
 #                             a function of leaf texts (internal/derive): cert_expiry, cert_not_before,
-#                             version_number, local_active, sum, percent; an absent leaf reads "" and the sample is
-#                             emitted unless every leaf is absent
+#                             cert_configured, parse_bool, version_number, local_active, sum, percent; an absent leaf
+#                             reads "" and the sample is emitted unless every leaf is absent
 #   const(<number>)           a constant
 #   count(<rowpath>)          the number of times the row element occurs in its enclosing row (0 when it does not)
 #   any(<rowpath>)            1 when the row element occurs at least once in its enclosing row, else 0
@@ -51,6 +51,10 @@
 #                             a separator has no comma
 #   derive(<func>,<path>[,<path>...])   a label function of internal/derive: cert_common_name
 #
+# A path segment '*' stands for the name of any child element at that position that resolves on both platforms: the
+# metric is written once per such element, and its label sets and filters with a '*' follow it. Today's client getters
+# read the client rows under primary-, backup- and internal-virtual-router (xml:",any"): client/*/client/... does the same.
+#
 # Options apply in this order: parse, scale (multiply), div (divide), round (Go math.Round, half away from zero).
 # div exists because x/1e6 and x*1e-6 can differ in the last digit. bad=0 emits 0 for a value that does not parse
 # (today's disk percent ignores the parse error); by default the sample is dropped and counted as a bad value.
@@ -64,23 +68,31 @@
 # tree, a form that does not resolve, a derive function or enum that does not exist, an enum, label set or filter
 # no metric uses.
 #
-# Seeded from internal/parity/testdata/legacy.draft.txt (every metric whose sources the draft placed). What is not
-# in yet is listed in internal/parity/testdata/unplaced.txt: those lines come next, from the getter code.
+# Seeded from internal/parity/testdata/legacy.draft.txt and completed from the getter code (internal/semp/get*Semp1.go):
+# every metric today's getters can emit has a line here (internal/parity checks it). The 14 getter bug fixes read the
+# value or the label order the getter meant (commented where they stand).
 
 enum active_standby_role Backup Primary Monitor Undefined
+enum adb_flash_card_state "Link Down" Ready
+enum adb_mate_link_state LOS Ok "No SFP Module" "No Data"
+enum adb_power_module_state "" Ok
 enum admin_state Enabled Disabled -
 enum admin_status Shutdown Enabled
 enum auth_scheme NotApplicable Basic Client-Certificate TLS-PSK
 enum bridge_admin_state Enabled Disabled - N/A
 enum bridge_state down up n/a
+enum cluster_bool false true n/a
 enum config_state standby active n/a
 enum config_status Disabled "Enabled (Primary)" "Enabled (Backup)"
 enum config_sync_bridge_admin_state Disabled Enabled -
 enum connection_establisher NotApplicable Local Remote Invalid
 enum connection_state Down Up
 enum enabled No Yes
+enum fibre_operational_state Linkdown Online
+enum fibre_state "Link Down" "Link Up - F_Port (fabric via point-to-point)" "Link Up - Loop (private loop)" "Link Up - N_Port to N_Port (direct nport connection)"
 enum inbound_operational_failure_reason "Bridge disabled" "No remote message-vpns configured" "SMF service is disabled" "Msg Backbone is disabled" "Local message-vpn is disabled" "Active-Standby Role Mismatch" "Invalid Active-Standby Role" "Redundancy Disabled" "Not active" "Replication standby" "Remote message-vpns disabled" "Enforce-trusted-common-name but empty trust-common-name list" "SSL transport used but cipher-suite list is empty" "Authentication Scheme is Client-Certificate but no certificate is configured" "Client-Certificate Authentication Scheme used but not all Remote Message VPNs use SSL" "Basic Authentication Scheme used but Basic Client Username not configured" "Cluster Down" "Cluster Link Down"
 enum inbound_operational_state Init Shutdown NoShutdown Prepare Prepare-WaitToConnect Prepare-FetchingDNS NotReady NotReady-Connecting NotReady-Handshaking NotReady-WaitNext NotReady-WaitReuse NotRead-WaitBridgeVersionMismatch NotReady-WaitCleanup Ready Ready-Subscribing Ready-InSync NotApplicable Invalid
+enum link_detected No Yes
 enum message_vpn_admin_state shutdown enabled n/a
 enum oper_status Down Up "Shutting Down"
 enum operational_status AD-Unknown AD-NotReady AD-Disabled AD-Activating AD-Active AD-Standby
@@ -90,6 +102,7 @@ enum raid_state Disabled "in fully redundant state" -
 enum redundancy NotApplicable auto primary backup static none
 enum redundancy_config_status Disabled Enabled Shutdown
 enum redundancy_mode Active/Active Active/Standby
+enum sensor_status Fail OK Warning
 enum state Down Up -
 enum sync_state Down Up Unknown In-Sync Reconciling Blocked Out-Of-Sync
 enum synchronization_status Synced
@@ -97,6 +110,7 @@ enum transaction_replication_mode async sync n/a
 enum type Router Vpn Unknown None All
 
 target Alarm alarm appliance
+metric solace_system_alarm gauge any(alarm/alarms/alarm) "A system alarm has been triggered 0 = false, 1 = true"
 
 target Bridge bridge
 labels Bridge_1 vpn_name=bridge/bridges/bridge/local-vpn-name bridge_name=bridge/bridges/bridge/bridge-name
@@ -118,6 +132,13 @@ metric solace_bridges_num_total_bridges gauge bridge/bridges/num-total-bridges "
 metric solace_bridges_num_total_remote_bridge_subscriptions gauge bridge/bridges/num-total-remote-bridge-subscriptions "Total number of Remote Bridge Subscription"
 
 target BridgeClientCert bridge:client-certificate
+labels BridgeClientCert_1 vpn_name=bridge/bridges/bridge/local-vpn-name bridge_name=bridge/bridges/bridge/bridge-name connected_remote_router=bridge/bridges/bridge/connected-remote-router-name common_name=derive(cert_common_name,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content)
+filter has_cert bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content present
+filter no_cert bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content absent
+metric solace_bridge_client_cert_configured gauge const(0) labels=BridgeClientCert_1 filter=no_cert "Whether a client certificate is configured and parseable for the bridge (0-No, 1-Yes)."
+metric solace_bridge_client_cert_configured gauge derive(cert_configured,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content) labels=BridgeClientCert_1 filter=has_cert "Whether a client certificate is configured and parseable for the bridge (0-No, 1-Yes)."
+metric solace_bridge_client_cert_expiry_timestamp_seconds gauge derive(cert_expiry,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content) labels=BridgeClientCert_1 "Bridge client certificate notAfter as a Unix timestamp (seconds)."
+metric solace_bridge_client_cert_not_before_timestamp_seconds gauge derive(cert_not_before,bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content) labels=BridgeClientCert_1 "Bridge client certificate notBefore as a Unix timestamp (seconds)."
 
 target BridgeDetail bridge:detail
 labels BridgeDetail_1 vpn_name=bridge/bridges/bridge/local-vpn-name bridge_name=bridge/bridges/bridge/bridge-name connected_remote_vpn_name=bridge/bridges/bridge/connected-remote-vpn-name connected_remote_router=bridge/bridges/bridge/connected-remote-router-name local_queue_name=bridge/bridges/bridge/local-queue-name
@@ -193,40 +214,66 @@ metric solace_bridge_total_egress_discards counter bridge/bridges/bridge/client/
 metric solace_bridge_total_ingress_discards counter bridge/bridges/bridge/client/stats/ingress-discards/total-ingress-discards labels=BridgeStats_1 "Total Ingress Discards"
 
 target Client client:connected
-labels Client_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address=host(client/primary-virtual-router/client/client-address)
-metric solace_client_num_subscriptions gauge client/primary-virtual-router/client/num-subscriptions labels=Client_1 "Number of client subscriptions."
+labels Client_1 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_address=host(client/*/client/client-address)
+metric solace_client_num_subscriptions gauge client/*/client/num-subscriptions labels=Client_1 "Number of client subscriptions."
 
 target ClientConnections client:connections
-labels ClientConnections_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name
-metric solace_connection_advertised_window gauge client/primary-virtual-router/client/connection/advertised-window-size labels=ClientConnections_1 "The receive window size in bytes advertised to the client on the remote end of the TCP connection. See RFC 793 for further details."
-metric solace_connection_congestion_window gauge client/primary-virtual-router/client/connection/congestion-window-size labels=ClientConnections_1 "The congestion window size in bytes (cwnd). See RFC 5681 for further details."
-metric solace_connection_fast_retransmit counter client/primary-virtual-router/client/connection/fast-retransmits labels=ClientConnections_1 "The number of TCP segments retransmitted due to the receipt of duplicate acknowledgments (\u2018ACKs\u2019). See RFC 5681 for further details."
-metric solace_connection_is_ssl gauge client/primary-virtual-router/client/connection/is-ssl labels=ClientConnections_1 "Connection is ssl encrypted."
-metric solace_connection_is_zip gauge client/primary-virtual-router/client/connection/is-zip labels=ClientConnections_1 "Connection is zip compressed."
-metric solace_connection_maximum_segment_size gauge client/primary-virtual-router/client/connection/maximum-segment-size labels=ClientConnections_1 "The maximum segment size (MSS) configured for the client connection. The MSS is configured in the client profile. See RFC 879 for further details."
-metric solace_connection_receive_queue_bytes gauge client/primary-virtual-router/client/connection/receive-queue-bytes labels=ClientConnections_1 "The number of bytes currently in the event broker receive queue for the TCP connection."
-metric solace_connection_receive_queue_segments gauge client/primary-virtual-router/client/connection/send-queue-bytes labels=ClientConnections_1 "The number of bytes currently queued for the client in both the client\u2019s egress queues and the TCP send queue."
-metric solace_connection_received_bytes counter client/primary-virtual-router/client/connection/bytes-received-32bits labels=ClientConnections_1 "The number of bytes received by the event broker on the TCP connection"
-metric solace_connection_received_outoforder counter client/primary-virtual-router/client/connection/segments-received-out-of-order labels=ClientConnections_1 "The number of TCP segments received out of order."
-metric solace_connection_retransmit_milliseconds gauge client/primary-virtual-router/client/connection/retransmit-time-ms labels=ClientConnections_1 "The retransmission timeout (RTO) in milliseconds for the TCP connection. See RFC 2988 for further details."
-metric solace_connection_roundtrip_min_microseconds gauge client/primary-virtual-router/client/connection/round-trip-time-minimum-us labels=ClientConnections_1 "The minimum round-trip time in microseconds for the TCP connection. See RFC 2988 for further details."
-metric solace_connection_roundtrip_smth_microseconds gauge client/primary-virtual-router/client/connection/round-trip-time-smooth-us labels=ClientConnections_1 "The smoothed round-trip time (SRTT) in microseconds for the TCP connection. See RFC 2988 for further details."
-metric solace_connection_roundtrip_var_microseconds gauge client/primary-virtual-router/client/connection/round-trip-time-variance-us labels=ClientConnections_1 "The round-trip time variation (RTTVAR) in microseconds for the TCP connection. See RFC 2988 for further details."
-metric solace_connection_send_queue_bytes gauge client/primary-virtual-router/client/connection/receive-queue-segments labels=ClientConnections_1 "The number of bytes currently in the event broker receive queue for the TCP connection."
-metric solace_connection_send_queue_segments gauge client/primary-virtual-router/client/connection/send-queue-segments labels=ClientConnections_1 "The number of messages currently queued for the client in its egress queues."
-metric solace_connection_sent_bytes counter client/primary-virtual-router/client/connection/bytes-sent-32bits labels=ClientConnections_1 "The number of bytes sent by the event broker on the TCP connection"
-metric solace_connection_slow_start_threshold gauge client/primary-virtual-router/client/connection/slow-start-threshold-size labels=ClientConnections_1 "The slow start threshold in bytes (ssthresh). See RFC 5681 for further details."
-metric solace_connection_timed_retransmit counter client/primary-virtual-router/client/connection/timed-retransmits labels=ClientConnections_1 "The number of TCP segments re-transmitted due to timeout awaiting an ACK. See RFC 793 for further details."
-metric solace_connection_transmit_window gauge client/primary-virtual-router/client/connection/transmit-window-size labels=ClientConnections_1 "The send window size in bytes. See RFC 793 for further details."
+# foreign_address is not one of today's labels: it makes each connection of a client its own series, where today's
+# getter merged them into one (decided 2026-12-21).
+labels ClientConnections_1 vpn_name=client/*/client/message-vpn client_name=client/*/client/name foreign_address=client/*/client/connection/foreign-address
+metric solace_connection_advertised_window gauge client/*/client/connection/advertised-window-size labels=ClientConnections_1 "The receive window size in bytes advertised to the client on the remote end of the TCP connection. See RFC 793 for further details."
+metric solace_connection_congestion_window gauge client/*/client/connection/congestion-window-size labels=ClientConnections_1 "The congestion window size in bytes (cwnd). See RFC 5681 for further details."
+metric solace_connection_fast_retransmit counter client/*/client/connection/fast-retransmits labels=ClientConnections_1 "The number of TCP segments retransmitted due to the receipt of duplicate acknowledgments (\u2018ACKs\u2019). See RFC 5681 for further details."
+metric solace_connection_is_ssl gauge client/*/client/connection/is-ssl labels=ClientConnections_1 "Connection is ssl encrypted."
+metric solace_connection_is_zip gauge client/*/client/connection/is-zip labels=ClientConnections_1 "Connection is zip compressed."
+metric solace_connection_maximum_segment_size gauge client/*/client/connection/maximum-segment-size labels=ClientConnections_1 "The maximum segment size (MSS) configured for the client connection. The MSS is configured in the client profile. See RFC 879 for further details."
+metric solace_connection_receive_queue_bytes gauge client/*/client/connection/receive-queue-bytes labels=ClientConnections_1 "The number of bytes currently in the event broker receive queue for the TCP connection."
+metric solace_connection_receive_queue_segments gauge client/*/client/connection/send-queue-bytes labels=ClientConnections_1 "The number of bytes currently queued for the client in both the client\u2019s egress queues and the TCP send queue."
+metric solace_connection_received_bytes counter client/*/client/connection/bytes-received-32bits labels=ClientConnections_1 "The number of bytes received by the event broker on the TCP connection"
+metric solace_connection_received_outoforder counter client/*/client/connection/segments-received-out-of-order labels=ClientConnections_1 "The number of TCP segments received out of order."
+metric solace_connection_retransmit_milliseconds gauge client/*/client/connection/retransmit-time-ms labels=ClientConnections_1 "The retransmission timeout (RTO) in milliseconds for the TCP connection. See RFC 2988 for further details."
+metric solace_connection_roundtrip_min_microseconds gauge client/*/client/connection/round-trip-time-minimum-us labels=ClientConnections_1 "The minimum round-trip time in microseconds for the TCP connection. See RFC 2988 for further details."
+metric solace_connection_roundtrip_smth_microseconds gauge client/*/client/connection/round-trip-time-smooth-us labels=ClientConnections_1 "The smoothed round-trip time (SRTT) in microseconds for the TCP connection. See RFC 2988 for further details."
+metric solace_connection_roundtrip_var_microseconds gauge client/*/client/connection/round-trip-time-variance-us labels=ClientConnections_1 "The round-trip time variation (RTTVAR) in microseconds for the TCP connection. See RFC 2988 for further details."
+metric solace_connection_send_queue_bytes gauge client/*/client/connection/receive-queue-segments labels=ClientConnections_1 "The number of bytes currently in the event broker receive queue for the TCP connection."
+metric solace_connection_send_queue_segments gauge client/*/client/connection/send-queue-segments labels=ClientConnections_1 "The number of messages currently queued for the client in its egress queues."
+metric solace_connection_sent_bytes counter client/*/client/connection/bytes-sent-32bits labels=ClientConnections_1 "The number of bytes sent by the event broker on the TCP connection"
+metric solace_connection_slow_start_threshold gauge client/*/client/connection/slow-start-threshold-size labels=ClientConnections_1 "The slow start threshold in bytes (ssthresh). See RFC 5681 for further details."
+metric solace_connection_timed_retransmit counter client/*/client/connection/timed-retransmits labels=ClientConnections_1 "The number of TCP segments re-transmitted due to timeout awaiting an ACK. See RFC 793 for further details."
+metric solace_connection_transmit_window gauge client/*/client/connection/transmit-window-size labels=ClientConnections_1 "The send window size in bytes. See RFC 793 for further details."
 
 target ClientMessageSpoolEgress client:message-spool:egress:connected
-labels ClientMessageSpoolEgress_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address=client/primary-virtual-router/client/client-address client_id=client/primary-virtual-router/client/client-id client_username=client/primary-virtual-router/client/client-username original_client_username=client/primary-virtual-router/client/original-client-username user=client/primary-virtual-router/client/user description=client/primary-virtual-router/client/description software_version=client/primary-virtual-router/client/software-version platform=client/primary-virtual-router/client/platform bind_type=client/primary-virtual-router/client/message-spool/flows-to-client/flow/type bind_name=client/primary-virtual-router/client/message-spool/flows-to-client/flow/name bind_target=join(client/primary-virtual-router/client/message-spool/flows-to-client/flow/type,"=",client/primary-virtual-router/client/message-spool/flows-to-client/flow/name)
-metric solace_client_endpoint_egress_bind_time_seconds gauge client/primary-virtual-router/client/message-spool/flows-to-client/flow/bind-time-seconds labels=ClientMessageSpoolEgress_1 "Unix timestamp (seconds) when this client became bound to the queue or topic endpoint as a consumer. One series per (client, endpoint) binding."
+labels ClientMessageSpoolEgress_1 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_address=client/*/client/client-address client_id=client/*/client/client-id client_username=client/*/client/client-username original_client_username=client/*/client/original-client-username user=client/*/client/user description=client/*/client/description software_version=client/*/client/software-version platform=client/*/client/platform bind_type=client/*/client/message-spool/flows-to-client/flow/type bind_name=client/*/client/message-spool/flows-to-client/flow/name bind_target=join(client/*/client/message-spool/flows-to-client/flow/type,"=",client/*/client/message-spool/flows-to-client/flow/name)
+metric solace_client_endpoint_egress_bind_time_seconds gauge client/*/client/message-spool/flows-to-client/flow/bind-time-seconds labels=ClientMessageSpoolEgress_1 "Unix timestamp (seconds) when this client became bound to the queue or topic endpoint as a consumer. One series per (client, endpoint) binding."
 
 target ClientMessageSpoolStats client:message-spool-stats
-labels ClientMessageSpoolStats_2 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_username=client/primary-virtual-router/client/client-username client_profile=client/primary-virtual-router/client/profile acl_profile=client/primary-virtual-router/client/acl-profile
-metric solace_client_flows_egress gauge client/primary-virtual-router/client/total-egress-flows labels=ClientMessageSpoolStats_2 "Number of egress flows, created/openend by this client."
-metric solace_client_flows_ingress gauge client/primary-virtual-router/client/total-ingress-flows labels=ClientMessageSpoolStats_2 "Number of ingress flows, created/openend by this client."
+labels ClientMessageSpoolStats_2 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_username=client/*/client/client-username client_profile=client/*/client/profile acl_profile=client/*/client/acl-profile
+labels ClientMessageSpoolStats_ingress vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_username=client/*/client/client-username client_profile=client/*/client/profile acl_profile=client/*/client/acl-profile flow_id=index(client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat)
+labels ClientMessageSpoolStats_egress vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_username=client/*/client/client-username client_profile=client/*/client/profile acl_profile=client/*/client/acl-profile flow_id=index(client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat)
+metric solace_client_egress_confirmed_delivered_cut_through counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-cut-through labels=ClientMessageSpoolStats_egress "???"
+metric solace_client_egress_confirmed_delivered_store_and_forward counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/confirmed-delivered-store-and-forward labels=ClientMessageSpoolStats_egress "???"
+metric solace_client_egress_message_confirmed_delivered counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-confirmed-delivered labels=ClientMessageSpoolStats_egress "Number of messages successfully delivered."
+metric solace_client_egress_message_redelivered counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-redelivered labels=ClientMessageSpoolStats_egress "Number of messages, was been redelivered."
+metric solace_client_egress_message_transport_retransmit counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/message-transport-retransmit labels=ClientMessageSpoolStats_egress "Number of messages, was been retransmitted."
+metric solace_client_egress_unacked_messages counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/unacked-messages labels=ClientMessageSpoolStats_egress "Number of unacknowledged messages."
+metric solace_client_egress_used_window counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/used-window labels=ClientMessageSpoolStats_egress "Used windows size."
+metric solace_client_egress_window_closed counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-closed labels=ClientMessageSpoolStats_egress "Number windows closed."
+metric solace_client_egress_window_size counter client/*/client/message-spool-stats/egress-flow-stats/egress-flow-stat/window-size labels=ClientMessageSpoolStats_egress "Configured window size"
+metric solace_client_flows_egress gauge client/*/client/total-egress-flows labels=ClientMessageSpoolStats_2 "Number of egress flows, created/openend by this client."
+metric solace_client_flows_ingress gauge client/*/client/total-ingress-flows labels=ClientMessageSpoolStats_2 "Number of ingress flows, created/openend by this client."
+metric solace_client_ingress__no_local_delivery counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-local-delivery labels=ClientMessageSpoolStats_ingress "Number of messages, no localy delivered."
+metric solace_client_ingress_destination_group_error counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/destination-group-error labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_duplicate_messages_received counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/duplicate-messages-received labels=ClientMessageSpoolStats_ingress "Number of messages, received more than once"
+metric solace_client_ingress_guaranteed_messages counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/guaranteed-messages labels=ClientMessageSpoolStats_ingress "Number of guarantied messages, received."
+metric solace_client_ingress_no_eligible_destinations counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/no-eligible-destinations labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_out_of_order_messages_received counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/out-of-order-messages-received labels=ClientMessageSpoolStats_ingress "Number of messages, received in wrong order."
+metric solace_client_ingress_publish_acl_denied counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/publish-acl-denied labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_seq_num_messages_discarded counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-messages-discarded labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_seq_num_rollover counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/seq-num-rollover labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_smf_ttl_exceeded counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/smf-ttl-exceeded labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_spooling_not_ready counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/spooling-not-ready labels=ClientMessageSpoolStats_ingress "Number of connections closed caused by spoolingNotReady"
+metric solace_client_ingress_transacted_messages_not_sequenced counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/transacted-messages-not-sequenced labels=ClientMessageSpoolStats_ingress "???"
+metric solace_client_ingress_window_size counter client/*/client/message-spool-stats/ingress-flow-stats/ingress-flow-stat/window-size labels=ClientMessageSpoolStats_ingress "Configured window size"
 
 target ClientProfile client-profile:detail
 labels ClientProfile_1 vpn_name=client-profile/profiles/profile/message-vpn client_profile=client-profile/profiles/profile/name
@@ -239,19 +286,19 @@ metric solace_clientprofile_max_transacted_sessions gauge client-profile/profile
 metric solace_clientprofile_num_users gauge client-profile/profiles/profile/num-users labels=ClientProfile_1 "Number of users using this client profile."
 
 target ClientSlowSubscriber client:slow-subscriber
-labels ClientSlowSubscriber_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address=host(client/primary-virtual-router/client/client-address) client_username=""
+labels ClientSlowSubscriber_1 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_address=host(client/*/client/client-address) client_username=""
 metric solace_client_slow_subscriber gauge const(1) labels=ClientSlowSubscriber_1 "Is client a slow subscriber? (0=not slow, 1=slow)."
 
 target ClientStats client:stats
-labels ClientStats_1 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_username=client/primary-virtual-router/client/client-username
-labels ClientStats_2 vpn_name=client/primary-virtual-router/client/message-vpn client_name=client/primary-virtual-router/client/name client_address="" client_username=client/primary-virtual-router/client/client-username
-metric solace_client_rx_bytes_total counter client/primary-virtual-router/client/stats/client-data-bytes-received labels=ClientStats_1 "Number of received bytes."
-metric solace_client_rx_discarded_msgs_total counter client/primary-virtual-router/client/stats/ingress-discards/total-ingress-discards labels=ClientStats_1 "Number of discarded received messages."
-metric solace_client_rx_msgs_total counter client/primary-virtual-router/client/stats/client-data-messages-received labels=ClientStats_1 "Number of received messages."
-metric solace_client_slow_subscriber gauge client/primary-virtual-router/client/slow-subscriber labels=ClientStats_2 "Is client a slow subscriber? (0=not slow, 1=slow)."
-metric solace_client_tx_bytes_total counter client/primary-virtual-router/client/stats/client-data-bytes-sent labels=ClientStats_1 "Number of transmitted bytes."
-metric solace_client_tx_discarded_msgs_total counter client/primary-virtual-router/client/stats/egress-discards/total-egress-discards labels=ClientStats_1 "Number of discarded transmitted messages."
-metric solace_client_tx_msgs_total counter client/primary-virtual-router/client/stats/client-data-messages-sent labels=ClientStats_1 "Number of transmitted messages."
+labels ClientStats_1 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_username=client/*/client/client-username
+labels ClientStats_2 vpn_name=client/*/client/message-vpn client_name=client/*/client/name client_address="" client_username=client/*/client/client-username
+metric solace_client_rx_bytes_total counter client/*/client/stats/client-data-bytes-received labels=ClientStats_1 "Number of received bytes."
+metric solace_client_rx_discarded_msgs_total counter client/*/client/stats/ingress-discards/total-ingress-discards labels=ClientStats_1 "Number of discarded received messages."
+metric solace_client_rx_msgs_total counter client/*/client/stats/client-data-messages-received labels=ClientStats_1 "Number of received messages."
+metric solace_client_slow_subscriber gauge client/*/client/slow-subscriber labels=ClientStats_2 "Is client a slow subscriber? (0=not slow, 1=slow)."
+metric solace_client_tx_bytes_total counter client/*/client/stats/client-data-bytes-sent labels=ClientStats_1 "Number of transmitted bytes."
+metric solace_client_tx_discarded_msgs_total counter client/*/client/stats/egress-discards/total-egress-discards labels=ClientStats_1 "Number of discarded transmitted messages."
+metric solace_client_tx_msgs_total counter client/*/client/stats/client-data-messages-sent labels=ClientStats_1 "Number of transmitted messages."
 
 target ClockDetail clock:detail appliance
 labels ClockDetail_1 clock_protocol=clock/detail/protocol
@@ -261,6 +308,8 @@ metric solace_system_clock_detail_ntp_server_reachable gauge clock/detail/ntp-se
 
 target ClusterLinks cluster
 labels ClusterLinks_1 cluster=cluster/clusters/cluster/cluster-name node_name=cluster/clusters/cluster/node-name remote_cluster=cluster/clusters/cluster/links/link/remote-cluster-name remote_node_name=cluster/clusters/cluster/links/link/remote-node-name
+metric solace_cluster_link_enabled gauge enum(cluster/clusters/cluster/links/link/enabled,cluster_bool) labels=ClusterLinks_1 "Cluster link is enabled."
+metric solace_cluster_link_operational gauge enum(cluster/clusters/cluster/links/link/oper-up,cluster_bool) labels=ClusterLinks_1 "Cluster link is operational."
 metric solace_cluster_link_uptime gauge cluster/clusters/cluster/links/link/oper-uptime-seconds labels=ClusterLinks_1 "Cluster link uptime in seconds."
 
 target ConfigSync config-sync
@@ -288,6 +337,24 @@ metric solace_system_disk_used_bytes gauge disk/disk-infos/disk-info/used labels
 metric solace_system_disk_used_percent gauge number(disk/disk-infos/disk-info/use) bad=0 labels=Disk_1 "Disk used percent."
 
 target Environment environment appliance
+labels Environment_mb sensor_name=environment/mainboard/sensors/sensor/name
+labels Environment_slot sensor_name=environment/slots/slot/sensors/sensor/name
+filter fan environment/mainboard/sensors/sensor/type = "Fan speed"
+filter fan environment/mainboard/sensors/sensor/name ~ Chassis
+filter thermal environment/mainboard/sensors/sensor/type = Temperature
+filter thermal environment/mainboard/sensors/sensor/name ~ "Therm Margin"
+filter voltage environment/mainboard/sensors/sensor/type = Voltage
+filter voltage environment/mainboard/sensors/sensor/name ~ BB
+filter nab environment/slots/slot/card-type = "Network Acceleration Blade"
+filter nab environment/slots/slot/sensors/sensor/type = Temperature
+filter nab environment/slots/slot/sensors/sensor/name = "NPU Core Temp"
+metric solace_system_chassis_fan_speed_rpm gauge number(environment/mainboard/sensors/sensor/value) labels=Environment_mb filter=fan round "Chassis Fan Speed (RPM)"
+metric solace_system_chassis_fan_speed_rpm_status gauge enum(environment/mainboard/sensors/sensor/status,sensor_status) labels=Environment_mb filter=fan "Chassis Fan Speed (RPM) Status (0-Fail, 1-OK, 2-Warining, -1-Undefined)"
+metric solace_system_cpu_thermal_margin gauge number(environment/mainboard/sensors/sensor/value) labels=Environment_mb filter=thermal round "CPU thermal headroom (Degrees C, larger negative values are better.)"
+metric solace_system_nab_core_temperature gauge number(environment/slots/slot/sensors/sensor/value) labels=Environment_slot filter=nab round "NAB core temperature (Degrees C)."
+metric solace_system_nab_core_temperature_status gauge enum(environment/slots/slot/sensors/sensor/status,sensor_status) labels=Environment_slot filter=nab "NAB core temperature Status (0-Fail, 1-OK, 2-Warining, -1-Undefined)."
+metric solace_system_voltage gauge number(environment/mainboard/sensors/sensor/value) labels=Environment_mb filter=voltage "Mainboard Voltage (Volts, close to volts values in sensor name are better.)"
+metric solace_system_voltage_status gauge enum(environment/mainboard/sensors/sensor/status,sensor_status) labels=Environment_mb filter=voltage "Mainboard Voltage (0-Fail, 1-OK, 2-Warining, -1-Undefined)."
 
 target GlobalStats stats:client
 metric solace_system_rx_bytes_total counter stats/client/global/stats/client-data-bytes-received "Total client bytes received."
@@ -306,6 +373,18 @@ metric solace_system_total_clients_quota counter system/max-connections "Number 
 metric solace_system_uptime_seconds counter system/system-uptime-seconds "Uptime in seconds."
 
 target Hardware hardware:details appliance
+labels Hardware_fc channel_number=hardware/fabric/slot/fibre-channel/number
+labels Hardware_lun lun_number=hardware/fabric/slot/external-disk-lun/number
+filter hba hardware/fabric/slot/card-type = "Host Bus Adapter Blade"
+filter adb hardware/fabric/slot/card-type = "Assured Delivery Blade"
+metric solace_adb_flash_card_state gauge enum(hardware/fabric/slot/flash-card-state,adb_flash_card_state) filter=adb "ADB Flash Card State, -1,0-Not OK 1-OK"
+metric solace_adb_mate_link_port1_state gauge enum(hardware/fabric/slot/mate-link-1-state,adb_mate_link_state) filter=adb "ADB Matelink Port 1 State, 0-Loss of Sync 1-OK, 2-No SFP Module, 3-No Data"
+metric solace_adb_mate_link_port2_state gauge enum(hardware/fabric/slot/mate-link-2-state,adb_mate_link_state) filter=adb "ADB Matelink Port 2 State, 0-Loss of Sync 1-OK, 2-No SFP Module, 3-No Data"
+metric solace_adb_operational_state gauge hardware/fabric/slot/operational-state-up filter=adb "ADB Operational State, -1,0-Not OK 1-OK"
+metric solace_adb_power_module_state gauge enum(hardware/fabric/slot/power-module-state,adb_power_module_state) filter=adb "ADB Power Module State, -1,0-Not OK 1-OK"
+metric solace_external_disk_lun_state gauge contains(hardware/fabric/slot/external-disk-lun/state,Ready) labels=Hardware_lun filter=hba "External Disk LUN state 0-Offline 1-Ready"
+metric solace_fibre_channel_operational_state gauge enum(hardware/fabric/slot/fibre-channel/operational-state,fibre_operational_state) labels=Hardware_fc filter=hba "Fibre channel operational state 0-Link Down 1-Online"
+metric solace_fibre_channel_state gauge enum(hardware/fabric/slot/fibre-channel/state,fibre_state) labels=Hardware_fc filter=hba "Fibre channel state 0-Link Down 1-Link Up, 2-Link Up Loop, 3-Link Up NPort"
 metric solace_operational_power_supplies gauge number(hardware/power-redundancy/operational-power-supplies) "Number of operational power supplies"
 
 target Health system:health software
@@ -330,15 +409,25 @@ metric solace_network_if_tx_bytes counter interface/interfaces/interface/stats/t
 
 target InterfaceHW interface appliance
 labels InterfaceHW_1 interface_name=interface/interfaces/interface/phy-interface
+filter lag interface/interfaces/interface/lag/configured-members/member present
+filter no_lag interface/interfaces/interface/lag/configured-members/member absent
+filter no_lag interface/interfaces/interface/eth/link-detected != ""
 metric solace_network_ifhw_enabled gauge enum(interface/interfaces/interface/enabled,enabled) labels=InterfaceHW_1 "Network Interface Enabled. 0-No, 1-Yes"
+metric solace_network_ifhw_link_detected gauge enum(interface/interfaces/interface/eth/link-detected,link_detected) labels=InterfaceHW_1 filter=no_lag "Network Interface Link Detected. 0-No, 1-Yes"
 metric solace_network_ifhw_rx_bytes counter interface/interfaces/interface/stats/rx-bytes labels=InterfaceHW_1 "Network Interface Received Bytes."
 metric solace_network_ifhw_rx_packets counter interface/interfaces/interface/stats/rx-pkts labels=InterfaceHW_1 "Network Interface Received Packets."
 metric solace_network_ifhw_state gauge enum(interface/interfaces/interface/oper-status,connection_state) labels=InterfaceHW_1 "Network Interface State."
 metric solace_network_ifhw_tx_bytes counter interface/interfaces/interface/stats/tx-bytes labels=InterfaceHW_1 "Network Interface Transmitted Bytes."
 metric solace_network_ifhw_tx_packets counter interface/interfaces/interface/stats/tx-pkts labels=InterfaceHW_1 "Network Interface Transmitted Packets."
+metric solace_network_lag_available_members gauge count(interface/interfaces/interface/lag/available-members/member) labels=InterfaceHW_1 filter=lag "Network LAG Available Members."
+metric solace_network_lag_configured_members gauge count(interface/interfaces/interface/lag/configured-members/member) labels=InterfaceHW_1 filter=lag "Network LAG Configured Members."
+metric solace_network_lag_operational_members gauge count(interface/interfaces/interface/lag/operational-members/member) labels=InterfaceHW_1 filter=lag "Network LAG Operational Members."
 
 target Memory memory
 labels Memory_1 memory_type=memory/physical-memory/memory-info/type
+filter memory_row memory/physical-memory/memory-info/type = Memory
+metric solace_system_memory_physical_buffers_kb gauge memory/physical-memory/memory-info/buffers-in-kb labels=Memory_1 filter=memory_row "Physical memory buffers in KB."
+metric solace_system_memory_physical_cached_kb gauge memory/physical-memory/memory-info/cached-in-kb labels=Memory_1 filter=memory_row "Physical memory caches in KB."
 metric solace_system_memory_physical_free_kb gauge memory/physical-memory/memory-info/free-in-kb labels=Memory_1 "Physical memory free in KB."
 metric solace_system_memory_physical_total_kb gauge memory/physical-memory/memory-info/total-in-kb labels=Memory_1 "Physical memory total in KB."
 metric solace_system_memory_physical_usage_percent gauge memory/physical-memory-usage-percent "Physical memory usage percent."
@@ -349,6 +438,8 @@ metric solace_system_nab_buffer_load_factor gauge memory/slot-infos/slot-info/na
 
 target MqttSession message-vpn:mqtt
 labels MqttSession_2 vpn_name=message-vpn/mqtt/mqtt-sessions/mqtt-session/message-vpn client_id=message-vpn/mqtt/mqtt-sessions/mqtt-session/client-id owner=message-vpn/mqtt/mqtt-sessions/mqtt-session/owner
+labels MqttSession_info vpn_name=message-vpn/mqtt/mqtt-sessions/mqtt-session/message-vpn client_id=message-vpn/mqtt/mqtt-sessions/mqtt-session/client-id owner=message-vpn/mqtt/mqtt-sessions/mqtt-session/owner clean=message-vpn/mqtt/mqtt-sessions/mqtt-session/clean durable=message-vpn/mqtt/mqtt-sessions/mqtt-session/durable enabled=message-vpn/mqtt/mqtt-sessions/mqtt-session/enabled
+metric solace_mqtt_session_info gauge const(1) labels=MqttSession_info "Static information and flags regarding the MQTT session. Value is always 1."
 metric solace_mqtt_session_subscriptions gauge message-vpn/mqtt/mqtt-sessions/mqtt-session/num-subscriptions labels=MqttSession_2 "Number of subscriptions for the MQTT session."
 metric solace_mqtt_session_uptime_seconds gauge message-vpn/mqtt/mqtt-sessions/mqtt-session/uptime labels=MqttSession_2 "Uptime of the MQTT session in seconds."
 
@@ -393,6 +484,7 @@ labels Raid_1 disk_number=disk/disk-infos/internal-disks/disk-info/number device
 metric solace_system_disk_AdministrativeStateEnabled gauge disk/disk-infos/internal-disks/disk-info/administrative-state-enabled labels=Raid_1 "Disk enablement 0 = disabled, 1 = enabled."
 metric solace_system_disk_state gauge enum(disk/disk-infos/internal-disks/disk-info/state,state) labels=Raid_1 "Disk state. 0 = down, 1 = up."
 metric solace_system_raid_state gauge enum(disk/disk-infos/internal-disks/raid-state,raid_state) "Current RAID state of the internal disks, 1 if fully redundant."
+metric solace_system_reload_required gauge derive(parse_bool,disk/disk-infos/internal-disks/reload-required) "1 if a system reload is required."
 
 target RdpInfo message-vpn:rest
 labels RdpInfo_1 vpn_name=message-vpn/rest/rest-delivery-points/rest-delivery-point/message-vpn rdp_name=message-vpn/rest/rest-delivery-points/rest-delivery-point/name
@@ -432,6 +524,7 @@ metric solace_system_redundancy_config gauge enum(redundancy/config-status,redun
 metric solace_system_redundancy_hw_adb_hello gauge redundancy/oper-status/adb-hello-up labels=Redundancy_1 only=appliance "Is adb link connected? (0-no, 1-yes)."
 metric solace_system_redundancy_hw_adb_link gauge redundancy/oper-status/adb-link-up labels=Redundancy_1 only=appliance "Is adb link up? (0-no, 1-yes)."
 metric solace_system_redundancy_hw_mode gauge enum(redundancy/redundancy-mode,redundancy_mode) labels=Redundancy_1 only=appliance "Redundancy mode (0=Active/Active, 1=Active/Standby)."
+metric solace_system_redundancy_local_active gauge derive(local_active,redundancy/active-standby-role,redundancy/virtual-routers/primary/status/activity,redundancy/virtual-routers/backup/status/activity) labels=Redundancy_1 "Is local node the active messaging node? (0-not active, 1-active)."
 metric solace_system_redundancy_role gauge enum(redundancy/active-standby-role,active_standby_role) labels=Redundancy_1 "Redundancy role (0=Backup, 1=Primary, 2=Monitor, 3-Undefined)."
 metric solace_system_redundancy_up gauge enum(redundancy/redundancy-status,connection_state) labels=Redundancy_1 "Is redundancy up? (0=Down, 1=Up)."
 
@@ -499,6 +592,7 @@ metric solace_system_spool_disk_partition_use_percent gauge number(message-spool
 metric solace_system_spool_disk_partition_used gauge message-spool/message-spool-info/disk-infos/disk-info/used labels=Spool_1 "Disk partition used bytes."
 metric solace_system_spool_egress_flows_active gauge message-spool/message-spool-info/active-flow-count "Number of used egress flows in state active."
 metric solace_system_spool_egress_flows_browser gauge message-spool/message-spool-info/browser-flow-count "Number of used egress flows in queue browser mode."
+metric solace_system_spool_egress_flows_count gauge derive(sum,message-spool/message-spool-info/active-flow-count,message-spool/message-spool-info/inactive-flow-count,message-spool/message-spool-info/browser-flow-count) "Number of used egress flows."
 metric solace_system_spool_egress_flows_inactive gauge message-spool/message-spool-info/inactive-flow-count "Number of used egress flows in state inactive."
 metric solace_system_spool_egress_flows_quota gauge message-spool/message-spool-info/flows-allowed "Number of maximal possible egress flows."
 metric solace_system_spool_endpoints_dte gauge message-spool/message-spool-info/message-spool-entities-used-by-dte "Number of existing topic endpoints."
@@ -515,6 +609,7 @@ metric solace_system_spool_operational_status gauge enum(message-spool/message-s
 metric solace_system_spool_queue_topic_subscriptions_quota gauge message-spool/message-spool-info/max-queue-topic-subscriptions "Number of maximal possible topic subscriptions of all queues."
 metric solace_system_spool_queue_topic_subscriptions_used gauge message-spool/message-spool-info/queue-topic-subscriptions-used "Number of used topic subscriptions of all queues."
 metric solace_system_spool_quota_bytes gauge message-spool/message-spool-info/max-disk-usage scale=1048576 round "Spool configured max disk usage."
+metric solace_system_spool_quota_msgs gauge trimlast(message-spool/message-spool-info/max-message-count) scale=1000000 "Spool configured max number of messages."
 metric solace_system_spool_sync_status gauge enum(message-spool/message-spool-info/synchronization-status,synchronization_status) "Spool sync status: 0-Synced."
 metric solace_system_spool_transacted_session_utilisation_pct gauge number(message-spool/message-spool-info/transacted-session-count-utilization-percentage) round "Percentage of transacted sessions used."
 metric solace_system_spool_transacted_sessions_quota gauge message-spool/message-spool-info/max-transacted-sessions "Number of maximal possible transacted sessions."
@@ -707,6 +802,7 @@ metric solace_topic_endpoint_msg_ttl_dmq_failed counter topic-endpoint/topic-end
 
 target Version version
 metric solace_system_version_currentload gauge derive(version_number,version/current-load) "Solace Version as WWWXXXYYYZZZ"
+metric solace_system_version_uptime_totalsecs gauge version/uptime "Broker uptime in seconds"
 
 target Vpn message-vpn:detail
 labels Vpn_1 vpn_name=message-vpn/vpn/name
@@ -741,6 +837,7 @@ metric solace_vpn_spool_maximum_transacted_sessions gauge message-spool/message-
 metric solace_vpn_spool_quota_bytes gauge message-spool/message-vpn/vpn/maximum-spool-usage-mb labels=VpnSpool_1 scale=1048576 "Spool configured max disk usage."
 metric solace_vpn_spool_usage_bytes gauge message-spool/message-vpn/vpn/current-spool-usage-mb labels=VpnSpool_1 scale=1048576 "Spool total persisted usage."
 metric solace_vpn_spool_usage_msgs gauge message-spool/message-vpn/vpn/current-messages-spooled labels=VpnSpool_1 "Spool total number of persisted messages."
+metric solace_vpn_spool_usage_pct gauge derive(percent,message-spool/message-vpn/vpn/current-spool-usage-mb,message-spool/message-vpn/vpn/maximum-spool-usage-mb) labels=VpnSpool_1 round "Spool percentage persisted usage. (-1 means no spool has been allocated.)"
 
 target VpnStats message-vpn:stats
 labels VpnStats_1 vpn_name=message-vpn/vpn/name

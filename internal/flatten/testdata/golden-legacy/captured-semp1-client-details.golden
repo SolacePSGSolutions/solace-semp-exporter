@@ -1,0 +1,252 @@
+## reply 1: show client, target Client (software)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1"} 6
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101"} 1
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target Client (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1"} 6
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101"} 1
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="192.168.110.101",client_username=""} 1
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 514828
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 492754
+counter | solace_client_rx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2278
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 2276
+counter | solace_client_rx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 529170
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 551764
+counter | solace_client_tx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2276
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 2280
+counter | solace_client_tx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="",client_username="#config-sync"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="",client_username="#config-sync"} 0
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="",client_username="#client-username"} 0
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 514828
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 492754
+counter | solace_client_rx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2278
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 2276
+counter | solace_client_rx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 529170
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 551764
+counter | solace_client_tx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2276
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace2",client_username="#config-sync"} 2280
+counter | solace_client_tx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#client",client_address="",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="",client_username="#config-sync"} 0
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace2",client_address="",client_username="#config-sync"} 0
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="",client_username="#client-username"} 0
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target Client (software)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target Client (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_num_subscriptions{vpn_name="default",client_name="#client",client_address="127.0.0.1"} 6
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientConnections (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: no
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="127.0.0.1",client_username=""} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientStats (software)
+result: "ok" more-cookie: no
+counter | solace_client_rx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="",client_username="#client-username"} 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 2: show client, target ClientStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_client_rx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_rx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_bytes_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_discarded_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+counter | solace_client_tx_msgs_total{vpn_name="default",client_name="#client",client_username="#client-username"} 0
+gauge | solace_client_slow_subscriber{vpn_name="default",client_name="#client",client_address="",client_username="#client-username"} 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target Client (software)
+result: "ok" more-cookie: yes
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target Client (appliance)
+result: "ok" more-cookie: yes
+gauge | solace_client_num_subscriptions{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100"} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientConnections (software)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientConnections (appliance)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientMessageSpoolEgress (software)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientMessageSpoolEgress (appliance)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientMessageSpoolStats (software)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientMessageSpoolStats (appliance)
+result: "ok" more-cookie: yes
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientSlowSubscriber (software)
+result: "ok" more-cookie: yes
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientSlowSubscriber (appliance)
+result: "ok" more-cookie: yes
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="192.168.110.100",client_username=""} 1
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientStats (software)
+result: "ok" more-cookie: yes
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 593928
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2628
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 611010
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2628
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="",client_username="#config-sync"} 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 3: show client, target ClientStats (appliance)
+result: "ok" more-cookie: yes
+counter | solace_client_rx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 593928
+counter | solace_client_rx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_rx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2628
+counter | solace_client_tx_bytes_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 611010
+counter | solace_client_tx_discarded_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 0
+counter | solace_client_tx_msgs_total{vpn_name="#config-sync",client_name="#config-sync/solace1",client_username="#config-sync"} 2628
+gauge | solace_client_slow_subscriber{vpn_name="#config-sync",client_name="#config-sync/solace1",client_address="",client_username="#config-sync"} 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

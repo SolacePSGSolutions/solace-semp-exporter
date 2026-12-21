@@ -1,0 +1,18 @@
+## reply 1: show client-profile, target ClientProfile (appliance)
+result: "ok" more-cookie: no
+gauge | solace_clientprofile_max_connections_per_username{vpn_name="message-vpn-2",client_profile="name-1"} 84
+gauge | solace_clientprofile_max_connections_per_username{vpn_name="message-vpn-93",client_profile="name-92"} 175
+gauge | solace_clientprofile_max_egress_flows{vpn_name="message-vpn-2",client_profile="name-1"} 49
+gauge | solace_clientprofile_max_egress_flows{vpn_name="message-vpn-93",client_profile="name-92"} 140
+gauge | solace_clientprofile_max_endpoints_per_username{vpn_name="message-vpn-2",client_profile="name-1"} 47
+gauge | solace_clientprofile_max_endpoints_per_username{vpn_name="message-vpn-93",client_profile="name-92"} 138
+gauge | solace_clientprofile_max_ingress_flows{vpn_name="message-vpn-2",client_profile="name-1"} 51
+gauge | solace_clientprofile_max_ingress_flows{vpn_name="message-vpn-93",client_profile="name-92"} 142
+gauge | solace_clientprofile_max_subscriptions{vpn_name="message-vpn-2",client_profile="name-1"} 89
+gauge | solace_clientprofile_max_subscriptions{vpn_name="message-vpn-93",client_profile="name-92"} 180
+gauge | solace_clientprofile_max_transacted_sessions{vpn_name="message-vpn-2",client_profile="name-1"} 61
+gauge | solace_clientprofile_max_transacted_sessions{vpn_name="message-vpn-93",client_profile="name-92"} 152
+gauge | solace_clientprofile_num_users{vpn_name="message-vpn-2",client_profile="name-1"} 39
+gauge | solace_clientprofile_num_users{vpn_name="message-vpn-93",client_profile="name-92"} 130
+stats: pages=1 series=14 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

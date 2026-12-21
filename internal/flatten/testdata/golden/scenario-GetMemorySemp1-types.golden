@@ -1,0 +1,17 @@
+## reply 1: show memory (software and appliance)
+result: "ok" more-cookie: no
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="Memory"} 204800
+solace.memory.physical_memory.memory_info.buffers KiBy gauge | solace_memory_physical_memory_memory_info_buffers_kibibytes{memory_type="Swap"} 7
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="Memory"} 1.024e+06
+solace.memory.physical_memory.memory_info.cached KiBy gauge | solace_memory_physical_memory_memory_info_cached_kibibytes{memory_type="Swap"} 9
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="Memory"} 8.192e+06
+solace.memory.physical_memory.memory_info.free KiBy gauge | solace_memory_physical_memory_memory_info_free_kibibytes{memory_type="Swap"} 2.096128e+06
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="Memory"} 1.6384e+07
+solace.memory.physical_memory.memory_info.total KiBy gauge | solace_memory_physical_memory_memory_info_total_kibibytes{memory_type="Swap"} 2.097152e+06
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="Memory"} 8.192e+06
+solace.memory.physical_memory.memory_info.used KiBy gauge | solace_memory_physical_memory_memory_info_used_kibibytes{memory_type="Swap"} 1024
+solace.memory.physical_memory_usage % gauge | solace_memory_physical_memory_usage_percent 50
+solace.memory.slot_info.nab_buffer_load_factor - gauge | solace_memory_slot_info_nab_buffer_load_factor{slot=""} 12
+solace.memory.subscription_memory_usage % gauge | solace_memory_subscription_memory_usage_percent 3
+stats: pages=1 series=13 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

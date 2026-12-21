@@ -36,4 +36,12 @@ Today's scrape targets (`m.<Name>`) that read this command, from `overrides/lega
 
 Form `environment`, platform appliance.
 
-No metrics yet.
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_chassis_fan_speed_rpm` | gauge | `sensor_name` | `number(environment/mainboard/sensors/sensor/value)` `filter=fan` `round` |
+| `solace_system_chassis_fan_speed_rpm_status` | gauge | `sensor_name` | `enum(environment/mainboard/sensors/sensor/status,sensor_status)` `filter=fan` |
+| `solace_system_cpu_thermal_margin` | gauge | `sensor_name` | `number(environment/mainboard/sensors/sensor/value)` `filter=thermal` `round` |
+| `solace_system_nab_core_temperature` | gauge | `sensor_name` | `number(environment/slots/slot/sensors/sensor/value)` `filter=nab` `round` |
+| `solace_system_nab_core_temperature_status` | gauge | `sensor_name` | `enum(environment/slots/slot/sensors/sensor/status,sensor_status)` `filter=nab` |
+| `solace_system_voltage` | gauge | `sensor_name` | `number(environment/mainboard/sensors/sensor/value)` `filter=voltage` |
+| `solace_system_voltage_status` | gauge | `sensor_name` | `enum(environment/mainboard/sensors/sensor/status,sensor_status)` `filter=voltage` |

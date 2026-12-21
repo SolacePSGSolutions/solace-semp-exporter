@@ -1,0 +1,64 @@
+## reply 1: show message-spool, target Spool (software)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status 1
+gauge | solace_system_spool_disk_partition_usage_active_percent 46
+gauge | solace_system_spool_egress_flows_active 5
+gauge | solace_system_spool_egress_flows_browser 7
+gauge | solace_system_spool_egress_flows_count 18
+gauge | solace_system_spool_egress_flows_inactive 6
+gauge | solace_system_spool_egress_flows_quota 1000
+gauge | solace_system_spool_files_utilization_percent 12
+gauge | solace_system_spool_ingress_flows_count 4
+gauge | solace_system_spool_ingress_flows_quota 1000
+gauge | solace_system_spool_message_count_utilization_percent 45
+gauge | solace_system_spool_operational_status 4
+gauge | solace_system_spool_quota_bytes 1.048576e+09
+gauge | solace_system_spool_quota_msgs 1.5e+06
+gauge | solace_system_spool_usage_adb_bytes 2.359296e+06
+gauge | solace_system_spool_usage_bytes 1.1010048e+07
+gauge | solace_system_spool_usage_msgs 77
+skip bad_value message-spool/message-spool-info/mate-disk-partition-usage "-"
+skip bad_value message-spool/message-spool-info/transacted-session-count-utilization-percentage "-"
+stats: pages=1 series=17 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=2 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target Spool (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status 1
+gauge | solace_system_spool_disk_partition_usage_active_percent 46
+gauge | solace_system_spool_egress_flows_active 5
+gauge | solace_system_spool_egress_flows_browser 7
+gauge | solace_system_spool_egress_flows_count 18
+gauge | solace_system_spool_egress_flows_inactive 6
+gauge | solace_system_spool_egress_flows_quota 1000
+gauge | solace_system_spool_files_utilization_percent 12
+gauge | solace_system_spool_ingress_flows_count 4
+gauge | solace_system_spool_ingress_flows_quota 1000
+gauge | solace_system_spool_message_count_utilization_percent 45
+gauge | solace_system_spool_operational_status 4
+gauge | solace_system_spool_quota_bytes 1.048576e+09
+gauge | solace_system_spool_quota_msgs 1.5e+06
+gauge | solace_system_spool_usage_adb_bytes 2.359296e+06
+gauge | solace_system_spool_usage_bytes 1.1010048e+07
+gauge | solace_system_spool_usage_msgs 77
+skip bad_value message-spool/message-spool-info/transacted-session-count-utilization-percentage "-"
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=17 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=1 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=0 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=0 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

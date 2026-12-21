@@ -1,0 +1,28 @@
+## reply 1: show memory, target Memory (software)
+result: "ok" more-cookie: no
+gauge | solace_system_memory_physical_free_kb{memory_type="type-1"} 4
+gauge | solace_system_memory_physical_free_kb{memory_type="type-7"} 10
+gauge | solace_system_memory_physical_total_kb{memory_type="type-1"} 2
+gauge | solace_system_memory_physical_total_kb{memory_type="type-7"} 8
+gauge | solace_system_memory_physical_usage_percent 41.5
+gauge | solace_system_memory_physical_used_kb{memory_type="type-1"} 3
+gauge | solace_system_memory_physical_used_kb{memory_type="type-7"} 9
+gauge | solace_system_memory_subscription_usage_percent 42.5
+gauge | solace_system_nab_buffer_load_factor 46
+skip duplicate memory/slot-infos/slot-info/nab-buffer-load-factor | solace_system_nab_buffer_load_factor 48
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show memory, target Memory (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_memory_physical_free_kb{memory_type="type-1"} 4
+gauge | solace_system_memory_physical_free_kb{memory_type="type-7"} 10
+gauge | solace_system_memory_physical_total_kb{memory_type="type-1"} 2
+gauge | solace_system_memory_physical_total_kb{memory_type="type-7"} 8
+gauge | solace_system_memory_physical_usage_percent 41.5
+gauge | solace_system_memory_physical_used_kb{memory_type="type-1"} 3
+gauge | solace_system_memory_physical_used_kb{memory_type="type-7"} 9
+gauge | solace_system_memory_subscription_usage_percent 42.5
+gauge | solace_system_nab_buffer_load_factor 46
+skip duplicate memory/slot-infos/slot-info/nab-buffer-load-factor | solace_system_nab_buffer_load_factor 48
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

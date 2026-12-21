@@ -1,0 +1,128 @@
+## reply 1: show message-spool, target Spool (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target Spool (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-quota"} 1
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-half"} 1
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-quota"} 3
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-third"} 1
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-quota"} 2
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-quota"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-quota"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-half"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-noquota"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-quota"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-third"} 1000
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-half"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-noquota"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-quota"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-third"} 100
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-half"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-noquota"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-quota"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-third"} 1000
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-half"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-noquota"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-quota"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-third"} 10
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-half"} 8.388608e+06
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-quota"} 1.048576e+08
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-third"} 3.145728e+06
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-half"} 1.048576e+06
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-quota"} 7.86432e+07
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-third"} 1.048576e+06
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-half"} 5
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-quota"} 10
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-third"} 5
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-half"} 13
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-noquota"} -1
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-quota"} 75
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-third"} 33
+stats: pages=1 series=52 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-quota"} 1
+gauge | solace_vpn_spool_current_egress_flows{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-half"} 1
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-quota"} 3
+gauge | solace_vpn_spool_current_endpoints{vpn_name="vpn-third"} 1
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-quota"} 2
+gauge | solace_vpn_spool_current_ingress_flows{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-quota"} 0
+gauge | solace_vpn_spool_current_transacted_msgs{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-half"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-quota"} 0
+gauge | solace_vpn_spool_current_transacted_sessions{vpn_name="vpn-third"} 0
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-half"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-noquota"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-quota"} 1000
+gauge | solace_vpn_spool_maximum_egress_flows{vpn_name="vpn-third"} 1000
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-half"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-noquota"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-quota"} 100
+gauge | solace_vpn_spool_maximum_endpoints{vpn_name="vpn-third"} 100
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-half"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-noquota"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-quota"} 1000
+gauge | solace_vpn_spool_maximum_ingress_flows{vpn_name="vpn-third"} 1000
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-half"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-noquota"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-quota"} 10
+gauge | solace_vpn_spool_maximum_transacted_sessions{vpn_name="vpn-third"} 10
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-half"} 8.388608e+06
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-quota"} 1.048576e+08
+gauge | solace_vpn_spool_quota_bytes{vpn_name="vpn-third"} 3.145728e+06
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-half"} 1.048576e+06
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-quota"} 7.86432e+07
+gauge | solace_vpn_spool_usage_bytes{vpn_name="vpn-third"} 1.048576e+06
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-half"} 5
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-noquota"} 0
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-quota"} 10
+gauge | solace_vpn_spool_usage_msgs{vpn_name="vpn-third"} 5
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-half"} 13
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-noquota"} -1
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-quota"} 75
+gauge | solace_vpn_spool_usage_pct{vpn_name="vpn-third"} 33
+stats: pages=1 series=52 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,17 @@
+## reply 1: show disk, target Disk (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_disk_avail_bytes{path="1",device_name="2"} 5120
+gauge | solace_system_disk_avail_bytes{path="7",device_name="8"} 11264
+gauge | solace_system_disk_used_bytes{path="1",device_name="2"} 4096
+gauge | solace_system_disk_used_bytes{path="7",device_name="8"} 10240
+gauge | solace_system_disk_used_percent{path="1",device_name="2"} 6
+gauge | solace_system_disk_used_percent{path="7",device_name="8"} 12
+skip duplicate disk/disk-infos/disk-info/available | solace_system_disk_avail_bytes{path="7",device_name="8"} 11264
+skip duplicate disk/disk-infos/disk-info/use | solace_system_disk_used_percent{path="7",device_name="8"} 12
+skip duplicate disk/disk-infos/disk-info/used | solace_system_disk_used_bytes{path="7",device_name="8"} 10240
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show disk, target Raid (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,10 @@
+## reply 1: show interface, target Interface (software)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="phy-interface-1"} 11
+counter | solace_network_if_rx_bytes{interface_name="phy-interface-131"} 141
+counter | solace_network_if_tx_bytes{interface_name="phy-interface-1"} 13
+counter | solace_network_if_tx_bytes{interface_name="phy-interface-131"} 143
+gauge | solace_network_if_state{interface_name="phy-interface-1"} 0
+gauge | solace_network_if_state{interface_name="phy-interface-131"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,16 @@
+## software-broker
+request[1]: POST /SEMP <rpc><show><disk></disk></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_disk_AdministrativeStateEnabled{disk_number="1",device_model="M1"} gauge 1
+metric: solace_system_disk_state{disk_number="1",device_model="M1"} gauge -1
+metric: solace_system_raid_state gauge -1
+metric: solace_system_reload_required gauge 1
+## hardware-broker
+request[1]: POST /SEMP <rpc><show><disk></disk></show></rpc>
+up: 1
+err: <nil>
+metric: solace_system_disk_AdministrativeStateEnabled{disk_number="1",device_model="M1"} gauge 1
+metric: solace_system_disk_state{disk_number="1",device_model="M1"} gauge -1
+metric: solace_system_raid_state gauge -1
+metric: solace_system_reload_required gauge 1

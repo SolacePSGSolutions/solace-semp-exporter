@@ -1,0 +1,62 @@
+## reply 1: show cluster (software)
+result: "ok" more-cookie: no
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 0
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 0
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 5
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip bad_value cluster/clusters/cluster/links/link/enabled "n/a"
+skip bad_value cluster/clusters/cluster/links/link/enabled "n/a"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "n/a"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "n/a"
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=13 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=4 long_labels=0 replaced_chars=0
+
+## reply 1: show cluster (appliance)
+result: "ok" more-cookie: no
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 0
+solace.cluster.link.enabled - gauge | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 0
+solace.cluster.link.oper_up - gauge | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="7",remote_cluster="6"} 5
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+solace.cluster.link.oper_uptime s gauge | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip bad_value cluster/clusters/cluster/links/link/enabled "n/a"
+skip bad_value cluster/clusters/cluster/links/link/enabled "n/a"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "n/a"
+skip bad_value cluster/clusters/cluster/links/link/oper-up "n/a"
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/enabled | solace_cluster_link_enabled{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 1
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-up | solace_cluster_link_oper_up{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 0
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="1",node_name="2",link_name="12",remote_cluster="11"} 10
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="19",remote_cluster="18"} 17
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+skip duplicate cluster/clusters/cluster/links/link/oper-uptime-seconds | solace_cluster_link_oper_uptime_seconds{cluster_name="13",node_name="14",link_name="24",remote_cluster="23"} 22
+stats: pages=1 series=10 unknown_elements=0 duplicate_series=13 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=4 long_labels=0 replaced_chars=0
+

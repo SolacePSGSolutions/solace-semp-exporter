@@ -1,0 +1,32 @@
+## reply 1: show config-sync (software)
+result: "ok" more-cookie: no
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="3"} 2
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="9"} 8
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 1"
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync (appliance)
+result: "ok" more-cookie: no
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="3"} 2
+solace.config_sync.database.local.table.time_in_state s counter | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_config_sync_database_local_table_time_in_state_seconds_total{table_name="9"} 8
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/ownership "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/sync-state "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 0"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 1"
+skip unknown_state config-sync/database/local/tables/table/type "Unlisted text 1"
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+

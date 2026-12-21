@@ -32,3 +32,4 @@ Form `version`, platform software and appliance.
 | Name | Kind | Labels | Value |
 |---|---|---|---|
 | `solace_system_version_currentload` | gauge | - | `derive(version_number,version/current-load)` |
+| `solace_system_version_uptime_totalsecs` | gauge | - | `version/uptime` |

@@ -1,0 +1,10 @@
+<rpc-reply semp-version="soltr/10_0"><rpc><show><message-spool><message-spool-info>
+<config-status>Enabled (Primary)</config-status><operational-status>AD-Active</operational-status>
+<max-disk-usage>1000</max-disk-usage><max-message-count>1.5M</max-message-count>
+<active-disk-partition-usage>45.5</active-disk-partition-usage><mate-disk-partition-usage>-</mate-disk-partition-usage>
+<spool-files-utilization-percentage>12.4</spool-files-utilization-percentage><message-count-utilization-percentage>45%</message-count-utilization-percentage>
+<transacted-session-count-utilization-percentage>-</transacted-session-count-utilization-percentage>
+<current-persist-usage>10.5</current-persist-usage><current-rfad-usage>2.25</current-rfad-usage><total-messages-currently-spooled>77</total-messages-currently-spooled>
+<ingress-flow-count>4</ingress-flow-count><ingress-flows-allowed>1000</ingress-flows-allowed>
+<flows-allowed>1000</flows-allowed><active-flow-count>5</active-flow-count><inactive-flow-count>6</inactive-flow-count><browser-flow-count>7</browser-flow-count>
+</message-spool-info></message-spool></show></rpc><execute-result code="ok"/></rpc-reply>

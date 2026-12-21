@@ -28,4 +28,6 @@ Today's scrape targets (`m.<Name>`) that read this command, from `overrides/lega
 
 Form `alarm`, platform appliance.
 
-No metrics yet.
+| Name | Kind | Labels | Value |
+|---|---|---|---|
+| `solace_system_alarm` | gauge | - | `any(alarm/alarms/alarm)` |

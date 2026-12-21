@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_0"><rpc><show><alarm><alarms><alarm><source>Disk</source><slot-number>1</slot-number><message>Disk usage is high</message></alarm></alarms></alarm></show></rpc><execute-result code="ok"/></rpc-reply>

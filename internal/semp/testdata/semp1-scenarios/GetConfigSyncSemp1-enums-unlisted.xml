@@ -1,0 +1,1 @@
+<rpc-reply semp-version="soltr/10_0VMR"><rpc><show><config-sync><status><admin-status>Unlisted text 0</admin-status><oper-status>Unlisted text 0</oper-status></status></config-sync></show></rpc><execute-result code="ok" /></rpc-reply>

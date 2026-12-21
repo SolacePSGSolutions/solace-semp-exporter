@@ -1,0 +1,13 @@
+## reply 1: show storage-element, target StorageElement (software)
+result: "ok" more-cookie: no
+gauge | solace_system_storage_avail_bytes{path="2",device_name="3",element_name="1"} 6144
+gauge | solace_system_storage_avail_bytes{path="9",device_name="10",element_name="8"} 13312
+gauge | solace_system_storage_used_bytes{path="2",device_name="3",element_name="1"} 5120
+gauge | solace_system_storage_used_bytes{path="9",device_name="10",element_name="8"} 12288
+gauge | solace_system_storage_used_percent{path="2",device_name="3",element_name="1"} 7
+gauge | solace_system_storage_used_percent{path="9",device_name="10",element_name="8"} 14
+skip duplicate storage-element/storage-element/available-blocks | solace_system_storage_avail_bytes{path="9",device_name="10",element_name="8"} 13312
+skip duplicate storage-element/storage-element/used-blocks | solace_system_storage_used_bytes{path="9",device_name="10",element_name="8"} 12288
+skip duplicate storage-element/storage-element/used-percentage | solace_system_storage_used_percent{path="9",device_name="10",element_name="8"} 14
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

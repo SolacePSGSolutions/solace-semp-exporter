@@ -1,0 +1,108 @@
+## reply 1: show queue, target QueueDetails (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueDetails (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueRates (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueRates (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueStats (software)
+result: "ok" more-cookie: no
+counter | solace_queue_byte_spooled{vpn_name="2",queue_name="1"} 3
+counter | solace_queue_byte_spooled{vpn_name="20",queue_name="19"} 21
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="2",queue_name="1"} 8
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="20",queue_name="19"} 26
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="2",queue_name="1"} 16
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="20",queue_name="19"} 34
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="2",queue_name="1"} 18
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="20",queue_name="19"} 36
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="2",queue_name="1"} 17
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="20",queue_name="19"} 35
+counter | solace_queue_msg_redelivered{vpn_name="2",queue_name="1"} 5
+counter | solace_queue_msg_redelivered{vpn_name="20",queue_name="19"} 23
+counter | solace_queue_msg_retransmitted{vpn_name="2",queue_name="1"} 6
+counter | solace_queue_msg_retransmitted{vpn_name="20",queue_name="19"} 24
+counter | solace_queue_msg_shutdown_discarded{vpn_name="2",queue_name="1"} 9
+counter | solace_queue_msg_shutdown_discarded{vpn_name="20",queue_name="19"} 27
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="2",queue_name="1"} 7
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="20",queue_name="19"} 25
+counter | solace_queue_msg_spooled{vpn_name="2",queue_name="1"} 4
+counter | solace_queue_msg_spooled{vpn_name="20",queue_name="19"} 22
+counter | solace_queue_msg_total_deleted{vpn_name="2",queue_name="1"} 12
+counter | solace_queue_msg_total_deleted{vpn_name="20",queue_name="19"} 30
+counter | solace_queue_msg_ttl_discarded{vpn_name="2",queue_name="1"} 13
+counter | solace_queue_msg_ttl_discarded{vpn_name="20",queue_name="19"} 31
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="2",queue_name="1"} 15
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="20",queue_name="19"} 33
+counter | solace_queue_msg_ttl_dmq{vpn_name="2",queue_name="1"} 14
+counter | solace_queue_msg_ttl_dmq{vpn_name="20",queue_name="19"} 32
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-message-size-exceeded | solace_queue_msg_max_msg_size_exceeded{vpn_name="20",queue_name="19"} 26
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-discard-messages | solace_queue_msg_max_redelivered_discarded{vpn_name="20",queue_name="19"} 34
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="20",queue_name="19"} 36
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages | solace_queue_msg_max_redelivered_dmq{vpn_name="20",queue_name="19"} 35
+skip duplicate queue/queues/queue/stats/message-spool-stats/messages-redelivered | solace_queue_msg_redelivered{vpn_name="20",queue_name="19"} 23
+skip duplicate queue/queues/queue/stats/message-spool-stats/messages-transport-retransmit | solace_queue_msg_retransmitted{vpn_name="20",queue_name="19"} 24
+skip duplicate queue/queues/queue/stats/message-spool-stats/spool-shutdown-discard | solace_queue_msg_shutdown_discarded{vpn_name="20",queue_name="19"} 27
+skip duplicate queue/queues/queue/stats/message-spool-stats/spool-usage-exceeded | solace_queue_msg_spool_usage_exceeded{vpn_name="20",queue_name="19"} 25
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-bytes-spooled | solace_queue_byte_spooled{vpn_name="20",queue_name="19"} 21
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-deleted-messages | solace_queue_msg_total_deleted{vpn_name="20",queue_name="19"} 30
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-messages-spooled | solace_queue_msg_spooled{vpn_name="20",queue_name="19"} 22
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages | solace_queue_msg_ttl_discarded{vpn_name="20",queue_name="19"} 31
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures | solace_queue_msg_ttl_dmq_failed{vpn_name="20",queue_name="19"} 33
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages | solace_queue_msg_ttl_dmq{vpn_name="20",queue_name="19"} 32
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=14 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show queue, target QueueStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_queue_byte_spooled{vpn_name="2",queue_name="1"} 3
+counter | solace_queue_byte_spooled{vpn_name="20",queue_name="19"} 21
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="2",queue_name="1"} 8
+counter | solace_queue_msg_max_msg_size_exceeded{vpn_name="20",queue_name="19"} 26
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="2",queue_name="1"} 16
+counter | solace_queue_msg_max_redelivered_discarded{vpn_name="20",queue_name="19"} 34
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="2",queue_name="1"} 18
+counter | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="20",queue_name="19"} 36
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="2",queue_name="1"} 17
+counter | solace_queue_msg_max_redelivered_dmq{vpn_name="20",queue_name="19"} 35
+counter | solace_queue_msg_redelivered{vpn_name="2",queue_name="1"} 5
+counter | solace_queue_msg_redelivered{vpn_name="20",queue_name="19"} 23
+counter | solace_queue_msg_retransmitted{vpn_name="2",queue_name="1"} 6
+counter | solace_queue_msg_retransmitted{vpn_name="20",queue_name="19"} 24
+counter | solace_queue_msg_shutdown_discarded{vpn_name="2",queue_name="1"} 9
+counter | solace_queue_msg_shutdown_discarded{vpn_name="20",queue_name="19"} 27
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="2",queue_name="1"} 7
+counter | solace_queue_msg_spool_usage_exceeded{vpn_name="20",queue_name="19"} 25
+counter | solace_queue_msg_spooled{vpn_name="2",queue_name="1"} 4
+counter | solace_queue_msg_spooled{vpn_name="20",queue_name="19"} 22
+counter | solace_queue_msg_total_deleted{vpn_name="2",queue_name="1"} 12
+counter | solace_queue_msg_total_deleted{vpn_name="20",queue_name="19"} 30
+counter | solace_queue_msg_ttl_discarded{vpn_name="2",queue_name="1"} 13
+counter | solace_queue_msg_ttl_discarded{vpn_name="20",queue_name="19"} 31
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="2",queue_name="1"} 15
+counter | solace_queue_msg_ttl_dmq_failed{vpn_name="20",queue_name="19"} 33
+counter | solace_queue_msg_ttl_dmq{vpn_name="2",queue_name="1"} 14
+counter | solace_queue_msg_ttl_dmq{vpn_name="20",queue_name="19"} 32
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-message-size-exceeded | solace_queue_msg_max_msg_size_exceeded{vpn_name="20",queue_name="19"} 26
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-discard-messages | solace_queue_msg_max_redelivered_discarded{vpn_name="20",queue_name="19"} 34
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-failures | solace_queue_msg_max_redelivered_dmq_failed{vpn_name="20",queue_name="19"} 36
+skip duplicate queue/queues/queue/stats/message-spool-stats/max-redelivery-exceeded-to-dmq-messages | solace_queue_msg_max_redelivered_dmq{vpn_name="20",queue_name="19"} 35
+skip duplicate queue/queues/queue/stats/message-spool-stats/messages-redelivered | solace_queue_msg_redelivered{vpn_name="20",queue_name="19"} 23
+skip duplicate queue/queues/queue/stats/message-spool-stats/messages-transport-retransmit | solace_queue_msg_retransmitted{vpn_name="20",queue_name="19"} 24
+skip duplicate queue/queues/queue/stats/message-spool-stats/spool-shutdown-discard | solace_queue_msg_shutdown_discarded{vpn_name="20",queue_name="19"} 27
+skip duplicate queue/queues/queue/stats/message-spool-stats/spool-usage-exceeded | solace_queue_msg_spool_usage_exceeded{vpn_name="20",queue_name="19"} 25
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-bytes-spooled | solace_queue_byte_spooled{vpn_name="20",queue_name="19"} 21
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-deleted-messages | solace_queue_msg_total_deleted{vpn_name="20",queue_name="19"} 30
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-messages-spooled | solace_queue_msg_spooled{vpn_name="20",queue_name="19"} 22
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-discard-messages | solace_queue_msg_ttl_discarded{vpn_name="20",queue_name="19"} 31
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-failures | solace_queue_msg_ttl_dmq_failed{vpn_name="20",queue_name="19"} 33
+skip duplicate queue/queues/queue/stats/message-spool-stats/total-ttl-expired-to-dmq-messages | solace_queue_msg_ttl_dmq{vpn_name="20",queue_name="19"} 32
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=14 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

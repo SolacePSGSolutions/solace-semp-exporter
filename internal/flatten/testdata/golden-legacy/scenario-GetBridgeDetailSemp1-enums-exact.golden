@@ -1,0 +1,268 @@
+## reply 1: show bridge, target Bridge (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_admin_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_admin_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_connection_establisher{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_connection_establisher{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_connection_uptime_in_seconds{vpn_name="2",bridge_name="1"} 12
+gauge | solace_bridge_connection_uptime_in_seconds{vpn_name="38",bridge_name="37"} 48
+gauge | solace_bridge_inbound_operational_failure_reason{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_inbound_operational_failure_reason{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_inbound_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_inbound_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_outbound_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_outbound_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_queue_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_queue_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_redundancy{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_redundancy{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_in_seconds{vpn_name="38",bridge_name="37"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_inbound_operational_failure_reason{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_inbound_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_outbound_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_queue_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{vpn_name="38",bridge_name="37"} 1
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target Bridge (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_admin_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_admin_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_connection_establisher{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_connection_establisher{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_connection_uptime_in_seconds{vpn_name="2",bridge_name="1"} 12
+gauge | solace_bridge_connection_uptime_in_seconds{vpn_name="38",bridge_name="37"} 48
+gauge | solace_bridge_inbound_operational_failure_reason{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_inbound_operational_failure_reason{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_inbound_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_inbound_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_outbound_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_outbound_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_queue_operational_state{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_queue_operational_state{vpn_name="38",bridge_name="37"} 1
+gauge | solace_bridge_redundancy{vpn_name="2",bridge_name="1"} 0
+gauge | solace_bridge_redundancy{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_in_seconds{vpn_name="38",bridge_name="37"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_inbound_operational_failure_reason{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_inbound_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_outbound_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_queue_operational_state{vpn_name="38",bridge_name="37"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{vpn_name="38",bridge_name="37"} 1
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="2",bridge_name="1",connected_remote_router="4",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="38",bridge_name="37",connected_remote_router="40",common_name=""} 0
+skip duplicate solace_bridge_client_cert_configured | solace_bridge_client_cert_configured{vpn_name="38",bridge_name="37",connected_remote_router="40",common_name=""} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="2",bridge_name="1",connected_remote_router="4",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="38",bridge_name="37",connected_remote_router="40",common_name=""} 0
+skip duplicate solace_bridge_client_cert_configured | solace_bridge_client_cert_configured{vpn_name="38",bridge_name="37",connected_remote_router="40",common_name=""} 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=1 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_detail_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_authentication_scheme{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
+gauge | solace_bridge_detail_authentication_scheme{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_connection_establisher{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 12
+gauge | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 48
+gauge | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_inbound_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_inbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_outbound_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_outbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_queue_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_queue_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_redundancy{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_redundancy{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_detail_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/authentication/auth-scheme | solace_bridge_detail_authentication_scheme{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_detail_connection_establisher{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_detail_inbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_detail_outbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_detail_queue_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_detail_redundancy{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+stats: pages=1 series=34 unknown_elements=0 duplicate_series=29 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_detail_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_authentication_scheme{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",client_username="14",certificate_file="16"} 0
+gauge | solace_bridge_detail_authentication_scheme{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 1
+gauge | solace_bridge_detail_connection_establisher{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_connection_establisher{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 12
+gauge | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 48
+gauge | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_inbound_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_inbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_outbound_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_outbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_queue_operational_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_queue_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_redundancy{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18"} 0
+gauge | solace_bridge_detail_redundancy{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+gauge | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+gauge | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+gauge | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="19",remote_router="20",compressed="22",ssl="23",remote_queue_name="26"} 0
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+gauge | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_detail_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/authentication/auth-scheme | solace_bridge_detail_authentication_scheme{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",client_username="50",certificate_file="52"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_detail_connection_establisher{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_detail_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_detail_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_detail_inbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_detail_outbound_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_detail_queue_operational_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_detail_redundancy{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/admin-state | solace_bridge_detail_remote_admin_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/connection-state | solace_bridge_detail_remote_connection_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 2
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/last-connection-failure-reason | solace_bridge_detail_remote_last_conn_failure_reason{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 3
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="2",bridge_name="1",connected_remote_vpn_name="3",connected_remote_router="4",local_queue_name="18",remote_vpn_name="28",remote_router="29",compressed="31",ssl="32",remote_queue_name="35"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="55",remote_router="56",compressed="58",ssl="59",remote_queue_name="62"} 0
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+skip duplicate bridge/bridges/bridge/remote-message-vpn-list/remote-message-vpn/queue-bind-state | solace_bridge_detail_remote_queue_bind_state{vpn_name="38",bridge_name="37",connected_remote_vpn_name="39",connected_remote_router="40",local_queue_name="54",remote_vpn_name="64",remote_router="65",compressed="67",ssl="68",remote_queue_name="71"} 1
+stats: pages=1 series=34 unknown_elements=0 duplicate_series=29 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_remote_admin_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_admin_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_connection_establisher{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 12
+gauge | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 48
+gauge | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_inbound_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_inbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_outbound_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_outbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_queue_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_queue_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_redundancy{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_redundancy{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_remote_admin_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_remote_connection_establisher{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_remote_inbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_remote_outbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_remote_queue_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_remote_redundancy{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_remote_admin_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_admin_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_connection_establisher{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_connection_establisher{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 12
+gauge | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 48
+gauge | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_inbound_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_inbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_outbound_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_outbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_queue_operational_state{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_queue_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+gauge | solace_bridge_remote_redundancy{vpn_name="2",bridge_name="1",remote_vpn_name="3",remote_router="4"} 0
+gauge | solace_bridge_remote_redundancy{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_remote_admin_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_remote_connection_establisher{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_remote_connection_uptime_in_seconds{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 48
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_remote_inbound_operational_failure_reason{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_remote_inbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_remote_outbound_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_remote_queue_operational_state{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_remote_redundancy{vpn_name="38",bridge_name="37",remote_vpn_name="39",remote_router="40"} 1
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

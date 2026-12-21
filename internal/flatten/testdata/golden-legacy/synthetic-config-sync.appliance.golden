@@ -1,0 +1,30 @@
+## reply 1: show config-sync, target ConfigSync (appliance)
+result: "ok" more-cookie: no
+gauge | solace_configsync_admin_state 0
+gauge | solace_configsync_operational_state 0
+stats: pages=1 series=2 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncRouter (appliance)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="name-24"} 29
+counter | solace_configsync_table_timeinstateseconds{table_name="name-35"} 40
+gauge | solace_configsync_table_ownership{table_name="name-24"} 0
+gauge | solace_configsync_table_ownership{table_name="name-35"} 1
+gauge | solace_configsync_table_syncstate{table_name="name-24"} 0
+gauge | solace_configsync_table_syncstate{table_name="name-35"} 1
+gauge | solace_configsync_table_type{table_name="name-24"} 0
+gauge | solace_configsync_table_type{table_name="name-35"} 1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncVpn (appliance)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="name-24"} 29
+counter | solace_configsync_table_timeinstateseconds{table_name="name-35"} 40
+gauge | solace_configsync_table_ownership{table_name="name-24"} 0
+gauge | solace_configsync_table_ownership{table_name="name-35"} 1
+gauge | solace_configsync_table_syncstate{table_name="name-24"} 0
+gauge | solace_configsync_table_syncstate{table_name="name-35"} 1
+gauge | solace_configsync_table_type{table_name="name-24"} 0
+gauge | solace_configsync_table_type{table_name="name-35"} 1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

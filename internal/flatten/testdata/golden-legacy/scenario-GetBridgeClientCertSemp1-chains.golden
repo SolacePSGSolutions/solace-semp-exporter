@@ -1,0 +1,54 @@
+## reply 1: show bridge, target Bridge (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target Bridge (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (software)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnA",bridge_name="br-nocert",connected_remote_router="",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnB",bridge_name="br-baddates",connected_remote_router="remote-2",common_name="no-dates.example.com"} 0
+gauge | solace_bridge_client_cert_expiry_timestamp_seconds{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1.788959839e+09
+gauge | solace_bridge_client_cert_not_before_timestamp_seconds{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1.781183809e+09
+skip bad_value bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content "validity label \"Not After\" not found in the certificate text"
+skip bad_value bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content "validity label \"Not After\" not found in the certificate text"
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=2 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeClientCert (appliance)
+result: "ok" more-cookie: no
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnA",bridge_name="br-nocert",connected_remote_router="",common_name=""} 0
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1
+gauge | solace_bridge_client_cert_configured{vpn_name="vpnB",bridge_name="br-baddates",connected_remote_router="remote-2",common_name="no-dates.example.com"} 0
+gauge | solace_bridge_client_cert_expiry_timestamp_seconds{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1.788959839e+09
+gauge | solace_bridge_client_cert_not_before_timestamp_seconds{vpn_name="vpnA",bridge_name="br-ok",connected_remote_router="remote-1",common_name="bridge.example-env.example.com"} 1.781183809e+09
+skip bad_value bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content "validity label \"Not After\" not found in the certificate text"
+skip bad_value bridge/bridges/bridge/client-certificate/certificate-chain/certificate-content "validity label \"Not After\" not found in the certificate text"
+stats: pages=1 series=5 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=2 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeDetail (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeRemote (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge, target BridgeStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

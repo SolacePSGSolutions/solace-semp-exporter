@@ -1,0 +1,72 @@
+## reply 1: show config-sync, target ConfigSync (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSync (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncRouter (software)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="3"} 2
+counter | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+gauge | solace_configsync_table_ownership{table_name="3"} -1
+gauge | solace_configsync_table_ownership{table_name="9"} -1
+gauge | solace_configsync_table_syncstate{table_name="3"} -1
+gauge | solace_configsync_table_syncstate{table_name="9"} -1
+gauge | solace_configsync_table_type{table_name="3"} -1
+gauge | solace_configsync_table_type{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/ownership | solace_configsync_table_ownership{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/sync-state | solace_configsync_table_syncstate{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/type | solace_configsync_table_type{table_name="9"} -1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncRouter (appliance)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="3"} 2
+counter | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+gauge | solace_configsync_table_ownership{table_name="3"} -1
+gauge | solace_configsync_table_ownership{table_name="9"} -1
+gauge | solace_configsync_table_syncstate{table_name="3"} -1
+gauge | solace_configsync_table_syncstate{table_name="9"} -1
+gauge | solace_configsync_table_type{table_name="3"} -1
+gauge | solace_configsync_table_type{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/ownership | solace_configsync_table_ownership{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/sync-state | solace_configsync_table_syncstate{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/type | solace_configsync_table_type{table_name="9"} -1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncVpn (software)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="3"} 2
+counter | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+gauge | solace_configsync_table_ownership{table_name="3"} -1
+gauge | solace_configsync_table_ownership{table_name="9"} -1
+gauge | solace_configsync_table_syncstate{table_name="3"} -1
+gauge | solace_configsync_table_syncstate{table_name="9"} -1
+gauge | solace_configsync_table_type{table_name="3"} -1
+gauge | solace_configsync_table_type{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/ownership | solace_configsync_table_ownership{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/sync-state | solace_configsync_table_syncstate{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/type | solace_configsync_table_type{table_name="9"} -1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show config-sync, target ConfigSyncVpn (appliance)
+result: "ok" more-cookie: no
+counter | solace_configsync_table_timeinstateseconds{table_name="3"} 2
+counter | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+gauge | solace_configsync_table_ownership{table_name="3"} -1
+gauge | solace_configsync_table_ownership{table_name="9"} -1
+gauge | solace_configsync_table_syncstate{table_name="3"} -1
+gauge | solace_configsync_table_syncstate{table_name="9"} -1
+gauge | solace_configsync_table_type{table_name="3"} -1
+gauge | solace_configsync_table_type{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/ownership | solace_configsync_table_ownership{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/sync-state | solace_configsync_table_syncstate{table_name="9"} -1
+skip duplicate config-sync/database/local/tables/table/time-in-state-seconds | solace_configsync_table_timeinstateseconds{table_name="9"} 8
+skip duplicate config-sync/database/local/tables/table/type | solace_configsync_table_type{table_name="9"} -1
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

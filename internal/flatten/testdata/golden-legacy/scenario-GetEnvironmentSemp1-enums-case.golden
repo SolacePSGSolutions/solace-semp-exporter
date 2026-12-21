@@ -1,0 +1,15 @@
+## reply 1: show environment, target Environment (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_chassis_fan_speed_rpm_status{sensor_name="Chassis Fan 1"} 1
+gauge | solace_system_chassis_fan_speed_rpm_status{sensor_name="Chassis Fan 2"} 0
+gauge | solace_system_chassis_fan_speed_rpm{sensor_name="Chassis Fan 1"} 5124
+gauge | solace_system_cpu_thermal_margin{sensor_name="CPU1 Therm Margin"} -42
+gauge | solace_system_nab_core_temperature_status{sensor_name="NPU Core Temp"} 1
+gauge | solace_system_nab_core_temperature{sensor_name="NPU Core Temp"} 56
+gauge | solace_system_voltage_status{sensor_name="BB +12.0V"} 2
+gauge | solace_system_voltage_status{sensor_name="BB +3.3V"} -1
+gauge | solace_system_voltage{sensor_name="BB +12.0V"} 12.13
+skip bad_value environment/mainboard/sensors/sensor/value "N/A"
+skip bad_value environment/mainboard/sensors/sensor/value "bad"
+stats: pages=1 series=9 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=2 long_labels=0 replaced_chars=0
+

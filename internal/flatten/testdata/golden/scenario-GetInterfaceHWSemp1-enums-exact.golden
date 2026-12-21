@@ -1,0 +1,50 @@
+## reply 1: show interface (software)
+result: "ok" more-cookie: no
+solace.interface.enabled - gauge | solace_interface_enabled{interface_name="1"} 0
+solace.interface.enabled - gauge | solace_interface_enabled{interface_name="9"} 1
+solace.interface.eth.link_detected - gauge | solace_interface_eth_link_detected{interface_name="1"} 0
+solace.interface.eth.link_detected - gauge | solace_interface_eth_link_detected{interface_name="9"} 0
+solace.interface.oper_status - gauge | solace_interface_oper_status{interface_name="1"} 0
+solace.interface.oper_status - gauge | solace_interface_oper_status{interface_name="9"} 1
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 5
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="1"} 4
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 7
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="1"} 6
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip duplicate interface/interfaces/interface/enabled | solace_interface_enabled{interface_name="9"} 1
+skip duplicate interface/interfaces/interface/eth/link-detected | solace_interface_eth_link_detected{interface_name="9"} 0
+skip duplicate interface/interfaces/interface/oper-status | solace_interface_oper_status{interface_name="9"} 1
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/rx-pkts | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+skip duplicate interface/interfaces/interface/stats/tx-pkts | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+stats: pages=1 series=14 unknown_elements=0 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface (appliance)
+result: "ok" more-cookie: no
+solace.interface.enabled - gauge | solace_interface_enabled{interface_name="1"} 0
+solace.interface.enabled - gauge | solace_interface_enabled{interface_name="9"} 1
+solace.interface.eth.link_detected - gauge | solace_interface_eth_link_detected{interface_name="1"} 0
+solace.interface.eth.link_detected - gauge | solace_interface_eth_link_detected{interface_name="9"} 0
+solace.interface.oper_status - gauge | solace_interface_oper_status{interface_name="1"} 0
+solace.interface.oper_status - gauge | solace_interface_oper_status{interface_name="9"} 1
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 5
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="1"} 4
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 7
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="1"} 6
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip duplicate interface/interfaces/interface/enabled | solace_interface_enabled{interface_name="9"} 1
+skip duplicate interface/interfaces/interface/eth/link-detected | solace_interface_eth_link_detected{interface_name="9"} 0
+skip duplicate interface/interfaces/interface/oper-status | solace_interface_oper_status{interface_name="9"} 1
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/rx-pkts | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+skip duplicate interface/interfaces/interface/stats/tx-pkts | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+stats: pages=1 series=14 unknown_elements=0 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

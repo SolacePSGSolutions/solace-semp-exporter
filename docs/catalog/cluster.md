@@ -252,4 +252,6 @@ Form `cluster`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_cluster_link_enabled` | gauge | `cluster`, `node_name`, `remote_cluster`, `remote_node_name` | `enum(cluster/clusters/cluster/links/link/enabled,cluster_bool)` |
+| `solace_cluster_link_operational` | gauge | `cluster`, `node_name`, `remote_cluster`, `remote_node_name` | `enum(cluster/clusters/cluster/links/link/oper-up,cluster_bool)` |
 | `solace_cluster_link_uptime` | gauge | `cluster`, `node_name`, `remote_cluster`, `remote_node_name` | `cluster/clusters/cluster/links/link/oper-uptime-seconds` |

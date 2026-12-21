@@ -1,0 +1,126 @@
+## reply 1: show message-spool, target Spool (software)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status -1
+gauge | solace_system_spool_defrag_estimated_frag_percent 36
+gauge | solace_system_spool_defrag_estimated_recoverable_space 37
+gauge | solace_system_spool_defrag_schedule_enabled 1
+gauge | solace_system_spool_defrag_threshold_enabled 0
+gauge | solace_system_spool_defrag_threshold_frag_percent 34
+gauge | solace_system_spool_defrag_threshold_usage_percent 35
+gauge | solace_system_spool_disk_partition_available{partition="38"} 41
+gauge | solace_system_spool_disk_partition_available{partition="44"} 47
+gauge | solace_system_spool_disk_partition_blocks{partition="38"} 39
+gauge | solace_system_spool_disk_partition_blocks{partition="44"} 45
+gauge | solace_system_spool_disk_partition_usage_active_percent 8
+gauge | solace_system_spool_disk_partition_usage_mate_percent 9
+gauge | solace_system_spool_disk_partition_use_percent{partition="38"} 42
+gauge | solace_system_spool_disk_partition_use_percent{partition="44"} 48
+gauge | solace_system_spool_disk_partition_used{partition="38"} 40
+gauge | solace_system_spool_disk_partition_used{partition="44"} 46
+gauge | solace_system_spool_egress_flows_active 16
+gauge | solace_system_spool_egress_flows_browser 18
+gauge | solace_system_spool_egress_flows_count 51
+gauge | solace_system_spool_egress_flows_inactive 17
+gauge | solace_system_spool_egress_flows_quota 15
+gauge | solace_system_spool_endpoints_dte 21
+gauge | solace_system_spool_endpoints_queue 20
+gauge | solace_system_spool_endpoints_quota 19
+gauge | solace_system_spool_files_utilization_percent 10
+gauge | solace_system_spool_ingress_flows_count 14
+gauge | solace_system_spool_ingress_flows_quota 13
+gauge | solace_system_spool_message_count_utilization_percent 3
+gauge | solace_system_spool_messages_currently_spooled_adb 28
+gauge | solace_system_spool_messages_currently_spooled_disk 29
+gauge | solace_system_spool_messages_total_disk_usage_bytes 2.8311552e+07
+gauge | solace_system_spool_operational_status -1
+gauge | solace_system_spool_queue_topic_subscriptions_quota 30
+gauge | solace_system_spool_queue_topic_subscriptions_used 31
+gauge | solace_system_spool_quota_bytes 4.194304e+06
+gauge | solace_system_spool_sync_status -1
+gauge | solace_system_spool_transacted_session_utilisation_pct 12
+gauge | solace_system_spool_transacted_sessions_quota 22
+gauge | solace_system_spool_transacted_sessions_used 23
+gauge | solace_system_spool_transactions_quota 24
+gauge | solace_system_spool_transactions_used 25
+gauge | solace_system_spool_usage_adb_bytes 2.7262976e+07
+gauge | solace_system_spool_usage_bytes 6.291456e+06
+gauge | solace_system_spool_usage_msgs 7
+skip bad_value message-spool/message-spool-info/max-message-count "5"
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/available | solace_system_spool_disk_partition_available{partition="44"} 47
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/blocks | solace_system_spool_disk_partition_blocks{partition="44"} 45
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/use | solace_system_spool_disk_partition_use_percent{partition="44"} 48
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/used | solace_system_spool_disk_partition_used{partition="44"} 46
+stats: pages=1 series=45 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=1 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target Spool (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_spool_config_status -1
+gauge | solace_system_spool_defrag_estimated_frag_percent 36
+gauge | solace_system_spool_defrag_estimated_recoverable_space 37
+gauge | solace_system_spool_defrag_schedule_enabled 1
+gauge | solace_system_spool_defrag_threshold_enabled 0
+gauge | solace_system_spool_defrag_threshold_frag_percent 34
+gauge | solace_system_spool_defrag_threshold_usage_percent 35
+gauge | solace_system_spool_disk_partition_available{partition="38"} 41
+gauge | solace_system_spool_disk_partition_available{partition="44"} 47
+gauge | solace_system_spool_disk_partition_blocks{partition="38"} 39
+gauge | solace_system_spool_disk_partition_blocks{partition="44"} 45
+gauge | solace_system_spool_disk_partition_usage_active_percent 8
+gauge | solace_system_spool_disk_partition_use_percent{partition="38"} 42
+gauge | solace_system_spool_disk_partition_use_percent{partition="44"} 48
+gauge | solace_system_spool_disk_partition_used{partition="38"} 40
+gauge | solace_system_spool_disk_partition_used{partition="44"} 46
+gauge | solace_system_spool_egress_flows_active 16
+gauge | solace_system_spool_egress_flows_browser 18
+gauge | solace_system_spool_egress_flows_count 51
+gauge | solace_system_spool_egress_flows_inactive 17
+gauge | solace_system_spool_egress_flows_quota 15
+gauge | solace_system_spool_endpoints_dte 21
+gauge | solace_system_spool_endpoints_queue 20
+gauge | solace_system_spool_endpoints_quota 19
+gauge | solace_system_spool_files_utilization_percent 10
+gauge | solace_system_spool_ingress_flows_count 14
+gauge | solace_system_spool_ingress_flows_quota 13
+gauge | solace_system_spool_message_count_utilization_percent 3
+gauge | solace_system_spool_messages_currently_spooled_adb 28
+gauge | solace_system_spool_messages_currently_spooled_disk 29
+gauge | solace_system_spool_messages_total_disk_usage_bytes 2.8311552e+07
+gauge | solace_system_spool_operational_status -1
+gauge | solace_system_spool_queue_topic_subscriptions_quota 30
+gauge | solace_system_spool_queue_topic_subscriptions_used 31
+gauge | solace_system_spool_quota_bytes 4.194304e+06
+gauge | solace_system_spool_sync_status -1
+gauge | solace_system_spool_transacted_session_utilisation_pct 12
+gauge | solace_system_spool_transacted_sessions_quota 22
+gauge | solace_system_spool_transacted_sessions_used 23
+gauge | solace_system_spool_transactions_quota 24
+gauge | solace_system_spool_transactions_used 25
+gauge | solace_system_spool_usage_adb_bytes 2.7262976e+07
+gauge | solace_system_spool_usage_bytes 6.291456e+06
+gauge | solace_system_spool_usage_msgs 7
+skip bad_value message-spool/message-spool-info/max-message-count "5"
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/available | solace_system_spool_disk_partition_available{partition="44"} 47
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/blocks | solace_system_spool_disk_partition_blocks{partition="44"} 45
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/use | solace_system_spool_disk_partition_use_percent{partition="44"} 48
+skip duplicate message-spool/message-spool-info/disk-infos/disk-info/used | solace_system_spool_disk_partition_used{partition="44"} 46
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=44 unknown_elements=1 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=1 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target SpoolStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=0 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-spool, target VpnSpool (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-spool/message-spool-info/"mate-disk-partition-usage"
+stats: pages=1 series=0 unknown_elements=1 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

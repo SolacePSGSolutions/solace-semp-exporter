@@ -1,0 +1,19 @@
+## reply 1: show redundancy, target Redundancy (software)
+result: "ok" more-cookie: no
+gauge | solace_system_redundancy_config{mate_name="6"} 0
+gauge | solace_system_redundancy_local_active{mate_name="6"} 0
+gauge | solace_system_redundancy_role{mate_name="6"} 0
+gauge | solace_system_redundancy_up{mate_name="6"} 0
+stats: pages=1 series=4 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show redundancy, target Redundancy (appliance)
+result: "ok" more-cookie: no
+gauge | solace_system_redundancy_config{mate_name="6"} 0
+gauge | solace_system_redundancy_hw_adb_hello{mate_name="6"} 1
+gauge | solace_system_redundancy_hw_adb_link{mate_name="6"} 0
+gauge | solace_system_redundancy_hw_mode{mate_name="6"} 0
+gauge | solace_system_redundancy_local_active{mate_name="6"} 0
+gauge | solace_system_redundancy_role{mate_name="6"} 0
+gauge | solace_system_redundancy_up{mate_name="6"} 0
+stats: pages=1 series=7 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

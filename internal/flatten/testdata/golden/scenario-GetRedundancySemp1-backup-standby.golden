@@ -1,0 +1,20 @@
+## reply 1: show redundancy (software)
+result: "ok" more-cookie: no
+solace.redundancy.active_standby_role - gauge | solace_redundancy_active_standby_role 0
+solace.redundancy.config_status - gauge | solace_redundancy_config_status 1
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 1
+solace.redundancy.redundancy_mode - gauge | solace_redundancy_redundancy_mode 1
+solace.redundancy.redundancy_status - gauge | solace_redundancy_redundancy_status 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show redundancy (appliance)
+result: "ok" more-cookie: no
+solace.redundancy.active_standby_role - gauge | solace_redundancy_active_standby_role 0
+solace.redundancy.config_status - gauge | solace_redundancy_config_status 1
+solace.redundancy.oper_status.adb_hello_up - gauge | solace_redundancy_oper_status_adb_hello_up 1
+solace.redundancy.oper_status.adb_link_up - gauge | solace_redundancy_oper_status_adb_link_up 1
+solace.redundancy.redundancy_mode - gauge | solace_redundancy_redundancy_mode 1
+solace.redundancy.redundancy_status - gauge | solace_redundancy_redundancy_status 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

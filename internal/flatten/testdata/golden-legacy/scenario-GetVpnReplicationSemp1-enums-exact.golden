@@ -1,0 +1,74 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+gauge | solace_vpn_replication_admin_state{vpn_name="1"} 0
+gauge | solace_vpn_replication_admin_state{vpn_name="5"} 1
+gauge | solace_vpn_replication_config_state{vpn_name="1"} 0
+gauge | solace_vpn_replication_config_state{vpn_name="5"} 1
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="1"} 0
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/admin-state | solace_vpn_replication_admin_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/config-state | solace_vpn_replication_config_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode | solace_vpn_replication_transaction_replication_mode{vpn_name="5"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+gauge | solace_vpn_replication_admin_state{vpn_name="1"} 0
+gauge | solace_vpn_replication_admin_state{vpn_name="5"} 1
+gauge | solace_vpn_replication_config_state{vpn_name="1"} 0
+gauge | solace_vpn_replication_config_state{vpn_name="5"} 1
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="1"} 0
+gauge | solace_vpn_replication_transaction_replication_mode{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/admin-state | solace_vpn_replication_admin_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/config-state | solace_vpn_replication_config_state{vpn_name="5"} 1
+skip duplicate message-vpn/replication/message-vpns/message-vpn/transaction-replication-mode | solace_vpn_replication_transaction_replication_mode{vpn_name="5"} 1
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+stats: pages=1 series=0 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

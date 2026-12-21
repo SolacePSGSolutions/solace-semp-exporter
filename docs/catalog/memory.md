@@ -56,6 +56,8 @@ Form `memory`, platform software and appliance.
 
 | Name | Kind | Labels | Value |
 |---|---|---|---|
+| `solace_system_memory_physical_buffers_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/buffers-in-kb` `filter=memory_row` |
+| `solace_system_memory_physical_cached_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/cached-in-kb` `filter=memory_row` |
 | `solace_system_memory_physical_free_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/free-in-kb` |
 | `solace_system_memory_physical_total_kb` | gauge | `memory_type` | `memory/physical-memory/memory-info/total-in-kb` |
 | `solace_system_memory_physical_usage_percent` | gauge | - | `memory/physical-memory-usage-percent` |

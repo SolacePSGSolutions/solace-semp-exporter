@@ -54,3 +54,4 @@ Form `disk`, platform appliance.
 | `solace_system_disk_AdministrativeStateEnabled` | gauge | `disk_number`, `device_model` | `disk/disk-infos/internal-disks/disk-info/administrative-state-enabled` |
 | `solace_system_disk_state` | gauge | `disk_number`, `device_model` | `enum(disk/disk-infos/internal-disks/disk-info/state,state)` |
 | `solace_system_raid_state` | gauge | - | `enum(disk/disk-infos/internal-disks/raid-state,raid_state)` |
+| `solace_system_reload_required` | gauge | - | `derive(parse_bool,disk/disk-infos/internal-disks/reload-required)` |

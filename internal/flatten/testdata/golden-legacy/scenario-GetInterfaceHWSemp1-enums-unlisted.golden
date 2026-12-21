@@ -1,0 +1,57 @@
+## reply 1: show interface, target Interface (software)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="1"} 5
+counter | solace_network_if_rx_bytes{interface_name="9"} 13
+counter | solace_network_if_tx_bytes{interface_name="1"} 7
+counter | solace_network_if_tx_bytes{interface_name="9"} 15
+gauge | solace_network_if_state{interface_name="1"} -1
+gauge | solace_network_if_state{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/oper-status | solace_network_if_state{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_network_if_rx_bytes{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_network_if_tx_bytes{interface_name="9"} 15
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface, target Interface (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_if_rx_bytes{interface_name="1"} 5
+counter | solace_network_if_rx_bytes{interface_name="9"} 13
+counter | solace_network_if_tx_bytes{interface_name="1"} 7
+counter | solace_network_if_tx_bytes{interface_name="9"} 15
+gauge | solace_network_if_state{interface_name="1"} -1
+gauge | solace_network_if_state{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/oper-status | solace_network_if_state{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_network_if_rx_bytes{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_network_if_tx_bytes{interface_name="9"} 15
+stats: pages=1 series=6 unknown_elements=0 duplicate_series=3 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface, target InterfaceHW (appliance)
+result: "ok" more-cookie: no
+counter | solace_network_ifhw_rx_bytes{interface_name="1"} 5
+counter | solace_network_ifhw_rx_bytes{interface_name="9"} 13
+counter | solace_network_ifhw_rx_packets{interface_name="1"} 4
+counter | solace_network_ifhw_rx_packets{interface_name="9"} 12
+counter | solace_network_ifhw_tx_bytes{interface_name="1"} 7
+counter | solace_network_ifhw_tx_bytes{interface_name="9"} 15
+counter | solace_network_ifhw_tx_packets{interface_name="1"} 6
+counter | solace_network_ifhw_tx_packets{interface_name="9"} 14
+gauge | solace_network_ifhw_enabled{interface_name="1"} -1
+gauge | solace_network_ifhw_enabled{interface_name="9"} -1
+gauge | solace_network_ifhw_state{interface_name="1"} -1
+gauge | solace_network_ifhw_state{interface_name="9"} -1
+gauge | solace_network_lag_available_members{interface_name="1"} 3
+gauge | solace_network_lag_available_members{interface_name="9"} 3
+gauge | solace_network_lag_configured_members{interface_name="1"} 3
+gauge | solace_network_lag_configured_members{interface_name="9"} 3
+gauge | solace_network_lag_operational_members{interface_name="1"} 3
+gauge | solace_network_lag_operational_members{interface_name="9"} 3
+skip duplicate interface/interfaces/interface/enabled | solace_network_ifhw_enabled{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/lag/available-members/member | solace_network_lag_available_members{interface_name="9"} 3
+skip duplicate interface/interfaces/interface/lag/configured-members/member | solace_network_lag_configured_members{interface_name="9"} 3
+skip duplicate interface/interfaces/interface/lag/operational-members/member | solace_network_lag_operational_members{interface_name="9"} 3
+skip duplicate interface/interfaces/interface/oper-status | solace_network_ifhw_state{interface_name="9"} -1
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_network_ifhw_rx_bytes{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/rx-pkts | solace_network_ifhw_rx_packets{interface_name="9"} 12
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_network_ifhw_tx_bytes{interface_name="9"} 15
+skip duplicate interface/interfaces/interface/stats/tx-pkts | solace_network_ifhw_tx_packets{interface_name="9"} 14
+stats: pages=1 series=18 unknown_elements=0 duplicate_series=9 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

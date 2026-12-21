@@ -1,0 +1,50 @@
+## reply 1: show interface (software)
+result: "ok" more-cookie: no
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 5
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="1"} 4
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 7
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="1"} 6
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/rx-pkts | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+skip duplicate interface/interfaces/interface/stats/tx-pkts | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip unknown_state interface/interfaces/interface/enabled "nO"
+skip unknown_state interface/interfaces/interface/enabled "yES"
+skip unknown_state interface/interfaces/interface/enabled "yES"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/oper-status "dOWN"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show interface (appliance)
+result: "ok" more-cookie: no
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="1"} 5
+solace.interface.stats.rx By counter | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="1"} 4
+solace.interface.stats.rx_pkts - counter | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="1"} 7
+solace.interface.stats.tx By counter | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="1"} 6
+solace.interface.stats.tx_pkts - counter | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip duplicate interface/interfaces/interface/stats/rx-bytes | solace_interface_stats_rx_bytes_total{interface_name="9"} 13
+skip duplicate interface/interfaces/interface/stats/rx-pkts | solace_interface_stats_rx_pkts_total{interface_name="9"} 12
+skip duplicate interface/interfaces/interface/stats/tx-bytes | solace_interface_stats_tx_bytes_total{interface_name="9"} 15
+skip duplicate interface/interfaces/interface/stats/tx-pkts | solace_interface_stats_tx_pkts_total{interface_name="9"} 14
+skip unknown_state interface/interfaces/interface/enabled "nO"
+skip unknown_state interface/interfaces/interface/enabled "yES"
+skip unknown_state interface/interfaces/interface/enabled "yES"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/eth/link-detected "nO"
+skip unknown_state interface/interfaces/interface/oper-status "dOWN"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+skip unknown_state interface/interfaces/interface/oper-status "uP"
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=4 page_repeats=0 page_conflicts=0 unknown_states=9 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -208,5 +208,6 @@ Form `redundancy`, platform software and appliance.
 | `solace_system_redundancy_hw_adb_hello` | gauge | `mate_name` | `redundancy/oper-status/adb-hello-up` `only=appliance` |
 | `solace_system_redundancy_hw_adb_link` | gauge | `mate_name` | `redundancy/oper-status/adb-link-up` `only=appliance` |
 | `solace_system_redundancy_hw_mode` | gauge | `mate_name` | `enum(redundancy/redundancy-mode,redundancy_mode)` `only=appliance` |
+| `solace_system_redundancy_local_active` | gauge | `mate_name` | `derive(local_active,redundancy/active-standby-role,redundancy/virtual-routers/primary/status/activity,redundancy/virtual-routers/backup/status/activity)` |
 | `solace_system_redundancy_role` | gauge | `mate_name` | `enum(redundancy/active-standby-role,active_standby_role)` |
 | `solace_system_redundancy_up` | gauge | `mate_name` | `enum(redundancy/redundancy-status,connection_state)` |

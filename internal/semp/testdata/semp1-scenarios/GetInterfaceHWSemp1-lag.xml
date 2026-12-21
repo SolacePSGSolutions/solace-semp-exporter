@@ -1,0 +1,20 @@
+<rpc-reply semp-version="soltr/10_0"><rpc><show><interface><interfaces>
+<interface><phy-interface>lag1</phy-interface><enabled>Yes</enabled><oper-status>Up</oper-status>
+<stats><rx-pkts>1000</rx-pkts><rx-bytes>150000</rx-bytes><tx-pkts>900</tx-pkts><tx-bytes>120000</tx-bytes></stats>
+<lag>
+<configured-members><member><fabric>1</fabric><slot>1</slot><instance>1</instance></member><member><fabric>1</fabric><slot>1</slot><instance>2</instance></member><member><fabric>1</fabric><slot>1</slot><instance>3</instance></member></configured-members>
+<available-members><member><fabric>1</fabric><slot>1</slot><instance>1</instance></member><member><fabric>1</fabric><slot>1</slot><instance>2</instance></member></available-members>
+<operational-members><member><fabric>1</fabric><slot>1</slot><instance>1</instance></member></operational-members>
+</lag><eth><link-detected>Yes</link-detected></eth></interface>
+<interface><phy-interface>1/1/lan1</phy-interface><enabled>Yes</enabled><oper-status>Up</oper-status>
+<stats><rx-pkts>10</rx-pkts><rx-bytes>1500</rx-bytes><tx-pkts>9</tx-pkts><tx-bytes>1200</tx-bytes></stats>
+<eth><link-detected>Yes</link-detected></eth></interface>
+<interface><phy-interface>1/1/lan2</phy-interface><enabled>No</enabled><oper-status>Down</oper-status>
+<stats><rx-pkts>0</rx-pkts><rx-bytes>0</rx-bytes><tx-pkts>0</tx-pkts><tx-bytes>0</tx-bytes></stats>
+<eth><link-detected>No</link-detected></eth></interface>
+<interface><phy-interface>1/1/lan3</phy-interface><enabled>Yes</enabled><oper-status>Up</oper-status>
+<stats><rx-pkts>5</rx-pkts><rx-bytes>500</rx-bytes><tx-pkts>4</tx-pkts><tx-bytes>400</tx-bytes></stats></interface>
+<interface><phy-interface>lag2</phy-interface><enabled>Yes</enabled><oper-status>Down</oper-status>
+<stats><rx-pkts>2</rx-pkts><rx-bytes>200</rx-bytes><tx-pkts>2</tx-pkts><tx-bytes>200</tx-bytes></stats>
+<lag><configured-members></configured-members></lag><eth><link-detected>Yes</link-detected></eth></interface>
+</interfaces></interface></show></rpc><execute-result code="ok"/></rpc-reply>

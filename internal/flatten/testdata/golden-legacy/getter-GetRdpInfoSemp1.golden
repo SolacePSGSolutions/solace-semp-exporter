@@ -1,0 +1,138 @@
+## reply 1: show message-vpn, target MqttSession (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target MqttSession (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (software)
+result: "ok" more-cookie: no
+counter | solace_rdp_blocked_conns_percent{vpn_name="10",rdp_name="9"} 17
+counter | solace_rdp_blocked_conns_percent{vpn_name="19",rdp_name="18"} 26
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="10",rdp_name="9"} 14
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="19",rdp_name="18"} 23
+counter | solace_rdp_consumer_out_connections_up{vpn_name="10",rdp_name="9"} 13
+counter | solace_rdp_consumer_out_connections_up{vpn_name="19",rdp_name="18"} 22
+counter | solace_rdp_queue_bindings_configured{vpn_name="10",rdp_name="9"} 16
+counter | solace_rdp_queue_bindings_configured{vpn_name="19",rdp_name="18"} 25
+counter | solace_rdp_queue_bindings_up{vpn_name="10",rdp_name="9"} 15
+counter | solace_rdp_queue_bindings_up{vpn_name="19",rdp_name="18"} 24
+counter | solace_rdp_total_queue_bindings_configured 8
+counter | solace_rdp_total_queue_bindings_up 7
+counter | solace_rdp_total_rest_consumers_configured 4
+counter | solace_rdp_total_rest_consumers_up 3
+counter | solace_rdp_total_rest_delivery_points_configured 2
+counter | solace_rdp_total_rest_delivery_points_up 1
+gauge | solace_rdp_enabled{vpn_name="10",rdp_name="9"} 0
+gauge | solace_rdp_enabled{vpn_name="19",rdp_name="18"} 1
+gauge | solace_rdp_operating_status{vpn_name="10",rdp_name="9"} 1
+gauge | solace_rdp_operating_status{vpn_name="19",rdp_name="18"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent | solace_rdp_blocked_conns_percent{vpn_name="19",rdp_name="18"} 26
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections | solace_rdp_consumer_out_connections_configured{vpn_name="19",rdp_name="18"} 23
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up | solace_rdp_consumer_out_connections_up{vpn_name="19",rdp_name="18"} 22
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled | solace_rdp_enabled{vpn_name="19",rdp_name="18"} 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status | solace_rdp_operating_status{vpn_name="19",rdp_name="18"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings | solace_rdp_queue_bindings_configured{vpn_name="19",rdp_name="18"} 25
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up | solace_rdp_queue_bindings_up{vpn_name="19",rdp_name="18"} 24
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=20 unknown_elements=2 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpInfo (appliance)
+result: "ok" more-cookie: no
+counter | solace_rdp_blocked_conns_percent{vpn_name="10",rdp_name="9"} 17
+counter | solace_rdp_blocked_conns_percent{vpn_name="19",rdp_name="18"} 26
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="10",rdp_name="9"} 14
+counter | solace_rdp_consumer_out_connections_configured{vpn_name="19",rdp_name="18"} 23
+counter | solace_rdp_consumer_out_connections_up{vpn_name="10",rdp_name="9"} 13
+counter | solace_rdp_consumer_out_connections_up{vpn_name="19",rdp_name="18"} 22
+counter | solace_rdp_queue_bindings_configured{vpn_name="10",rdp_name="9"} 16
+counter | solace_rdp_queue_bindings_configured{vpn_name="19",rdp_name="18"} 25
+counter | solace_rdp_queue_bindings_up{vpn_name="10",rdp_name="9"} 15
+counter | solace_rdp_queue_bindings_up{vpn_name="19",rdp_name="18"} 24
+counter | solace_rdp_total_queue_bindings_configured 8
+counter | solace_rdp_total_queue_bindings_up 7
+counter | solace_rdp_total_rest_consumers_configured 4
+counter | solace_rdp_total_rest_consumers_up 3
+counter | solace_rdp_total_rest_delivery_points_configured 2
+counter | solace_rdp_total_rest_delivery_points_up 1
+gauge | solace_rdp_enabled{vpn_name="10",rdp_name="9"} 0
+gauge | solace_rdp_enabled{vpn_name="19",rdp_name="18"} 1
+gauge | solace_rdp_operating_status{vpn_name="10",rdp_name="9"} 1
+gauge | solace_rdp_operating_status{vpn_name="19",rdp_name="18"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/blocked-conns-percent | solace_rdp_blocked_conns_percent{vpn_name="19",rdp_name="18"} 26
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections | solace_rdp_consumer_out_connections_configured{vpn_name="19",rdp_name="18"} 23
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/consumer-out-connections-up | solace_rdp_consumer_out_connections_up{vpn_name="19",rdp_name="18"} 22
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/enabled | solace_rdp_enabled{vpn_name="19",rdp_name="18"} 1
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/operating-status | solace_rdp_operating_status{vpn_name="19",rdp_name="18"} 0
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings | solace_rdp_queue_bindings_configured{vpn_name="19",rdp_name="18"} 25
+skip duplicate message-vpn/rest/rest-delivery-points/rest-delivery-point/queue-bindings-up | solace_rdp_queue_bindings_up{vpn_name="19",rdp_name="18"} 24
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=20 unknown_elements=2 duplicate_series=7 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RdpStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target RestConsumerStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target Vpn (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnReplication (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (software)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show message-vpn, target VpnStats (appliance)
+result: "ok" more-cookie: no
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-configured"
+skip unknown_element message-vpn/rest/rest-delivery-points/totals/"total-rest-consumers-outgoing-connections-up"
+stats: pages=1 series=0 unknown_elements=2 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

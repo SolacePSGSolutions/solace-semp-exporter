@@ -1,0 +1,7 @@
+## reply 1: show disk (appliance)
+result: "ok" more-cookie: no
+solace.disk.disk_infos.internal_disks.disk_info.administrative_state_enabled - gauge | solace_disk_disk_infos_internal_disks_disk_info_administrative_state_enabled{disk_info_number="1",device_model="M1"} 1
+skip unknown_state disk/disk-infos/internal-disks/disk-info/state "Online"
+skip unknown_state disk/disk-infos/internal-disks/raid-state "Degraded"
+stats: pages=1 series=1 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=2 bad_values=0 long_labels=0 replaced_chars=0
+

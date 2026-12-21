@@ -1,0 +1,72 @@
+## reply 1: show bridge (software)
+result: "ok" more-cookie: no
+solace.bridge.admin_state - gauge | solace_bridge_admin_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.admin_state - gauge | solace_bridge_admin_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.bridges.max_num_local_bridges - counter | solace_bridge_bridges_max_num_local_bridges_total 4
+solace.bridge.bridges.max_num_remote_bridges - counter | solace_bridge_bridges_max_num_remote_bridges_total 6
+solace.bridge.bridges.max_num_total_bridges - counter | solace_bridge_bridges_max_num_bridges_total 2
+solace.bridge.bridges.max_num_total_remote_bridge_subscriptions - counter | solace_bridge_bridges_max_num_remote_bridge_subscriptions_total 8
+solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_local_bridges 3
+solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
+solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
+solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
+solace.bridge.connection_establisher - gauge | solace_bridge_connection_establisher{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.connection_establisher - gauge | solace_bridge_connection_establisher{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+solace.bridge.inbound_operational_failure_reason - gauge | solace_bridge_inbound_operational_failure_reason{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.inbound_operational_failure_reason - gauge | solace_bridge_inbound_operational_failure_reason{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.inbound_operational_state - gauge | solace_bridge_inbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.inbound_operational_state - gauge | solace_bridge_inbound_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.outbound_operational_state - gauge | solace_bridge_outbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.outbound_operational_state - gauge | solace_bridge_outbound_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.queue_operational_state - gauge | solace_bridge_queue_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.queue_operational_state - gauge | solace_bridge_queue_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.redundancy - gauge | solace_bridge_redundancy{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.redundancy - gauge | solace_bridge_redundancy{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_inbound_operational_failure_reason{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_inbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_outbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_queue_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show bridge (appliance)
+result: "ok" more-cookie: no
+solace.bridge.admin_state - gauge | solace_bridge_admin_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.admin_state - gauge | solace_bridge_admin_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.bridges.max_num_local_bridges - counter | solace_bridge_bridges_max_num_local_bridges_total 4
+solace.bridge.bridges.max_num_remote_bridges - counter | solace_bridge_bridges_max_num_remote_bridges_total 6
+solace.bridge.bridges.max_num_total_bridges - counter | solace_bridge_bridges_max_num_bridges_total 2
+solace.bridge.bridges.max_num_total_remote_bridge_subscriptions - counter | solace_bridge_bridges_max_num_remote_bridge_subscriptions_total 8
+solace.bridge.bridges.num_local_bridges - gauge | solace_bridge_bridges_num_local_bridges 3
+solace.bridge.bridges.num_remote_bridges - gauge | solace_bridge_bridges_num_remote_bridges 5
+solace.bridge.bridges.num_total_bridges - gauge | solace_bridge_bridges_num_total_bridges 1
+solace.bridge.bridges.num_total_remote_bridge_subscriptions - gauge | solace_bridge_bridges_num_total_remote_bridge_subscriptions 7
+solace.bridge.connection_establisher - gauge | solace_bridge_connection_establisher{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.connection_establisher - gauge | solace_bridge_connection_establisher{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+solace.bridge.connection_uptime s gauge | solace_bridge_connection_uptime_seconds{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 20
+solace.bridge.inbound_operational_failure_reason - gauge | solace_bridge_inbound_operational_failure_reason{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.inbound_operational_failure_reason - gauge | solace_bridge_inbound_operational_failure_reason{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.inbound_operational_state - gauge | solace_bridge_inbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.inbound_operational_state - gauge | solace_bridge_inbound_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.outbound_operational_state - gauge | solace_bridge_outbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.outbound_operational_state - gauge | solace_bridge_outbound_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.queue_operational_state - gauge | solace_bridge_queue_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.queue_operational_state - gauge | solace_bridge_queue_operational_state{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+solace.bridge.redundancy - gauge | solace_bridge_redundancy{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+solace.bridge.redundancy - gauge | solace_bridge_redundancy{bridge_name="9",vpn_name="10",connected_remote_vpn_name="11",connected_remote_router="12",local_queue_name="",client_username="",certificate_file=""} 0
+skip duplicate bridge/bridges/bridge/admin-state | solace_bridge_admin_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/connection-establisher | solace_bridge_connection_establisher{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/connection-uptime-in-seconds | solace_bridge_connection_uptime_seconds{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 32
+skip duplicate bridge/bridges/bridge/inbound-operational-failure-reason | solace_bridge_inbound_operational_failure_reason{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/inbound-operational-state | solace_bridge_inbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/outbound-operational-state | solace_bridge_outbound_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/queue-operational-state | solace_bridge_queue_operational_state{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+skip duplicate bridge/bridges/bridge/redundancy | solace_bridge_redundancy{bridge_name="21",vpn_name="22",connected_remote_vpn_name="23",connected_remote_router="24",local_queue_name="",client_username="",certificate_file=""} 1
+stats: pages=1 series=24 unknown_elements=0 duplicate_series=8 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

@@ -1,0 +1,128 @@
+## reply 1: show topic-endpoint, target TopicEndpointDetails (software)
+result: "ok" more-cookie: no
+gauge | solace_topic_endpoint_binds{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 384
+gauge | solace_topic_endpoint_binds{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 109
+gauge | solace_topic_endpoint_spool_quota_bytes{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 3.670016e+08
+gauge | solace_topic_endpoint_spool_quota_bytes{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 7.86432e+07
+gauge | solace_topic_endpoint_spool_usage_bytes{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 3.79060224e+08
+gauge | solace_topic_endpoint_spool_usage_bytes{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 9.0701824e+07
+gauge | solace_topic_endpoint_spool_usage_msgs{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 360
+gauge | solace_topic_endpoint_spool_usage_msgs{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 85
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show topic-endpoint, target TopicEndpointDetails (appliance)
+result: "ok" more-cookie: no
+gauge | solace_topic_endpoint_binds{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 384
+gauge | solace_topic_endpoint_binds{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 109
+gauge | solace_topic_endpoint_spool_quota_bytes{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 3.670016e+08
+gauge | solace_topic_endpoint_spool_quota_bytes{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 7.86432e+07
+gauge | solace_topic_endpoint_spool_usage_bytes{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 3.79060224e+08
+gauge | solace_topic_endpoint_spool_usage_bytes{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 9.0701824e+07
+gauge | solace_topic_endpoint_spool_usage_msgs{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 360
+gauge | solace_topic_endpoint_spool_usage_msgs{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 85
+stats: pages=1 series=8 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show topic-endpoint, target TopicEndpointRates (software)
+result: "ok" more-cookie: no
+gauge | solace_topic_endpoint_rx_byte_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 537
+gauge | solace_topic_endpoint_rx_byte_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 262
+gauge | solace_topic_endpoint_rx_byte_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 533
+gauge | solace_topic_endpoint_rx_byte_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 258
+gauge | solace_topic_endpoint_rx_msg_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 538
+gauge | solace_topic_endpoint_rx_msg_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 263
+gauge | solace_topic_endpoint_rx_msg_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 534
+gauge | solace_topic_endpoint_rx_msg_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 259
+gauge | solace_topic_endpoint_tx_byte_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 539
+gauge | solace_topic_endpoint_tx_byte_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 264
+gauge | solace_topic_endpoint_tx_byte_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 535
+gauge | solace_topic_endpoint_tx_byte_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 260
+gauge | solace_topic_endpoint_tx_msg_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 540
+gauge | solace_topic_endpoint_tx_msg_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 265
+gauge | solace_topic_endpoint_tx_msg_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 536
+gauge | solace_topic_endpoint_tx_msg_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 261
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show topic-endpoint, target TopicEndpointRates (appliance)
+result: "ok" more-cookie: no
+gauge | solace_topic_endpoint_rx_byte_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 537
+gauge | solace_topic_endpoint_rx_byte_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 262
+gauge | solace_topic_endpoint_rx_byte_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 533
+gauge | solace_topic_endpoint_rx_byte_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 258
+gauge | solace_topic_endpoint_rx_msg_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 538
+gauge | solace_topic_endpoint_rx_msg_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 263
+gauge | solace_topic_endpoint_rx_msg_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 534
+gauge | solace_topic_endpoint_rx_msg_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 259
+gauge | solace_topic_endpoint_tx_byte_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 539
+gauge | solace_topic_endpoint_tx_byte_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 264
+gauge | solace_topic_endpoint_tx_byte_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 535
+gauge | solace_topic_endpoint_tx_byte_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 260
+gauge | solace_topic_endpoint_tx_msg_rate_avg{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 540
+gauge | solace_topic_endpoint_tx_msg_rate_avg{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 265
+gauge | solace_topic_endpoint_tx_msg_rate{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 536
+gauge | solace_topic_endpoint_tx_msg_rate{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 261
+stats: pages=1 series=16 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show topic-endpoint, target TopicEndpointStats (software)
+result: "ok" more-cookie: no
+counter | solace_topic_endpoint_byte_spooled{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 462
+counter | solace_topic_endpoint_byte_spooled{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 187
+counter | solace_topic_endpoint_msg_max_msg_size_exceeded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 447
+counter | solace_topic_endpoint_msg_max_msg_size_exceeded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 172
+counter | solace_topic_endpoint_msg_max_redelivered_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 458
+counter | solace_topic_endpoint_msg_max_redelivered_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 183
+counter | solace_topic_endpoint_msg_max_redelivered_dmq_failed{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 460
+counter | solace_topic_endpoint_msg_max_redelivered_dmq_failed{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 185
+counter | solace_topic_endpoint_msg_max_redelivered_dmq{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 459
+counter | solace_topic_endpoint_msg_max_redelivered_dmq{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 184
+counter | solace_topic_endpoint_msg_redelivered{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 444
+counter | solace_topic_endpoint_msg_redelivered{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 169
+counter | solace_topic_endpoint_msg_retransmitted{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 445
+counter | solace_topic_endpoint_msg_retransmitted{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 170
+counter | solace_topic_endpoint_msg_shutdown_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 448
+counter | solace_topic_endpoint_msg_shutdown_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 173
+counter | solace_topic_endpoint_msg_spool_usage_exceeded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 446
+counter | solace_topic_endpoint_msg_spool_usage_exceeded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 171
+counter | solace_topic_endpoint_msg_spooled{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 463
+counter | solace_topic_endpoint_msg_spooled{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 188
+counter | solace_topic_endpoint_msg_total_deleted{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 454
+counter | solace_topic_endpoint_msg_total_deleted{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 179
+counter | solace_topic_endpoint_msg_ttl_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 455
+counter | solace_topic_endpoint_msg_ttl_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 180
+counter | solace_topic_endpoint_msg_ttl_dmq_failed{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 457
+counter | solace_topic_endpoint_msg_ttl_dmq_failed{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 182
+counter | solace_topic_endpoint_msg_ttl_dmq{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 456
+counter | solace_topic_endpoint_msg_ttl_dmq{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 181
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+
+## reply 1: show topic-endpoint, target TopicEndpointStats (appliance)
+result: "ok" more-cookie: no
+counter | solace_topic_endpoint_byte_spooled{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 462
+counter | solace_topic_endpoint_byte_spooled{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 187
+counter | solace_topic_endpoint_msg_max_msg_size_exceeded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 447
+counter | solace_topic_endpoint_msg_max_msg_size_exceeded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 172
+counter | solace_topic_endpoint_msg_max_redelivered_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 458
+counter | solace_topic_endpoint_msg_max_redelivered_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 183
+counter | solace_topic_endpoint_msg_max_redelivered_dmq_failed{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 460
+counter | solace_topic_endpoint_msg_max_redelivered_dmq_failed{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 185
+counter | solace_topic_endpoint_msg_max_redelivered_dmq{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 459
+counter | solace_topic_endpoint_msg_max_redelivered_dmq{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 184
+counter | solace_topic_endpoint_msg_redelivered{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 444
+counter | solace_topic_endpoint_msg_redelivered{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 169
+counter | solace_topic_endpoint_msg_retransmitted{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 445
+counter | solace_topic_endpoint_msg_retransmitted{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 170
+counter | solace_topic_endpoint_msg_shutdown_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 448
+counter | solace_topic_endpoint_msg_shutdown_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 173
+counter | solace_topic_endpoint_msg_spool_usage_exceeded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 446
+counter | solace_topic_endpoint_msg_spool_usage_exceeded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 171
+counter | solace_topic_endpoint_msg_spooled{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 463
+counter | solace_topic_endpoint_msg_spooled{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 188
+counter | solace_topic_endpoint_msg_total_deleted{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 454
+counter | solace_topic_endpoint_msg_total_deleted{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 179
+counter | solace_topic_endpoint_msg_ttl_discarded{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 455
+counter | solace_topic_endpoint_msg_ttl_discarded{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 180
+counter | solace_topic_endpoint_msg_ttl_dmq_failed{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 457
+counter | solace_topic_endpoint_msg_ttl_dmq_failed{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 182
+counter | solace_topic_endpoint_msg_ttl_dmq{vpn_name="message-vpn-325",topic_endpoint_name="name-276"} 456
+counter | solace_topic_endpoint_msg_ttl_dmq{vpn_name="message-vpn-50",topic_endpoint_name="name-1"} 181
+stats: pages=1 series=28 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

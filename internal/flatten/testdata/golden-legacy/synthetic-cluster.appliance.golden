@@ -1,0 +1,16 @@
+## reply 1: show cluster, target ClusterLinks (appliance)
+result: "ok" more-cookie: no
+gauge | solace_cluster_link_enabled{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-141",remote_node_name="remote-node-name-120"} 1
+gauge | solace_cluster_link_enabled{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-74",remote_node_name="remote-node-name-53"} 1
+gauge | solace_cluster_link_enabled{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-261",remote_node_name="remote-node-name-240"} 1
+gauge | solace_cluster_link_enabled{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-328",remote_node_name="remote-node-name-307"} 1
+gauge | solace_cluster_link_operational{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-141",remote_node_name="remote-node-name-120"} 0
+gauge | solace_cluster_link_operational{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-74",remote_node_name="remote-node-name-53"} 0
+gauge | solace_cluster_link_operational{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-261",remote_node_name="remote-node-name-240"} 0
+gauge | solace_cluster_link_operational{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-328",remote_node_name="remote-node-name-307"} 0
+gauge | solace_cluster_link_uptime{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-141",remote_node_name="remote-node-name-120"} 125
+gauge | solace_cluster_link_uptime{cluster="cluster-name-1",node_name="node-name-2",remote_cluster="remote-cluster-name-74",remote_node_name="remote-node-name-53"} 58
+gauge | solace_cluster_link_uptime{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-261",remote_node_name="remote-node-name-240"} 245
+gauge | solace_cluster_link_uptime{cluster="cluster-name-188",node_name="node-name-189",remote_cluster="remote-cluster-name-328",remote_node_name="remote-node-name-307"} 312
+stats: pages=1 series=12 unknown_elements=0 duplicate_series=0 page_repeats=0 page_conflicts=0 unknown_states=0 bad_values=0 long_labels=0 replaced_chars=0
+

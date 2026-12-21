@@ -269,8 +269,12 @@ Form `interface`, platform appliance.
 | Name | Kind | Labels | Value |
 |---|---|---|---|
 | `solace_network_ifhw_enabled` | gauge | `interface_name` | `enum(interface/interfaces/interface/enabled,enabled)` |
+| `solace_network_ifhw_link_detected` | gauge | `interface_name` | `enum(interface/interfaces/interface/eth/link-detected,link_detected)` `filter=no_lag` |
 | `solace_network_ifhw_rx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-bytes` |
 | `solace_network_ifhw_rx_packets` | counter | `interface_name` | `interface/interfaces/interface/stats/rx-pkts` |
 | `solace_network_ifhw_state` | gauge | `interface_name` | `enum(interface/interfaces/interface/oper-status,connection_state)` |
 | `solace_network_ifhw_tx_bytes` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-bytes` |
 | `solace_network_ifhw_tx_packets` | counter | `interface_name` | `interface/interfaces/interface/stats/tx-pkts` |
+| `solace_network_lag_available_members` | gauge | `interface_name` | `count(interface/interfaces/interface/lag/available-members/member)` `filter=lag` |
+| `solace_network_lag_configured_members` | gauge | `interface_name` | `count(interface/interfaces/interface/lag/configured-members/member)` `filter=lag` |
+| `solace_network_lag_operational_members` | gauge | `interface_name` | `count(interface/interfaces/interface/lag/operational-members/member)` `filter=lag` |
